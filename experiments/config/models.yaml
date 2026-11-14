@@ -452,6 +452,33 @@ models:
     roles: [e1, e2, e3_gen, e3_judge]   # e1, e2 added 2026-11-15 (native tool calling; DEVIATIONS.md)
     local_candidate: true
 
+  # Added 2026-11-15 (DEVIATIONS.md): a larger open-weight model from a fifth family that still runs
+  # on the 8 GB card, by keeping the expert weights of the first 13 of 24 layers in system RAM
+  # (llama.cpp --n-cpu-moe 13; profile local-gptoss-20b in local/serve_llamacpp.sh).
+  - key: local-gptoss-20b
+    display: "gpt-oss 20B (local)"
+    family: openai-local
+    access: open                # Apache-2.0
+    tier: optional
+    provider: local
+    provider_model_id: "gpt-oss-20b-MXFP4"
+    gguf: {repo: "ggml-org/gpt-oss-20b-GGUF", file: "gpt-oss-20b-MXFP4.gguf",
+           sha256: "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"}
+    released: "2025-08"
+    vision: false
+    context_tokens: 32768       # served -c 32768 (same window as the other E1/E2 models; native 131,072)
+    # No separate output limit; as for Qwen3 8B, the 32,768-token window bounds prompt + output
+    # (SPEC 13.1: the model's maximum output).
+    max_output_tokens: 32768
+    architecture: "MoE 21B total, 3.6B active"
+    test_time_compute: "reasoning effort (default medium); reasoning not sent by the harness"
+    price: {input: 0, output: 0}
+    price_source: "self-hosted; no per-token cost"
+    # OpenAI's recommendation for gpt-oss (model card / repository README): temperature 1.0, top-p 1.0.
+    sampling_defaults: {temperature: 1.0, top_k: 0, top_p: 1.0, min_p: 0}
+    roles: [e1, e2]
+    local_candidate: true
+
 # Judge panel for CMBPE (E3): exactly one judge per family.
 # For a cloud run use the four lines below. For a fully local run, comment those out and use
 # the local map instead (needs >= 3 families; local-qwen25vl-7b + local-gemma3-4b give two,

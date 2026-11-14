@@ -31,6 +31,7 @@ declare -A ALIAS=([local-qwen3-8b]=Qwen3-8B-Q4_K_M [local-qwen25vl-7b-text]=Qwen
                   [local-ministral3-8b]=Ministral-3-8B-Instruct-2512-Q4_K_M
                   [local-ministral3-8b-text]=Ministral-3-8B-Instruct-2512-Q4_K_M [local-gemma3-4b-text]=gemma-3-4b-it-Q4_K_M)
 MI_T=local-ministral3-8b-text; G3_T=local-gemma3-4b-text     # text-only 32K profiles (E1, E2; 2026-11-15)
+GO=local-gptoss-20b; ALIAS[$GO]=gpt-oss-20b-MXFP4              # MoE, partly in system RAM (2026-11-15)
 FAILED=()
 
 log() { echo "$(date -Is) $*" | tee -a "$STATE/pipeline.log"; }
@@ -396,6 +397,45 @@ if [ -e "$STATE/m4.done" ]; then
   fi
   if all_done e2ext_mi && [ ! -e "$STATE/m7.done" ]; then
     milestone "E2 runs 2-3 for Ministral 3 8B; extension done"; touch "$STATE/m7.done"
+  fi
+  # --- 6. gpt-oss 20B (2026-11-15, DEVIATIONS.md): E2 pilot gate and E2 run 0, then E1, then
+  # E1 scoring for all five models, then E2 runs 1-2.
+  if all_done m6 && needed check_go e2full_go e1gen_go e1rep_go e1aud_go; then
+    serve "$GO" && {
+      step check_go "$PY" -m harness.check_keys --models "$GO"
+      if [ ! -e "$STATE/e2full_go.done" ]; then
+        if api_step e2pilot_go "$PY" -m harness.e2_run --pilot --models "$GO"; then
+          rate=$("$PY" -c "import json; a=json.load(open('runs/pilot/scores/e2_tool_calls.json'))['$GO']['all']; print(a['rate'] if a['tool_calls'] else 'none')" 2>/dev/null || echo missing)
+        else
+          rate=missing
+        fi
+        log "E2 pilot malformed tool-call rate for $GO: $rate (SPEC 12 exclusion above 0.20)"
+        if [ "$rate" = missing ] || [ "$rate" = none ]; then
+          log "E2 pilot for $GO incomplete or without tool calls ($rate): its E2 waits for a re-run"
+          FAILED+=(e2pilot_go)
+        elif "$PY" -c "import sys; sys.exit(0 if float('$rate') <= 0.20 else 1)"; then
+          api_step e2full_go "$PY" -m harness.e2_run --models "$GO" --runs 1
+        else
+          log "SPEC 12: $GO excluded from E2 (malformed tool calls above 20 % in the pilot)"
+          touch "$STATE/e2full_go.done" "$STATE/e2ext_go.done"
+        fi
+      fi
+      api_step e1gen_go "$PY" -m harness.e1_gen --models "$GO" --no-eval
+      api_step e1rep_go "$PY" -m harness.e1_repair --models "$GO" --no-eval
+      api_step e1aud_go "$PY" -m harness.e1_audit --models "$GO" --no-eval
+    }
+  fi
+  if all_done e1gen_go e1rep_go e1aud_go e1score_gen_all4 e1score_rep_all4 e1score_aud_all4 2>/dev/null; then
+    e1_score "$Q3,$QV,$MI,$G3,$GO" all5
+  fi
+  if [ -e "$STATE/e1score_aud_all5.done" ] && [ -e "$STATE/e2full_go.done" ] && [ ! -e "$STATE/m8.done" ]; then
+    milestone "gpt-oss 20B: E1 and E2 run 1"; touch "$STATE/m8.done"
+  fi
+  if [ -e "$STATE/m8.done" ] && needed e2ext_go; then
+    serve "$GO" && api_step e2ext_go "$PY" -m harness.e2_run --models "$GO" --runs 3 --first-run 1
+  fi
+  if all_done e2ext_go 2>/dev/null && [ ! -e "$STATE/m9.done" ]; then
+    milestone "gpt-oss 20B: E2 runs 2-3; extension done"; touch "$STATE/m9.done"
   fi
 fi
 unserve
