@@ -11,6 +11,8 @@
 #   local-qwen25vl-7b       E3        ctx 8192,  KV f16, vision projector, <= 1280 tokens per image
 #   local-gemma3-4b         E3        ctx 8192,  KV f16, vision projector (fixed 256 tokens per image)
 #   local-ministral3-8b     E3        ctx 8192,  KV q8_0, vision projector, <= 1280 tokens per image
+#   local-ministral3-8b-text E1 + E2  ctx 32768, KV q8_0, no vision projector (2026-11-15; 7.4 GB)
+#   local-gemma3-4b-text    E1        ctx 32768, KV f16, no vision projector (2026-11-15; 3.6 GB)
 #
 # The image cap (Qwen2.5-VL's documented max_pixels example, 1280*28*28): uncapped, the Ministral
 # server crashed (bus error) on large images and Qwen2.5-VL took ~57 s per large image on NVK.
@@ -41,6 +43,13 @@ case "$PROFILE" in
     ARGS=(-m "$M/gemma-3-4b-it-Q4_K_M.gguf" --alias gemma-3-4b-it-Q4_K_M -c 8192
           --mmproj "$M/mmproj-gemma-3-4b-it-f16.gguf"
           --temp 1.0 --top-k 64 --top-p 0.95 --min-p 0) ;;
+  local-gemma3-4b-text)
+    ARGS=(-m "$M/gemma-3-4b-it-Q4_K_M.gguf" --alias gemma-3-4b-it-Q4_K_M -c 32768 --no-mmproj
+          --temp 1.0 --top-k 64 --top-p 0.95 --min-p 0) ;;
+  local-ministral3-8b-text)
+    ARGS=(-m "$M/Ministral-3-8B-Instruct-2512-Q4_K_M.gguf" --alias Ministral-3-8B-Instruct-2512-Q4_K_M -c 32768
+          -ctk q8_0 -ctv q8_0 --no-mmproj
+          --temp 0.15 --top-k 40 --top-p 0.9 --min-p 0) ;;
   local-ministral3-8b)
     ARGS=(-m "$M/Ministral-3-8B-Instruct-2512-Q4_K_M.gguf" --alias Ministral-3-8B-Instruct-2512-Q4_K_M -c 8192
           -ctk q8_0 -ctv q8_0 --mmproj "$M/mmproj-Ministral-3-8B-Instruct-2512-BF16.gguf" --image-max-tokens 1280

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Unattended local run of E1, E3 and E2 on one 8 GB GPU (docs/LOCAL_SETUP.md local profile;
+# Unattended local run of E1, E3 and E2 on one 8 GB GPU, plus the 2026-11-15 extension (section 5) (docs/LOCAL_SETUP.md local profile;
 # DEVIATIONS.md 2026-11-12). Switches llama-server between models, runs every experiment step,
 # scores, runs the analysis and pushes results to the results branch at each milestone.
 #
@@ -18,7 +18,7 @@ PY="$EXP/.venv/bin/python"
 SERVE="$EXP/local/serve_llamacpp.sh"
 STATE="$EXP/runs/local_pipeline"
 LOGS=${LOCAL_LOG_DIR:-$HOME/opt/logs}
-BRANCH=${RESULTS_BRANCH:-local-run-2026-11}
+BRANCH=${RESULTS_BRANCH:-$(git -C "$REPO" rev-parse --abbrev-ref HEAD)}   # push the checked-out branch
 RESULTS="$EXP/results/local-run-2026-11"
 GIT_NAME=${GIT_NAME:-"Fezan Rasool"}
 GIT_EMAIL=${GIT_EMAIL:-"52468414+fezancs@users.noreply.github.com"}
@@ -28,7 +28,9 @@ cd "$EXP"
 Q3=local-qwen3-8b; QV=local-qwen25vl-7b; G3=local-gemma3-4b; MI=local-ministral3-8b
 declare -A ALIAS=([local-qwen3-8b]=Qwen3-8B-Q4_K_M [local-qwen25vl-7b-text]=Qwen2.5-VL-7B-Instruct-Q4_K_M
                   [local-qwen25vl-7b]=Qwen2.5-VL-7B-Instruct-Q4_K_M [local-gemma3-4b]=gemma-3-4b-it-Q4_K_M
-                  [local-ministral3-8b]=Ministral-3-8B-Instruct-2512-Q4_K_M)
+                  [local-ministral3-8b]=Ministral-3-8B-Instruct-2512-Q4_K_M
+                  [local-ministral3-8b-text]=Ministral-3-8B-Instruct-2512-Q4_K_M [local-gemma3-4b-text]=gemma-3-4b-it-Q4_K_M)
+MI_T=local-ministral3-8b-text; G3_T=local-gemma3-4b-text     # text-only 32K profiles (E1, E2; 2026-11-15)
 FAILED=()
 
 log() { echo "$(date -Is) $*" | tee -a "$STATE/pipeline.log"; }
@@ -339,11 +341,71 @@ if needed e1gen_q3 e1rep_q3 e1aud_q3 e1score_gen_all e1score_rep_all e1score_aud
 fi
 all_done check_q3 "check_$QV" "check_$G3" "check_$MI" \
   && step checks_all "$PY" -m harness.check_keys --models "$Q3,$QV,$G3,$MI"
+# --- 5. Extension (2026-11-15, DEVIATIONS.md), after every original step is done -------------
+# 5a: E2 runs 1-2 of Qwen3 8B (seeds 202, 303; the run-0 rows stay as they are).
+# 5b: Ministral 3 8B (native tool calls, 32K text profile): E2 pilot gate, E2 run 0, then E1.
+# 5c: Gemma 3 4B (no tool calls in llama.cpp, so E1 only), then E1 scoring for all four models.
+# 5d: E2 runs 1-2 of Ministral 3 8B.
+if [ -e "$STATE/m4.done" ]; then
+  if needed e2ext_q3; then
+    serve "$Q3" && api_step e2ext_q3 "$PY" -m harness.e2_run --models "$Q3" --runs 3 --first-run 1
+  fi
+  if all_done e2ext_q3 && [ ! -e "$STATE/m5.done" ]; then
+    milestone "E2 runs 2-3 for Qwen3 8B"; touch "$STATE/m5.done"
+  fi
+
+  if needed e2pilot_mi e2full_mi e1gen_mi e1rep_mi e1aud_mi; then
+    serve "$MI_T" && {
+      if [ ! -e "$STATE/e2full_mi.done" ]; then
+        if api_step e2pilot_mi "$PY" -m harness.e2_run --pilot --models "$MI"; then
+          rate=$("$PY" -c "import json; a=json.load(open('runs/pilot/scores/e2_tool_calls.json'))['$MI']['all']; print(a['rate'] if a['tool_calls'] else 'none')" 2>/dev/null || echo missing)
+        else
+          rate=missing
+        fi
+        log "E2 pilot malformed tool-call rate for $MI: $rate (SPEC 12 exclusion above 0.20)"
+        if [ "$rate" = missing ] || [ "$rate" = none ]; then
+          log "E2 pilot for $MI incomplete or without tool calls ($rate): its E2 waits for a re-run"
+          FAILED+=(e2pilot_mi)
+        elif "$PY" -c "import sys; sys.exit(0 if float('$rate') <= 0.20 else 1)"; then
+          api_step e2full_mi "$PY" -m harness.e2_run --models "$MI" --runs 1
+        else
+          log "SPEC 12: $MI excluded from E2 (malformed tool calls above 20 % in the pilot)"
+          touch "$STATE/e2full_mi.done" "$STATE/e2ext_mi.done"
+        fi
+      fi
+      api_step e1gen_mi "$PY" -m harness.e1_gen --models "$MI" --no-eval
+      api_step e1rep_mi "$PY" -m harness.e1_repair --models "$MI" --no-eval
+      api_step e1aud_mi "$PY" -m harness.e1_audit --models "$MI" --no-eval
+    }
+  fi
+
+  if needed e1gen_g3 e1rep_g3 e1aud_g3 e1score_gen_all4 e1score_rep_all4 e1score_aud_all4; then
+    serve "$G3_T" && {
+      api_step e1gen_g3 "$PY" -m harness.e1_gen --models "$G3" --no-eval
+      api_step e1rep_g3 "$PY" -m harness.e1_repair --models "$G3" --no-eval
+      api_step e1aud_g3 "$PY" -m harness.e1_audit --models "$G3" --no-eval
+      all_done e1gen_mi e1rep_mi e1aud_mi e1gen_g3 e1rep_g3 e1aud_g3 && e1_score "$Q3,$QV,$MI,$G3" all4
+    }
+  fi
+  if all_done e1score_gen_all4 e1score_rep_all4 e1score_aud_all4 && [ ! -e "$STATE/m6.done" ]; then
+    milestone "E1 for Ministral 3 8B and Gemma 3 4B; E2 run 1 for Ministral 3 8B"; touch "$STATE/m6.done"
+  fi
+
+  if all_done e2full_mi && needed e2ext_mi; then
+    serve "$MI_T" && api_step e2ext_mi "$PY" -m harness.e2_run --models "$MI" --runs 3 --first-run 1
+  fi
+  if all_done e2ext_mi && [ ! -e "$STATE/m7.done" ]; then
+    milestone "E2 runs 2-3 for Ministral 3 8B; extension done"; touch "$STATE/m7.done"
+  fi
+fi
 unserve
 log "failed steps this pass: ${FAILED[*]:-none}"
 if all_done m1 m2 m3 e1score_gen_all e1score_rep_all e1score_aud_all checks_all; then
   [ -e "$STATE/m4.done" ] || { milestone "E1 complete; all experiments done"; touch "$STATE/m4.done"; }
 else
   milestone "partial (pipeline pass ended; see runs/local_pipeline/pipeline.log)"
+fi
+if [ -e "$STATE/m4.done" ] && [ ${#FAILED[@]} -gt 0 ]; then
+  milestone "partial extension (failed: ${FAILED[*]}; see runs/local_pipeline/pipeline.log)"
 fi
 log "pipeline end"

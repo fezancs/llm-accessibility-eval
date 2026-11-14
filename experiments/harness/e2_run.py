@@ -5,6 +5,7 @@
     python -m harness.e2_run --pilot             # PILOT_MODELS with role e2, run 0 (seed 101),
                                                  # first 6 positions, fresh controls only -> runs/pilot
     python -m harness.e2_run --models a,b --runs 1 --positions 6 --padded 4,6
+    python -m harness.e2_run --models a --runs 3 --first-run 1   # runs 1-2 only; run 0 rows kept
 
 Writes (harness/SCHEMAS.md):
     runs/<exp>/scores/steps.jsonl      one row per (model, run, position, arm)
@@ -44,6 +45,8 @@ OPTIONAL_IF_AVAILABLE = {"gemini-4-argon"}
 def parse_args(argv=None):
     ap = common.cli(__doc__)
     ap.add_argument("--runs", type=int, help="runs per model (permutation seeds in order)")
+    ap.add_argument("--first-run", type=int, default=0,
+                    help="skip runs before this index, so their rows stay as they are (2026-11-15)")
     ap.add_argument("--positions", type=int, help="only the first N session positions")
     ap.add_argument("--padded", help="comma-separated padded checkpoint positions (default: e2_steps.yaml)")
     ap.add_argument("--no-padded", action="store_true", help="skip the padded control")
@@ -94,8 +97,10 @@ def plan(args) -> dict:
     padded = {p for p in padded if p <= positions}
     if n_runs > len(seeds):
         raise SystemExit(f"--runs {n_runs}: only {len(seeds)} permutation seeds exist")
+    if not 0 <= args.first_run < n_runs:
+        raise SystemExit(f"--first-run {args.first_run}: must be below --runs {n_runs}")
     return {"exp": exp, "models": models, "runs": n_runs, "positions": positions, "padded": sorted(padded),
-            "seeds": seeds[:n_runs]}
+            "seeds": seeds[:n_runs], "first_run": args.first_run}
 
 
 # --------------------------------------------------------------------------- orchestration
@@ -159,7 +164,7 @@ class Runner:
             self.sessions.append(summary)
 
     def run(self) -> None:
-        jobs = [(m, r) for m in self.p["models"] for r in range(self.p["runs"])]
+        jobs = [(m, r) for m in self.p["models"] for r in range(self.p.get("first_run", 0), self.p["runs"])]
         with cf.ThreadPoolExecutor(max_workers=max(1, len(jobs))) as ex:
             futs = [ex.submit(self.session, m, r) for m, r in jobs]
             for f in cf.as_completed(futs):
@@ -308,7 +313,10 @@ def main(argv=None) -> int:
               f"steps, {s['total_tool_calls']} tool calls, ${s['cost_usd']:.4f}"
               + (f", context exhausted at {s['context_exhausted_at']}" if s["context_exhausted_at"] else "")
               + (f", stopped: {s['stopped']}" if s.get("stopped") else ""), flush=True)
-    rep = malformed_report(rows)
+    # The report covers every row in steps.jsonl, not only this invocation's, so a run for one
+    # model does not drop another model's entry (2026-11-15).
+    rep = malformed_report([json.loads(line) for line in (out / "steps.jsonl").read_text(encoding="utf-8").splitlines()
+                            if line.strip()])
     print("malformed tool-call rate per model (SPEC 12: > 20 % in the pilot -> exclude; decision is the author's):")
     for m, d in rep.items():
         a = d["all"]

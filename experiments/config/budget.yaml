@@ -34,9 +34,11 @@ lean_profile:
 #   python -m harness.e3_generate --models local-qwen25vl-7b
 # The e1/e2/e3 caps still apply but are never reached because every local call is $0.
 local_profile:
-  e1_models: [local-qwen3-8b, local-qwen25vl-7b]
-  e2_models: [local-qwen3-8b]
-  e2_runs: 1
+  # 2026-11-15 extension (DEVIATIONS.md): Ministral 3 8B and Gemma 3 4B added to E1, Ministral to
+  # E2, and E2 runs 2-3 (seeds 202, 303) added, which restores the three pre-specified orders.
+  e1_models: [local-qwen3-8b, local-qwen25vl-7b, local-ministral3-8b, local-gemma3-4b]
+  e2_models: [local-qwen3-8b, local-ministral3-8b]
+  e2_runs: 3
   e3_gen_models: [local-qwen25vl-7b, local-gemma3-4b]
   e3_images: 40
   e3_pairs_per_image: 6
