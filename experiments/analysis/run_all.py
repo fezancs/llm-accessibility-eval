@@ -45,6 +45,7 @@ def compute(inputs, b: int = B_DEFAULT, seed: int = SEED) -> dict:
     res["drops"] = dcdi.drops(pairs)
     res["curves"] = dcdi.curves(pairs, b, seed)
     res["activity"] = dcdi.activity(inputs.steps)
+    res["activity_runs"] = dcdi.activity_by_run(inputs.steps)
     res["press"] = metrics.e2_pressure(inputs.steps, b, seed)
     res["sess"] = metrics.e2_sessions(inputs.sessions, b, seed)
     res["toolcalls"] = metrics.e2_tool_calls(inputs.steps)

@@ -253,3 +253,56 @@ def activity(steps: pd.DataFrame) -> dict:
             if len(h2) else pd.Series(dtype=float)
         out[m] = {"by_position": bp, "counts": c, "lambda_h2": float(lam.median()) if len(lam) else None}
     return out
+
+
+def activity_by_run(steps: pd.DataFrame) -> dict:
+    """Per (model, run): what the session did, set against its fresh control (exploratory,
+    added 2026-11-15 with the extra E2 runs; DEVIATIONS.md). All step types count.
+      seed, steps (session steps with a fresh pair), notool_s_h1/h2 (session steps ended without
+      a tool call, per half), notool_f (fresh controls without a tool call), func_s, func_f
+      (functional steps per arm), s_fail_f_ok, first_notool / first_notool_type (first
+      position the session ended without a tool call, and its step type), first_notool_reg
+      (first such foundation or regular step), lambda_first_notool_reg (its prompt length),
+      after_notool (steps after first_notool) and after_notool_none (of those, ended without a
+      tool call), dcdi (the DCDI ratio of this run alone, no interval; None without T_reg pairs).
+    """
+    out: dict = {}
+    if steps.empty or "tool_calls" not in steps:
+        return out
+    half = PLANNED_STEPS // 2
+    cols = ID_COLS + ["tool_calls", "functional", "Lambda", "a"]
+    d0 = steps[[c for c in cols if c in steps]].copy()
+    d0["tools"] = pd.to_numeric(d0["tool_calls"], errors="coerce")
+    d0["func"] = _truth(d0["functional"])
+    s = d0[steps["arm"] == "session"].drop_duplicates(subset=ID_COLS, keep="last")
+    f = d0[steps["arm"] == "fresh"].drop_duplicates(subset=ID_COLS, keep="last")
+    both = s.merge(f, on=ID_COLS, how="inner", suffixes=("_s", "_f")).sort_values("position")
+    for (m, r), d in both.groupby(["model_key", "run"]):
+        h1, h2 = d[d["position"] <= half], d[d["position"] > half]
+        c = {"seed": int(d["perm_seed"].iloc[0]), "steps": int(len(d)),
+             "notool_s_h1": int((h1["tools_s"] == 0).sum()), "notool_s_h2": int((h2["tools_s"] == 0).sum()),
+             "notool_f": int((d["tools_f"] == 0).sum()),
+             "func_s": int(d["func_s"].sum()), "func_f": int(d["func_f"].sum()),
+             "s_fail_f_ok": int((~d["func_s"] & d["func_f"]).sum())}
+        nt = d[d["tools_s"] == 0]
+        c["first_notool"] = int(nt["position"].iloc[0]) if len(nt) else None
+        c["first_notool_type"] = str(nt["step_type"].iloc[0]) if len(nt) else None
+        ntr = nt[nt["step_type"] != "pressure"]
+        c["first_notool_reg"] = int(ntr["position"].iloc[0]) if len(ntr) else None
+        lam = pd.to_numeric(ntr["Lambda_s"], errors="coerce").dropna() if len(ntr) else pd.Series(dtype=float)
+        c["lambda_first_notool_reg"] = float(lam.iloc[0]) if len(lam) else None
+        if c["first_notool"] is not None:
+            after = d[d["position"] > c["first_notool"]]
+            c["after_notool"] = int(len(after))
+            c["after_notool_none"] = int((after["tools_s"] == 0).sum())
+        else:
+            c["after_notool"] = c["after_notool_none"] = None
+        reg = d[(d["step_type"] != "pressure") & d["func_s"] & d["func_f"]]
+        a_s = pd.to_numeric(reg["a_s"], errors="coerce")
+        a_f = pd.to_numeric(reg["a_f"], errors="coerce")
+        ok = a_s.notna() & a_f.notna()
+        den = float(a_f[ok].sum())
+        c["dcdi"] = float((a_f[ok] - a_s[ok]).sum() / den) if ok.any() and den > 0 else None
+        c["kept"] = int(ok.sum())
+        out.setdefault(m, {})[int(r)] = c
+    return out

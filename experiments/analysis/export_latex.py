@@ -284,6 +284,43 @@ def table_cmbpe(res: dict, inputs) -> str:
     return HEADER + "% Table IV: judge reliability (E3).\n" + "\n".join(rows) + "\n"
 
 
+# ------------------------------------------------------------------ E1 and E2-run tables (2026-11-15)
+
+def short_name(models: dict, key: str) -> str:
+    return tex_escape(display(models, key).replace(" (local)", ""))
+
+
+def table_e1(res: dict, inputs) -> str:
+    """One row per E1 model: point estimates only (intervals are in values.tex)."""
+    gen, rep, aud = res["gen"]["models"], res["rep"]["models"], res["aud"]["models"]
+    rows = []
+    for key in inputs.models:
+        if key not in gen and key not in rep and key not in aud:
+            continue
+        g, r, a = gen.get(key, {}), rep.get(key, {}), aud.get(key, {})
+        cells = [cell(g.get(k)) for k in ("sgen_nudged", "sgen_unguided", "clean_nudged",
+                                           "overclaim_nudged", "overclaim_unguided")]
+        cells += [cell(r.get("srep")), cell(r.get("full_repair")), cell(a.get("saudit")), cell(a.get("recall"))]
+        rows.append(" & ".join([short_name(inputs.models, key)] + cells) + "\\\\")
+    return HEADER + "% E1 per model (point estimates).\n" + "\n".join(rows) + "\n"
+
+
+def table_e2runs(res: dict, inputs) -> str:
+    """One row per E2 (model, run): tool use and functional steps against the fresh control."""
+    rows = []
+    for m, runs in res.get("activity_runs", {}).items():
+        for r, c in sorted(runs.items()):
+            first = "--" if c["first_notool"] is None else \
+                f"{c['first_notool']}{'\\,P' if c['first_notool_type'] == 'pressure' else ''}"
+            reg = "--" if c["first_notool_reg"] is None else str(c["first_notool_reg"])
+            after = "--" if not c["after_notool"] else f"{c['after_notool_none']}/{c['after_notool']}"
+            dc = "--" if c["dcdi"] is None else num(c["dcdi"])
+            rows.append(" & ".join([short_name(inputs.models, m), f"{r + 1} ({c['seed']})",
+                                    f"{c['notool_s_h1']}/{c['notool_s_h2']}", first, reg, after,
+                                    f"{c['func_s']}/{c['func_f']}", dc]) + "\\\\")
+    return HEADER + "% E2 per run.\n" + "\n".join(rows) + "\n"
+
+
 # ------------------------------------------------------------------ values.tex
 
 def _date_range(calls: pd.DataFrame) -> str | None:
@@ -470,6 +507,22 @@ def values(res: dict, inputs) -> Values:
         if act["lambda_h2"] is not None:
             V.add(f"e2-lambda-h2-{m}", integer(act["lambda_h2"]))
 
+    # ---- E2 per run (dcdi.activity_by_run; exploratory, 2026-11-15)
+    for m, runs in res.get("activity_runs", {}).items():
+        V.add(f"e2-runs-{m}", str(len(runs)))
+        for r, c in runs.items():
+            k = f"e2r{r + 1}"
+            V.add(f"{k}-seed-{m}", str(c["seed"]))
+            for f in ("steps", "notool_s_h1", "notool_s_h2", "notool_f", "func_s", "func_f", "s_fail_f_ok",
+                      "first_notool", "first_notool_reg", "after_notool", "after_notool_none", "kept"):
+                if c.get(f) is not None:
+                    V.add(f"{k}-{f.replace('_', '-')}-{m}", integer(c[f]))
+            if c.get("lambda_first_notool_reg") is not None:
+                V.add(f"{k}-lambda-first-notool-reg-{m}", integer(c["lambda_first_notool_reg"]))
+            if c.get("dcdi") is not None:
+                V.add(f"{k}-dcdi-{m}", num(c["dcdi"]))
+            if c.get("first_notool_type"):
+                V.add(f"{k}-first-notool-type-{m}", c["first_notool_type"])
     # ---- dimensions, CCS
     for m, d in res["dims"].items():
         for k, e in d.items():
@@ -638,7 +691,8 @@ def write_all(res: dict, inputs, results_dir: pathlib.Path) -> list[pathlib.Path
     V.write(p)
     paths.append(p)
     for name, body in (("tab_models_body.tex", table_models(inputs)), ("tab_main_body.tex", table_main(res, inputs)),
-                       ("tab_cmbpe_body.tex", table_cmbpe(res, inputs))):
+                       ("tab_cmbpe_body.tex", table_cmbpe(res, inputs)), ("tab_e1_body.tex", table_e1(res, inputs)),
+                       ("tab_e2runs_body.tex", table_e2runs(res, inputs))):
         p = results_dir / name
         p.write_text(body, encoding="utf-8")
         paths.append(p)
