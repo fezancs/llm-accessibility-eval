@@ -342,6 +342,9 @@ def main(argv=None) -> int:
         p = figures.drift(res["curves"], names, paths.figures, res.get("activity"))
         if p:
             figs.append(p)
+        p = figures.toolstrip(inputs.steps, names, paths.figures)
+        if p:
+            figs.append(p)
         p = figures.pareto(res["cpds"]["summary"].get("rep", {}), res["cpds"]["frontier"].get("rep", []), names,
                            {m for m in inputs.models if is_open(inputs.models, m)}, paths.figures)
         if p:

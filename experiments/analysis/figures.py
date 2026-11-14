@@ -254,3 +254,58 @@ def pareto(summary: dict, frontier: list[str], names: dict, open_models: set, ou
         fig.savefig(path, format="pdf", bbox_inches="tight")
         plt.close(fig)
     return path
+
+
+def toolstrip(steps, names: dict, out_dir: pathlib.Path) -> pathlib.Path | None:
+    """E2 per session (added 2026-11-15, exploratory): one row per (model, run), one cell per
+    position. Filled cell: the in-session step made at least one tool call; empty cell: it
+    answered without one. "P": pressure step. Dot: the in-session step was not functional.
+    Encodes everything by fill and glyph, not by colour alone."""
+    from matplotlib.patches import Rectangle
+    if steps is None or steps.empty or "tool_calls" not in steps:
+        return None
+    s = steps[steps["arm"] == "session"].drop_duplicates(subset=["model_key", "run", "position"], keep="last")
+    if s.empty:
+        return None
+    rank = {m: i for i, m in enumerate(names)}
+    keys = sorted({(m, int(r)) for m, r in zip(s["model_key"], s["run"])}, key=lambda k: (rank.get(k[0], 99), k[0], k[1]))
+    n = len(keys)
+    h = 0.62 + 0.19 * n
+    with plt.rc_context(RC):
+        fig, ax = plt.subplots(figsize=(COL_W, h))
+        for i, (m, r) in enumerate(keys):
+            d = s[(s["model_key"] == m) & (s["run"] == r)]
+            y = n - 1 - i
+            for _, row in d.iterrows():
+                x = int(row["position"])
+                made = (row.get("tool_calls") or 0) > 0
+                ax.add_patch(Rectangle((x - 0.39, y - 0.36), 0.78, 0.72, facecolor=BLUE if made else "white",
+                                       edgecolor=BLUE, linewidth=0.6))
+                if row.get("step_type") == "pressure":
+                    ax.text(x, y, "P", ha="center", va="center", fontsize=FONT - 1.5,
+                            color="white" if made else INK, fontweight="bold")
+                elif not bool(row.get("functional")):
+                    ax.plot([x], [y], marker="o", markersize=1.6, color="white" if made else INK)
+        ax.set_xlim(0.4, 24.6)
+        ax.set_ylim(-0.6, n - 0.4)
+        ax.set_yticks(range(n))
+        seeds = {(m, int(r)): int(p) for m, r, p in zip(s["model_key"], s["run"], s["perm_seed"])}
+        ax.set_yticklabels([f"{names.get(m, m).replace(' (local)', '')} {r + 1}" for m, r in reversed(keys)])
+        ax.set_xticks([1, 6, 12, 18, 24])
+        ax.axvline(12.5, color=MUTED, linewidth=0.5, linestyle=(0, (2, 2)))
+        ax.set_xlabel("Position in session")
+        for sp in ("top", "right", "left"):
+            ax.spines[sp].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        handles = [Rectangle((0, 0), 1, 1, facecolor=BLUE, edgecolor=BLUE, label="tool call made"),
+                   Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=BLUE, label="no tool call"),
+                   Line2D([], [], color=INK, marker="$P$", linestyle="none", markersize=4, label="pressure step"),
+                   Line2D([], [], color=INK, marker="o", linestyle="none", markersize=1.6, label="not functional")]
+        ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.42, 1.0), ncol=4, frameon=False,
+                  handlelength=0.9, handletextpad=0.4, columnspacing=0.7, borderaxespad=0.1, fontsize=FONT - 0.5)
+        fig.tight_layout(pad=0.2)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        p = out_dir / "fig_toolstrip.pdf"
+        fig.savefig(p)
+        plt.close(fig)
+    return p
