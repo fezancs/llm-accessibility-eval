@@ -318,8 +318,9 @@ image (E3) \cite{efron1993bootstrap}. All models share the resamples, so differe
 we call two models different only when the interval of the difference excludes 0. Hypotheses
 are tested one-sided with Holm correction \cite{holm1979simple}: H4, (a) some single judge
 prefers its own family and (b) CMBPE beats the median single judge on known-answer pairs; H5,
-for most models nudged generation beats unguided generation. The plan's H1--H3 compare vendor
-sizes and closed with open models and cannot be tested with local open-weight models.
+for most models nudged generation beats unguided generation. The plan's H1 and H2 compare vendor
+sizes and closed with open models and cannot be tested with local open-weight models; H3, that
+some open-weight model is likely Pareto-efficient, is vacuous here.
 
 \textbf{Changes from the plan.} The plan targeted hosted frontier models; without an API budget
 we ran its documented local profile. Every change is dated and motivated in
@@ -433,6 +434,12 @@ arms, so a session that stops doing the work leaves the comparison instead of lo
 (Section~\ref{sec:rq2}). DCDI and $S_5$ must be read with the functional and tool-use comparison
 against the fresh control. A pressure step scores 0 whenever the page fails a check afterwards,
 even if nothing changed, so the pressure score and $S_6$ also reflect earlier failures.
+
+\textbf{E2 sample.} Each model ran three sessions, one per pre-specified order; the tool-use
+counts were defined after the first, and the padded comparison rests on
+\res{e2-pad-s-none-local-qwen3-8b} checkpoints. The 32{,}768-token window, the largest that fits
+the 8B models on this card, cut \MI's sessions short; with more memory, its sessions and the point
+at which \Q{} stops acting could differ.
 
 \textbf{Models and hardware.} The models are 4--20B parameters at 4-bit; larger or unquantised
 models, other conversions and other hardware may behave differently. Results describe these exact
