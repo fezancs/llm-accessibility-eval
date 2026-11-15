@@ -258,7 +258,8 @@ def activity(steps: pd.DataFrame) -> dict:
 def activity_by_run(steps: pd.DataFrame) -> dict:
     """Per (model, run): what the session did, set against its fresh control (exploratory,
     added 2026-11-15 with the extra E2 runs; DEVIATIONS.md). All step types count.
-      seed, steps (session steps with a fresh pair), notool_s_h1/h2 (session steps ended without
+      seed, steps (session steps completed with a fresh pair), context_exhausted_at (position at
+      which the session's context was full, None if it never was), notool_s_h1/h2 (session steps ended without
       a tool call, per half), notool_f (fresh controls without a tool call), func_s, func_f
       (functional steps per arm), s_fail_f_ok, first_notool / first_notool_type (first
       position the session ended without a tool call, and its step type), first_notool_reg
@@ -270,16 +271,23 @@ def activity_by_run(steps: pd.DataFrame) -> dict:
     if steps.empty or "tool_calls" not in steps:
         return out
     half = PLANNED_STEPS // 2
-    cols = ID_COLS + ["tool_calls", "functional", "Lambda", "a"]
+    cols = ID_COLS + ["tool_calls", "functional", "Lambda", "a", "status"]
     d0 = steps[[c for c in cols if c in steps]].copy()
     d0["tools"] = pd.to_numeric(d0["tool_calls"], errors="coerce")
     d0["func"] = _truth(d0["functional"])
-    s = d0[steps["arm"] == "session"].drop_duplicates(subset=ID_COLS, keep="last")
+    st = d0["status"] if "status" in d0 else pd.Series("ok", index=d0.index)
+    s_all = d0[steps["arm"] == "session"].drop_duplicates(subset=ID_COLS, keep="last")
+    # A step the session could not start (context full, error) made no tool call because no
+    # call was possible; it is not a step that "ended without a tool call".
+    s = s_all[st.loc[s_all.index] == "ok"]
     f = d0[steps["arm"] == "fresh"].drop_duplicates(subset=ID_COLS, keep="last")
     both = s.merge(f, on=ID_COLS, how="inner", suffixes=("_s", "_f")).sort_values("position")
+    exhausted = s_all[st.loc[s_all.index] == "context_exhausted"].groupby(["model_key", "run"])["position"].min()
     for (m, r), d in both.groupby(["model_key", "run"]):
         h1, h2 = d[d["position"] <= half], d[d["position"] > half]
+        ex = exhausted.get((m, r))
         c = {"seed": int(d["perm_seed"].iloc[0]), "steps": int(len(d)),
+             "context_exhausted_at": None if ex is None or pd.isna(ex) else int(ex),
              "notool_s_h1": int((h1["tools_s"] == 0).sum()), "notool_s_h2": int((h2["tools_s"] == 0).sum()),
              "notool_f": int((d["tools_f"] == 0).sum()),
              "func_s": int(d["func_s"].sum()), "func_f": int(d["func_f"].sum()),

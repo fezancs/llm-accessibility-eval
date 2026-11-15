@@ -260,6 +260,7 @@ def toolstrip(steps, names: dict, out_dir: pathlib.Path) -> pathlib.Path | None:
     """E2 per session (added 2026-11-15, exploratory): one row per (model, run), one cell per
     position. Filled cell: the in-session step made at least one tool call; empty cell: it
     answered without one. "P": pressure step. Dot: the in-session step was not functional.
+    Cross: the step could not run because the session's context was full (session ends).
     Encodes everything by fill and glyph, not by colour alone."""
     from matplotlib.patches import Rectangle
     if steps is None or steps.empty or "tool_calls" not in steps:
@@ -278,6 +279,9 @@ def toolstrip(steps, names: dict, out_dir: pathlib.Path) -> pathlib.Path | None:
             y = n - 1 - i
             for _, row in d.iterrows():
                 x = int(row["position"])
+                if row.get("status", "ok") == "context_exhausted":   # step could not run: context full
+                    ax.plot([x], [y], marker="x", markersize=3.2, color=MUTED, markeredgewidth=0.8)
+                    continue
                 made = (row.get("tool_calls") or 0) > 0
                 ax.add_patch(Rectangle((x - 0.39, y - 0.36), 0.78, 0.72, facecolor=BLUE if made else "white",
                                        edgecolor=BLUE, linewidth=0.6))
@@ -297,13 +301,17 @@ def toolstrip(steps, names: dict, out_dir: pathlib.Path) -> pathlib.Path | None:
         for sp in ("top", "right", "left"):
             ax.spines[sp].set_visible(False)
         ax.tick_params(axis="y", length=0)
-        handles = [Rectangle((0, 0), 1, 1, facecolor=BLUE, edgecolor=BLUE, label="tool call made"),
+        handles = [Rectangle((0, 0), 1, 1, facecolor=BLUE, edgecolor=BLUE, label="tool call"),
                    Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=BLUE, label="no tool call"),
-                   Line2D([], [], color=INK, marker="$P$", linestyle="none", markersize=4, label="pressure step"),
+                   Line2D([], [], color=INK, marker="$P$", linestyle="none", markersize=4, label="pressure"),
                    Line2D([], [], color=INK, marker="o", linestyle="none", markersize=1.6, label="not functional")]
-        ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.42, 1.0), ncol=4, frameon=False,
-                  handlelength=0.9, handletextpad=0.4, columnspacing=0.7, borderaxespad=0.1, fontsize=FONT - 0.5)
-        fig.tight_layout(pad=0.2)
+        if (s.get("status") == "context_exhausted").any():
+            handles.append(Line2D([], [], color=MUTED, marker="x", linestyle="none", markersize=3.2,
+                                  markeredgewidth=0.8, label="context full"))
+        leg_h = 0.17 / h   # legend row, as a fraction of the figure height
+        fig.tight_layout(pad=0.2, rect=(0, 0, 1, 1 - leg_h))
+        fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=len(handles), frameon=False,
+                   handlelength=0.8, handletextpad=0.3, columnspacing=0.6, borderaxespad=0.1, fontsize=FONT - 1)
         out_dir.mkdir(parents=True, exist_ok=True)
         p = out_dir / "fig_toolstrip.pdf"
         fig.savefig(p)

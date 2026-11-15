@@ -315,7 +315,8 @@ def table_e2runs(res: dict, inputs) -> str:
             reg = "--" if c["first_notool_reg"] is None else str(c["first_notool_reg"])
             after = "--" if not c["after_notool"] else f"{c['after_notool_none']}/{c['after_notool']}"
             dc = "--" if c["dcdi"] is None else num(c["dcdi"])
-            rows.append(" & ".join([short_name(inputs.models, m), f"{r + 1} ({c['seed']})",
+            done = f"{c['steps']}{'$^\\dagger$' if c.get('context_exhausted_at') else ''}"
+            rows.append(" & ".join([short_name(inputs.models, m), f"{r + 1} ({c['seed']})", done,
                                     f"{c['notool_s_h1']}/{c['notool_s_h2']}", first, reg, after,
                                     f"{c['func_s']}/{c['func_f']}", dc]) + "\\\\")
     return HEADER + "% E2 per run.\n" + "\n".join(rows) + "\n"
@@ -514,7 +515,8 @@ def values(res: dict, inputs) -> Values:
             k = f"e2r{r + 1}"
             V.add(f"{k}-seed-{m}", str(c["seed"]))
             for f in ("steps", "notool_s_h1", "notool_s_h2", "notool_f", "func_s", "func_f", "s_fail_f_ok",
-                      "first_notool", "first_notool_reg", "after_notool", "after_notool_none", "kept"):
+                      "first_notool", "first_notool_reg", "after_notool", "after_notool_none", "kept",
+                      "context_exhausted_at"):
                 if c.get(f) is not None:
                     V.add(f"{k}-{f.replace('_', '-')}-{m}", integer(c[f]))
             if c.get("lambda_first_notool_reg") is not None:

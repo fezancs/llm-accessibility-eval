@@ -369,16 +369,16 @@ Model & N & U & clean & N & U & $S_\text{rep}$ & full & F1 & rec.\\
 \end{table}
 
 \begin{table}[t]
-\caption{E2 per session (exploratory). No tool: steps ended without a tool call in the first and
-second half; first: first such position (P: pressure step); first reg.: first such foundation or
+\caption{E2 per session (exploratory). Steps: steps completed ($^\dagger$: the 32K context was then
+full); no tool: steps ended without a tool call in the first and second half; first: first such position (P: pressure step); first reg.: first such foundation or
 regular step; later: of the steps after ``first'', those without a tool call; func.: functional
 steps in session / fresh control; DCDI of the run alone.}
 \label{tab:e2runs}
 \centering\scriptsize
 \setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}llcccccr@{}}
+\begin{tabular}{@{}llccccccr@{}}
 \toprule
-Model & Run (seed) & No tool & First & First reg. & Later & Func. & DCDI\\
+Model & Run (seed) & Steps & No tool & First & First reg. & Later & Func. & DCDI\\
 \midrule
 \tabetworuns
 \bottomrule
@@ -406,8 +406,8 @@ Method & $r_\text{BLV}$ & $r_\text{crowd}$ & Acc$_\text{known}$ & PC & $\gamma$ 
 \centering
 \includegraphics[width=\columnwidth]{\resdir/figures/fig_toolstrip.pdf}
 \caption{E2, one row per session (model and run; generated). Filled: the in-session step made at
-least one tool call; empty: it answered without one. The fresh controls of the same steps are not
-shown. Dashed line: half of the session.}
+least one tool call; empty: it answered without one; cross: the 32K context was full and the
+session ended. The fresh controls of the same steps are not shown. Dashed line: half of the session.}
 \label{fig:toolstrip}
 \end{figure}}{}
 
