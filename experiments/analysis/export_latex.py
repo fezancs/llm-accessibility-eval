@@ -291,18 +291,27 @@ def short_name(models: dict, key: str) -> str:
 
 
 def table_e1(res: dict, inputs) -> str:
-    """One row per E1 model: point estimates only (intervals are in values.tex)."""
+    """One row per E1 model: point estimates only (intervals are in values.tex). The best value
+    of each column is set in bold (lowest for the overclaim rates, highest otherwise; ties on the
+    printed value are all bold), as the table caption states."""
     gen, rep, aud = res["gen"]["models"], res["rep"]["models"], res["aud"]["models"]
+    cols = [("gen", "sgen_nudged", max), ("gen", "sgen_unguided", max), ("gen", "clean_nudged", max),
+            ("gen", "overclaim_nudged", min), ("gen", "overclaim_unguided", min),
+            ("rep", "srep", max), ("rep", "full_repair", max), ("aud", "saudit", max), ("aud", "recall", max)]
+    src = {"gen": gen, "rep": rep, "aud": aud}
+    keys = [k for k in inputs.models if k in gen or k in rep or k in aud]
+    table = {k: [cell(src[f].get(k, {}).get(name)) for f, name, _ in cols] for k in keys}
+    value = lambda c: float(c.replace("$-$", "-"))
+    best = []
+    for j, (_, _, pick) in enumerate(cols):
+        vals = [value(table[k][j]) for k in keys if table[k][j] != "--"]
+        best.append(pick(vals) if len(vals) > 1 else None)
     rows = []
-    for key in inputs.models:
-        if key not in gen and key not in rep and key not in aud:
-            continue
-        g, r, a = gen.get(key, {}), rep.get(key, {}), aud.get(key, {})
-        cells = [cell(g.get(k)) for k in ("sgen_nudged", "sgen_unguided", "clean_nudged",
-                                           "overclaim_nudged", "overclaim_unguided")]
-        cells += [cell(r.get("srep")), cell(r.get("full_repair")), cell(a.get("saudit")), cell(a.get("recall"))]
-        rows.append(" & ".join([short_name(inputs.models, key)] + cells) + "\\\\")
-    return HEADER + "% E1 per model (point estimates).\n" + "\n".join(rows) + "\n"
+    for k in keys:
+        cells = [f"\\textbf{{{c}}}" if best[j] is not None and c != "--" and value(c) == best[j] else c
+                 for j, c in enumerate(table[k])]
+        rows.append(" & ".join([short_name(inputs.models, k)] + cells) + "\\\\")
+    return HEADER + "% E1 per model (point estimates; best per column in bold).\n" + "\n".join(rows) + "\n"
 
 
 def table_e2runs(res: dict, inputs) -> str:

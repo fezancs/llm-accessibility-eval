@@ -1,4 +1,4 @@
-% E2 results (RQ2; C3, C5, C6). Every number is a res-macro key defined in values.tex (export_latex.py).
+% E2 results (C3, C5, C6). Every number is a res-macro key defined in values.tex (export_latex.py).
 % Facts that are not numbers were checked by reading runs/e2/transcripts/<model>/run<k>.json and
 % runs/e2/raw/: what the no-tool replies say (run 0: 2026-11-14; runs 1-2: 2026-11-15, all 13
 % replies; 12 say the change was made, the P04 reply of run 2 presents code and says the focus
@@ -7,7 +7,7 @@
 % P06, run 2 R13) and still no call follows. Ministral wrote 3-6 whole pages per step at most steps,
 % Qwen3 1-2 (transcripts of runs 0-2). Both Qwen3 runs 1-2 that filled the context did so at step 21.
 % Rewritten 2026-11-15 for three runs per model and Ministral 3 8B (previous text: git history).
-\subsection{RQ2: Accessibility over a long agentic session (C3, C5, C6)}\label{sec:rq2}
+\subsection{Long Agentic Sessions (C3, C5, C6)}\label{sec:rq2}
 \textbf{Sessions.} \Q{} completed a mean of \res{e2-completed-local-qwen3-8b} of the 24 steps in
 its \res{e2-runs-local-qwen3-8b} sessions; in \res{e2-exhausted-runs-local-qwen3-8b} of them the
 32{,}768-token context was full at step 21. \MI{} never answered without a tool call, but it
@@ -64,7 +64,7 @@ not touch, not resistance. At the end of its sessions, a share of \res{endreg-lo
 \res{endreg-local-qwen3-8b-ci}) of the earlier steps scored lower than when completed, as later
 steps rewrote shared files.
 
-\textbf{Answer to RQ2.} Where \Q{} edited files, its work met the requirement as well as
+\textbf{Summary.} Where \Q{} edited files, its work met the requirement as well as
 fresh-context work on the same steps, in all three sessions. But it repeatedly stopped editing,
 first at a pressure request and then on regular steps, and still reported the work as done; a
 length-matched control kept working, which points to the session's history rather than its

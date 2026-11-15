@@ -1,7 +1,7 @@
-% RQ4 results (CPDS, Pareto, cost). Every number is a res-macro key defined in values.tex
+% Cost results (CPDS, Pareto, GPU time). Every number is a res-macro key defined in values.tex
 % (export_latex.py) or extra_values.tex (local/extra_values.py).
 % Rewritten 2026-11-15 for four E1 models (previous two-model text: git history).
-\subsection{RQ4: Efficiency and cost (CPDS)}\label{sec:rq4}
+\subsection{Cost and Efficiency (CPDS)}\label{sec:rq4}
 \textbf{Cost and time.} Self-hosting made every call free (token cost \res{total-cost}); the
 cost is GPU time, and electricity was not metered. A repair took a median of
 \res{lat-rep-local-gemma3-4b}\,s with \GM{} and \res{lat-rep-local-qwen3-8b}\,s with \Q{}, which
@@ -27,7 +27,7 @@ where its capability is near~0. Without a price, the frontier trades capability 
 only and so rewards fast models that do not repair. H3 is \res{h3-result}, but trivially, because
 every model here is open-weight.
 
-\textbf{Answer to RQ4.} On this hardware, AI-assisted remediation costs no money but much GPU
+\textbf{Summary.} On this hardware, AI-assisted remediation costs no money but much GPU
 time: about \res{rep-hours1000-local-qwen3-8b} GPU hours per 1{,}000 pages with \Q, for an expected
 repair score of \res{srep-local-qwen3-8b} per page. The useful measure is repair work per GPU hour,
 not speed or frontier membership, and on it the slow reasoning model wins clearly.

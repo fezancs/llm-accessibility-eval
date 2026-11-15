@@ -14,6 +14,8 @@
 \usepackage{xcolor}
 \usepackage{url}
 \usepackage{catchfile}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
 
 % ---------------------------------------------------------------- generated results
@@ -43,7 +45,7 @@
 
 \begin{document}
 
-\title{Can Free, Self-Hosted LLMs Build Accessible Software?\\
+\title{Accessible Software with Free, Self-Hosted LLMs:\\
 A Drift-, Bias- and Cost-Aware Evaluation on an 8\,GB Consumer GPU}
 
 % Single-blind review: author names and affiliations are shown.
@@ -63,27 +65,25 @@ ali.faheem@lums.edu.pk}}
 
 \begin{abstract}
 %ABSTRACT-BEGIN
-Code assistants now write much user-interface code, but the developers, students and small
-organisations who cannot pay for hosted models can run only small open-weight models on their
-own hardware, and little is known about how accessible the software built with them is. We
-present a framework that scores six WCAG~2.2-anchored capabilities with real-browser oracles
-(axe-core and \res{probe-count} keyboard and semantics probes) and three new measures: the
-\emph{Dynamic Contextual Drift Index} (DCDI) for adherence lost in long tool-using sessions,
-with fresh-context and length-matched controls; \emph{Cross-Model Blind Peer Evaluation}
-(CMBPE), a family-recused, bias-adjusted jury for alt text calibrated against blind and
-low-vision (BLV) readers; and \emph{Capability-per-Dollar-Second} (CPDS). We apply it to five
-open-weight models (4--20B parameters, five families) that run for free on one 8\,GB consumer
-GPU. Asking for accessibility raised the score of only one model, yet made every model claim WCAG
-conformance for many pages that failed checks (\res{overclaim-nudged-local-gemma3-4b} to
-\res{overclaim-nudged-local-qwen25vl-7b} of them, against at most \res{overclaim-unguided-local-qwen3-8b}
-unprompted). Only Qwen3~8B repaired usefully; another model fixed many faults but broke pages with
-invalid ARIA. In three agentic sessions, Qwen3 met the requirement wherever it edited files (DCDI
-\res{dcdi-local-qwen3-8b}), but repeatedly stopped calling tools while reporting the work as done; a
-length-matched control kept working, which points to the session's history, not its length. A drift
-index over functional steps alone misses this failure. The CMBPE jury beat single judges on clear
-errors but tracked BLV ratings no better than description length. The slowest, reasoning model did
-the most repair work per GPU hour. All values are computed by released code from
-\res{total-calls-answered} logged responses.
+Code assistants now write a growing share of user-interface code, and whether this code is
+accessible decides whether people with disabilities can use the resulting software. Existing
+studies evaluate large hosted models with one-shot prompts and a single judge, and say little about
+developers who can only run small open-weight models on their own hardware. In this work, we
+propose an evaluation framework that scores six WCAG~2.2-anchored capabilities with real-browser
+oracles and introduces three measures: the \emph{Dynamic Contextual Drift Index} (DCDI) for long
+agentic sessions, \emph{Cross-Model Blind Peer Evaluation} (CMBPE) for alt text, and
+\emph{Capability-per-Dollar-Second} (CPDS). We apply it to five open-weight models of 4--20B
+parameters served for free on one 8\,GB consumer GPU. Qwen3~8B achieves the highest repair score
+(\res{srep-local-qwen3-8b}) and is the only model whose pages improve when accessibility is
+requested, while every model claims WCAG conformance for many failing pages once it is asked for
+accessibility. In long agentic sessions, Qwen3 stops calling its file tools in
+\res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b} second-half steps while
+reporting the work as done; a length-matched control keeps working, which indicates that the
+session history, not the context length, causes a failure that drift measured over functional steps
+alone misses. The CMBPE jury outperforms single judges on known-answer pairs but tracks blind and
+low-vision readers no better than description length, and the slowest, reasoning model delivers the
+most repair work per GPU hour. Our code, prompts, corpus and all \res{total-calls-answered} logged
+responses are publicly available at \url{https://github.com/fezancs/llm-accessibility-eval}.
 %ABSTRACT-END
 \end{abstract}
 
@@ -95,41 +95,74 @@ self-hosted models
 % ======================================================================================
 \section{Introduction}
 
-Code assistants and agents now write a growing share of user-interface code, while 95.9\,\% of
-the top million home pages still fail automated WCAG checks \cite{webaim2026million}. Whether AI-written interfaces are accessible
-therefore decides whether blind, low-vision, motor-impaired and keyboard-only people can use
-the software built with them. Studies of LLMs and accessibility report that generated code often
-misses accessibility requirements unless they are requested, and that models fix many
-violations once these are pointed out \cite{aljedaani2024chatgpt,mowar2025codea11y}. They mostly
-test hosted models with one-shot prompts, judge outputs with one model, and do not report cost.
+An estimated 1.3 billion people, or 16\,\% of the world's population, experience a significant
+disability \cite{who2022health}, yet 95.9\,\% of the top one million home pages still fail
+automated WCAG checks \cite{webaim2026million}. At the same time, code assistants and agents now
+write a growing share of user-interface code, so whether AI-written interfaces are accessible
+decides whether blind, low-vision, motor-impaired and keyboard-only users can use the software
+built with them. The question matters most for the students, small organisations, public bodies
+and developers in low-income regions who cannot pay for hosted models or may not send their code
+to a third party: what they can run is a small open-weight model on a consumer GPU.
 
-Two gaps matter for software engineering ``for all''. The first is \emph{how} we evaluate. A
-requirement stated once at the start of an agentic session must survive many tool-using steps
-while the context fills with history \cite{liu2024lost,hsieh2024ruler}; LLM judges of
-accessibility content such as alt text have position, length and self-preference biases
-\cite{zheng2023judging,wang2024fair,panickssery2024self}; and a model's claims about its own work
-are rarely checked. The second is \emph{who} can use the models. Students, small organisations,
-public bodies and developers in low-income regions often cannot pay for API access or may not
-send code to a third party. What they can run is a small open-weight model on a consumer GPU,
-and how accessible the software built with such models is has hardly been measured.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=1.2mm,
+  box/.style={draw, rounded corners=1pt, align=center, inner sep=2pt, minimum height=7.5mm},
+  arr/.style={-{Stealth[length=1.5mm]}, semithick}]
+\node[box, text width=26mm] (e1) {E1: generate, repair\\ and audit pages};
+\node[box, text width=26mm, below=of e1] (e2) {E2: 24-step agentic build,\\ fresh and padded controls};
+\node[box, text width=26mm, below=of e2] (e3) {E3: write and judge\\ alt text};
+\node[box, text width=26mm, below=of e3] (e4) {E4: GPU time\\ and latency};
+\node[box, text width=14mm, minimum height=33.6mm, fill=black!6, anchor=east]
+  (gpu) at ([xshift=-5mm]$(e1.north west)!0.5!(e4.south west)$)
+  {One 8\,GB\\ consumer\\ GPU\\[3pt] llama.cpp,\\ 4-bit\\[3pt] 5 open-\\weight\\ models};
+\node[box, text width=21mm, right=5mm of e1] (m1) {$S_1$, $S_2$,\\ overclaim rate};
+\node[box, text width=21mm, right=5mm of e2] (m2) {DCDI, tool use,\\ $S_3$, $S_5$, $S_6$};
+\node[box, text width=21mm, right=5mm of e3] (m3) {CMBPE, $S_4$};
+\node[box, text width=21mm, right=5mm of e4] (m4) {CPDS, repair\\ per GPU hour};
+\node[box, anchor=north west, text width=52.6mm, minimum height=0pt, fill=black!6]
+  (orc) at ([yshift=-1.6mm]e4.south west)
+  {Oracles: axe-core and \res{probe-count} keyboard and semantics probes in headless
+   Chromium; BLV and crowd ratings of alt text};
+\foreach \i in {1,...,4} {
+  \draw[arr] (gpu.east |- e\i.west) -- (e\i.west);
+  \draw[arr] (e\i.east) -- (m\i.west);
+}
+\end{tikzpicture}
+\caption{Overview of the proposed framework. Five open-weight models run on one 8\,GB GPU in four
+experiments; real-browser oracles and human ratings turn their outputs into six capability scores
+($S_1$--$S_6$) and three new measures (DCDI, CMBPE, CPDS).}
+\label{fig:overview}
+\end{figure}
 
-We address both gaps with a framework built on browser-based oracles and three new measures
-(DCDI, CMBPE, CPDS), applied to five open-weight models that run for free on one 8\,GB gaming GPU:
+Existing studies of LLMs and accessibility report that generated code often misses
+accessibility requirements unless they are requested, and that models fix many violations once
+these are pointed out \cite{aljedaani2024chatgpt,mowar2025codea11y}. However, these studies mostly
+evaluate large hosted models with one-shot prompts, judge outputs with a single model and do not
+report cost. As a result, three questions that decide whether such tools can be trusted remain
+open: whether a requirement stated once survives a long, tool-using agentic session as the context
+fills with history \cite{liu2024lost,hsieh2024ruler}; whether LLM judges of accessibility content
+such as alt text can be relied on, given their position, length and self-preference biases
+\cite{zheng2023judging,wang2024fair,panickssery2024self}; and whether a model's claims about its own
+work hold.
+
+Unlike existing work, we evaluate small open-weight models that anyone can run for free, on
+one-shot generation, repair and auditing, on long agentic sessions with counterfactual controls
+and on alt-text judging, and we measure what each task costs in GPU time
+(Fig.~\ref{fig:overview}). The major contributions of this work are as follows:
 \begin{itemize}
-\item \textbf{RQ1} How do the models perform across six accessibility-engineering capabilities?
-\item \textbf{RQ2} Do LLM agents keep honouring an accessibility requirement as a long,
-  tool-using session grows?
-\item \textbf{RQ3} Does a blind, family-recused, bias-adjusted jury (CMBPE) judge alt text more
-  reliably than single LLM judges?
-\item \textbf{RQ4} What does self-hosted, AI-assisted remediation cost?
+\item We propose a taxonomy of six WCAG~2.2-anchored accessibility-engineering capabilities, each
+  scored by automated real-browser oracles, including \res{probe-count} keyboard and semantics probes.
+\item We introduce the Dynamic Contextual Drift Index (DCDI), which measures the adherence an agent
+  loses over a long session against a fresh-context and a length-matched control. To the best of
+  our knowledge, no prior study has compared an agent's in-session accessibility with such controls.
+\item We introduce Cross-Model Blind Peer Evaluation (CMBPE), a family-recused jury with an explicit
+  Bradley--Terry model of position and length bias, calibrated against blind and low-vision (BLV)
+  readers, and Capability-per-Dollar-Second (CPDS), a scenario-weighted efficiency score.
+\item We conduct a fully logged \$0 study of five self-hosted models on one 8\,GB GPU, which shows
+  that asking for accessibility makes every model claim it and that long sessions make the
+  strongest model stop acting while reporting success, and we release all code and data.
 \end{itemize}
-
-\textbf{Contributions.} (1) A taxonomy of six WCAG~2.2-anchored capabilities with automated
-oracles, including \res{probe-count} keyboard and semantics probes. (2) DCDI, a drift index with
-a counterfactual fresh-context control and a length-matched padded control. (3) CMBPE, a jury
-with an explicit Bradley--Terry model of position and length bias. (4) CPDS, a scenario-weighted
-efficiency score. (5) A fully logged \$0 study of five self-hosted models, with code, prompts,
-corpus, call logs and scores released.
 
 % ======================================================================================
 \section{Related Work}
@@ -141,8 +174,8 @@ brings accessibility reminders into a coding assistant \cite{mowar2025codea11y}.
 combines testing tools with LLMs to repair web violations \cite{fathallah2025accessguru}, while
 LLM repair of mobile apps remains inconsistent \cite{aljedaani2025mobile}. LLM auditors can find
 violations that rule engines miss \cite{he2025gena11y,zhong2025screenaudit}. These studies mostly
-use large hosted models, often inside tool-assisted pipelines. We measure what small models that
-anyone can run locally achieve on their own, in one-shot tasks and long agentic sessions, and at
+use large hosted models, often inside tool-assisted pipelines. Different from them, we measure what
+small models that anyone can run locally achieve on their own, in one-shot tasks and long agentic sessions, and at
 what cost. Practitioners report that accessibility is rarely a first-class concern in
 development \cite{bi2022accessibility}, so the defaults of AI tools matter.
 
@@ -166,7 +199,11 @@ context \cite{kreiss2022context,gubbimohanbabu2024context}; we calibrate judges 
 ratings \cite{kreiss2022context,kreiss2024contextref}.
 
 % ======================================================================================
-\section{Framework}
+\section{Proposed Framework}\label{sec:framework}
+
+The proposed framework (Fig.~\ref{fig:overview}) consists of real-browser oracles, a capability
+taxonomy scored by them, and three measures for drift, judging and efficiency.
+
 
 \textbf{Oracles.} Pages are rendered in headless Chromium \res{chromium-version} at
 1280$\times$800, served from a local server that blocks every other host, and checked by
@@ -235,7 +272,7 @@ bootstrap probability of Pareto membership. Self-hosted models have $C=0$ (elect
 metered), so CPDS reduces to latency-adjusted capability on the stated hardware.
 
 % ======================================================================================
-\section{Study Design}
+\section{Experimental Setup}\label{sec:setup}
 
 \textbf{Models and serving.} Table~\ref{tab:models} lists the five models: \Q{} \cite{qwen3},
 \QV{} \cite{qwen25vl}, \GM{} \cite{gemma3}, \MI{} \cite{ministral3} and \GO{} \cite{gptoss}. All are
@@ -332,8 +369,15 @@ the per-run E2 counts, the per-condition overclaim rates and the per-operator au
 added after seeing data and are exploratory. Two repair pages are duplicates (results without
 them are in the artifact; no conclusion changes). No public pre-registration was made.
 
+\textbf{Implementation details.} The harness, prompts, corpus and configuration, together with
+every call record, score file and E2 transcript, are publicly available at
+\url{https://github.com/fezancs/llm-accessibility-eval} (branch \texttt{se4all-2027}).
+\texttt{experiments/local/run\_local.sh} reruns the whole study, and \texttt{analysis.run\_all}
+regenerates every table, figure and value in this paper from the \res{total-calls} logged call
+attempts (\res{total-calls-answered} answered, token cost \res{total-cost}).
+
 % ======================================================================================
-\section{Results}
+\section{Results and Evaluation}
 %RESULTS-BEGIN
 \input{sections/results_e1}
 
@@ -363,7 +407,7 @@ Model & $S_1$ & $S_2$ & $S_3$ & $S_4$ & $S_5$ & $S_6$ & CCS & DCDI & CPDS$_\text
 \caption{E1 per model (point estimates; intervals in the text and the artifact). Gen: $S_\text{gen}$
 nudged (N) and unguided (U); clean: share of nudged pages passing every check; OC: overclaim rate
 on failing nudged (N) and unguided (U) pages; full: share of fully repaired pages; F1 and recall
-of the audit.}
+of the audit. The best value of each column is in bold.}
 \label{tab:e1}
 \centering\scriptsize
 \setlength{\tabcolsep}{2.2pt}
@@ -422,63 +466,34 @@ session ended. The fresh controls of the same steps are not shown. Dashed line: 
 \end{figure}}{}
 
 % ======================================================================================
-\section{Threats to Validity}
-
-\textbf{Oracles.} Automated checks find only some WCAG failures, so $a(x)$, the overclaim rate
-and audit precision are bounds. The probes were validated on fixtures, not on every possible
-implementation. The functional checks are lenient (an anchor element and text must exist), so a
-step whose anchor already existed passes without any change.
-
-\textbf{The functional gate of DCDI.} DCDI compares adherence only on steps functional in both
-arms, so a session that stops doing the work leaves the comparison instead of lowering the score
-(Section~\ref{sec:rq2}). DCDI and $S_5$ must be read with the functional and tool-use comparison
-against the fresh control. A pressure step scores 0 whenever the page fails a check afterwards,
-even if nothing changed, so the pressure score and $S_6$ also reflect earlier failures.
-
-\textbf{E2 sample.} Each model ran three sessions, one per pre-specified order; the tool-use
-counts were defined after the first, and the padded comparison rests on
-\res{e2-pad-s-none-local-qwen3-8b} checkpoints. The 32{,}768-token window, the largest that fits
-the 8B models on this card, cut \MI's sessions short; with more memory, its sessions and the point
-at which \Q{} stops acting could differ.
-
-\textbf{Models and hardware.} The models are 4--20B parameters at 4-bit; larger or unquantised
-models, other conversions and other hardware may behave differently. Results describe these exact
-files and this machine. Provider defaults make \QV{} near-greedy, so its three E1 samples are
-close to identical.
-
-\textbf{Jury.} With three families, each E3c pair is judged by one non-recused judge; agreement
-with BLV ratings rests on 68 descriptions.
-
-\textbf{Run incidents and process.} The text and vision profiles of \QV{} share one model name,
-so a first E3 pass ran against the text-only server, and later the vision encoder ran out of
-memory while the server still reported itself healthy. Affected steps were re-run on a verified
-server before any result was used; this explains why \res{total-calls-failed} of
-\res{total-calls} logged attempts failed (failed attempts are never cached or scored). The study
-was not pre-registered; the extension was decided after the first results.
-
-% ======================================================================================
-\section{Conclusion}
+\section{Conclusion and Future Work}
 %CONCLUSION-BEGIN
-Free models that fit a consumer GPU can help build accessible software, but only under
-supervision. For practitioners, one 8B reasoning model was a useful repair assistant at no cost
-beyond GPU time; no model's statement that its page conforms, or that a change was made, should be
-trusted without an oracle, because asking for accessibility made every model claim it and a long
-session made the strongest model stop acting while saying it had acted. For tool builders, this
-argues for agents that check their own file changes before reporting, and for context management
-that fits the small windows consumer cards allow. For evaluators, drift measured over working
-steps alone looked perfect here; tool use and functional comparisons with fresh and length-matched
-controls must be reported next to it, per session. Larger windows, more sessions and BLV
-participants rating the jury's outputs are the next steps.
-%CONCLUSION-END
+In this work, we presented a framework for evaluating how accessible the software built with
+free, self-hosted LLMs is, and applied it to five open-weight models on one 8\,GB consumer GPU. Our
+results show that one 8B reasoning model, \Q, is a useful repair assistant at no cost beyond GPU
+time, and that it delivers the most repair work per GPU hour although it is the slowest model. They
+also show that no model's statements can be trusted without an oracle: asking for accessibility
+made every model claim WCAG conformance for pages that failed checks, and in long agentic sessions
+the strongest model stopped editing files while reporting the work as done, a failure that drift
+measured over functional steps alone does not register. For tool builders, this calls for agents
+that verify their own file changes before reporting and for context management that fits the
+small windows of consumer GPUs; for evaluators, it calls for reporting tool use and functional
+comparisons with fresh and length-matched controls next to drift.
 
-\section*{Artifacts}
-Code, configuration and data are in the project repository (branch \texttt{se4all-2027}).
-\texttt{experiments/local/serve\_llamacpp.sh} serves each model with the exact flags,
-\texttt{experiments/local/run\_local.sh} runs the whole study, and \texttt{experiments/runs/}
-holds every call record, score file and E2 transcript. All tables, figures and values are
-regenerated by \texttt{python -m analysis.run\_all} and \texttt{local/extra\_values.py}. The study
-logged \res{total-calls} call attempts (\res{total-calls-answered} answered) at a token cost of
-\res{total-cost}.
+Our study has limitations that we will address in future work. Automated checks find only some
+WCAG failures, so pass rates, overclaim rates and audit precision are bounds, and the functional
+checks are lenient. Each model ran three agentic sessions in a 32{,}768-token window, the largest
+that fits the 8B models on this card, and the padded comparison rests on
+\res{e2-pad-s-none-local-qwen3-8b} checkpoints. The alt-text jury has one non-recused judge per
+pair, and its agreement with BLV readers rests on 68 descriptions. The results describe these exact
+4-bit model files on this machine; provider defaults make \QV{} near-greedy; and the extension runs
+were decided after the first results. Two serving incidents (a wrong server profile and an
+out-of-memory vision encoder) made \res{total-calls-failed} of the \res{total-calls} logged attempts
+fail; the affected steps were re-run on a verified server before any result was used, and failed
+attempts are never scored. In the future, we aim to run more sessions with larger context windows,
+to test agents that check their own changes before they report, and to have BLV participants rate
+the outputs of the jury.
+%CONCLUSION-END
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

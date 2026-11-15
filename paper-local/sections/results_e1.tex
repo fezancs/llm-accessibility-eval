@@ -1,12 +1,13 @@
-% E1 results (RQ1; C1, C2, C6). Every number is a res-macro key defined in values.tex
+% E1 results (C1, C2, C6). Every number is a res-macro key defined in values.tex
 % (export_latex.py) or extra_values.tex (local/extra_values.py). Facts that are not numbers were
 % checked in runs/e1/scores/*.jsonl and runs/e1/artifacts: the Ministral regressions are menu and
 % list roles (aria-required-parent/children, listitem) added to navigation lists (2026-11-15); the
 % Qwen2.5-VL audit loops (2026-11-14). Differences <metric>-diff-A-B are A minus B (keys sorted).
 % Rewritten 2026-11-15 for four E1 models (previous two-model text: git history).
-\subsection{RQ1: Capability profiles (C1, C2, C6)}\label{sec:rq1}
-Table~\ref{tab:e1} gives the E1 point estimates. Differences are paired over the same resamples,
-and we call two models different only when the 95\,\% interval of the difference excludes~0.
+\subsection{Generation, Repair and Audit (C1, C2, C6)}\label{sec:rq1}
+Table~\ref{tab:e1} reports the E1 results of the four models. Differences are paired over the same
+resamples, and we call two models different only when the 95\,\% interval of the difference
+excludes~0.
 
 \textbf{Generation (C2).} With the accessibility sentence, $S_\text{gen}$ lay between
 \res{sgen-local-qwen25vl-7b} (\QV) and \res{sgen-local-qwen3-8b} (\Q), and only \GM{} was
@@ -31,9 +32,9 @@ on failing unguided pages at most \res{overclaim-unguided-local-qwen3-8b}. Menti
 thus made all four models, from three families, claim it, whether or not the page improved. The checks find
 only some failures, so these rates are lower bounds.
 
-\textbf{Repair (C2).} Repair was much harder than generation. \Q{} reached
-$S_\text{rep}={}$\res{srep-local-qwen3-8b} (CI \res{srep-local-qwen3-8b-ci}), and every other model
-scored at most \res{srep-local-ministral3-8b} (differences from \Q{} between
+\textbf{Repair (C2).} Repair was much harder than generation, and \Q{} outperformed every other
+model: it reached $S_\text{rep}={}$\res{srep-local-qwen3-8b} (CI \res{srep-local-qwen3-8b-ci}), while
+no other model scored more than \res{srep-local-ministral3-8b} (differences from \Q{} between
 \res{srep-diff-local-ministral3-8b-local-qwen3-8b} and \res{srep-diff-local-qwen25vl-7b-local-qwen3-8b},
 all intervals below~0). Full repairs were rare (at most \res{fullrepair-local-qwen3-8b}). The weaker
 models failed in three different ways. \QV{} often changed nothing:
@@ -59,7 +60,7 @@ invalid ARIA attributes, placeholder-only labels and unnamed icon buttons (M11, 
 but almost never restored the page title or language (M12, M06: \res{resolve-m12-local-qwen3-8b},
 \res{resolve-m06-local-qwen3-8b}).
 
-\textbf{Audit (C1).} \Q{} reached $S_\text{audit}={}$\res{saudit-local-qwen3-8b} (CI
+\textbf{Audit (C1).} \Q{} also outperformed the other models in auditing, with $S_\text{audit}={}$\res{saudit-local-qwen3-8b} (CI
 \res{saudit-local-qwen3-8b-ci}; recall \res{audit-recall-local-qwen3-8b}, precision at least
 \res{audit-precision-local-qwen3-8b}); no other model exceeded \res{saudit-local-ministral3-8b}. \MI{}
 and \GM{} found some faults (recall \res{audit-recall-local-ministral3-8b} and
@@ -71,7 +72,7 @@ audits gave no parseable list even after the JSON retry. No model reported a rem
 (M12) or a positive \texttt{tabindex} (M09), although the latter is plain in the markup. Without
 the two duplicate pages, no conclusion changes (artifact).
 
-\textbf{Answer to RQ1.} Of four free models that fit an 8\,GB GPU, \Q{} was the only one with a
+\textbf{Summary.} Of four free models that fit an 8\,GB GPU, \Q{} was the only one with a
 usable repair and audit profile and the only one whose pages improved when accessibility was
 requested. The profiles cross: \MI{} wrote the most accessible pages unprompted but damaged pages
 when repairing them, so a single leaderboard number would mislead. No model is ready for
