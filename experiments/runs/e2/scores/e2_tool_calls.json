@@ -1,19 +1,19 @@
 {
  "local-ministral3-8b": {
   "all": {
-   "tool_calls": 80,
+   "tool_calls": 219,
    "malformed": 0,
    "rejected": 0,
    "rate": 0.0
   },
   "fresh": {
-   "tool_calls": 55,
+   "tool_calls": 142,
    "malformed": 0,
    "rejected": 0,
    "rate": 0.0
   },
   "session": {
-   "tool_calls": 25,
+   "tool_calls": 77,
    "malformed": 0,
    "rejected": 0,
    "rate": 0.0

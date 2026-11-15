@@ -179,3 +179,9 @@
 2026-11-15T14:31:19+05:00 start e1score_aud_all4: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b
 2026-11-15T14:32:04+05:00 end   e1score_aud_all4 rc=0 (0 min); step_errors since 2026-11-15T09:31:19: 0 requests, 0 failed
 2026-11-15T14:32:04+05:00 milestone: E1 for Ministral 3 8B and Gemma 3 4B; E2 run 1 for Ministral 3 8B
+2026-11-15T14:32:54+05:00 committed: E1 for Ministral 3 8B and Gemma 3 4B; E2 run 1 for Ministral 3 8B
+2026-11-15T14:33:10+05:00 pushed to origin/se4all-2027
+2026-11-15T14:33:10+05:00 server: start local-ministral3-8b-text
+2026-11-15T14:33:23+05:00 start e2ext_mi.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --models local-ministral3-8b --runs 3 --first-run 1
+2026-11-15T15:25:54+05:00 end   e2ext_mi.pass1 rc=0 (52 min); step_errors since 2026-11-15T09:33:23: 155 requests, 0 failed
+2026-11-15T15:25:54+05:00 milestone: E2 runs 2-3 for Ministral 3 8B; extension done

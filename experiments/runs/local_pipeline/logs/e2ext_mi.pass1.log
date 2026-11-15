@@ -1,0 +1,12 @@
+E2: models=['local-ministral3-8b'] runs=3 positions=24 padded=[8, 12, 16, 20, 24] -> runs/e2
+scoring 38 workspace evaluations
+  evaluated 10/38
+  evaluated 20/38
+  evaluated 30/38
+  evaluated 38/38
+  local-ministral3-8b run1 (seed 202): 7/24 steps, 24 tool calls, $0.0000, context exhausted at 8, stopped: context_exhausted
+  local-ministral3-8b run2 (seed 303): 5/24 steps, 28 tool calls, $0.0000, context exhausted at 6, stopped: context_exhausted
+malformed tool-call rate per model (SPEC 12: > 20 % in the pilot -> exclude; decision is the author's):
+  local-ministral3-8b: 0/219 = 0.0% (sandbox rejections 0)
+  local-qwen3-8b: 6/363 = 1.7% (sandbox rejections 0)
+wrote 28 step rows and 2 session rows to runs/e2/scores
