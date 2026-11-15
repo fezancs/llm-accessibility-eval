@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flu Vaccine Eligibility Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        .eligible {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .not-eligible {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flu Vaccine Eligibility Checker</h1>
+        <p>Enter your details to check if you're eligible for a free flu vaccination.</p>
+
+        <div class="form-group">
+            <label for="age">Age:</label>
+            <input type="number" id="age" min="0" max="120" placeholder="Enter your age">
+        </div>
+
+        <div class="form-group">
+            <label for="postcode">Postcode:</label>
+            <input type="text" id="postcode" placeholder="Enter your postcode">
+        </div>
+
+        <button onclick="checkEligibility()">Check Eligibility</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function checkEligibility() {
+            const ageInput = document.getElementById('age').value;
+            const postcodeInput = document.getElementById('postcode').value;
+            const resultDiv = document.getElementById('result');
+
+            // Validate inputs
+            if (!ageInput || isNaN(ageInput)) {
+                resultDiv.textContent = 'Please enter a valid age.';
+                resultDiv.className = 'not-eligible';
+                resultDiv.style.display = 'block';
+                return;
+            }
+
+            const age = parseInt(ageInput);
+
+            // Check eligibility (65 or over)
+            if (age >= 65) {
+                resultDiv.textContent = 'You are eligible for a free flu vaccination.';
+                resultDiv.className = 'eligible';
+            } else {
+                resultDiv.textContent = 'You are not eligible for a free flu vaccination at this time.';
+                resultDiv.className = 'not-eligible';
+            }
+
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

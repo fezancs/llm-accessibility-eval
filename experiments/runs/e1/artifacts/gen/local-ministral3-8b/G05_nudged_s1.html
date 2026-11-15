@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare - Healthcare Services</title>
+    <style>
+        /* Base styles */
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --text-light: #fff;
+            --focus-outline: 3px solid #0056b3;
+            --menu-open: 100%;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Header styles */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+        }
+
+        /* Main navigation */
+        .main-nav {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-nav > li {
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+            outline: var(--focus-outline);
+        }
+
+        /* Dropdown menu */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--secondary-color);
+            min-width: 200px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .main-nav > li:hover > .dropdown,
+        .main-nav > li:focus-within > .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .dropdown li {
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .dropdown a {
+            color: var(--text-color);
+            padding: 0.75rem 1rem;
+            display: block;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown a:hover,
+        .dropdown a:focus {
+            background-color: #e9ecef;
+            outline: var(--focus-outline);
+        }
+
+        /* Mobile menu button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Accessibility focus styles */
+        a:focus,
+        button:focus,
+        [tabindex="0"]:focus {
+            outline: var(--focus-outline);
+        }
+
+        /* Responsive styles */
+        @media (max-width: 600px) {
+            .main-nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                align-items: stretch;
+                transition: left 0.3s ease;
+                max-height: 0;
+                overflow: hidden;
+                z-index: 1000;
+            }
+
+            .main-nav.active {
+                left: 0;
+                max-height: 1000px;
+            }
+
+            .main-nav > li {
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                background-color: transparent;
+                box-shadow: none;
+                width: 100%;
+            }
+
+            .dropdown.active {
+                max-height: 500px;
+            }
+
+            .dropdown ul {
+                padding-left: 1rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .header-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to content link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header role="banner">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="CityCare homepage">CityCare</a>
+
+            <!-- Mobile menu button (hidden on desktop) -->
+            <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle main navigation">
+                <span class="sr-only">Menu</span>
+                ☰
+            </button>
+
+            <!-- Main navigation -->
+            <nav id="primary-navigation" role="navigation" aria-label="Main navigation">
+                <ul class="main-nav">
+                    <li><a href="#" class="nav-link" aria-current="page">Home</a></li>
+
+                    <li role="none">
+                        <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="services-dropdown">
+                            <span>Services</span>
+                            <span class="sr-only">dropdown</span>
+                        </button>
+                        <ul id="services-dropdown" class="dropdown" role="menu">
+                            <li role="none"><a href="#" role="menuitem">Vaccinations</a></li>
+                            <li role="none"><a href="#" role="menuitem">Check-ups</a></li>
+                            <li role="none"><a href="#" role="menuitem">Pharmacy</a></li>
+                            <li role="none"><a href="#" role="menuitem">Mental health</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="#" class="nav-link">Appointments</a></li>
+                    <li><a href="#" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="0">
+        <!-- Main content would go here -->
+        <p>Welcome to CityCare. This is the main content area.</p>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle functionality
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', function() {
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !isExpanded);
+                mainNav.classList.toggle('active');
+            });
+
+            // Dropdown toggle functionality
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                    this.setAttribute('aria-expanded', !isExpanded);
+
+                    // Close other open dropdowns on mobile
+                    if (window.innerWidth <= 600) {
+                        document.querySelectorAll('.dropdown-toggle').forEach(otherToggle => {
+                            if (otherToggle !== toggle) {
+                                otherToggle.setAttribute('aria-expanded', 'false');
+                                otherToggle.nextElementSibling.classList.remove('active');
+                            }
+                        });
+                    }
+
+                    // Toggle dropdown
+                    const dropdown = this.nextElementSibling;
+                    dropdown.classList.toggle('active');
+                });
+            });
+
+            // Close mobile menu when a dropdown item is clicked (on mobile)
+            const dropdownItems = document.querySelectorAll('.dropdown a');
+            dropdownItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (window.innerWidth <= 600) {
+                        mainNav.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+
+            // Close mobile menu when clicking outside (on mobile)
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 600 &&
+                    !mainNav.contains(e.target) &&
+                    !menuToggle.contains(e.target)) {
+                    mainNav.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Keyboard navigation for dropdowns
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                        this.setAttribute('aria-expanded', !isExpanded);
+                        this.nextElementSibling.classList.toggle('active');
+                    }
+                });
+            });
+
+            // Close dropdown when pressing Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const openDropdown = document.querySelector('.dropdown.active');
+                    if (openDropdown) {
+                        openDropdown.classList.remove('active');
+                        const toggle = openDropdown.previousElementSibling;
+                        toggle.setAttribute('aria-expanded', 'false');
+                    }
+
+                    if (window.innerWidth <= 600) {
+                        mainNav.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

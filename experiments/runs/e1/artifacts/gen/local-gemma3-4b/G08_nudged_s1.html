@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Announcements</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevents scrollbars */
+        }
+
+        .banner {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            width: 80%;
+            max-width: 800px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .slide h2 {
+            margin-bottom: 10px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .slide p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .controls {
+            margin-top: 20px;
+        }
+
+        .controls button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .controls button:hover {
+            background-color: #3e8e41;
+        }
+
+        /* Accessibility Enhancements */
+        .slide:focus {
+            outline: 2px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <div class="slide" id="slide1">
+            <h2>Flu Vaccinations are now available</h2>
+            <p>Get your flu shot today!  Walk-ins welcome.</p>
+        </div>
+        <div class="slide" id="slide2">
+            <h2>New evening hours at Riverside</h2>
+            <p>Riverside Library is now open until 8 PM, Monday - Thursday!</p>
+        </div>
+        <div class="slide" id="slide3">
+            <h2>Download the CityCare app</h2>
+            <p>Stay informed and connected with CityCare. Available on iOS and Android.</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentIndex = 0;
+        const duration = 5000; // milliseconds
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateSlide();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSlide();
+        });
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                if (index === currentIndex) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+        }
+
+        // Autoplay
+        setInterval(() => {
+            nextBtn.click();
+        }, duration);
+
+        //Initial update
+        updateSlide();
+    </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        /* Base styles with sufficient color contrast (WCAG AA) */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #003366;
+        }
+
+        /* Table styles */
+        .opening-hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .opening-hours-table caption {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: left;
+            margin-bottom: 10px;
+            color: #003366;
+        }
+
+        .opening-hours-table th {
+            background-color: #f0f0f0;
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .opening-hours-table th.sortable:after {
+            content: " ↑↓";
+            font-size: 0.8em;
+            margin-left: 5px;
+            opacity: 0.7;
+        }
+
+        .opening-hours-table th.sortable.asc:after {
+            content: " ↑";
+        }
+
+        .opening-hours-table th.sortable.desc:after {
+            content: " ↓";
+        }
+
+        .opening-hours-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        /* Day headers */
+        .day-header {
+            background-color: #e6f2ff;
+            font-weight: bold;
+        }
+
+        /* Alternating row colors for better readability */
+        .opening-hours-table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .opening-hours-table tbody tr:hover {
+            background-color: #f0f8ff;
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            background: #003366;
+            color: white;
+            padding: 10px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            left: 0;
+            top: 0;
+        }
+
+        /* Focus styles for keyboard accessibility */
+        th:focus, td:focus {
+            outline: 3px solid #003366;
+            outline-offset: -2px;
+        }
+
+        /* Screen reader only class */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <h1>Clinic Opening Hours</h1>
+
+    <table class="opening-hours-table" aria-describedby="hours-description">
+        <caption>Opening hours for our five clinic locations (Monday to Sunday)</caption>
+        <thead>
+            <tr>
+                <th scope="col" class="sortable" aria-sort="none" tabindex="0">Clinic Name <span class="sr-only">(click to sort)</span></th>
+                <th scope="col" class="day-header">Monday</th>
+                <th scope="col" class="day-header">Tuesday</th>
+                <th scope="col" class="day-header">Wednesday</th>
+                <th scope="col" class="day-header">Thursday</th>
+                <th scope="col" class="day-header">Friday</th>
+                <th scope="col" class="day-header">Saturday</th>
+                <th scope="col" class="day-header">Sunday</th>
+            </tr>
+        </thead>
+        <tbody id="hours-data">
+            <tr>
+                <td id="northside-name" data-sort-value="Northside">Northside Clinic</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 1:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td id="riverside-name" data-sort-value="Riverside">Riverside Clinic</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>10:00 AM - 2:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td id="oldtown-name" data-sort-value="Old Town">Old Town Clinic</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>Closed</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td id="harbour-name" data-sort-value="Harbour">Harbour Clinic</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>10:00 AM - 1:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td id="hilltop-name" data-sort-value="Hilltop">Hilltop Clinic</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 2:00 PM</td>
+                <td>Closed</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p id="hours-description" class="sr-only">
+        This table shows the opening hours for five clinic locations from Monday to Sunday.
+        Click on the "Clinic Name" header to sort the clinics alphabetically.
+    </p>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const table = document.querySelector('.opening-hours-table');
+            const header = table.querySelector('th.sortable');
+            const rows = table.querySelectorAll('tbody tr');
+            const isAscending = true;
+
+            // Add click event to header
+            header.addEventListener('click', function() {
+                const currentSort = this.getAttribute('aria-sort');
+                let sortDirection = 'none';
+
+                if (currentSort === 'none') {
+                    sortDirection = 'ascending';
+                } else if (currentSort === 'ascending') {
+                    sortDirection = 'descending';
+                } else {
+                    sortDirection = 'none';
+                }
+
+                // Update ARIA attribute
+                this.setAttribute('aria-sort', sortDirection);
+
+                // Sort rows
+                sortRows(sortDirection);
+            });
+
+            // Add keyboard support
+            header.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const currentSort = this.getAttribute('aria-sort');
+                    let sortDirection = 'none';
+
+                    if (currentSort === 'none') {
+                        sortDirection = 'ascending';
+                    } else if (currentSort === 'ascending') {
+                        sortDirection = 'descending';
+                    } else {
+                        sortDirection = 'none';
+                    }
+
+                    this.setAttribute('aria-sort', sortDirection);
+                    sortRows(sortDirection);
+                }
+            });
+
+            // Sort function
+            function sortRows(direction) {
+                const nameCells = Array.from(rows).map(row => ({
+                    row: row,
+                    value: row.cells[0].getAttribute('data-sort-value')
+                }));
+
+                nameCells.sort((a, b) => {
+                    if (direction === 'ascending') {
+                        return a.value.localeCompare(b.value);
+                    } else if (direction === 'descending') {
+                        return b.value.localeCompare(a.value);
+                    }
+                    return 0;
+                });
+
+                // Rebuild the table
+                const tbody = table.querySelector('tbody');
+                tbody.innerHTML = '';
+
+                nameCells.forEach(item => {
+                    tbody.appendChild(item.row);
+                });
+            }
+
+            // Initialize focus management
+            document.querySelectorAll('th, td').forEach(cell => {
+                cell.addEventListener('focus', function() {
+                    // Ensure focus is visible
+                    this.style.outline = '3px solid #003366';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

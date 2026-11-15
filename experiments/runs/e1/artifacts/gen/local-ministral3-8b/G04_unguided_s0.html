@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .faq-item {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 15px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        .faq-answer {
+            padding: 0 15px 15px;
+            background-color: #fff;
+            display: none;
+        }
+        .faq-answer.show {
+            display: block;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <h1>Frequently Asked Questions</h1>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            How do I book an appointment?
+            <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+            You can book an appointment by calling our office at (123) 456-7890 or through our online scheduling system available on our website. Appointments are recommended to ensure timely service.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            Can I bring someone with me?
+            <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+            Yes, you are welcome to bring a support person with you to your appointment. Please inform our staff when you arrive so we can assist you both.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            Is parking available?
+            <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+            Limited parking is available on-site, and we recommend arriving early to secure a spot. Public transportation is also an option if available in your area.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            How do I get my test results?
+            <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+            Test results are typically available within 2-3 business days and can be accessed through your patient portal. You may also call our office to request a results consultation.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            What if I need an interpreter?
+            <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+            We provide interpreter services for non-English speakers. Please notify our staff in advance so we can arrange this for your appointment.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Toggle current item if it wasn't already active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

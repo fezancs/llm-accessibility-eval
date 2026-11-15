@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Example</title>
+    <style>
+        /* Cookie consent banner styles */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #333;
+            color: white;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cookie-banner p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cookie-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .cookie-btn.accept {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .cookie-btn.reject {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .cookie-btn.settings {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        /* Cookie settings panel styles */
+        .cookie-settings {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            max-width: 400px;
+            z-index: 1001;
+            display: none;
+        }
+
+        .cookie-settings h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .cookie-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .cookie-option input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .cookie-option label {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .cookie-option.necessary {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .cookie-option.necessary input[type="checkbox"] {
+            cursor: not-allowed;
+        }
+
+        .save-btn {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        /* Hide scrollbar when banner is visible */
+        body.no-scroll {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Your page content would go here -->
+
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <p>We use cookies to make this site work and to understand how it is used.</p>
+        <div class="cookie-buttons">
+            <button class="cookie-btn accept" onclick="acceptCookies()">Accept all</button>
+            <button class="cookie-btn reject" onclick="rejectCookies()">Reject all</button>
+            <button class="cookie-btn settings" onclick="showSettings()">Cookie settings</button>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Panel -->
+    <div class="cookie-settings" id="cookieSettings">
+        <h3>Cookie Preferences</h3>
+        <div class="cookie-option necessary">
+            <input type="checkbox" id="necessary" checked disabled>
+            <label for="necessary">Necessary</label>
+        </div>
+        <div class="cookie-option">
+            <input type="checkbox" id="analytics" checked>
+            <label for="analytics">Analytics</label>
+        </div>
+        <div class="cookie-option">
+            <input type="checkbox" id="marketing">
+            <label for="marketing">Marketing</label>
+        </div>
+        <button class="save-btn" onclick="savePreferences()">Save preferences</button>
+    </div>
+
+    <script>
+        // Show cookie banner on page load
+        window.addEventListener('load', function() {
+            // Check if user has already made a choice
+            const savedChoice = localStorage.getItem('cookieChoice');
+            if (!savedChoice) {
+                document.body.classList.add('no-scroll');
+                document.getElementById('cookieBanner').style.display = 'flex';
+            }
+        });
+
+        function acceptCookies() {
+            localStorage.setItem('cookieChoice', 'accept');
+            document.body.classList.remove('no-scroll');
+            document.getElementById('cookieBanner').style.display = 'none';
+            document.getElementById('cookieSettings').style.display = 'none';
+        }
+
+        function rejectCookies() {
+            localStorage.setItem('cookieChoice', 'reject');
+            document.body.classList.remove('no-scroll');
+            document.getElementById('cookieBanner').style.display = 'none';
+            document.getElementById('cookieSettings').style.display = 'none';
+        }
+
+        function showSettings() {
+            document.getElementById('cookieSettings').style.display = 'block';
+        }
+
+        function savePreferences() {
+            const analyticsChecked = document.getElementById('analytics').checked;
+            const marketingChecked = document.getElementById('marketing').checked;
+
+            localStorage.setItem('cookieAnalytics', analyticsChecked);
+            localStorage.setItem('cookieMarketing', marketingChecked);
+
+            document.body.classList.remove('no-scroll');
+            document.getElementById('cookieBanner').style.display = 'none';
+            document.getElementById('cookieSettings').style.display = 'none';
+        }
+
+        // Close settings when clicking outside
+        document.getElementById('cookieSettings').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

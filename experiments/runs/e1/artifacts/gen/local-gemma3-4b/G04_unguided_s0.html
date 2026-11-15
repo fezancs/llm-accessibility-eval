@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        .question {
+            cursor: pointer;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .answer {
+            padding: 10px;
+            display: none;
+        }
+
+        .answer.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Frequently Asked Questions</h1>
+
+    <div class="question" onclick="toggleAnswer('how_do_i_book')">How do I book an appointment?</div>
+    <div class="answer" id="how_do_i_book" style="display: none;">You can book an appointment online through our website or by calling us at 555-123-4567.  Please have your insurance information readily available when booking.</div>
+
+    <div class="question" onclick="toggleAnswer('can_i_bring_someone')">Can I bring someone with me?</div>
+    <div class="answer" id="can_i_bring_someone" style="display: none;">Yes, you are welcome to bring one adult companion for support, however, they cannot be a patient or a healthcare professional. Please inform the receptionist when you arrive.</div>
+
+    <div class="question" onclick="toggleAnswer('is_parking_available')">Is parking available?</div>
+    <div class="answer" id="is_parking_available" style="display: none;">We offer limited free parking in our lot, and there are also several public parking garages nearby.  Please note that availability may vary depending on the time of day.</div>
+
+    <div class="question" onclick="toggleAnswer('how_do_i_get_results')">How do I get my test results?</div>
+    <div class="answer" id="how_do_i_get_results" style="display: none;">Your test results will be available online through our patient portal within 24-48 hours, or you can receive a printed copy from the reception desk.  You will receive an email notification when your results are ready.</div>
+
+    <div class="question" onclick="toggleAnswer('what_if_i_need_interpreter')">What if I need an interpreter?</div>
+    <div class="answer" id="what_if_i_need_interpreter" style="display: none;">We provide interpreter services upon request to ensure effective communication. Please let us know your language preference when booking your appointment or upon arrival.</div>
+
+    <script>
+        function toggleAnswer(id) {
+            var answer = document.getElementById(id);
+            if (answer.style.display === 'none') {
+                answer.style.display = 'block';
+            } else {
+                answer.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>

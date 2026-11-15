@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Announcements Banner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .banner-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .banner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .banner-slide {
+            min-width: 100%;
+            padding: 20px;
+            text-align: center;
+            color: #333;
+        }
+
+        .banner-slide h2 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .banner-slide p {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .controls:hover {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .prev-btn {
+            left: 10px;
+        }
+
+        .next-btn {
+            right: 10px;
+        }
+
+        .slide-indicator {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #bbb;
+            cursor: pointer;
+        }
+
+        .indicator-dot.active {
+            background-color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container">
+        <div class="banner">
+            <div class="banner-slide">
+                <h2>💉 Health Alert</h2>
+                <p><strong>Flu vaccinations are now available</strong></p>
+                <p>Protect yourself and your community. Get vaccinated today at any city clinic.</p>
+            </div>
+            <div class="banner-slide">
+                <h2>🕒 Extended Hours</h2>
+                <p><strong>New evening hours at Riverside Park</strong></p>
+                <p>Enjoy extended recreational hours until 9:00 PM, 7 days a week.</p>
+            </div>
+            <div class="banner-slide">
+                <h2>📱 City Services</h2>
+                <p><strong>Download the CityCare app</strong></p>
+                <p>Access all city services, pay bills, and report issues from your mobile device.</p>
+            </div>
+        </div>
+
+        <button class="controls prev-btn" onclick="prevSlide()">❮</button>
+        <button class="controls next-btn" onclick="nextSlide()">❯</button>
+
+        <div class="slide-indicator">
+            <span class="indicator-dot active" onclick="goToSlide(0)"></span>
+            <span class="indicator-dot" onclick="goToSlide(1)"></span>
+            <span class="indicator-dot" onclick="goToSlide(2)"></span>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.banner-slide');
+        const indicators = document.querySelectorAll('.indicator-dot');
+        const banner = document.querySelector('.banner');
+
+        function updateBanner() {
+            banner.style.transform = `translateX(-${currentSlide * 100}%)`;
+            indicators.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateBanner();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateBanner();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateBanner();
+        }
+
+        // Auto-advance every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Initialize
+        updateBanner();
+    </script>
+</body>
+</html>

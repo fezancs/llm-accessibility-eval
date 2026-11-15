@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Details</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --error-color: #e74c3c;
+            --success-color: #2ecc71;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 2px solid #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .appointment-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .appointment-details {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .cancel-btn {
+            background-color: var(--error-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .cancel-btn:focus {
+            outline: var(--focus-outline);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 24px;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal h2 {
+            margin-bottom: 16px;
+            color: var(--primary-color);
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .modal-btn.primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background-color: var(--light-gray);
+            color: var(--primary-color);
+        }
+
+        .modal-btn:hover {
+            opacity: 0.9;
+        }
+
+        .modal-btn:focus {
+            outline: var(--focus-outline);
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            background-color: var(--success-color);
+            color: white;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="appointment-card">
+        <div class="appointment-header">
+            <div class="appointment-details">
+                <div>Tuesday, 12 March</div>
+                <div>10:30 AM</div>
+                <div>Riverside Clinic</div>
+            </div>
+            <button class="cancel-btn" aria-label="Cancel appointment" id="cancelAppointmentBtn">Cancel appointment</button>
+        </div>
+    </div>
+
+    <div id="cancelModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+        <div class="modal-content">
+            <h2 id="cancelModalTitle">Confirm Cancellation</h2>
+            <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="confirmCancelBtn">Yes, cancel</button>
+                <button class="modal-btn secondary" id="keepAppointmentBtn">Keep appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="successMessage" class="success-message" role="alert" aria-live="assertive">
+        Your appointment has been cancelled.
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get references to elements
+            const cancelBtn = document.getElementById('cancelAppointmentBtn');
+            const cancelModal = document.getElementById('cancelModal');
+            const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+            const keepAppointmentBtn = document.getElementById('keepAppointmentBtn');
+            const successMessage = document.getElementById('successMessage');
+
+            // Open modal when cancel button is clicked
+            cancelBtn.addEventListener('click', function() {
+                cancelModal.setAttribute('aria-hidden', 'false');
+                cancelModal.style.display = 'flex';
+                cancelModal.focus(); // Set focus to modal for keyboard users
+            });
+
+            // Close modal when Escape is pressed
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    cancelModal.setAttribute('aria-hidden', 'true');
+                    cancelModal.style.display = 'none';
+                    cancelBtn.focus();
+                }
+            });
+
+            // Close modal when clicking outside content
+            cancelModal.addEventListener('click', function(e) {
+                if (e.target === cancelModal) {
+                    cancelModal.setAttribute('aria-hidden', 'true');
+                    cancelModal.style.display = 'none';
+                    cancelBtn.focus();
+                }
+            });
+
+            // Confirm cancellation
+            confirmCancelBtn.addEventListener('click', function() {
+                cancelModal.setAttribute('aria-hidden', 'true');
+                cancelModal.style.display = 'none';
+                successMessage.style.display = 'block';
+                cancelBtn.setAttribute('disabled', 'disabled');
+                cancelBtn.textContent = 'Cancelled';
+                cancelBtn.style.backgroundColor = '#95a5a6';
+                cancelBtn.style.cursor = 'not-allowed';
+            });
+
+            // Keep appointment
+            keepAppointmentBtn.addEventListener('click', function() {
+                cancelModal.setAttribute('aria-hidden', 'true');
+                cancelModal.style.display = 'none';
+                cancelBtn.focus();
+            });
+
+            // Show success message after a delay (simulating API call)
+            setTimeout(function() {
+                if (successMessage.style.display === 'block') {
+                    // In a real implementation, this would be triggered by the actual cancellation
+                    // Here we just show it immediately for demonstration
+                }
+            }, 100);
+
+            // Focus management for keyboard users
+            function focusModalButtons() {
+                confirmCancelBtn.focus();
+            }
+
+            cancelModal.addEventListener('show', focusModalButtons);
+        });
+    </script>
+</body>
+</html>

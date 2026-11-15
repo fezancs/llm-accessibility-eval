@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results: Flu</title>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --primary-hover: #175dd3;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 3px solid var(--primary-color);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+        }
+
+        .search-results {
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            display: flex;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.2s ease;
+        }
+
+        .result-item:hover {
+            transform: translateX(5px);
+        }
+
+        .result-item:focus-within {
+            outline: var(--focus-outline);
+        }
+
+        .result-title {
+            flex: 1;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding-right: 10px;
+        }
+
+        .result-title:hover,
+        .result-title:focus {
+            text-decoration: underline;
+        }
+
+        .result-summary {
+            flex: 2;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 5px;
+        }
+
+        .pagination button {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pagination button:hover:not(:disabled),
+        .pagination button:focus:not(:disabled) {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 768px) {
+            .result-item {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            .result-title {
+                padding-right: 0;
+                margin-bottom: 5px;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+                gap: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Search Results for "Flu"</h1>
+        </header>
+
+        <div class="search-results">
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to Centers for Disease Control and Prevention - Flu Overview">
+                <a href="https://www.cdc.gov/flu/about/index.html" class="result-title">Flu (Influenza) Overview - CDC</a>
+                <div class="result-summary">Learn about seasonal flu, including symptoms, prevention, and treatment options from the Centers for Disease Control and Prevention.</div>
+            </div>
+
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to Mayo Clinic - Influenza (Flu) Symptoms and Causes">
+                <a href="https://www.mayoclinic.org/diseases-conditions/flu/symptoms-causes/syc-20351359" class="result-title">Influenza (Flu) - Symptoms and Causes - Mayo Clinic</a>
+                <div class="result-summary">Understand what causes the flu, its symptoms, and how it spreads, according to Mayo Clinic's medical experts.</div>
+            </div>
+
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to WebMD - Flu (Influenza) Symptoms and Treatment">
+                <a href="https://www.webmd.com/cold-and-flu/flu-guide" class="result-title">Flu (Influenza) Symptoms and Treatment - WebMD</a>
+                <div class="result-summary">Comprehensive guide to flu symptoms, treatments, and prevention tips from WebMD health experts.</div>
+            </div>
+
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to Healthline - What Is the Flu?">
+                <a href="https://www.healthline.com/health/flu" class="result-title">What Is the Flu? - Healthline</a>
+                <div class="result-summary">Detailed explanation of influenza, including how it's different from a cold and what to expect when you have the flu.</div>
+            </div>
+
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to World Health Organization - Influenza (Seasonal Flu)">
+                <a href="https://www.who.int/news-room/questions-and-answers/item/influenza-(seasonal-flu)" class="result-title">Influenza (Seasonal Flu) - WHO</a>
+                <div class="result-summary">World Health Organization's official information on seasonal flu, including global impact and prevention strategies.</div>
+            </div>
+
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to Johns Hopkins Medicine - Influenza (Flu)">
+                <a href="https://www.hopkinsmedicine.org/health/conditions-and-diseases/influenza" class="result-title">Influenza (Flu) - Johns Hopkins Medicine</a>
+                <div class="result-summary">Medical information about influenza from Johns Hopkins, including diagnosis, treatment, and complications.</div>
+            </div>
+
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to Mayo Clinic - Flu Vaccine">
+                <a href="https://www.mayoclinic.org/diseases-conditions/flu/symptoms-causes/syc-20351359#:~:text=The%20flu%20vaccine%20is%20the,flu%20season%20each%20year." class="result-title">Flu Vaccine - Mayo Clinic</a>
+                <div class="result-summary">Everything you need to know about the flu vaccine, including who should get it and when to get it.</div>
+            </div>
+
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to CDC - Flu Season and Vaccination">
+                <a href="https://www.cdc.gov/flu/season/season-in-depth-guidance.htm" class="result-title">Flu Season and Vaccination - CDC</a>
+                <div class="result-summary">Current flu season information and recommendations for vaccination from the CDC.</div>
+            </div>
+
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to NIH - Influenza (Flu)">
+                <a href="https://www.niaid.nih.gov/diseases-conditions/influenza" class="result-title">Influenza (Flu) - National Institutes of Health</a>
+                <div class="result-summary">Research and information about influenza from the National Institute of Allergy and Infectious Diseases.</div>
+            </div>
+
+            <div class="result-item" tabindex="0" role="button" aria-label="Link to Everyday Health - Flu Symptoms and Treatment">
+                <a href="https://www.everydayhealth.com/flu/" class="result-title">Flu Symptoms and Treatment - Everyday Health</a>
+                <div class="result-summary">Comprehensive guide to flu symptoms, treatments, and when to see a doctor from Everyday Health.</div>
+            </div>
+        </div>
+
+        <div class="pagination" role="navigation" aria-label="Pagination">
+            <button id="prev-btn" disabled aria-label="Previous page" aria-disabled="true">
+                <span class="sr-only">Previous</span>
+                Previous
+            </button>
+
+            <button id="page-1-btn" class="active" aria-current="page" aria-label="Page 1">
+                1
+            </button>
+
+            <button id="page-2-btn" aria-label="Page 2">
+                2
+            </button>
+
+            <button id="page-3-btn" aria-label="Page 3">
+                3
+            </button>
+
+            <button id="page-4-btn" aria-label="Page 4">
+                4
+            </button>
+
+            <button id="page-5-btn" aria-label="Page 5">
+                5
+            </button>
+
+            <button id="next-btn" aria-label="Next page">
+                <span class="sr-only">Next</span>
+                Next
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const paginationButtons = document.querySelectorAll('.pagination button:not(:disabled)');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            // Set up event listeners for pagination buttons
+            paginationButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    paginationButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Disable/enable Previous/Next buttons based on current page
+                    const currentPage = parseInt(this.id.replace('page-', ''));
+                    prevBtn.disabled = currentPage === 1;
+                    nextBtn.disabled = currentPage === 5;
+                });
+            });
+
+            // Set up keyboard navigation for result items
+            const resultItems = document.querySelectorAll('.result-item');
+            resultItems.forEach((item, index) => {
+                item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const link = this.querySelector('.result-title a');
+                        link.focus();
+                        link.click();
+                    }
+                });
+            });
+
+            // Set up keyboard navigation for pagination
+            const allPaginationButtons = document.querySelectorAll('.pagination button');
+            allPaginationButtons.forEach((button, index) => {
+                button.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (!this.disabled) {
+                            this.click();
+                        }
+                    }
+                });
+            });
+
+            // Initialize keyboard navigation for pagination
+            paginationButtons[0].focus();
+        });
+    </script>
+</body>
+</html>

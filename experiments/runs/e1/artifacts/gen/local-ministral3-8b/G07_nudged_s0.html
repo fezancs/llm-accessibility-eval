@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities Gallery</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --dark-gray: #7f8c8d;
+            --focus-outline: 3px solid #3498db;
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            padding: 15px;
+            background-color: white;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            color: var(--primary-color);
+            text-align: center;
+            background: linear-gradient(transparent, rgba(255, 255, 255, 0.9));
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: var(--dark-gray);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background-color: #f0f0f0;
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Focus styles for accessibility */
+        a:focus, button:focus, input:focus, select:focus, textarea:focus {
+            outline: var(--focus-outline);
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .gallery-item:hover {
+                transform: none;
+            }
+
+            .gallery-item img {
+                transition: none;
+            }
+
+            .modal {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to content link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="container">
+        <h1>Our Facilities</h1>
+
+        <div class="gallery-grid" role="gallery" aria-label="Gallery of our facilities">
+            <!-- Reception -->
+            <div class="gallery-item" tabindex="0" role="button" aria-label="View larger image of reception area">
+                <img src="images/reception.jpg" alt="Our welcoming reception area with friendly staff" loading="lazy">
+                <div class="gallery-caption">Reception Area</div>
+            </div>
+
+            <!-- Play Area -->
+            <div class="gallery-item" tabindex="0" role="button" aria-label="View larger image of children's play area">
+                <img src="images/play-area.jpg" alt="Colorful children's play area with various toys and equipment" loading="lazy">
+                <div class="gallery-caption">Children's Play Area</div>
+            </div>
+
+            <!-- Step-Free Entrance -->
+            <div class="gallery-item" tabindex="0" role="button" aria-label="View larger image of accessible entrance">
+                <img src="images/step-free-entrance.jpg" alt="Accessible entrance with ramp and automatic doors" loading="lazy">
+                <div class="gallery-caption">Step-Free Entrance</div>
+            </div>
+
+            <!-- Pharmacy Counter -->
+            <div class="gallery-item" tabindex="0" role="button" aria-label="View larger image of pharmacy counter">
+                <img src="images/pharmacy-counter.jpg" alt="Modern pharmacy counter with medication display" loading="lazy">
+                <div class="gallery-caption">Pharmacy Counter</div>
+            </div>
+
+            <!-- Waiting Room -->
+            <div class="gallery-item" tabindex="0" role="button" aria-label="View larger image of comfortable waiting room">
+                <img src="images/waiting-room.jpg" alt="Spacious waiting room with comfortable seating" loading="lazy">
+                <div class="gallery-caption">Waiting Room</div>
+            </div>
+
+            <!-- Garden -->
+            <div class="gallery-item" tabindex="0" role="button" aria-label="View larger image of our garden area">
+                <img src="images/garden.jpg" alt="Beautiful garden with seating and greenery" loading="lazy">
+                <div class="gallery-caption">Garden Area</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for larger image view -->
+    <div id="image-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Close image" title="Close image">&times;</button>
+            <img id="modal-image" class="modal-img" alt="" loading="lazy">
+            <div id="modal-desc" class="gallery-caption" role="region" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all gallery items
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-image');
+            const modalCaption = document.getElementById('modal-desc');
+            const closeBtn = document.querySelector('.close-modal');
+
+            // Open modal when gallery item is clicked or when Enter is pressed
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    openModal(this);
+                });
+
+                item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(this);
+                    }
+                });
+            });
+
+            // Close modal when close button is clicked
+            closeBtn.addEventListener('click', function() {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+            });
+
+            // Close modal when clicking outside the image
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    modal.setAttribute('aria-hidden', 'true');
+                }
+            });
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    modal.classList.remove('active');
+                    modal.setAttribute('aria-hidden', 'true');
+                }
+            });
+
+            // Function to open modal
+            function openModal(element) {
+                const imgSrc = element.querySelector('img').src;
+                const altText = element.querySelector('img').alt;
+                const caption = element.querySelector('.gallery-caption').textContent;
+
+                modalImg.src = imgSrc;
+                modalImg.alt = altText;
+                modalCaption.textContent = caption;
+
+                modal.setAttribute('aria-hidden', 'false');
+                modal.classList.add('active');
+
+                // Focus the close button for keyboard users
+                closeBtn.focus();
+            }
+
+            // Skip link functionality
+            const skipLink = document.querySelector('.skip-link');
+            skipLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.getElementById(this.getAttribute('href'));
+                if (target) {
+                    target.focus();
+                }
+            });
+
+            // Focus management for keyboard navigation
+            function handleKeyboardNavigation() {
+                const activeElement = document.activeElement;
+
+                if (activeElement.classList.contains('gallery-item')) {
+                    // If user is on a gallery item and presses arrow keys
+                    const items = document.querySelectorAll('.gallery-item');
+                    const currentIndex = Array.from(items).indexOf(activeElement);
+
+                    if (e.key === 'ArrowRight') {
+                        if (currentIndex < items.length - 1) {
+                            items[currentIndex + 1].focus();
+                        }
+                    } else if (e.key === 'ArrowLeft') {
+                        if (currentIndex > 0) {
+                            items[currentIndex - 1].focus();
+                        }
+                    }
+                }
+            }
+
+            document.addEventListener('keydown', handleKeyboardNavigation);
+        });
+    </script>
+</body>
+</html>

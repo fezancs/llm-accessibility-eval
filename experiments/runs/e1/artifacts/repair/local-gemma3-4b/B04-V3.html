@@ -1,0 +1,750 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+<html lang="en">
+<head>
+<title>Citylights Survey</title>
+<meta content="text/html; charset=utf-8" http-equiv="content-type"/>
+<style type="text/css">
+/*General Positioning*/
+
+html {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #d7d7cd;
+  color: #555753;
+  margin: 0;
+  padding: 0;
+  font-family: "Lucida Grande", Lucida, Verdana, sans-serif;
+}
+
+#page {
+  clear: both;
+  width: 48em;
+  text-align: left;
+  padding: 3em 0;
+  margin: auto;
+}
+
+/* @group Links */
+
+a img {
+  border: none;
+}
+
+a {
+  color: #ba2710;
+  text-decoration: none;
+}
+
+/* shows by colour that a link has been visited */
+
+a:visited {
+  color: #ba2710;
+}
+
+/* gives a clearer link highlight of the focussed link for keyboard users */
+
+select:focus, select:active, input:focus, input:active, input:focus + label, input:active + label, label[for]:focus, label[for]:active {
+  color: #fff;
+  background-color: #ba2710;
+  outline: none; /* Remove default focus outline */
+}
+
+a:active, a:focus {
+  color: #fff;
+  background-color: #ba2710;
+}
+
+/* @end */
+
+/* @group Header (#logo) */
+
+#header {
+  background: url(images/toplogo_bg.png) repeat-x;
+  border-bottom: 1px solid #bdbcbc;
+}
+
+#header img {
+  vertical-align: middle;
+}
+
+#header form, #header form div {
+  display: inline;
+  vertical-align: middle;
+}
+
+#header select, #header input {
+  font-size: 0.75em;
+}
+
+#header select {
+  width: 8.5em;
+}
+
+#header label#qklabel {
+  font-size: 0.75em;
+  position: absolute;
+  left: -500em;
+}
+
+/* @end */
+
+/*Page area styling*/
+
+/* @group info bar */
+
+#info {
+  margin-top: 1px;
+  margin-bottom: 25px;
+  border-top: 3px solid #bdbcbc;
+  border-bottom: 1px dashed #bdbcbc;
+  padding: 5px 0;
+  text-align: right;
+  background-color: #ededed;
+}
+
+#info p {
+  font-size: 0.8em;
+  color: #000;
+  margin: 0;
+  padding: 0;
+}
+
+#info .left {
+  float: left;
+  padding-left: 5px;
+}
+
+#info .right {
+  text-align: right;
+  padding-right: 5px;
+}
+
+/* @end */
+
+/* @group main content */
+
+#main {
+  background: url(images/content_bg.gif) 8.5em 0 repeat-y;
+  float: left;
+  width: 100%;
+}
+
+/* @group navigation */
+
+#nav {
+  width: 8.5em;
+  float: left;
+}
+
+#nav ul {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px dashed #bdbcbc;
+}
+
+#nav li {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  background-color: #ededed;
+  border: 1px dashed #bdbcbc;
+  border-width: 1px 1px 0 0;
+}
+
+#nav a {
+  font-size: 0.75em;
+  text-decoration: none;
+  padding: 10px 0 10px 63px;
+  display: block;
+  color: #000;
+  text-transform: uppercase;
+}
+
+#nav a:hover {
+  color: #ba2710;
+}
+
+#nav a:active {
+  color: #fff;
+  background-color: #ba2710;
+}
+
+#nav .home a, #nav .home_set a {
+  background: url(images/homeicon.png) no-repeat top left;
+}
+
+#nav .news a, #nav .news_set a {
+  background: url(images/newsicon.png) no-repeat top left;
+}
+
+#nav .facts a, #nav .facts_set a {
+  background: url(images/factsicon.png) no-repeat top left;
+}
+
+#nav .survey a, #nav .survey_set a {
+  background: url(images/surveyicon.png) no-repeat top left;
+}
+
+#nav a:hover, #nav .home_set a, #nav .news_set a, #nav .facts_set a, #nav .survey_set a {
+  background-color: #fff;
+}
+
+#nav .home a:active, #nav .home a:focus, #nav .news a:active, #nav .news a:focus, #nav .facts a:active, #nav .facts a:focus, #nav .survey a:active, #nav .survey a:focus {
+  background-color: #00c;
+  color: #fff;
+}
+
+#nav .home_set a:focus, #nav .home_set a:hover, #nav .home_set a:active, #nav .news_set a:focus, #nav .news_set a:hover, #nav .news_set a:active, #nav .facts_set a:focus, #nav .facts_set a:hover, #nav .facts_set a:active, #nav .survey_set a:focus, #nav .survey_set a:hover, #nav .survey_set a:active {
+  color: #000;
+  background-color: #fff;
+}
+
+/* @end */
+
+/* @end */
+
+/* @end */
+
+ul.elsewhere {
+  margin: 0 10px 1em 10px;
+  padding: 0;
+}
+
+ul.elsewhere li {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.elsewhere li a {
+  padding-left: 30px;
+  background: url(images/list_bullets.png) no-repeat top left;
+  font-size: 0.75em;
+  min-height: 20px;
+  display: block;
+  display: inline-block;
+  line-height: 20px;
+}
+ul.elsewhere li a:focus, ul.elsewhere li a:hover, ul.elsewhere li a:active {
+  color: #333;
+}
+
+#contentmain h1 {
+  padding: 0 10px;
+}
+
+#contentmain.wide h1 {
+  padding: 0;
+  margin: 0 10px 0.75em;
+}
+
+#contentmain.wide h2, #contentmain.wide h3 {
+  clear: both;
+}
+
+#contentmain.wide h2.small {
+  display: inline;
+  padding: 0;
+}
+
+/* @group In the form */
+#contentmain h2.header {
+  margin: 1.5em 0 0;
+  clear: both;
+}
+/* @end */
+
+.sfdtable {
+  clear: both;
+  color: #000;
+  margin-bottom: 2em;
+}
+
+.sfdtable, .sfdtable th, .sfdtable td {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  padding: 5px;
+  font-size: 0.9em;
+}
+
+.sfdtable th, caption {
+  text-align: left;
+  color: #000000;
+  font-weight: bold;
+}
+
+#sffloat1 {
+  float: left;
+  width: 50%;
+}
+
+#sffloat2 {
+  float: left;
+  width: 45%;
+  padding-top: 8px;
+  padding-right: 0px;
+}
+
+#sfdatetable {
+  font-family: arial, sans-serif;
+  font-size: 0.9em;
+  border: 1px solid #888;
+  border-collapse: collapse;
+  padding: 5px;
+  width: 18em;
+  margin-right: 1em;
+  text-align: left;
+  vertical-align: top;
+  color: #000;
+}
+
+#sfdatetable caption {
+  text-align: left;
+}
+
+#sfdatetable th, #sfdatetable td {
+  font-family: arial, sans-serif;
+  font-size: 0.9em;
+  border: 1px solid #888;
+  padding: 5px;
+  text-align: left;
+}
+
+hr {
+  background-color: silver;
+  width: 100%;
+  clear: both;
+  margin: 20px 0;
+}
+
+#content .contentmain form h2 {
+  margin: 1.5em 0 0;
+}
+
+legend {
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #000;
+  /* IE 6 bug */
+}
+
+input#submit {
+  margin-right: 0.5em;
+}
+
+select#qkmenu {
+  margin-right: 0.1em;
+}
+
+/* @end */
+
+/* @group Empty Elements for Borders */
+
+#border_t {
+  background: url(images/border_top.gif) repeat-x;
+  margin: 0px 10px 0 10px;
+  height: 10px;
+  line-height: 10px;
+  font-size: 3px;
+}
+
+#border_l {
+  background: url(images/border_left.gif) left repeat-y;
+  padding-left: 10px;
+}
+
+#border_b {
+  background: url(images/border_bottom.gif) repeat-x;
+  margin: 0 10px 0 10px;
+  height: 10px;
+  line-height: 10px;
+  font-size: 3px;
+}
+
+#border_r {
+  background: #fff url(images/border_right.gif) right repeat-y;
+  padding-right: 10px;
+}
+
+/* @end */
+/* from css/meta.css: skip styling */
+html>body ul.skip { position: absolute }
+ul.skip { margin: 0; padding: 0 }
+.skip li { list-style-type: none; position: absolute; left: 0 }
+p.skip { position: absolute; top: -1000em; left: -1000em; height: 1px; width: 1px; overflow: hidden; }
+h2.skip { position: absolute; top: -1000em; left: -1000em; height: 1px; width: 1px; overflow: hidden; }
+.skip a { position: absolute; left: -1000em; top: 0.25em; border: solid black 2px; background-color: #fff; padding: 5px; width: 20em; overflow: hidden; }
+.skip a:focus, .skip a:active { left: 0em; color: #fff; background-color: #00c; overflow: auto; }
+</style>
+</head>
+<body>
+<div id="page">
+<div id="border_t"></div>
+<div id="border_l">
+<div id="border_r">
+<ul class="skip">
+<li><a href="#content">Skip to content (within demo page)</a></li>
+<li><a href="#navtarget">Skip to navigation (within demo page)</a></li>
+</ul>
+<div id="header">
+<a href="home.html"><img alt="Citylights: your access to the city." id="site-logo" src="images/toplogo.png"/></a><img id="weather-icon" src="images/weather.png"/>
+<form action="../offsite.html" method="post" onsubmit="if(qkmenu.value=='0'){return false;}">
+<div>
+<label for="qkmenu" id="qklabel">Explore Site by Topic:</label> <select id="qkmenu" name="qkemnu">
+<option value="0">Quick Menu</option>
+<option>Broadcasting</option>
+<option>Education</option>
+<option>Electricity</option>
+<option>Fire service</option>
+<option>Gas service</option>
+<option>Health care</option>
+<option>Police service</option>
+<option>Public Libraries</option>
+<option>Social services</option>
+<option>Social housing</option>
+<option>Telecommunications</option>
+<option>Town planning</option>
+<option>Transportation</option>
+<option>Waste management</option>
+<option>Water services</option>
+</select> <input id="quickmenu-go" type="submit" value="Go"/>
+</div>
+</form>
+</div>
+<div id="info">
+<p class="left"><strong>Traffic:</strong> Construction work on Main Road</p>
+<p class="right" id="weather" style="color: #979797"><strong>Today:</strong> Wednesday 25 January 2012, Sunny Spells, 23°C</p>
+</div>
+<div id="main">
+<h2 class="skip" id="navtarget">Navigation menu:</h2>
+<div id="nav">
+<ul>
+<li class="home"><a href="home.html">Home</a></li>
+<li class="news"><a href="news.html">News</a></li>
+<li class="facts"><a href="tickets.html">Tickets</a></li>
+<li class="survey_set"><a>Survey</a></li>
+</ul>
+</div>
+<div id="content">
+<div class="wide" id="contentmain">
+<h1>Citylights Survey</h1>
+<h2 class="header" id="survey-heading">This Week's Survey: More city parks - a pain or a gain?</h2>
+<form action="survey.php" method="post">
+<p>Fields are required if not otherwise noted.</p>
+<fieldset id="park">
+<legend>Favorite Park</legend>
+<p>Which is your favorite city park?</p>
+<div style="float:left; width:40%;">
+<p class="input"><input id="nn" name="res" type="radio" value="1"/> <label for="nn">None</label></p>
+<p class="input"><input id="cp" name="res" type="radio" value="2"/> <label for="cp">Central Park</label></p>
+<p class="input"><input id="gp" name="res" type="radio" value="3"/> <label for="gp">Grand Park</label></p>
+</div>
+<div style="float:left; width:40%;">
+<p class="input"><input id="jp" name="res" type="radio" value="4"/> <label for="jp">Jurassic Park</label></p>
+<p class="input"><input id="sp" name="res" type="radio" value="5"/> <label for="sp">South Park</label></p>
+<p class="input"><input id="ot" name="res" type="radio" value="6"/> <label for="ot">Other</label></p>
+</div>
+</fieldset>
+<fieldset id="city">
+<legend>Greenest City</legend>
+<p>Which city do you find is the greenest?</p>
+<p class="input"><select id="cc" name="cc" title="cities of the world">
+<option value="0">select a city from this list</option>
+<optgroup label="A">
+<option value="1">Abu Dhabi, United Arab Emirates</option>
+<option value="2">Abuja, Nigeria</option>
+<option value="3">Accra, Ghana</option>
+<option value="4">Addis Ababa, Ethiopia</option>
+<option value="5">Algiers, Algeria</option>
+<option value="6">Amman, Jordan</option>
+<option value="7">Amsterdam, The Netherlands</option>
+<option value="8">Andorra la Vella, Andorra</option>
+<option value="9">Ankara, Turkey</option>
+<option value="10">Apia, Samoa</option>
+<option value="11">Ashgabat, Turkmenistan</option>
+<option value="12">Asuncion, Paraguay</option>
+<option value="13">Athens, Greece</option>
+<option value="14">Baghdad, Iraq</option>
+<option value="15">Baku, Azerbaijan</option>
+<option value="16">Bamako, Mali</option>
+<option value="17">Bangkok, Thailand</option>
+<option value="18">Bangu, Central African Republic</option>
+<option value="19">Banjul, Gambia</option>
+<option value="20">Basseterre, St. Kitts and Nevis</option>
+<option value="21">Beijing, China</option>
+<option value="22">Beirut, Lebanon</option>
+<option value="23">Belmopan, Belize</option>
+<option value="24">Berlin, Germany</option>
+<option value="25">Bern, Switzerland</option>
+<option value="26">Bishkek, Kyrgyzstan</option>
+<option value="27">Bissau, Guinea-Bissau</option>
+<option value="28">Bogota, Colombia</option>
+<option value="29">Brasilia, Brazil</option>
+<option value="30">Bratislava, Slovakia</option>
+<option value="31">Brazzaville, Congo, Republic of</option>
+<option value="32">Bridgetown, Barbados</option>
+<option value="33">Brussels, Belgium</option>
+<option value="34">Bucharest, Romania</option>
+<option value="35">Budapest, Hungary</option>
+<option value="36">Buenos Aires, Argentina</option>
+<option value="37">Bujumbura, Burundi</option>
+</optgroup>
+<optgroup label="C">
+<option value="38">Cairo, Egypt</option>
+<option value="39">Canberra, Australia</option>
+<option value="40">Caracas, Venezuela</option>
+<option value="41">Castries, St. Lucia</option>
+<option value="42">Chisinau, Moldova</option>
+<option value="43">Colombo, Sri Lanka</option>
+<option value="44">Conakry, Guinea</option>
+<option value="45">Copenhagen, Denmark</option>
+</optgroup>
+<optgroup label="D">
+<option value="46">Dakar, Senegal</option>
+<option value="47">Damascus, Syria</option>
+<option value="48">Dar es Salaam, Tanzania</option>
+<option value="49">Dhaka, Bangladesh</option>
+<option value="50">Dili, East Timor</option>
+<option value="51">Djibouti, Djibouti</option>
+<option value="52">Doha, Qatar</option>
+<option value="53">Dublin, Ireland</option>
+<option value="54">Dushanbe, Tajikistan</option>
+</optgroup>
+<optgroup label="E">
+<option value="55">El Aaiun, Western Sahara</option>
+</optgroup>
+<optgroup label="F">
+<option value="56">Freetown, Sierra Leone</option>
+<option value="57">Funafuti, Tuvalu</option>
+</optgroup>
+<optgroup label="G">
+<option value="58">Gaborone, Botswana</option>
+<option value="59">Georgetown, Guyana</option>
+<option value="60">Guatemala City, Guatemala</option>
+</optgroup>
+<optgroup label="H">
+<option value="61">Hanoi, Vietnam</option>
+<option value="62">Harare, Zimbabwe</option>
+<option value="63">Havana, Cuba</option>
+<option value="64">Helsinki, Finland</option>
+<option value="65">Honiara, Solomon Islands</option>
+</optgroup>
+<optgroup label="I">
+<option value="66">Islamabad, Pakistan</option>
+</optgroup>
+<optgroup label="J">
+<option value="67">Jakarta, Indonesia</option>
+<option value="68">Jerusalem, Israel</option>
+</optgroup>
+<optgroup label="K">
+<option value="69">Kabul, Afghanistan</option>
+<option value="70">Kampala, Uganda</option>
+<option value="71">Kathmandu, Nepal</option>
+<option value="72">Khartoum, Sudan</option>
+<option value="73">Kiev, Ukraine</option>
+<option value="74">Kigali, Rwanda</option>
+<option value="75">Kingston, Jamaica</option>
+<option value="76">Kingstown, St. Vincent and The Grenadines</option>
+<option value="77">Kinshasa, Congo, Democratic Republic of the</option>
+<option value="78">Koror, Palau</option>
+<option value="79">Kuala Lumpur, Malaysia</option>
+<option value="80">Kuwait City, Kuwait</option>
+</optgroup>
+<optgroup label="L">
+<option value="81">Libreville, Gabon</option>
+<option value="82">Lilongwe, Malawi</option>
+<option value="83">Lima, Peru</option>
+<option value="84">Lisbon, Portugal</option>
+<option value="85">Ljubljana, Slovenia</option>
+<option value="86">Lome, Togo</option>
+<option value="87">London, United Kingdom</option>
+<option value="88">Luanda, Angola</option>
+<option value="89">Lusaka, Zambia</option>
+<option value="90">Luxembourg, Luxembourg</option>
+</optgroup>
+<optgroup label="M">
+<option value="91">Madrid, Spain</option>
+<option value="92">Majuro, Marshall Islands</option>
+<option value="93">Malabo, Equatorial Guinea</option>
+<option value="94">Male, Maldives</option>
+<option value="95">Managua, Nicaragua</option>
+<option value="96">Manama, Bahrain</option>
+<option value="97">Manila, Philippines</option>
+<option value="98">Maputo, Mozambique</option>
+<option value="99">Maseru, Lesotho</option>
+<option value="100">Mbabane, Swaziland</option>
+<option value="101">Mexico City, Mexico</option>
+<option value="102">Minsk, Belarus</option>
+<option value="103">Mogadishu, Somalia</option>
+<option value="104">Monaco, Monaco</option>
+<option value="105">Monrovia, Liberia</option>
+<option value="106">Montevideo, Uruguay</option>
+<option value="107">Moroni, Comoros</option>
+<option value="108">Moscow, Russian Federation</option>
+<option value="109">Muscat, Oman</option>
+</optgroup>
+<optgroup label="N">
+<option value="110">N'Djamena, Chad</option>
+<option value="111">Nairobi, Kenya</option>
+<option value="112">Nassau, Bahamas</option>
+<option value="113">New Delhi, India</option>
+<option value="114">Niamey, Niger</option>
+<option value="115">Nicosia, Cyprus</option>
+<option value="116">Nouakchott, Mauritania</option>
+<option value="117">Nuku'alofa, Tonga</option>
+<option value="118">Nuuk, Greenland</option>
+</optgroup>
+<optgroup label="O">
+<option value="119">Oslo, Norway</option>
+<option value="120">Ottawa - Ontario, Canada</option>
+<option value="121">Ouagadougou, Burkina Faso</option>
+</optgroup>
+<optgroup label="P">
+<option value="122">Paris, France</option>
+<option value="123">Palikir, Micronesia</option>
+<option value="124">Panama City, Panama</option>
+<option value="125">Paramaribo, Suriname</option>
+<option value="126">Phnom Penh, Cambodia</option>
+<option value="127">Podgorica, Montenegro</option>
+<option value="128">Port Louis, Mauritius</option>
+<option value="129">Port Moresby, Papua New Guinea</option>
+<option value="130">Port Vila, Vanuatu</option>
+<option value="131">Port-au-Prince, Haiti</option>
+<option value="132">Port-of-Spain, Trinidad and Tobago</option>
+<option value="133">Praia, Cape Verde</option>
+<option value="134">Pretoria, South Africa</option>
+<option value="135">Pyongyang, Korea, North</option>
+</optgroup>
+<optgroup label="Q">
+<option value="136">Quito, Ecuador</option>
+</optgroup>
+<optgroup label="R">
+<option value="137">Rabat, Morocco</option>
+<option value="138">Rangoon, Burma</option>
+<option value="139">Reykjavik, Iceland</option>
+<option value="140">Riga, Latvia</option>
+<option value="141">Riyadh, Saudi Arabia</option>
+<option value="142">Rome, Italy</option>
+<option value="143">Roseau, Dominica</option>
+</optgroup>
+<optgroup label="S">
+<option value="144">Santiago, Chile</option>
+<option value="145">Santo Domingo, Dominican Republic</option>
+<option value="146">Sao Tome, Sao Tome and Principe</option>
+<option value="147">Sarajevo, Bosnia and Herzegovina</option>
+<option value="148">Seoul, Korea, South</option>
+<option value="149">Singapore, Singapore</option>
+<option value="150">Skopje, Macedonia</option>
+<option value="151">Sofia, Bulgaria</option>
+<option value="152">St. George's, Grenada</option>
+<option value="153">St. John's, Antigua and Barbuda</option>
+<option value="154">Stockholm, Sweden</option>
+<option value="155">Suva, Fiji</option>
+<option value="156">Sucre, Bolivia</option>
+</optgroup>
+<optgroup label="T">
+<option value="157">Taipei, Taiwan</option>
+<option value="158">Tallinn, Estonia</option>
+<option value="159">Tarawa, Kiribati</option>
+<option value="160">Tashkent, Uzbekistan</option>
+<option value="161">Tbilisi, Georgia</option>
+<option value="162">Tegucigalpa, Honduras</option>
+<option value="163">Teheran, Iran</option>
+<option value="164">Thimphu, Bhutan</option>
+<option value="165">Tirana, Albania</option>
+<option value="166">Tokyo, Japan</option>
+<option value="167">Tripoli, Libya</option>
+<option value="168">Tunis, Tunisia</option>
+</optgroup>
+<optgroup label="U">
+<option value="169">Ulan Bator, Mongolia</option>
+</optgroup>
+<optgroup label="V">
+<option value="170">Vaduz, Liechtenstein</option>
+<option value="171">Valletta, Malta</option>
+<option value="172">Victoria, Seychelles</option>
+<option value="173">Vienna, Austria</option>
+<option value="174">Vientiane, Laos</option>
+<option value="175">Vilnius, Lithuania</option>
+</optgroup>
+<optgroup label="W">
+<option value="176">Warsaw, Poland</option>
+<option value="177">Washington D.C., United States</option>
+<option value="178">Wellington, New Zealand</option>
+<option value="179">Windhoek, Namibia</option>
+</optgroup>
+<optgroup label="X">
+<option disabled="disabled">-- none --</option>
+</optgroup>
+<optgroup label="Y">
+<option value="180">Yamoussoukro, Cote d'Ivoire</option>
+<option value="181">Yaren, Nauru</option>
+<option value="182">Yerevan, Armenia</option>
+</optgroup>
+<optgroup label="Z">
+<option value="183">Zagreb, Croatia</option>
+</optgroup>
+</select></p>
+</fieldset>
+<fieldset>
+<legend>Free Newsletter (optional)</legend>
+<p>To receive our free newsletter fill in the following details:</p>
+<div style="width: 32em">
+<p class="input" id="namenewsletter"><label for="mr">Mr. <input id="mr" name="t" title="title" type="radio" value="mr"/></label> <label for="mrs">Mrs. <input id="mrs" name="t" title="title" type="radio" value="mrs"/></label> <input id="n" name="n" placeholder="Name" size="30" style="margin-left: 0.5em;" type="text"/></p>
+<p class="input" id="emailinput" style="width: 16em; float: left; margin-top: 0.5em;"><label for="em">eMail Address: <br/><input id="em" name="em" size="20" type="text"/></label></p>
+<p class="input" id="emailvalid" style="width: 16em; float: left; margin-top: 0.5em;"><label for="ev">Retype eMail: <br/><input id="ev" name="ev" size="20" type="text"/></label></p>
+</div>
+</fieldset>
+<p class="input"><input alt="submit" id="submit" name="submit" type="submit" value="submit"/></p>
+</form>
+<hr/>
+<div id="surveyresults" style="font-size: 22.4px; font-weight: 400; font-family: impact, sans-serif; line-height: normal; margin-top: 18.592px; margin-bottom: 18.592px; color: rgb(65, 84, 93); letter-spacing: normal; text-transform: none; padding-top: 0px; padding-bottom: 0px; border-bottom: 0px none rgb(65, 84, 93); background-color: rgba(0, 0, 0, 0); display: block">Last Weeks's Survey Results</div>
+<table class="qtable">
+<caption>What is your favorite and least favorite organ?</caption>
+<thead>
+<tr>
+<th></th>
+<th scope="col">Lung</th>
+<th scope="col">Pancreas</th>
+<th scope="col">Spleen</th>
+<th scope="col">Liver</th>
+<th scope="col">Skin</th>
+<th scope="col">Brain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">hate it</th>
+<td>4</td>
+<td>10</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="alt">
+<th scope="row">love it</th>
+<td>5</td>
+<td>6</td>
+<td>0</td>
+<td>14</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="footer">
+<p><a href="https://www.w3.org/Consortium/Legal/ipr-notice#Copyright" id="footer-copyright" rel="Copyright">Copyright</a> © 2012 <a href="https://www.w3.org/"><acronym title="World Wide Web Consortium">W3C</acronym></a><sup>®</sup> (<a href="http://www.csail.mit.edu/"><acronym title="Massachusetts Institute of Technology">MIT</acronym></a>, <a href="http://www.ercim.org/"><acronym title="European Research Consortium for Informatics and Mathematics">ERCIM</acronym></a>, <a href="http://www.keio.ac.jp/">Keio</a>)</p>
+</div>
+</div>
+</div>
+<div id="border_b"></div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Settings</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 80%;
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 8px;
+      display: inline-block;
+    }
+
+    #largeTextToggle {
+      cursor: pointer;
+    }
+
+    #largeTextToggle:checked ~ * {
+      font-size: 1.2em;
+    }
+
+    .accessibility-message {
+      margin-top: 20px;
+      font-style: italic;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Notification Settings</h1>
+
+    <label>
+      SMS Reminders:
+      <input type="checkbox" id="smsReminderToggle">
+    </label>
+
+    <label>
+      Email Reminders:
+      <input type="checkbox" id="emailReminderToggle">
+    </label>
+
+    <label>
+      Large Text Mode:
+      <input type="checkbox" id="largeTextToggle">
+    </label>
+
+    <div class="accessibility-message">
+      This panel is designed with accessibility in mind, adhering to WCAG 2.2 Level AA guidelines.  Ensure sufficient color contrast between text and background for readability.
+    </div>
+  </div>
+
+  <script>
+    const smsReminderToggle = document.getElementById('smsReminderToggle');
+    const emailReminderToggle = document.getElementById('emailReminderToggle');
+    const largeTextToggle = document.getElementById('largeTextToggle');
+
+    // Function to handle toggling large text
+    function toggleLargeText() {
+      if (largeTextToggle.checked) {
+        document.body.style.fontSize = '1.2em';
+      } else {
+        document.body.style.fontSize = '1em';
+      }
+    }
+
+    // Event listeners
+    smsReminderToggle.addEventListener('change', () => {
+      console.log('SMS Reminders toggled');
+    });
+
+    emailReminderToggle.addEventListener('change', () => {
+      console.log('Email Reminders toggled');
+    });
+
+    largeTextToggle.addEventListener('change', toggleLargeText);
+
+    // Initial call to toggle large text based on initial state
+    toggleLargeText();
+  </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .upload-area {
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .upload-area:hover {
+            border-color: #2980b9;
+            background-color: #f0f8ff;
+        }
+        .upload-area.active {
+            border-color: #27ae60;
+            background-color: #e8f8f5;
+        }
+        .upload-area h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .upload-area p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        .file-list {
+            margin-top: 20px;
+        }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #ecf0f1;
+            background-color: #f9f9f9;
+        }
+        .file-info {
+            flex: 1;
+        }
+        .file-name {
+            font-weight: bold;
+            color: #2c3e50;
+            word-break: break-all;
+        }
+        .file-size {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .remove-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .remove-btn:hover {
+            background-color: #c0392b;
+        }
+        .remove-btn:focus {
+            outline: none;
+        }
+        .error {
+            color: #e74c3c;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Referral Letter Upload</h1>
+    <div class="upload-area" id="uploadArea">
+        <h2>Drag & Drop or Click to Upload</h2>
+        <p>Upload your referral letter (PDF, DOCX, TXT, etc.)</p>
+        <input type="file" id="fileInput" multiple>
+        <div class="file-list" id="fileList"></div>
+        <div class="error" id="errorMessage"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const fileList = document.getElementById('fileList');
+            const errorMessage = document.getElementById('errorMessage');
+
+            // Make upload area clickable
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+
+            // Handle file selection
+            fileInput.addEventListener('change', function(e) {
+                uploadArea.classList.add('active');
+                errorMessage.textContent = '';
+
+                if (e.target.files.length === 0) return;
+
+                // Add each selected file to the list
+                for (let i = 0; i < e.target.files.length; i++) {
+                    addFileToList(e.target.files[i]);
+                }
+            });
+
+            // Handle drag and drop
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('active');
+            });
+
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.classList.remove('active');
+            });
+
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('active');
+
+                if (e.dataTransfer.files.length > 0) {
+                    for (let i = 0; i < e.dataTransfer.files.length; i++) {
+                        addFileToList(e.dataTransfer.files[i]);
+                    }
+                }
+            });
+
+            function addFileToList(file) {
+                // Check file type (optional - you can add more extensions if needed)
+                const validTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                   'text/plain', 'application/msword'];
+                if (!validTypes.includes(file.type) && !file.name.match(/\.(pdf|docx|txt)$/i)) {
+                    errorMessage.textContent = 'Please upload PDF, DOCX, or TXT files only.';
+                    return;
+                }
+
+                // Create file info element
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+
+                const fileInfo = document.createElement('div');
+                fileInfo.className = 'file-info';
+
+                const fileName = document.createElement('div');
+                fileName.className = 'file-name';
+                fileName.textContent = file.name;
+
+                const fileSize = document.createElement('div');
+                fileSize.className = 'file-size';
+                fileSize.textContent = formatFileSize(file.size);
+
+                fileInfo.appendChild(fileName);
+                fileInfo.appendChild(fileSize);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'remove-btn';
+                removeBtn.innerHTML = '&times;';
+                removeBtn.dataset.fileId = file.name; // Using filename as ID for simplicity
+
+                removeBtn.addEventListener('click', function() {
+                    removeFile(file.name);
+                });
+
+                fileItem.appendChild(fileInfo);
+                fileItem.appendChild(removeBtn);
+                fileList.appendChild(fileItem);
+            }
+
+            function removeFile(fileName) {
+                const fileItems = document.querySelectorAll('.file-item');
+                fileItems.forEach(item => {
+                    if (item.querySelector('.remove-btn').dataset.fileId === fileName) {
+                        item.remove();
+                    }
+                });
+
+                // Remove from input if it's the only file
+                if (fileInput.files.length === 1 && fileInput.files[0].name === fileName) {
+                    fileInput.value = '';
+                }
+            }
+
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+        });
+    </script>
+</body>
+</html>

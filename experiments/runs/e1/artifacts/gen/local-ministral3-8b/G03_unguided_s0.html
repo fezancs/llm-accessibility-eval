@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 20px;
+            cursor: pointer;
+            background-color: #f1f1f1;
+            border: none;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .tab:first-child {
+            border-radius: 5px 0 0 5px;
+        }
+
+        .tab:last-child {
+            border-radius: 0 5px 5px 0;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .service-panel {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .service-panel h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .service-panel p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .service-panel a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .service-panel a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services</h1>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="vaccinations">Vaccinations</button>
+        <button class="tab" data-tab="checkups">Check-ups</button>
+        <button class="tab" data-tab="pharmacy">Pharmacy</button>
+    </div>
+
+    <div class="tab-content active" id="vaccinations">
+        <div class="service-panel">
+            <h2>Vaccinations</h2>
+            <p>Our vaccination service provides comprehensive immunizations for all age groups. We offer routine vaccines for children, seasonal flu shots, and travel vaccinations to keep you protected year-round. Our medical professionals follow the latest guidelines to ensure safe and effective vaccinations tailored to your needs.</p>
+            <p>Available vaccines include:</p>
+            <ul>
+                <li>DTP (Diphtheria, Tetanus, Pertussis)</li>
+                <li>MMR (Measles, Mumps, Rubella)</li>
+                <li>HPV (Human Papillomavirus)</li>
+                <li>COVID-19 booster shots</li>
+                <li>Annual flu vaccinations</li>
+            </ul>
+            <p>Appointments are recommended but walk-ins may be accommodated when available. For children under 5, we require advance scheduling.</p>
+        </div>
+    </div>
+
+    <div class="tab-content" id="checkups">
+        <div class="service-panel">
+            <h2>Check-ups</h2>
+            <p>Regular health check-ups are essential for maintaining optimal health and preventing potential medical issues. Our comprehensive check-up packages include physical examinations, blood pressure checks, cholesterol screening, and personalized health advice from our experienced physicians.</p>
+            <p>We offer different check-up packages:</p>
+            <ul>
+                <li><strong>Basic Check-up</strong>: Annual physical examination and vital signs</li>
+                <li><strong>Premium Check-up</strong>: Includes basic check-up plus blood tests and ECG</li>
+                <li><strong>Wellness Package</strong>: Comprehensive health assessment with detailed report and personalized recommendations</li>
+            </ul>
+            <p>Our check-ups are suitable for all ages and can be customized based on your medical history and specific health concerns. We also offer women's health and men's health specific check-ups.</p>
+        </div>
+    </div>
+
+    <div class="tab-content" id="pharmacy">
+        <div class="service-panel">
+            <h2>Pharmacy</h2>
+            <p>Our on-site pharmacy provides convenient access to a wide range of prescription medications, over-the-counter drugs, and health supplements. All medications are dispensed by licensed pharmacists who are available to answer your questions and provide professional advice.</p>
+            <p>We offer:</p>
+            <ul>
+                <li>Prescription medication dispensing with insurance coordination</li>
+                <li>Over-the-counter medications for common ailments</li>
+                <li>Vaccines and immunization supplies</li>
+                <li>Health and wellness products</li>
+                <li>Diabetic supplies and monitoring equipment</li>
+            </ul>
+            <p>Our pharmacy accepts most major insurance plans and offers medication reminders to help you stay on track with your treatment plan. We also provide discreet delivery services for homebound patients.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

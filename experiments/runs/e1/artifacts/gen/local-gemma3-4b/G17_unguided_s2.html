@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Referral Letter Upload</title>
+  <style>
+    .upload-area {
+      border: 1px dashed #ccc;
+      padding: 20px;
+      margin: 20px;
+      min-height: 150px;
+    }
+
+    .file-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .file-item {
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .file-name {
+      flex-grow: 1;
+      margin-right: 10px;
+    }
+
+    .file-size {
+      font-size: 0.8em;
+      color: #666;
+    }
+
+    .remove-button {
+      margin-left: 10px;
+      font-size: 1.2em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Referral Letter Upload</h1>
+
+  <div class="upload-area">
+    <h2>Upload Area</h2>
+    <input type="file" id="fileInput" multiple>
+    <div id="fileListContainer"></div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const fileListContainer = document.getElementById('fileListContainer');
+    let fileItems = [];
+
+    fileInput.addEventListener('change', (event) => {
+      const files = event.target.files;
+
+      if (files.length > 0) {
+        fileListContainer.innerHTML = '';
+        fileItems = [];
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const fileItem = document.createElement('div');
+          fileItem.className = 'file-item';
+
+          const fileNameElement = document.createElement('span');
+          fileNameElement.className = 'file-name';
+          fileNameElement.textContent = file.name;
+
+          const fileSizeElement = document.createElement('span');
+          fileSizeElement.className = 'file-size';
+          fileSizeElement.textContent = `${(file.size / 1024).toFixed(2)} KB`;
+
+          const removeButton = document.createElement('button');
+          removeButton.className = 'remove-button';
+          removeButton.textContent = 'x';
+          removeButton.addEventListener('click', () => {
+            removeFile(fileItem);
+          });
+
+          fileItem.appendChild(fileNameElement);
+          fileItem.appendChild(fileSizeElement);
+          fileItem.appendChild(removeButton);
+          fileListContainer.appendChild(fileItem);
+          fileItems.push(fileItem);
+        }
+      }
+    });
+
+    function removeFile(fileItem) {
+      fileItem.remove();
+      fileItems = fileItems.filter(item => item !== fileItem);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities Gallery</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Lightbox styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            text-align: center;
+        }
+
+        .lightbox img {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            border-radius: 8px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #3498db;
+        }
+
+        .caption-large {
+            color: white;
+            padding: 10px;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+
+    <div class="gallery-container" id="gallery">
+        <!-- Reception -->
+        <div class="gallery-item" onclick="openLightbox('images/reception.jpg', 'Our welcoming reception area')">
+            <img src="placeholder.img" alt="Reception area">
+            <div class="caption">Reception</div>
+        </div>
+
+        <!-- Play Area -->
+        <div class="gallery-item" onclick="openLightbox('images/play-area.jpg', 'Children's play area')">
+            <img src="placeholder.img" alt="Play area">
+            <div class="caption">Play Area</div>
+        </div>
+
+        <!-- Step-Free Entrance -->
+        <div class="gallery-item" onclick="openLightbox('images/step-free-entrance.jpg', 'Accessible step-free entrance')">
+            <img src="placeholder.img" alt="Step-free entrance">
+            <div class="caption">Step-Free Entrance</div>
+        </div>
+
+        <!-- Pharmacy Counter -->
+        <div class="gallery-item" onclick="openLightbox('images/pharmacy-counter.jpg', 'Professional pharmacy counter')">
+            <img src="placeholder.img" alt="Pharmacy counter">
+            <div class="caption">Pharmacy Counter</div>
+        </div>
+
+        <!-- Waiting Room -->
+        <div class="gallery-item" onclick="openLightbox('images/waiting-room.jpg', 'Comfortable waiting area')">
+            <img src="placeholder.img" alt="Waiting room">
+            <div class="caption">Waiting Room</div>
+        </div>
+
+        <!-- Garden -->
+        <div class="gallery-item" onclick="openLightbox('images/garden.jpg', 'Relaxing garden space')">
+            <img src="placeholder.img" alt="Garden">
+            <div class="caption">Garden</div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="Gallery image">
+            <div class="caption-large" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        // Replace placeholder images with actual paths (these would be your actual image paths)
+        const imagePaths = {
+            'images/reception.jpg': 'placeholder.img',
+            'images/play-area.jpg': 'placeholder.img',
+            'images/step-free-entrance.jpg': 'placeholder.img',
+            'images/pharmacy-counter.jpg': 'placeholder.img',
+            'images/waiting-room.jpg': 'placeholder.img',
+            'images/garden.jpg': 'placeholder.img'
+        };
+
+        // Update the src attributes to point to your actual images
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            const src = img.src;
+            if (imagePaths[src]) {
+                img.src = imagePaths[src];
+            }
+        });
+
+        function openLightbox(imgSrc, caption) {
+            // In a real implementation, you would use the actual image paths here
+            // For this example, we'll use the placeholder paths
+            const actualSrc = imgSrc.replace('placeholder.img', imgSrc);
+            document.getElementById('lightbox-image').src = actualSrc;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close lightbox when clicking outside the image
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>

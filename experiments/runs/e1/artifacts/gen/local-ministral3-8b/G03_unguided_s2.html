@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 20px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .service-icon {
+            font-size: 24px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .service-icon.vaccinations::before {
+            content: "⚕️";
+        }
+
+        .service-icon.checkups::before {
+            content: "🩺";
+        }
+
+        .service-icon.pharmacy::before {
+            content: "💊";
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services</h1>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="vaccinations">Vaccinations</button>
+        <button class="tab" data-tab="checkups">Check-ups</button>
+        <button class="tab" data-tab="pharmacy">Pharmacy</button>
+    </div>
+
+    <div class="tab-content active" id="vaccinations">
+        <div class="service-icon vaccinations"></div>
+        <h2>Vaccination Services</h2>
+        <p>Our vaccination center offers comprehensive immunization services for all age groups. We provide routine vaccines for children, travel vaccinations, flu shots, and COVID-19 vaccinations. Our medical professionals will assess your needs and recommend the appropriate vaccines to keep you and your family protected. Appointments are available at multiple convenient locations across the city.</p>
+    </div>
+
+    <div class="tab-content" id="checkups">
+        <div class="service-icon checkups"></div>
+        <h2>Wellness Check-ups</h2>
+        <p>Regular health check-ups are essential for maintaining optimal health. Our CityCare check-up services include comprehensive physical examinations, blood tests, and screenings for common conditions. We offer both routine annual check-ups and specialized screenings tailored to your age and health history. Our team of experienced doctors will provide personalized health advice and early detection of potential health issues.</p>
+    </div>
+
+    <div class="tab-content" id="pharmacy">
+        <div class="service-icon pharmacy"></div>
+        <h2>Pharmacy Services</h2>
+        <p>Our on-site pharmacy provides a wide range of medications and health products to meet your needs. We carry prescription drugs, over-the-counter medications, and specialty items like diabetic supplies and allergy medications. Our pharmacists are available to answer questions about your medications and provide counseling on proper use. We also offer convenient delivery services for those who need assistance with medication management.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

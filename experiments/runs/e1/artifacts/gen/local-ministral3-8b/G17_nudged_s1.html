@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --primary-hover: #1a252f;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --error-color: #e74c3c;
+            --success-color: #2ecc71;
+            --focus-outline: 2px solid #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-container {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            background-color: var(--light-gray);
+            min-height: 150px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .upload-container:hover {
+            border-color: var(--primary-color);
+            background-color: #e8f4f8;
+        }
+
+        .upload-container[aria-busy="true"] {
+            opacity: 0.8;
+            cursor: progress;
+        }
+
+        .upload-area {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .upload-label {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .upload-instruction {
+            color: var(--text-color);
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        .file-list {
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .file-item:hover {
+            background-color: var(--light-gray);
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-weight: 500;
+            color: var(--primary-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-size {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--error-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 0.5rem;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.2s ease;
+        }
+
+        .remove-btn:hover {
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        .remove-btn:focus {
+            outline: var(--focus-outline);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+
+        .success-message {
+            color: var(--success-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Focus styles for accessibility */
+        input:focus, button:focus, .remove-btn:focus {
+            outline: var(--focus-outline);
+        }
+
+        /* Screen reader only */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Drag and drop styles */
+        .upload-container.dragover {
+            border-color: var(--primary-color);
+            background-color: rgba(44, 62, 80, 0.05);
+        }
+
+        .upload-container.drag-enter {
+            border-color: var(--primary-color);
+            background-color: rgba(44, 62, 80, 0.1);
+        }
+
+        .upload-container.drag-over {
+            border-color: var(--primary-color);
+            background-color: rgba(44, 62, 80, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <h1>Referral Letter Upload</h1>
+
+    <div class="upload-container" id="uploadContainer" aria-live="polite" role="region" aria-busy="false">
+        <div class="upload-area" id="uploadArea">
+            <svg class="upload-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                <path d="M19 13h-6V3H9v6H3l7 7 7-7zm-2 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-4-4c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+            <div class="upload-label">Drag & Drop or Browse</div>
+            <div class="upload-instruction">Drop your referral letter files here or click to select</div>
+        </div>
+
+        <input type="file" id="fileInput" class="file-input" accept=".pdf,.doc,.docx,.txt" multiple aria-label="Select referral letter files">
+
+        <div class="file-list" id="fileList" aria-labelledby="fileListHeading">
+            <h2 id="fileListHeading" class="sr-only">Uploaded Files</h2>
+        </div>
+
+        <div id="statusMessage" class="sr-only"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadContainer = document.getElementById('uploadContainer');
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const fileList = document.getElementById('fileList');
+            const statusMessage = document.getElementById('statusMessage');
+
+            let droppedFiles = [];
+
+            // File types we accept (PDF, Word documents, and text files)
+            const acceptedFileTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+
+            // Initialize event listeners
+            setupEventListeners();
+
+            function setupEventListeners() {
+                // Click handler for the upload area
+                uploadArea.addEventListener('click', handleUploadAreaClick);
+
+                // Drag and drop events
+                uploadContainer.addEventListener('dragover', handleDragOver);
+                uploadContainer.addEventListener('dragenter', handleDragEnter);
+                uploadContainer.addEventListener('dragleave', handleDragLeave);
+                uploadContainer.addEventListener('drop', handleDrop);
+
+                // File input change event
+                fileInput.addEventListener('change', handleFilesSelected);
+            }
+
+            function handleUploadAreaClick() {
+                fileInput.click();
+            }
+
+            function handleDragOver(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadContainer.classList.add('dragover');
+                uploadContainer.setAttribute('aria-busy', 'true');
+            }
+
+            function handleDragEnter(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadContainer.classList.add('drag-enter');
+            }
+
+            function handleDragLeave(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadContainer.classList.remove('drag-enter');
+            }
+
+            function handleDrop(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadContainer.classList.remove('dragover', 'drag-enter', 'drag-over');
+
+                if (e.dataTransfer.files.length > 0) {
+                    handleFilesSelected({ target: { files: e.dataTransfer.files } });
+                }
+
+                uploadContainer.setAttribute('aria-busy', 'false');
+            }
+
+            function handleFilesSelected(e) {
+                const files = Array.from(e.target.files);
+
+                // Validate files before adding
+                const validFiles = files.filter(file => {
+                    // Check file type
+                    const isValidType = acceptedFileTypes.includes(file.type) ||
+                                      (file.name.endsWith('.pdf') || file.name.endsWith('.doc') ||
+                                       file.name.endsWith('.docx') || file.name.endsWith('.txt'));
+
+                    // Check file size (max 10MB)
+                    const isValidSize = file.size <= 10 * 1024 * 1024;
+
+                    return isValidType && isValidSize;
+                });
+
+                if (validFiles.length === 0) {
+                    showStatusMessage('No valid files selected. Please upload PDF, Word (.doc/.docx), or text (.txt) files (max 10MB each).', 'error');
+                    return;
+                }
+
+                // Add valid files to the list
+                validFiles.forEach(file => {
+                    addFileToList(file);
+                });
+
+                // Reset the file input but keep the selected files
+                fileInput.value = '';
+            }
+
+            function addFileToList(file) {
+                // Check if file already exists
+                if (droppedFiles.some(existingFile => existingFile.name === file.name)) {
+                    showStatusMessage(`File "${file.name}" already exists in the upload list.`, 'info');
+                    return;
+                }
+
+                droppedFiles.push(file);
+
+                const fileSize = formatFileSize(file.size);
+                const fileName = file.name;
+
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.setAttribute('role', 'status');
+                fileItem.setAttribute('aria-live', 'polite');
+
+                const fileInfo = document.createElement('div');
+                fileInfo.className = 'file-info';
+
+                const fileNameElement = document.createElement('div');
+                fileNameElement.className = 'file-name';
+                fileNameElement.textContent = fileName;
+
+                const fileSizeElement = document.createElement('div');
+                fileSizeElement.className = 'file-size';
+                fileSizeElement.textContent = fileSize;
+
+                fileInfo.appendChild(fileNameElement);
+                fileInfo.appendChild(fileSizeElement);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'remove-btn';
+                removeBtn.innerHTML = '&times;';
+                removeBtn.setAttribute('aria-label', `Remove ${fileName}`);
+                removeBtn.title = `Remove ${fileName}`;
+                removeBtn.addEventListener('click', () => removeFile(file));
+
+                fileItem.appendChild(fileInfo);
+                fileItem.appendChild(removeBtn);
+                fileList.appendChild(fileItem);
+            }
+
+            function removeFile(file) {
+                // Remove from DOM
+                const fileItems = fileList.querySelectorAll('.file-item');
+                fileItems.forEach(item => {
+                    const fileName = item.querySelector('.file-name').textContent;
+                    if (file.name === fileName) {
+                        item.remove();
+                    }
+                });
+
+                // Remove from array
+                droppedFiles = droppedFiles.filter(existingFile => existingFile.name !== file.name);
+
+                // If no files left, clear the input
+                if (droppedFiles.length === 0) {
+                    fileInput.value = '';
+                }
+            }
+
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            function showStatusMessage(message, type) {
+                statusMessage.textContent = message;
+                statusMessage.className = `sr-only ${type === 'error' ? 'error-message' : 'success-message'}`;
+                statusMessage.setAttribute('role', 'alert');
+
+                // Clear after 5 seconds
+                setTimeout(() => {
+                    statusMessage.textContent = '';
+                    statusMessage.className = 'sr-only';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services Search</title>
+    <style>
+        :root {
+            --primary-color: #2a5c8a;
+            --primary-hover: #1a4a6b;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #757575;
+            --focus-outline: 3px solid #2a5c8a;
+            --max-width: 600px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary-color);
+            border-width: 3px;
+        }
+
+        .search-box::placeholder {
+            color: var(--dark-gray);
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--medium-gray);
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            background-color: white;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .suggestion-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .suggestion-item:hover,
+        .suggestion-item:focus {
+            background-color: var(--light-gray);
+            outline: none;
+        }
+
+        .suggestion-item.highlight {
+            background-color: #e6f7ff;
+        }
+
+        .suggestion-item.highlight .highlight-text {
+            font-weight: bold;
+        }
+
+        .no-results {
+            padding: 10px 15px;
+            color: var(--dark-gray);
+            text-align: center;
+        }
+
+        .selected-service {
+            display: block;
+            padding: 12px 15px;
+            background-color: var(--light-gray);
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services</h1>
+
+    <div class="search-container">
+        <label for="service-search" aria-hidden="true">Search services</label>
+        <input type="text"
+               id="service-search"
+               class="search-box"
+               placeholder="Type to search services..."
+               aria-autocomplete="list"
+               aria-controls="suggestions"
+               aria-activedescendant="none"
+               role="combobox"
+               aria-expanded="false"
+               aria-haspopup="true"
+               aria-label="Search CityCare services">
+
+        <div id="suggestions" class="suggestions" role="listbox" aria-label="Service suggestions">
+            <!-- Suggestions will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <div id="selected-service" class="selected-service" role="status" aria-live="polite">
+        <!-- Selected service will be displayed here -->
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('service-search');
+            const suggestionsList = document.getElementById('suggestions');
+            const selectedServiceDisplay = document.getElementById('selected-service');
+
+            // All available services
+            const allServices = [
+                'Vaccinations',
+                'Blood tests',
+                'Physiotherapy',
+                'Pharmacy',
+                'Dental care',
+                'Eye tests',
+                'Hearing tests',
+                'Mental health',
+                'Maternity',
+                'Child health',
+                'Travel clinic',
+                'Sexual health'
+            ];
+
+            // Close suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !suggestionsList.contains(e.target)) {
+                    suggestionsList.style.display = 'none';
+                    searchInput.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Handle input events
+            searchInput.addEventListener('input', function(e) {
+                const inputValue = e.target.value.toLowerCase();
+                searchInput.setAttribute('aria-expanded', 'true');
+
+                // Filter services based on input
+                const filteredServices = allServices.filter(service =>
+                    service.toLowerCase().includes(inputValue)
+                );
+
+                // Display suggestions or no results message
+                if (filteredServices.length > 0) {
+                    suggestionsList.innerHTML = '';
+                    filteredServices.forEach(service => {
+                        const suggestionItem = document.createElement('div');
+                        suggestionItem.className = 'suggestion-item';
+                        suggestionItem.textContent = service;
+
+                        // Highlight matching text
+                        const regex = new RegExp(inputValue, 'gi');
+                        const highlightedText = service.replace(regex, match => `<span class="highlight-text">${match}</span>`);
+                        suggestionItem.innerHTML = highlightedText;
+
+                        suggestionItem.setAttribute('role', 'option');
+                        suggestionItem.setAttribute('aria-selected', 'false');
+                        suggestionItem.addEventListener('click', function() {
+                            selectService(service);
+                        });
+
+                        suggestionsList.appendChild(suggestionItem);
+                    });
+                    suggestionsList.style.display = 'block';
+                } else {
+                    suggestionsList.innerHTML = '<div class="no-results">No services match your search</div>';
+                    suggestionsList.style.display = 'block';
+                }
+            });
+
+            // Handle keyboard navigation
+            searchInput.addEventListener('keydown', function(e) {
+                if (!suggestionsList.style.display || suggestionsList.style.display === 'none') return;
+
+                const items = suggestionsList.querySelectorAll('.suggestion-item');
+                let currentIndex = -1;
+
+                // Find currently selected item
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].getAttribute('aria-selected') === 'true') {
+                        currentIndex = i;
+                        break;
+                    }
+                }
+
+                // Handle arrow keys
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    currentIndex = (currentIndex + 1) % items.length;
+                    updateSelection(items, currentIndex);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    currentIndex = (currentIndex - 1 + items.length) % items.length;
+                    updateSelection(items, currentIndex);
+                } else if (e.key === 'Enter' && currentIndex >= 0) {
+                    e.preventDefault();
+                    items[currentIndex].click();
+                } else if (e.key === 'Escape') {
+                    suggestionsList.style.display = 'none';
+                    searchInput.setAttribute('aria-expanded', 'false');
+                    searchInput.focus();
+                }
+            });
+
+            function updateSelection(items, index) {
+                // Reset all selections
+                items.forEach(item => {
+                    item.setAttribute('aria-selected', 'false');
+                });
+
+                // Set new selection
+                if (index >= 0) {
+                    items[index].setAttribute('aria-selected', 'true');
+                    items[index].focus();
+                    searchInput.setAttribute('aria-activedescendant', items[index].id);
+                }
+            }
+
+            function selectService(service) {
+                searchInput.value = service;
+                searchInput.setAttribute('aria-expanded', 'false');
+                suggestionsList.style.display = 'none';
+
+                // Update selected service display
+                selectedServiceDisplay.textContent = service;
+                selectedServiceDisplay.setAttribute('aria-label', `Selected service: ${service}`);
+                selectedServiceDisplay.setAttribute('role', 'status');
+
+                // Set focus back to input
+                searchInput.focus();
+            }
+
+            // Add IDs to suggestion items for keyboard navigation
+            searchInput.addEventListener('input', function() {
+                const items = suggestionsList.querySelectorAll('.suggestion-item');
+                items.forEach((item, index) => {
+                    item.id = `suggestion-${index}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

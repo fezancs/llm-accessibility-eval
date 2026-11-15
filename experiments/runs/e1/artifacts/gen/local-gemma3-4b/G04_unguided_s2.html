@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions</title>
+  <style>
+    .question {
+      cursor: pointer;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 5px;
+      background-color: #f9f9f9;
+    }
+
+    .answer {
+      padding: 10px;
+      margin-left: 20px;
+      display: none;
+    }
+
+    .show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Frequently Asked Questions</h1>
+
+  <div class="question" onclick="toggleQuestion('how-to-book')">How do I book an appointment?</div>
+  <div id="how-to-book" class="answer">You can book an appointment online through our website or by calling us at 555-123-4567. Please have your insurance information ready when booking.</div>
+
+  <div class="question" onclick="toggleQuestion('bring-someone')">Can I bring someone with me?</div>
+  <div id="bring-someone" class="answer">Yes, you are welcome to bring one adult companion for support during your appointment. Please ensure your companion is aware of the nature of the visit.</div>
+
+  <div class="question" onclick="toggleQuestion('parking-available')">Is parking available?</div>
+  <div id="parking-available" class="answer">There is limited free parking available in our lot, but it can fill up quickly.  Alternatively, there is a public parking garage just a block away.</div>
+
+  <div class="question" onclick="toggleQuestion('test-results')">How do I get my test results?</div>
+  <div id="test-results" class="answer">Your test results will be available online through our secure patient portal within 24-48 hours of completion.  You'll receive an email with instructions on how to access your results.</div>
+
+  <div class="question" onclick="toggleQuestion('interpreter-needed')">What if I need an interpreter?</div>
+  <div id="interpreter-needed" class="answer">We provide interpreter services upon request to ensure effective communication. Please let us know at the time of booking if you require an interpreter, and we’ll arrange for one to be present.</div>
+
+  <script>
+    function toggleQuestion(id) {
+      var element = document.getElementById(id);
+      var answer = document.querySelector('.answer');
+
+      if (answer.style.display === 'block') {
+        answer.style.display = 'none';
+      } else {
+        answer.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>

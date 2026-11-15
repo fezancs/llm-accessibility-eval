@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .registration-form {
+      width: 80%;
+      max-width: 600px;
+      margin: 50px auto;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .step {
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .step h2 {
+      margin-top: 0;
+    }
+
+    .progress-indicator {
+      margin-bottom: 20px;
+    }
+
+    .progress-indicator .bar {
+      width: 100%;
+      height: 10px;
+      background-color: #ddd;
+      border-radius: 5px;
+    }
+
+    .progress-indicator .fill {
+      height: 100%;
+      background-color: #4CAF50;
+      border-radius: 5px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    input[type="date"] {
+        /* Style for date picker */
+        font-size: 16px;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button {
+      margin-top: 10px;
+    }
+
+    /* Accessibility Enhancements */
+    .registration-form:focus {
+      outline: none;
+      border: 2px solid #4CAF50;
+    }
+
+    .progress-indicator:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="registration-form">
+    <div class="step" id="step1">
+      <h2>Step 1: Personal Information</h2>
+      <form id="registrationForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="dob">Date of Birth (MM/DD/YYYY):</label>
+        <input type="date" id="dob" name="dob" required>
+        <div id="dob-error" class="error-message" style="display: none;"></div>
+      </form>
+      <button type="button" onclick="nextStep()" id="nextButton1" class="btn">Next</button>
+    </div>
+
+    <div class="step" id="step2" style="display: none;">
+      <h2>Step 2: Contact Information</h2>
+      <form id="registrationForm2">
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <div id="email-error" class="error-message" style="display: none;"></div>
+      </form>
+      <button type="button" onclick="previousStep()" id="prevButton2" class="btn">Back</button>
+      <button type="button" onclick="submitForm()" id="submitButton2" class="btn">Submit</button>
+    </div>
+
+    <div class="step" id="step3" style="display: none;">
+      <h2>Step 3: Review</h2>
+      <p>Please review your entered details:</p>
+      <p>Name: <span id="name-review"></span></p>
+      <p>Date of Birth: <span id="dob-review"></span></p>
+      <p>Phone: <span id="phone-review"></span></p>
+      <p>Email: <span id="email-review"></span></p>
+      <button type="button" onclick="submitForm()" id="submitButton3" class="btn">Submit</button>
+    </div>
+  </div>
+
+  <div class="progress-indicator">
+    <div class="bar" id="progress-bar"></div>
+  </div>
+
+  <script>
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+    const nextButton1 = document.getElementById('nextButton1');
+    const prevButton2 = document.getElementById('prevButton2');
+    const submitButton2 = document.getElementById('submitButton2');
+    const submitButton3 = document.getElementById('submitButton3');
+    const progressBar = document.getElementById('progress-bar');
+    const nameInput = document.getElementById('name');
+    const dobInput = document.getElementById('dob');
+    const phoneInput = document.getElementById('phone');
+    const emailInput = document.getElementById('email');
+    const nameReview = document.getElementById('name-review');
+    const dobReview = document.getElementById('dob-review');
+    const phoneReview = document.getElementById('phone-review');
+    const emailReview = document.getElementById('email-review');
+    const dobError = document.getElementById('dob-error');
+    const emailError = document.getElementById('email-error');
+
+
+
+    let currentStep = 1;
+
+    function nextStep() {
+      if (currentStep === 1) {
+        step2.style.display = 'block';
+        step1.style.display = 'none';
+        currentStep = 2;
+        updateProgress();
+      }
+    }
+
+    function previousStep() {
+      if (currentStep === 2) {
+        step1.style.display = 'block';
+        step2.style.display = 'none';
+        currentStep = 1;
+        updateProgress();
+      }
+    }
+
+    function submitForm() {
+      //Basic validation - more robust validation would be needed in a real application.
+      if (!nameInput.value || !dobInput.value || !phoneInput.value || !emailInput.value) {
+        alert("Please fill in all fields.");
+        return;
+      }
+      if (!isValidEmail(emailInput.value)) {
+          emailError.style.display = 'block';
+          return;
+      }
+      // Add form submission logic here (e.g., send data to server)
+      alert("Form submitted successfully!");
+    }
+
+    function updateProgress() {
+      const progress = (currentStep / 3) * 100;
+      progressBar.style.width = progress + '%';
+    }
+
+    function isValidEmail(email) {
+      const re = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,4})$/
+      return re.test(email);
+    }
+  </script>
+</body>
+</html>

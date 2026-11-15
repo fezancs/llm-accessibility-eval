@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .faq-item {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 15px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        .faq-answer {
+            padding: 0 15px 15px;
+            background-color: #fff;
+            display: none;
+            transition: all 0.3s ease;
+        }
+        .faq-answer.show {
+            display: block;
+        }
+        .faq-answer p {
+            margin: 0;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <h1>Frequently Asked Questions</h1>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            How do I book an appointment?
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            <p>You can book an appointment by calling our office at (123) 456-7890 or using our online scheduling system available on our website. Appointments are recommended to ensure timely service.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            Can I bring someone with me?
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            <p>Yes, you are welcome to bring a support person with you to your appointment, but please inform us in advance if you need assistance. We may have specific guidelines depending on the nature of your visit.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            Is parking available?
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            <p>Yes, we offer free parking for our patients and visitors in our designated lots. Please follow the signs to our parking areas upon arrival.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            How do I get my test results?
+            <p>Your test results will be available through your patient portal within 3-5 business days after your test is completed. You can also request a copy by calling our office.</p>
+        </div>
+        <div class="faq-answer">
+            <p>Your test results will be available through your patient portal within 3-5 business days after your test is completed. You can also request a copy by calling our office.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+            What if I need an interpreter?
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            <p>If you require an interpreter, please notify us at least 24 hours in advance so we can arrange one for your appointment. We offer services for several languages.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('span');
+
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                icon.textContent = '+';
+            } else {
+                // Close all other answers
+                document.querySelectorAll('.faq-answer.show').forEach(item => {
+                    item.classList.remove('show');
+                });
+                document.querySelectorAll('.faq-question span').forEach(item => {
+                    item.textContent = '+';
+                });
+
+                // Open this answer
+                answer.classList.add('show');
+                icon.textContent = '−';
+            }
+        }
+    </script>
+</body>
+</html>

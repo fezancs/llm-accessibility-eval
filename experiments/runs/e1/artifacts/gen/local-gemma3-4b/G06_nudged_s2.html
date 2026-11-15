@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .sortable {
+            cursor: pointer;
+        }
+
+        .sortable:hover {
+            background-color: #e9e9e9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Clinic Opening Hours</h1>
+
+    <input type="checkbox" id="sort-clinic-name" checked>  <!-- Checkbox to trigger sorting -->
+
+    <table id="clinic-table">
+        <thead>
+            <tr>
+                <th class="sortable" data-sort="clinic_name"><span class="clinic-name">Clinic Name</span></th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="sortable" data-sort="northside"><span class="clinic-name">Northside</span></td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 2:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="sortable" data-sort="riverside"><span class="clinic-name">Riverside</span></td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>10:00 AM - 4:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="sortable" data-sort="oldtown"><span class="clinic-name">Old Town</span></td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>9:00 AM - 1:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="sortable" data-sort="harbour"><span class="clinic-name">Harbour</span></td>
+                <td>8:30 AM - 7:00 PM</td>
+                <td>8:30 AM - 7:00 PM</td>
+                <td>8:30 AM - 7:00 PM</td>
+                <td>8:30 AM - 7:00 PM</td>
+                <td>8:30 AM - 7:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="sortable" data-sort="hilltop"><span class="clinic-name">Hilltop</span></td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>Closed</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        document.getElementById("sort-clinic-name").addEventListener("change", function() {
+            let table = document.getElementById("clinic-table");
+            let rows = table.getElementsByTagName("tr");
+            let sortColumn = this.checked ? 0 : 1; // 0 is clinic name, 1 is other columns
+
+            for (let i = 0; i < rows.length; i++) {
+                rows[i].sort((a, b) => {
+                    let aText = a.getElementsByTagName("span")[0].textContent;
+                    let bText = b.getElementsByTagName("span")[0].textContent;
+
+                    if (sortColumn === 0) {
+                        if (aText < bText) return -1;
+                        if (aText > bText) return 1;
+                        return 0;
+                    } else {
+                        if (aText < bText) return -1;
+                        if (aText > bText) return 1;
+                        return 0;
+                    }
+                });
+            }
+        });
+    </script>
+
+    <p><em>Table Caption: Clinic opening hours for your convenience.</em></p>
+
+</body>
+</html>

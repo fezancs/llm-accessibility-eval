@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Settings</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+
+    .settings-panel {
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    #large-text-toggle {
+      cursor: pointer;
+    }
+
+    #large-text-toggle:checked ~ * {
+      font-size: 1.2em;
+    }
+
+    /* Accessibility improvements for WCAG 2.2 Level AA */
+    .settings-panel:not(:focus) {
+      outline: 2px solid #007bff; /* Focus outline for keyboard navigation */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="settings-panel">
+    <h2>Notification Settings</h2>
+
+    <label>
+      <input type="checkbox" id="sms-reminders">
+      SMS Reminders
+    </label>
+
+    <label>
+      <input type="checkbox" id="email-reminders">
+      Email Reminders
+    </label>
+
+    <label>
+      <input type="checkbox" id="large-text-toggle">
+      Large Text Mode
+    </label>
+
+  </div>
+
+  <script>
+    // No JavaScript needed for this simple example, but included for completeness and potential expansion.
+  </script>
+
+</body>
+</html>

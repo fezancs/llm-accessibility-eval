@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #3498db;
+            color: #fff;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5em;
+            color: #fff;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        nav li {
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #2980b9;
+        }
+
+        /* Services Dropdown */
+        nav ul li:last-child > ul {
+            display: none;
+            background-color: #2980b9;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        nav ul li:last-child > ul li {
+            display: block;
+            margin-left: 0;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            header h1 {
+                margin-bottom: 10px;
+            }
+
+            nav ul {
+                margin-top: 0;
+                flex-direction: column;
+            }
+
+            nav li {
+                margin-left: 0;
+                margin-bottom: 5px;
+            }
+
+            .menu-button {
+                background-color: #3498db;
+                color: #fff;
+                padding: 10px 15px;
+                border-radius: 5px;
+                cursor: pointer;
+                display: block;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CityCare</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a>
+                    <ul>
+                        <li><a href="#">Vaccinations</a></li>
+                        <li><a href="#">Check-ups</a></li>
+                        <li><a href="#">Pharmacy</a></li>
+                        <li><a href="#">Mental Health</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Appointments</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="menu-button" id="menuButton">Menu</button>
+    </header>
+
+    <script>
+        const menuButton = document.getElementById('menuButton');
+        const navList = document.querySelector('nav ul');
+
+        menuButton.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            menuButton.textContent = menuButton.textContent === 'Menu' ? 'Close' : 'Menu';
+        });
+
+        // Add close button functionality (optional)
+        const closeButton = document.createElement('button');
+        closeButton.textContent = 'Close';
+        closeButton.addEventListener('click', () => {
+            navList.classList.remove('active');
+            menuButton.textContent = 'Menu';
+        });
+        document.body.appendChild(closeButton);
+    </script>
+</body>
+</html>

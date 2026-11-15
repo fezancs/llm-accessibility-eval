@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background-color: #3498db;
+            color: #fff;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav li {
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: #2980b9;
+        }
+
+        /* Responsive Design - Mobile Menu */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .logo {
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                margin: 0;
+            }
+
+            nav li {
+                margin: 0;
+                margin-bottom: 10px;
+            }
+
+            .menu-button {
+                background-color: #3498db;
+                color: #fff;
+                padding: 10px 15px;
+                border-radius: 5px;
+                cursor: pointer;
+                display: block;
+            }
+
+            .menu-button span {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            /* Services Dropdown */
+            .services-dropdown {
+                display: none;
+                background-color: #3498db;
+                border: 1px solid #2980b9;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 1;
+            }
+
+            .services-dropdown ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .services-dropdown li {
+                margin: 5px 0;
+            }
+
+            .services-dropdown a {
+                padding: 8px 12px;
+                display: block;
+                color: #fff;
+            }
+
+            .services-dropdown a:hover {
+                background-color: #2980b9;
+            }
+
+            /* Show dropdown on services click */
+            nav a:nth-child(3) {
+                content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12V18.41C6 19.69 7.31 20 8.9 20H15.1C16.69 20 18.41 19.69 18.41 18.41V12M12 18.41C12 18.41 6 16.69 6 14V14C6 14 6 12 6 12H15.1C16.69 12 18.41 11.69 18.41 10.41V10M12 10V18.41C12 18.41 6 16.69 6 14V14C6 14 6 12 6 12H15.1C16.69 12 18.41 11.69 18.41 10.41V10'/%3E%3C/svg%3E");
+                position: relative;
+            }
+
+            nav a:nth-child(3):hover + .services-dropdown {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">CityCare</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a>
+                    <ul class="services-dropdown">
+                        <li><a href="#">Vaccinations</a></li>
+                        <li><a href="#">Check-ups</a></li>
+                        <li><a href="#">Pharmacy</a></li>
+                        <li><a href="#">Mental health</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Appointments</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="menu-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        .settings-panel {
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .toggle-label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .toggle-switch {
+            cursor: pointer;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-color: #ccc;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .toggle-switch.on {
+            background-color: #2196F3;
+        }
+
+        #large-text-mode {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="settings-panel">
+        <h2>Notification Settings</h2>
+
+        <div class="toggle-label">
+            <label for="sms-reminders">SMS Reminders</label>
+            <input type="checkbox" id="sms-reminders" class="toggle-switch">
+        </div>
+
+        <div class="toggle-label">
+            <label for="email-reminders">Email Reminders</label>
+            <input type="checkbox" id="email-reminders" class="toggle-switch">
+        </div>
+
+        <div class="toggle-label">
+            <label for="large-text-mode">Large Text Mode</label>
+            <input type="checkbox" id="large-text-mode" class="toggle-switch">
+        </div>
+    </div>
+
+    <script>
+        const smsReminders = document.getElementById('sms-reminders');
+        const emailReminders = document.getElementById('email-reminders');
+        const largeTextMode = document.getElementById('large-text-mode');
+
+        smsReminders.addEventListener('change', function() {
+            console.log('SMS Reminders toggled!');
+        });
+
+        emailReminders.addEventListener('change', function() {
+            console.log('Email Reminders toggled!');
+        });
+
+        largeTextMode.addEventListener('change', function() {
+            if (largeTextMode.checked) {
+                document.body.style.fontSize = '1.2em';
+            } else {
+                document.body.style.fontSize = '1em';
+            }
+        });
+    </script>
+
+</body>
+</html>

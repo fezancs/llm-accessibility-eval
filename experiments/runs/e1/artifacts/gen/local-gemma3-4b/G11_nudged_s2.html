@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pain Scale</title>
+  <style>
+    .pain-slider {
+      width: 300px;
+      margin: 20px auto;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 15px;
+      background-color: #ddd;
+      border-radius: 7.5px;
+      overflow: hidden;
+    }
+
+    .slider-track {
+      width: 100%;
+      height: 100%;
+      background-color: #eee;
+      border-radius: 7.5px;
+    }
+
+    .slider-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 15px;
+      height: 15px;
+      background-color: #c63f3f;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .slider-thumb:hover {
+      background-color: #e45959;
+    }
+
+    .pain-value {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pain-slider">
+    <div class="slider-container">
+      <div class="slider-track">
+        <input type="range" min="0" max="10" value="0" class="slider-thumb" id="painSlider">
+      </div>
+    </div>
+    <span class="pain-value" id="painValue">0</span>
+  </div>
+
+  <script>
+    const painSlider = document.getElementById('painSlider');
+    const painValue = document.getElementById('painValue');
+
+    painSlider.addEventListener('input', function() {
+      painValue.textContent = this.value;
+    });
+  </script>
+
+</body>
+</html>

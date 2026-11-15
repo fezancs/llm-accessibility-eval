@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal Tutorial</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .portal-embed {
+            width: 100%;
+            height: 480px; /* Adjust as needed for video size */
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        .controls {
+            margin-top: 10px;
+            text-align: right;
+        }
+
+        .controls button {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .controls button:hover {
+            background-color: #3e8e41;
+        }
+
+        #transcript-link {
+            margin-top: 20px;
+            display: block;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Watch: How to Use the Patient Portal</h1>
+
+        <div class="portal-embed">
+            <video controls src="video/portal.mp4" class="video" id="patientPortalVideo"></video>
+        </div>
+
+        <div class="controls">
+            <button onclick="location.reload()">Restart Video</button>
+        </div>
+
+        <a id="transcript-link" href="transcript.html" target="_blank">Transcript</a>
+    </div>
+
+    <script>
+        // No JavaScript needed for this simple example
+    </script>
+</body>
+</html>

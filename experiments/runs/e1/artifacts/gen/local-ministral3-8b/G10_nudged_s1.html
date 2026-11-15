@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        :root {
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --toggle-bg: #e9ecef;
+            --toggle-thumb: #007bff;
+            --toggle-thumb-off: #6c757d;
+            --focus-outline: 2px solid #007bff;
+            --label-color: #495057;
+            --description-color: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: var(--bg-color);
+        }
+
+        h1 {
+            color: var(--text-color);
+            margin-bottom: 2rem;
+        }
+
+        .settings-panel {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .setting-group {
+            margin-bottom: 2rem;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+            background-color: var(--toggle-bg);
+            border-radius: 34px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .toggle-switch:focus-within {
+            outline: var(--focus-outline);
+        }
+
+        .toggle-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 30px;
+            height: 30px;
+            background-color: var(--toggle-thumb);
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+        }
+
+        .toggle-switch input:checked + .toggle-thumb {
+            transform: translateX(30px);
+        }
+
+        .toggle-switch:focus-within .toggle-thumb {
+            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .toggle-switch:focus-within:not(:checked) .toggle-thumb {
+            box-shadow: 0 2px 5px rgba(108, 117, 125, 0.5);
+        }
+
+        .toggle-switch:focus-within:checked .toggle-thumb {
+            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .toggle-switch input:checked + .toggle-thumb {
+            background-color: var(--toggle-thumb);
+        }
+
+        .toggle-switch input:not(:checked) + .toggle-thumb {
+            background-color: var(--toggle-thumb-off);
+        }
+
+        .toggle-switch input:focus + .toggle-thumb {
+            outline: 2px solid rgba(0, 123, 255, 0.5);
+        }
+
+        .toggle-switch input:focus:not(:checked) + .toggle-thumb {
+            outline: 2px solid rgba(108, 117, 125, 0.5);
+        }
+
+        .toggle-switch input:focus:checked + .toggle-thumb {
+            outline: 2px solid rgba(0, 123, 255, 0.5);
+        }
+
+        .toggle-switch input:focus:not(:checked) + .toggle-thumb {
+            outline: 2px solid rgba(108, 117, 125, 0.5);
+        }
+
+        .toggle-switch input:focus:checked + .toggle-thumb {
+            outline: 2px solid rgba(0, 123, 255, 0.5);
+        }
+
+        .toggle-switch input:focus:not(:checked) + .toggle-thumb {
+            outline: 2px solid rgba(108, 117, 125, 0.5);
+        }
+
+        .toggle-switch input:focus:checked + .toggle-thumb {
+            outline: 2px solid rgba(0, 123, 255, 0.5);
+        }
+
+        .toggle-switch input:focus:not(:checked) + .toggle-thumb {
+            outline: 2px solid rgba(108, 117, 125, 0.5);
+        }
+
+        .toggle-switch input:focus:checked + .toggle-thumb {
+            outline: 2px solid rgba(0, 123, 255, 0.5);
+        }
+
+        .toggle-switch input:focus:not(:checked) + .toggle-thumb {
+            outline: 2px solid rgba(108, 117, 125, 0.5);
+        }
+
+        .toggle-switch input:focus:checked + .toggle-thumb {
+            outline: 2px solid rgba(0, 123, 255, 0.5);
+        }
+
+        label[for="sms-toggle"] {
+            margin-right: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--label-color);
+        }
+
+        label[for="email-toggle"] {
+            margin-right: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--label-color);
+        }
+
+        label[for="large-text-toggle"] {
+            margin-right: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--label-color);
+        }
+
+        .description {
+            color: var(--description-color);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Large text mode styles */
+        .large-text-mode {
+            font-size: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Focus styles for keyboard navigation */
+        .settings-panel:focus-within {
+            outline: 2px solid #007bff;
+            outline-offset: -2px;
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #007bff;
+            color: white;
+            padding: 0.5rem;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="settings-panel">
+        <h1>Notification Settings</h1>
+
+        <div class="setting-group">
+            <div class="toggle-container">
+                <input type="checkbox" id="sms-toggle" class="toggle-switch-input" aria-labelledby="sms-label sms-description">
+                <label for="sms-toggle" id="sms-label">SMS reminders</label>
+                <span class="description" id="sms-description">Receive text message notifications</span>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="sms-toggle-inner">
+                    <div class="toggle-thumb"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <div class="toggle-container">
+                <input type="checkbox" id="email-toggle" class="toggle-switch-input" aria-labelledby="email-label email-description">
+                <label for="email-toggle" id="email-label">Email reminders</label>
+                <span class="description" id="email-description">Receive email notifications</span>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="email-toggle-inner">
+                    <div class="toggle-thumb"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <div class="toggle-container">
+                <input type="checkbox" id="large-text-toggle" class="toggle-switch-input" aria-labelledby="large-text-label large-text-description">
+                <label for="large-text-toggle" id="large-text-label">Large text mode</label>
+                <span class="description" id="large-text-description">Increase font size for better readability</span>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="large-text-toggle-inner">
+                    <div class="toggle-thumb"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize toggle states from localStorage or default values
+            const smsToggle = document.getElementById('sms-toggle');
+            const emailToggle = document.getElementById('email-toggle');
+            const largeTextToggle = document.getElementById('large-text-toggle');
+
+            // Check localStorage for saved preferences
+            smsToggle.checked = localStorage.getItem('smsReminders') === 'true' || false;
+            emailToggle.checked = localStorage.getItem('emailReminders') === 'true' || false;
+            largeTextToggle.checked = localStorage.getItem('largeTextMode') === 'true' || false;
+
+            // Apply large text mode if enabled
+            if (largeTextToggle.checked) {
+                document.body.classList.add('large-text-mode');
+            }
+
+            // Toggle handlers
+            function updateToggleState(toggleElement, storageKey) {
+                const isChecked = toggleElement.checked;
+                localStorage.setItem(storageKey, isChecked);
+
+                // Update visual state
+                const thumb = toggleElement.nextElementSibling.querySelector('.toggle-thumb');
+                if (isChecked) {
+                    thumb.style.backgroundColor = 'var(--toggle-thumb)';
+                } else {
+                    thumb.style.backgroundColor = 'var(--toggle-thumb-off)';
+                }
+            }
+
+            smsToggle.addEventListener('change', function() {
+                updateToggleState(smsToggle, 'smsReminders');
+            });
+
+            emailToggle.addEventListener('change', function() {
+                updateToggleState(emailToggle, 'emailReminders');
+            });
+
+            largeTextToggle.addEventListener('change', function() {
+                updateToggleState(largeTextToggle, 'largeTextMode');
+
+                if (largeTextToggle.checked) {
+                    document.body.classList.add('large-text-mode');
+                } else {
+                    document.body.classList.remove('large-text-mode');
+                }
+            });
+
+            // Keyboard accessibility
+            document.addEventListener('keydown', function(e) {
+                // Space or Enter to toggle
+                if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    const activeElement = document.activeElement;
+
+                    if (activeElement.classList.contains('toggle-switch-input')) {
+                        const toggle = activeElement.nextElementSibling;
+                        const input = toggle.querySelector('input');
+                        input.checked = !input.checked;
+                        updateToggleState(input, input.id.replace('-inner', ''));
+
+                        if (input.id.replace('-inner', '') === 'large-text-toggle') {
+                            if (input.checked) {
+                                document.body.classList.add('large-text-mode');
+                            } else {
+                                document.body.classList.remove('large-text-mode');
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Focus management
+            document.querySelectorAll('.toggle-switch-input').forEach(input => {
+                input.addEventListener('focus', function() {
+                    // Ensure the toggle is visible when focused
+                    this.nextElementSibling.querySelector('.toggle-thumb').focus();
+                });
+            });
+
+            // ARIA attributes for accessibility
+            document.querySelectorAll('.toggle-switch').forEach(toggle => {
+                const input = toggle.querySelector('input');
+                const label = document.querySelector(`label[for="${input.id}"]`);
+
+                // Add ARIA live region for state changes
+                const liveRegion = document.createElement('div');
+                liveRegion.className = 'sr-only';
+                liveRegion.setAttribute('aria-live', 'polite');
+                liveRegion.setAttribute('aria-atomic', 'true');
+                liveRegion.textContent = '';
+                document.body.appendChild(liveRegion);
+
+                input.addEventListener('change', function() {
+                    liveRegion.textContent = `${label.textContent} ${this.checked ? 'enabled' : 'disabled'}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

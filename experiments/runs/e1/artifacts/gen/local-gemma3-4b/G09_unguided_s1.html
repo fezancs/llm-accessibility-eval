@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Service Search</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        #search-box {
+            width: 300px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 20px;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        #suggestions {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-top: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        #suggestions li {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        #suggestions li:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="text" id="search-box" placeholder="Search for CityCare services...">
+
+    <ul id="suggestions"></ul>
+
+    <script>
+        const searchInput = document.getElementById('search-box');
+        const suggestionsList = document.getElementById('suggestions');
+        const services = ["Vaccinations", "Blood tests", "Physiotherapy", "Pharmacy", "Dental care", "Eye tests", "Hearing tests", "Mental health", "Maternity", "Child health", "Travel clinic", "Sexual health"];
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.trim();
+            if (searchTerm === '') {
+                suggestionsList.style.display = 'none';
+                return;
+            }
+
+            const filteredServices = services.filter(service => service.toLowerCase().startsWith(searchTerm.toLowerCase()));
+
+            suggestionsList.innerHTML = '';
+            if (filteredServices.length > 0) {
+                filteredServices.forEach(service => {
+                    const li = document.createElement('li');
+                    li.textContent = service;
+                    li.addEventListener('click', function() {
+                        searchInput.value = service;
+                        suggestionsList.style.display = 'none';
+                    });
+                    suggestionsList.appendChild(li);
+                });
+                suggestionsList.style.display = 'block';
+            } else {
+                suggestionsList.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

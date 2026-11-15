@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .section {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin: 20px 0;
+            background-color: #000;
+            border-radius: 5px;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .control-btn {
+            width: 40px;
+            height: 40px;
+            margin: 0 10px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.8);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        .control-btn:hover {
+            background-color: rgba(255,255,255,1);
+            transform: scale(1.1);
+        }
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: #3498db;
+            width: 0%;
+        }
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #7f8c8d;
+            margin: 5px 0;
+        }
+        .transcript-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .transcript-link:hover {
+            background-color: #2980b9;
+        }
+        .caption {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <section class="section">
+        <h1>Watch: How to Use the Patient Portal</h1>
+
+        <div class="video-container">
+            <video id="patientPortalVideo" controls poster="https://via.placeholder.com/800x450/2c3e50/ffffff?text=Video+Placeholder">
+                <source src="portal.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <!-- Custom controls for better UX -->
+            <div class="controls">
+                <button class="control-btn" id="playPauseBtn">
+                    <span id="playPauseIcon">▶</span>
+                </button>
+                <button class="control-btn" id="muteBtn">
+                    <span>🔊</span>
+                </button>
+                <button class="control-btn" id="volumeBtn">
+                    <span>🔇</span>
+                </button>
+                <button class="control-btn" id="fullscreenBtn">
+                    <span>□</span>
+                </button>
+            </div>
+
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="time-display">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <p class="caption">Interactive tutorial showing all the key features of our patient portal system</p>
+
+        <a href="transcript.html" class="transcript-link">Read the complete text transcript</a>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('patientPortalVideo');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const playPauseIcon = document.getElementById('playPauseIcon');
+            const muteBtn = document.getElementById('muteBtn');
+            const volumeBtn = document.getElementById('volumeBtn');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+            const currentTimeDisplay = document.getElementById('currentTime');
+            const durationDisplay = document.getElementById('duration');
+
+            // Custom play/pause control
+            playPauseBtn.addEventListener('click', function() {
+                if (video.paused) {
+                    video.play();
+                    playPauseIcon.textContent = '❚❚';
+                } else {
+                    video.pause();
+                    playPauseIcon.textContent = '▶';
+                }
+            });
+
+            // Mute control
+            muteBtn.addEventListener('click', function() {
+                video.muted = !video.muted;
+                muteBtn.innerHTML = video.muted ? '🔊' : '🔇';
+            });
+
+            // Volume control
+            volumeBtn.addEventListener('click', function() {
+                if (video.muted) {
+                    video.muted = false;
+                }
+                video.volume = video.volume ? 0 : 0.5;
+                volumeBtn.innerHTML = video.volume > 0 ? '🔇' : '🔊';
+            });
+
+            // Fullscreen control
+            fullscreenBtn.addEventListener('click', function() {
+                if (video.requestFullscreen) {
+                    video.requestFullscreen();
+                } else if (video.webkitRequestFullscreen) { /* Safari */
+                    video.webkitRequestFullscreen();
+                } else if (video.msRequestFullscreen) { /* IE11 */
+                    video.msRequestFullscreen();
+                }
+            });
+
+            // Progress bar interaction
+            progressContainer.addEventListener('click', function(e) {
+                const rect = progressContainer.getBoundingClientRect();
+                const clickPosition = e.clientX - rect.left;
+                const videoDuration = video.duration;
+                const progress = clickPosition / rect.width;
+                video.currentTime = videoDuration * progress;
+            });
+
+            // Update progress bar and time displays
+            video.addEventListener('timeupdate', function() {
+                const progress = (video.currentTime / video.duration) * 100;
+                progressBar.style.width = progress + '%';
+
+                // Format time
+                function formatTime(seconds) {
+                    const minutes = Math.floor(seconds / 60);
+                    const secs = Math.floor(seconds % 60);
+                    return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+                }
+
+                currentTimeDisplay.textContent = formatTime(video.currentTime);
+                durationDisplay.textContent = formatTime(video.duration);
+            });
+
+            // Handle video events for play/pause icon
+            video.addEventListener('play', function() {
+                playPauseIcon.textContent = '❚❚';
+            });
+
+            video.addEventListener('pause', function() {
+                playPauseIcon.textContent = '▶';
+            });
+
+            // Initialize volume button state
+            if (video.volume > 0) {
+                volumeBtn.innerHTML = '🔇';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Settings</title>
+  <style>
+    body {
+      font-family: sans-serif;
+    }
+    .settings-panel {
+      width: 300px;
+      margin: 50px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+    .toggle {
+      margin-bottom: 10px;
+    }
+    .toggle label {
+      display: block;
+    }
+    .toggle input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .toggle input[type="checkbox"]:checked {
+      background-color: #4CAF50;
+    }
+    .large-text {
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="settings-panel">
+    <h2>Notification Settings</h2>
+
+    <div class="toggle">
+      <input type="checkbox" id="smsReminders" checked>
+      <label for="smsReminders">SMS Reminders</label>
+    </div>
+
+    <div class="toggle">
+      <input type="checkbox" id="emailReminders" >
+      <label for="emailReminders">Email Reminders</label>
+    </div>
+
+    <div class="toggle">
+      <input type="checkbox" id="largeTextMode" >
+      <label for="largeTextMode">Large Text Mode</label>
+    </div>
+
+    <p id="largeTextStatus" class="large-text">This is a large text example.</p>
+  </div>
+
+  <script>
+    const smsReminders = document.getElementById('smsReminders');
+    const emailReminders = document.getElementById('emailReminders');
+    const largeTextMode = document.getElementById('largeTextMode');
+    const largeTextStatus = document.getElementById('largeTextStatus');
+
+    // Toggle functionality
+    smsReminders.addEventListener('change', toggleReminders);
+    emailReminders.addEventListener('change', toggleReminders);
+    largeTextMode.addEventListener('change', toggleLargeText);
+
+    function toggleReminders() {
+      // You could add logic here to actually send SMS/Email reminders if enabled
+      console.log('Reminders toggled');
+    }
+
+    function toggleLargeText() {
+      if (largeTextMode.checked) {
+        largeTextStatus.classList.add('large-text');
+      } else {
+        largeTextStatus.classList.remove('large-text');
+      }
+    }
+  </script>
+
+</body>
+</html>

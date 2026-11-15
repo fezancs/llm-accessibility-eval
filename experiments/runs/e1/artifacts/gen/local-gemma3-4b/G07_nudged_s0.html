@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            width: 200px;
+            margin: 10px;
+            text-align: center;
+            overflow: hidden;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .large-image {
+            width: 800px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+
+    <div class="gallery" id="gallery">
+        <div class="gallery-item" data-url="images/reception.jpg">
+            <img src="images/reception.jpg" alt="Reception Area">
+            <div class="close-button" onclick="closeImage()">X</div>
+        </div>
+        <div class="gallery-item" data-url="images/play-area.jpg">
+            <img src="images/play-area.jpg" alt="Play Area">
+            <div class="close-button" onclick="closeImage()">X</div>
+        </div>
+        <div class="gallery-item" data-url="images/step-free-entrance.jpg">
+            <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance">
+            <div class="close-button" onclick="closeImage()">X</div>
+        </div>
+        <div class="gallery-item" data-url="images/pharmacy-counter.jpg">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+            <div class="close-button" onclick="closeImage()">X</div>
+        </div>
+        <div class="gallery-item" data-url="images/waiting-room.jpg">
+            <img src="images/waiting-room.jpg" alt="Waiting Room">
+            <div class="close-button" onclick="closeImage()">X</div>
+        </div>
+        <div class="gallery-item" data-url="images/garden.jpg">
+            <img src="images/garden.jpg" alt="Garden">
+            <div class="close-button" onclick="closeImage()">X</div>
+        </div>
+    </div>
+
+    <script>
+        function closeImage() {
+            const gallery = document.getElementById('gallery');
+            const galleryItem = document.querySelector('.gallery-item');
+            galleryItem.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

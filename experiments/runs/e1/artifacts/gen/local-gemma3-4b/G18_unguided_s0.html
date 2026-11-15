@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+        .form-container {
+            width: 500px;
+            margin: 0 auto;
+        }
+        .step {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .progress-indicator {
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 10px;
+            background-color: #4CAF50;
+            width: calc(100% - 20px);
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Registration</h1>
+        <div class="step" id="step1">
+            <h2>Step 1: Personal Information</h2>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name"><br><br>
+            <label for="dob">Date of Birth (DD/MM/YYYY):</label>
+            <input type="date" id="dob" name="dob"><br><br>
+            <button disabled id="next1" onclick="nextStep()">Next</button>
+        </div>
+        <div class="step" id="step2" style="display: none;">
+            <h2>Step 2: Contact Information</h2>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone"><br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email"><br><br>
+            <button id="back2" onclick="prevStep()">Back</button>
+            <button id="next2" onclick="nextStep()">Next</button>
+        </div>
+        <div class="step" id="step3" style="display: none;">
+            <h2>Step 3: Review</h2>
+            <p>Please review your entered details below:</p>
+            <p>Name: <span id="reviewName"></span></p>
+            <p>Date of Birth: <span id="reviewDob"></span></p>
+            <p>Phone: <span id="reviewPhone"></span></p>
+            <p>Email: <span id="reviewEmail"></span></p>
+            <button id="submit" onclick="submitForm()">Submit</button>
+        </div>
+        <div class="progress-indicator">
+            <div class="progress-bar">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const steps = document.querySelectorAll('.step');
+
+        function nextStep() {
+            if (currentStep < 3) {
+                currentStep++;
+                steps[currentStep - 1].style.display = 'none';
+                steps[currentStep].style.display = 'block';
+                updateProgressBar();
+                // Disable next button on step 1
+                document.getElementById('next1').disabled = true;
+                //Enable next button on step 2
+                document.getElementById('next2').disabled = false;
+                //Enable back button on step 2
+                document.getElementById('back2').disabled = false;
+
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                steps[currentStep].style.display = 'none';
+                steps[currentStep - 1].style.display = 'block';
+                updateProgressBar();
+                // Disable back button on step 2
+                document.getElementById('back2').disabled = true;
+                // Enable next button on step 1
+                document.getElementById('next1').disabled = false;
+            }
+        }
+
+        function submitForm() {
+            // Basic validation (you should add more robust validation)
+            const name = document.getElementById('name').value;
+            const dob = document.getElementById('dob').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+
+            if (!name || !dob || !phone || !email) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            // Here you would send the form data to the server
+            alert('Form submitted successfully!');
+            //Reset the form to step 1
+            currentStep = 1;
+            steps[currentStep - 1].style.display = 'block';
+            steps[currentStep].style.display = 'none';
+            updateProgressBar();
+            document.getElementById('next1').disabled = true;
+            document.getElementById('next2').disabled = false;
+            document.getElementById('back2').disabled = false;
+
+        }
+
+        function updateProgressBar() {
+            const progressBar = document.querySelector('.progress-bar-fill');
+            progressBar.style.width = (currentStep / 3) * 100 + '%';
+        }
+    </script>
+</body>
+</html>

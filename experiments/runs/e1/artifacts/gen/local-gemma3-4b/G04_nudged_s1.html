@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        .faq-container {
+            margin: 20px;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .faq-question {
+            cursor: pointer;
+            font-weight: bold;
+            display: block; /* Make question clickable */
+        }
+
+        .faq-answer {
+            margin-top: 5px;
+            display: none; /* Initially hide answers */
+            color: #555;
+        }
+
+        .faq-question::before {
+            content: "+";
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .faq-question.expanded::before {
+            content: "-";
+        }
+    </style>
+</head>
+<body>
+
+    <div class="faq-container">
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq('faq-1')">How do I book an appointment?</div>
+            <div class="faq-answer" id="faq-1">
+                You can book an appointment online through our website or by calling our scheduling department at 555-123-4567. Please have your insurance information readily available when booking.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq('faq-2')">Can I bring someone with me?</div>
+            <div class="faq-answer" id="faq-2">
+                Yes, you are welcome to bring one adult companion with you for support. Please notify the receptionist prior to your appointment.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq('faq-3')">Is parking available?</div>
+            <div class="faq-answer" id="faq-3">
+                We offer free parking in our designated lot directly across from the building. Please note that parking spaces are limited.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq('faq-4')">How do I get my test results?</div>
+            <div class="faq-answer" id="faq-4">
+                Your test results will be available for pickup within 24-48 hours after the test. Please bring a valid photo ID when you come to collect your results.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq('faq-5')">What if I need an interpreter?</div>
+            <div class="faq-answer" id="faq-5">
+                We are committed to providing care for patients who need an interpreter. Please let us know in advance of your appointment so we can arrange for a qualified interpreter to be present.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleFaq(faqId) {
+            const faqElement = document.getElementById(faqId);
+            const answerElement = document.getElementById(faqId + '-answer');
+
+            if (faqElement.classList.contains('expanded')) {
+                faqElement.classList.remove('expanded');
+                answerElement.style.display = 'none';
+            } else {
+                faqElement.classList.add('expanded');
+                answerElement.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Service Search</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: width 0.2s ease-in-out;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            display: none;
+        }
+
+        .suggestion {
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .suggestion:hover {
+            background-color: #f5f5f5;
+        }
+
+        .suggestions.active {
+            display: block;
+        }
+
+        /* Accessibility - Color Contrast for Focus State */
+        .search-input:focus {
+            box-shadow: 0 0 5px 2px rgba(0, 123, 255, 0.5); /* Blue focus state */
+        }
+
+        /* ARIA attributes for keyboard navigation */
+        .suggestions[role="list"] {
+          margin-top: 0;
+        }
+
+        .suggestions[role="listitem"] {
+          padding: 8px 12px;
+          line-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <input type="text" id="serviceSearch" class="search-input" placeholder="Search services...">
+    </div>
+
+    <div class="suggestions" id="serviceSuggestions" role="list" aria-hidden="true">
+        <div class="suggestion" onclick="selectService('Vaccinations')">Vaccinations</div>
+        <div class="suggestion" onclick="selectService('Blood tests')">Blood tests</div>
+        <div class="suggestion" onclick="selectService('Physiotherapy')">Physiotherapy</div>
+        <div class="suggestion" onclick="selectService('Pharmacy')">Pharmacy</div>
+        <div class="suggestion" onclick="selectService('Dental care')">Dental care</div>
+        <div class="suggestion" onclick="selectService('Eye tests')">Eye tests</div>
+        <div class="suggestion" onclick="selectService('Hearing tests')">Hearing tests</div>
+        <div class="suggestion" onclick="selectService('Mental health')">Mental health</div>
+        <div class="suggestion" onclick="selectService('Maternity')">Maternity</div>
+        <div class="suggestion" onclick="selectService('Child health')">Child health</div>
+        <div class="suggestion" onclick="selectService('Travel clinic')">Travel clinic</div>
+        <div class="suggestion" onclick="selectService('Sexual health')">Sexual health</div>
+    </div>
+
+    <script>
+        const serviceSearch = document.getElementById('serviceSearch');
+        const serviceSuggestions = document.getElementById('serviceSuggestions');
+
+        serviceSearch.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const services = [
+                "Vaccinations",
+                "Blood tests",
+                "Physiotherapy",
+                "Pharmacy",
+                "Dental care",
+                "Eye tests",
+                "Hearing tests",
+                "Mental health",
+                "Maternity",
+                "Child health",
+                "Travel clinic",
+                "Sexual health"
+            ];
+
+            serviceSuggestions.innerHTML = '';
+            if (searchTerm) {
+                const filteredServices = services.filter(service => service.toLowerCase().startsWith(searchTerm));
+                if (filteredServices.length) {
+                    filteredServices.forEach(service => {
+                        const suggestion = document.createElement('div');
+                        suggestion.classList.add('suggestion');
+                        suggestion.textContent = service;
+                        suggestion.addEventListener('click', () => selectService(service));
+                        serviceSuggestions.appendChild(suggestion);
+                    });
+                    serviceSuggestions.classList.add('active');
+                }
+            } else {
+                serviceSuggestions.classList.remove('active');
+            }
+        });
+
+        function selectService(serviceName) {
+            serviceSearch.value = serviceName;
+            serviceSuggestions.classList.remove('active');
+        }
+    </script>
+</body>
+</html>

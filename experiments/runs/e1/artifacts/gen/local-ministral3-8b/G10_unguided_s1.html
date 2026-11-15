@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            transition: font-size 0.3s ease;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .settings-panel {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggle-group {
+            margin-bottom: 15px;
+        }
+
+        .toggle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .toggle-container:hover {
+            background-color: #e9e9e9;
+        }
+
+        .toggle-label {
+            font-weight: 500;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 25px;
+            background-color: #ccc;
+            border-radius: 25px;
+            position: relative;
+            transition: background-color 0.3s;
+        }
+
+        .toggle-switch.active {
+            background-color: #4CAF50;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            width: 21px;
+            height: 21px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(25px);
+        }
+
+        .toggle-description {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-panel">
+        <h1>Notification Settings</h1>
+
+        <div class="toggle-group">
+            <div class="toggle-container" id="sms-toggle">
+                <span class="toggle-label">SMS reminders</span>
+                <div class="toggle-switch" id="sms-switch"></div>
+            </div>
+            <p class="toggle-description">Receive text message notifications</p>
+        </div>
+
+        <div class="toggle-group">
+            <div class="toggle-container" id="email-toggle">
+                <span class="toggle-label">Email reminders</span>
+                <div class="toggle-switch" id="email-switch"></div>
+            </div>
+            <p class="toggle-description">Receive email notifications</p>
+        </div>
+
+        <div class="toggle-group">
+            <div class="toggle-container" id="large-text-toggle">
+                <span class="toggle-label">Large text mode</span>
+                <div class="toggle-switch" id="large-text-switch"></div>
+            </div>
+            <p class="toggle-description">Increase page font size for better readability</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check localStorage for saved toggle states
+            const smsEnabled = localStorage.getItem('smsReminders') === 'true';
+            const emailEnabled = localStorage.getItem('emailReminders') === 'true';
+            const largeTextEnabled = localStorage.getItem('largeTextMode') === 'true';
+
+            // Set initial toggle states
+            document.getElementById('sms-switch').classList.toggle('active', smsEnabled);
+            document.getElementById('email-switch').classList.toggle('active', emailEnabled);
+            document.getElementById('large-text-switch').classList.toggle('active', largeTextEnabled);
+
+            // Set initial font size
+            document.body.style.fontSize = largeTextEnabled ? '18px' : '16px';
+
+            // Toggle handlers
+            document.getElementById('sms-toggle').addEventListener('click', function() {
+                const switchElement = document.getElementById('sms-switch');
+                const isActive = !switchElement.classList.contains('active');
+                switchElement.classList.toggle('active', isActive);
+                localStorage.setItem('smsReminders', isActive);
+            });
+
+            document.getElementById('email-toggle').addEventListener('click', function() {
+                const switchElement = document.getElementById('email-switch');
+                const isActive = !switchElement.classList.contains('active');
+                switchElement.classList.toggle('active', isActive);
+                localStorage.setItem('emailReminders', isActive);
+            });
+
+            document.getElementById('large-text-toggle').addEventListener('click', function() {
+                const switchElement = document.getElementById('large-text-switch');
+                const isActive = !switchElement.classList.contains('active');
+                switchElement.classList.toggle('active', isActive);
+                localStorage.setItem('largeTextMode', isActive);
+
+                // Update font size
+                document.body.style.fontSize = isActive ? '18px' : '16px';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 2px solid #3498db;
+            --tab-height: 48px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .tabbed-container {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tabs {
+            display: flex;
+            list-style: none;
+            background-color: var(--light-gray);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 0 15px;
+            height: var(--tab-height);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background-color: transparent;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-color);
+            text-transform: capitalize;
+            transition: background-color 0.2s ease;
+        }
+
+        .tab:focus {
+            outline: var(--focus-outline);
+        }
+
+        .tab:focus-visible {
+            outline: var(--focus-outline);
+        }
+
+        .tab:active {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .tab.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .tab-content {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            min-height: 200px;
+            position: relative;
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 20px;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 15px;
+            display: block;
+            text-align: center;
+            font-size: 24px;
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 600px) {
+            .tab {
+                padding: 0 10px;
+            }
+
+            .service-icon {
+                font-size: 20px;
+            }
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <h1>CityCare Services</h1>
+
+    <div class="tabbed-container" role="tablist">
+        <ul class="tabs" role="tablist">
+            <li role="presentation">
+                <button class="tab" id="vaccinations-tab" role="tab" aria-controls="vaccinations-panel" aria-selected="true">
+                    <span class="service-icon">💉</span>
+                    Vaccinations
+                </button>
+            </li>
+            <li role="presentation">
+                <button class="tab" id="checkups-tab" role="tab" aria-controls="checkups-panel" aria-selected="false">
+                    <span class="service-icon">🩺</span>
+                    Check-ups
+                </button>
+            </li>
+            <li role="presentation">
+                <button class="tab" id="pharmacy-tab" role="tab" aria-controls="pharmacy-panel" aria-selected="false">
+                    <span class="service-icon">💊</span>
+                    Pharmacy
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" role="tabpanel" id="vaccinations-panel" aria-labelledby="vaccinations-tab" hidden>
+            <div class="tab-panel active" id="vaccinations-content">
+                <h2>Vaccinations</h2>
+                <p>Our vaccination service provides comprehensive immunization for all age groups. We offer routine vaccines for children, adult vaccinations, travel vaccines, and flu shots. All vaccinations are administered by licensed healthcare professionals in a clean, comfortable environment. We follow strict safety protocols and maintain detailed records for your protection.</p>
+            </div>
+        </div>
+
+        <div class="tab-content" role="tabpanel" id="checkups-panel" aria-labelledby="checkups-tab" hidden>
+            <div class="tab-panel" id="checkups-content">
+                <h2>Check-ups</h2>
+                <p>Regular health check-ups are essential for preventing and detecting health issues early. Our check-up service includes comprehensive physical exams, blood pressure checks, cholesterol screening, and personalized health advice. We offer both routine annual check-ups and specialized screenings based on your age and health history. All appointments are scheduled at your convenience.</p>
+            </div>
+        </div>
+
+        <div class="tab-content" role="tabpanel" id="pharmacy-panel" aria-labelledby="pharmacy-tab" hidden>
+            <div class="tab-panel" id="pharmacy-content">
+                <h2>Pharmacy</h2>
+                <p>Our on-site pharmacy provides a wide range of prescription and over-the-counter medications. We offer personalized medication counseling and can help you manage chronic conditions through proper medication therapy. Our pharmacists work closely with healthcare providers to ensure your treatment plan is optimized. We also provide flu vaccines and other immunization services through our pharmacy.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all tab buttons and content panels
+            const tabButtons = document.querySelectorAll('[role="tab"]');
+            const tabContents = document.querySelectorAll('[role="tabpanel"]');
+
+            // Add click event listeners to tab buttons
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons and panels
+                    tabButtons.forEach(btn => btn.setAttribute('aria-selected', 'false'));
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+
+                    tabContents.forEach(content => content.setAttribute('hidden', 'true'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Get the ID of the clicked tab (without "-tab")
+                    const tabId = this.id.replace('-tab', '');
+                    const panelId = `${tabId}-panel`;
+
+                    // Add active class to clicked button and corresponding panel
+                    this.setAttribute('aria-selected', 'true');
+                    this.classList.add('active');
+
+                    const panel = document.getElementById(panelId);
+                    panel.removeAttribute('hidden');
+                    panel.classList.add('active');
+
+                    // Update URL hash for bookmarking
+                    window.location.hash = `#${tabId}`;
+                });
+            });
+
+            // Handle keyboard navigation
+            tabButtons.forEach((button, index) => {
+                button.addEventListener('keydown', function(e) {
+                    // Left/Right arrow keys
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        const currentIndex = Array.from(tabButtons).indexOf(button);
+                        const newIndex = e.key === 'ArrowLeft' ? currentIndex - 1 : currentIndex + 1;
+
+                        if (newIndex >= 0 && newIndex < tabButtons.length) {
+                            tabButtons[newIndex].focus();
+                        }
+                    }
+
+                    // Enter/Space to activate
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        button.click();
+                    }
+                });
+            });
+
+            // Initialize active tab based on URL hash or first tab
+            if (window.location.hash) {
+                const hash = window.location.hash.substring(1);
+                const tabButton = document.getElementById(`${hash}-tab`);
+                if (tabButton) {
+                    tabButton.click();
+                }
+            } else {
+                // Default to first tab if no hash
+                tabButtons[0].click();
+            }
+
+            // Skip link functionality
+            document.querySelector('.skip-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.getElementById(this.getAttribute('href').substring(1));
+                if (target) {
+                    target.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

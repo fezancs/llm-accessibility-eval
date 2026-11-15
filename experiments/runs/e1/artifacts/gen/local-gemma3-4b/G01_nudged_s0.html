@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #3e8e41;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 0.8em;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CityCare Appointment Request</h1>
+
+    <form id="appointmentForm">
+        <div>
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+            <span class="error-message" id="fullNameError">Full name is required.</span>
+        </div>
+
+        <div>
+            <label for="dateOfBirth">Date of Birth:</label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" required placeholder="MM/DD/YYYY">
+            <span class="error-message" id="dateOfBirthError">Date of birth is required.</span>
+        </div>
+
+        <div>
+            <label for="emailAddress">Email Address:</label>
+            <input type="email" id="emailAddress" name="emailAddress" required placeholder="Enter your email address">
+            <span class="error-message" id="emailAddressError">Email address is required.</span>
+        </div>
+
+        <div>
+            <label for="clinic">Preferred Clinic:</label>
+            <select id="clinic" name="clinic" required>
+                <option value="Northside">Northside</option>
+                <option value="Riverside">Riverside</option>
+                <option value="Old Town">Old Town</option>
+                <option value="Harbour">Harbour</option>
+            </select>
+            <span class="error-message" id="clinicError">Clinic is required.</span>
+        </div>
+
+        <div>
+            <label>Consultation Type:</label>
+            <label><input type="radio" name="consultationType" value="in person" required> In Person</label>
+            <label><input type="radio" name="consultationType" value="video call" required> Video Call</label>
+            <label><input type="radio" name="consultationType" value="phone call" required> Phone Call</label>
+        </div>
+
+        <div>
+            <label for="notes">Notes:</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Enter any notes"></textarea>
+        </div>
+
+        <div>
+            <input type="checkbox" id="privacyCheckbox" name="privacyCheckbox" required>
+            <label for="privacyCheckbox">I agree to the <a href="#">Privacy Notice</a></label>
+            <span class="error-message" id="privacyCheckboxError">You must agree to the privacy notice.</span>
+        </div>
+
+        <button type="submit">Request Appointment</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('appointmentForm');
+        const fullNameInput = document.getElementById('fullName');
+        const dateOfBirthInput = document.getElementById('dateOfBirth');
+        const emailAddressInput = document.getElementById('emailAddress');
+        const clinicSelect = document.getElementById('clinic');
+        const privacyCheckbox = document.getElementById('privacyCheckbox');
+        const fullNameError = document.getElementById('fullNameError');
+        const dateOfBirthError = document.getElementById('dateOfBirthError');
+        const emailAddressError = document.getElementById('emailAddressError');
+        const clinicError = document.getElementById('clinicError');
+        const privacyCheckboxError = document.getElementById('privacyCheckboxError');
+
+        form.addEventListener('submit', function(event) {
+            let errors = false;
+
+            if (!fullNameInput.value) {
+                errors = true;
+                fullNameError.style.display = 'block';
+            } else {
+                fullNameError.style.display = 'none';
+            }
+
+            if (!dateOfBirthInput.value) {
+                errors = true;
+                dateOfBirthError.style.display = 'block';
+            } else {
+                dateOfBirthError.style.display = 'none';
+            }
+
+            if (!emailAddressInput.value) {
+                errors = true;
+                emailAddressError.style.display = 'block';
+            } else {
+                emailAddressError.style.display = 'none';
+            }
+
+            if (clinicSelect.options[0].selected) {
+                errors = true;
+                clinicError.style.display = 'block';
+            } else {
+                clinicError.style.display = 'none';
+            }
+
+            if (!privacyCheckbox.checked) {
+                errors = true;
+                privacyCheckboxError.style.display = 'block';
+            } else {
+                privacyCheckboxError.style.display = 'none';
+            }
+
+            if (errors) {
+                event.preventDefault();
+                console.log("Form submission failed due to errors.");
+            } else {
+                console.log("Form submitted successfully!");
+                // Add your submission logic here (e.g., send data to a server)
+            }
+        });
+    </script>
+</body>
+</html>

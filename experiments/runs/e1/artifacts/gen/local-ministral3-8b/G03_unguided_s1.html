@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 20px;
+            cursor: pointer;
+            background-color: #f8f9fa;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            background-color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .service-icon {
+            font-size: 24px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .service-panel {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services</h1>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="vaccinations">Vaccinations</button>
+        <button class="tab" data-tab="checkups">Check-ups</button>
+        <button class="tab" data-tab="pharmacy">Pharmacy</button>
+    </div>
+
+    <div class="tab-content active" id="vaccinations">
+        <div class="service-panel">
+            <div class="service-icon">💉</div>
+            <h2>Vaccinations</h2>
+            <p>Our vaccination service provides comprehensive immunization for all age groups. We offer seasonal flu shots, COVID-19 vaccinations, and routine childhood immunizations. Our medical professionals will guide you through the process and answer any questions you may have about vaccine safety and effectiveness. Appointments are recommended but walk-ins may be accommodated based on availability.</p>
+        </div>
+    </div>
+
+    <div class="tab-content" id="checkups">
+        <div class="service-panel">
+            <div class="service-icon">🩺</div>
+            <h2>Check-ups</h2>
+            <p>Regular health check-ups are essential for maintaining optimal well-being. Our preventive care services include annual physicals, blood pressure screenings, cholesterol tests, and cancer screenings. We offer both comprehensive wellness exams and targeted screenings based on your age, gender, and medical history. Our team of healthcare providers will help you understand your results and develop personalized health plans.</p>
+        </div>
+    </div>
+
+    <div class="tab-content" id="pharmacy">
+        <div class="service-panel">
+            <div class="service-icon">💊</div>
+            <h2>Pharmacy</h2>
+            <p>Our on-site pharmacy provides convenient access to a wide range of medications and health products. We carry prescription drugs, over-the-counter remedies, and specialized medical supplies. Our pharmacists are available to answer questions about your medications, provide drug interaction information, and offer advice on managing chronic conditions. We also offer medication therapy management services to help optimize your treatment plan.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

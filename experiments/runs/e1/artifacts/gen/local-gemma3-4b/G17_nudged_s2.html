@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        .upload-area {
+            width: 80%;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            box-shadow: 0 0 5px #eee;
+            background-color: #f9f9f9;
+        }
+
+        .file-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            padding: 5px;
+            border: 1px solid #eee;
+            background-color: #fff;
+        }
+
+        .file-name {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .file-size {
+            width: 80px;
+            text-align: center;
+        }
+
+        .remove-button {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #f44336;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .remove-button:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Accessibility enhancements */
+        .upload-area:focus {
+            outline: 2px solid #007bff;
+        }
+
+        .file-item:focus {
+            outline: none;
+            border: 2px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="upload-area">
+        <h2>Referral Letter Upload</h2>
+
+        <input type="file" id="referralFile" multiple accept=".pdf,.doc,.docx,.txt">
+
+        <ul class="file-list" id="fileList">
+        </ul>
+
+        <button class="remove-button" onclick="removeFile(this.parentNode)">x</button>
+    </div>
+
+    <script>
+        const referralFile = document.getElementById('referralFile');
+        const fileList = document.getElementById('fileList');
+        const removeButtons = document.querySelectorAll('.remove-button');
+
+        function addFile(file) {
+            const listItem = document.createElement('li');
+            const fileItem = document.createElement('div');
+            const fileName = document.createElement('span');
+            const fileSize = document.createElement('span');
+            const removeButton = document.createElement('button');
+
+            fileName.textContent = file.name;
+            fileSize.textContent = (file.size / 1024).toFixed(2) + ' KB';
+            removeButton.textContent = 'x';
+
+            fileItem.appendChild(fileName);
+            fileItem.appendChild(fileSize);
+            fileItem.appendChild(removeButton);
+
+            listItem.appendChild(fileItem);
+            fileList.appendChild(listItem);
+
+            removeButton.addEventListener('click', function() {
+                this.parentNode.remove();
+            });
+        }
+
+        referralFile.addEventListener('change', function(event) {
+            const files = event.target.files;
+            fileList.innerHTML = ''; // Clear previous files
+            for (let i = 0; i < files.length; i++) {
+                addFile(files[i]);
+            }
+        });
+    </script>
+</body>
+</html>

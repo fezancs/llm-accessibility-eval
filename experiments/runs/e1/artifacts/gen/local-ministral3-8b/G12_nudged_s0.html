@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flu Vaccine Eligibility Checker</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --error-color: #d32f2f;
+            --success-color: #388e3c;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 2px solid var(--primary-color);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            background-color: var(--light-gray);
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            outline: var(--focus-outline);
+            outline-offset: -2px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #004595;
+        }
+
+        button:focus {
+            outline: var(--focus-outline);
+            outline-offset: -2px;
+        }
+
+        .result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .eligible {
+            background-color: #e8f5e9;
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        .not-eligible {
+            background-color: #fff3e0;
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Flu Vaccine Eligibility Checker</h1>
+
+    <form id="eligibilityForm" aria-labelledby="eligibility-heading">
+        <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="0" max="120" required aria-required="true" aria-describedby="age-help">
+            <span id="age-help" class="sr-only">Please enter your age in years</span>
+        </div>
+
+        <div class="form-group">
+            <label for="postcode">Postcode</label>
+            <input type="text" id="postcode" name="postcode" pattern="^[A-Za-z]{1,2}[0-9][A-Za-z0-9]? [0-9][A-Za-z]{2}$|^[A-Za-z]{1,2}[0-9][A-Za-z0-9]? [0-9][A-Za-z]{2}$" aria-describedby="postcode-help">
+            <span id="postcode-help" class="sr-only">Please enter your full postcode (e.g., SW1A 1AA)</span>
+        </div>
+
+        <button type="button" id="checkEligibility" aria-live="polite">Check Eligibility</button>
+    </form>
+
+    <div id="result" class="result" role="alert" aria-live="assertive">
+        <span id="result-text"></span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkEligibilityBtn = document.getElementById('checkEligibility');
+            const ageInput = document.getElementById('age');
+            const postcodeInput = document.getElementById('postcode');
+            const resultDiv = document.getElementById('result');
+            const resultText = document.getElementById('result-text');
+
+            checkEligibilityBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Validate age input
+                const age = parseInt(ageInput.value);
+                if (isNaN(age) || age < 0 || age > 120) {
+                    alert('Please enter a valid age between 0 and 120');
+                    ageInput.focus();
+                    return;
+                }
+
+                // Validate postcode format (basic check)
+                const postcode = postcodeInput.value.trim();
+                if (!postcode) {
+                    alert('Please enter your postcode');
+                    postcodeInput.focus();
+                    return;
+                }
+
+                // Check eligibility (simplified for this example - in reality you'd need to verify postcode against NHS eligibility criteria)
+                const isEligible = age >= 65;
+
+                // Update result
+                if (isEligible) {
+                    resultDiv.className = 'result eligible';
+                    resultText.textContent = 'You are eligible for a free flu vaccination this year.';
+                } else {
+                    resultDiv.className = 'result not-eligible';
+                    resultText.textContent = 'You are not eligible for a free flu vaccination based on your age.';
+                }
+
+                resultDiv.style.display = 'block';
+
+                // Focus management
+                resultDiv.setAttribute('tabindex', '0');
+                resultDiv.focus();
+            });
+
+            // Keyboard accessibility
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.target.matches('input, button, textarea')) {
+                    checkEligibilityBtn.click();
+                }
+            });
+
+            // Skip link for keyboard users
+            const skipLink = document.createElement('a');
+            skipLink.href = '#main-content';
+            skipLink.textContent = 'Skip to main content';
+            skipLink.className = 'skip-link';
+            skipLink.style.position = 'absolute';
+            skipLink.style.left = '-9999px';
+            skipLink.style.top = '1rem';
+            skipLink.style.background = 'var(--primary-color)';
+            skipLink.style.color = 'white';
+            skipLink.style.padding = '0.5rem';
+            skipLink.style.zIndex = '100';
+            document.body.prepend(skipLink);
+
+            // Focus styles for accessibility
+            document.body.style.outline = '2px solid var(--primary-color)';
+            document.body.style.outlineOffset = '-2px';
+        });
+    </script>
+</body>
+</html>

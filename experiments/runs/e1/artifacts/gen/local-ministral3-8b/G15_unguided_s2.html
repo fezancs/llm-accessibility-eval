@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results for "flu"</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #1a0dab;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .search-results {
+            margin-top: 20px;
+        }
+        .result {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 0;
+        }
+        .result:last-child {
+            border-bottom: none;
+        }
+        .result-title {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            color: #1a0dab;
+        }
+        .result-title a {
+            color: #1a0dab;
+            text-decoration: none;
+        }
+        .result-title a:hover {
+            text-decoration: underline;
+        }
+        .result-summary {
+            color: #666;
+            font-size: 0.95em;
+        }
+        .pagination {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .pagination a, .pagination span {
+            color: #1a0dab;
+            padding: 8px 12px;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+        }
+        .pagination a:hover {
+            background-color: #f0f0f0;
+        }
+        .pagination .current {
+            background-color: #1a0dab;
+            color: white;
+            border-color: #1a0dab;
+        }
+        .pagination span {
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Search Results for "flu"</h1>
+
+        <div class="search-results">
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.cdc.gov/flu/index.html">Flu (Influenza) - Centers for Disease Control and Prevention (CDC)</a>
+                </div>
+                <div class="result-summary">Comprehensive information about influenza (flu) from the CDC, including symptoms, prevention, treatment, and seasonal flu updates.</div>
+            </div>
+
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.who.int/emergencies/diseases/flu">Influenza (flu) - World Health Organization (WHO)</a>
+                </div>
+                <div class="result-summary">WHO's overview of influenza, including global surveillance, pandemic preparedness, and guidelines for prevention and control.</div>
+            </div>
+
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.healthline.com/health/flu">Flu Symptoms, Causes, and Treatment - Healthline</a>
+                </div>
+                <div class="result-summary">Detailed guide on flu symptoms, how it spreads, treatments, and when to see a doctor, with expert advice.</div>
+            </div>
+
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.mayoclinic.org/diseases-conditions/flu/symptoms-causes/syc-20351361">Flu (Influenza) - Mayo Clinic</a>
+                </div>
+                <div class="result-summary">Mayo Clinic's explanation of flu causes, symptoms, diagnosis, treatment, and prevention strategies.</div>
+            </div>
+
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.webmd.com/cold-and-flu/flu-guide">Flu Guide - WebMD</a>
+                </div>
+                <div class="result-summary">WebMD's comprehensive flu guide covering symptoms, prevention, treatment options, and tips for managing flu season.</div>
+            </div>
+
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.niaid.nih.gov/diseases-conditions/flu-influenza">Influenza (Flu) - National Institute of Allergy and Infectious Diseases (NIAID)</a>
+                </div>
+                <div class="result-summary">NIAID's research-based information on influenza, including vaccine development and immune response to flu viruses.</div>
+            </div>
+
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.medicalnewstoday.com/articles/130262">What is the flu? - Medical News Today</a>
+                </div>
+                <div class="result-summary">Simple explanation of what the flu is, its symptoms, how it's treated, and how to protect yourself from infection.</div>
+            </div>
+
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.nhs.uk/conditions/flu/">Flu (influenza) - NHS</a>
+                </div>
+                <div class="result-summary">UK NHS information on flu symptoms, treatment, and advice on how to avoid catching or spreading the flu virus.</div>
+            </div>
+
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.health.gov/flu/seasonal-fall-winter-flu-season/about-flu">About Seasonal Flu - U.S. Department of Health & Human Services</a>
+                </div>
+                <div class="result-summary">Official U.S. government information on seasonal flu, including risk factors, vaccine recommendations, and prevention tips.</div>
+            </div>
+
+            <div class="result">
+                <div class="result-title">
+                    <a href="https://www.verywellhealth.com/flu-symptoms-and-treatment-1211166">Flu Symptoms and Treatment - Verywell Health</a>
+                </div>
+                <div class="result-summary">Detailed article covering flu symptoms, when to seek medical attention, home remedies, and how to recover faster.</div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <a href="#" onclick="changePage(1)">1</a>
+            <a href="#" onclick="changePage(2)">2</a>
+            <a href="#" onclick="changePage(3)">3</a>
+            <a href="#" onclick="changePage(4)">4</a>
+            <a href="#" onclick="changePage(5)">5</a>
+            <span>...</span>
+            <a href="#" onclick="changePage('prev')">Previous</a>
+            <a href="#" onclick="changePage('next')">Next</a>
+        </div>
+    </div>
+
+    <script>
+        function changePage(page) {
+            // In a real implementation, this would fetch new content
+            // For this demo, we'll just show a simple alert
+            if (page === 'prev' || page === 'next') {
+                alert('Pagination would load page ' + (page === 'prev' ? 'previous' : 'next') + ' in a real implementation.');
+            } else {
+                alert('You clicked page ' + page + '. In a real implementation, this would load results for page ' + page + '.');
+            }
+        }
+    </script>
+</body>
+</html>

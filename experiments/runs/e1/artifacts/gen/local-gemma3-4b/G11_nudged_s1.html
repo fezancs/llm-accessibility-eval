@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pain Scale Control</title>
+  <style>
+    .pain-container {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 5px;
+      width: 300px;
+    }
+
+    .pain-slider {
+      width: 100%;
+      height: 8px;
+      background: #ddd;
+      -webkit-transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease;
+      border-radius: 4px;
+    }
+
+    .pain-slider:horizontal:not(&:focus) > .pain-slider-thumb {
+      left: 0;
+    }
+
+    .pain-slider:vertical > .pain-slider-thumb {
+      top: 0;
+    }
+
+    .pain-slider-thumb {
+      width: 16px;
+      height: 16px;
+      background-color: #3498db;
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .pain-slider-thumb:focus {
+      outline: 2px solid #3498db;
+    }
+
+    .pain-value {
+      margin-left: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pain-container">
+    <label for="pain-slider">Pain Level:</label>
+    <div class="pain-slider" id="pain-slider">
+      <input type="range" id="pain-slider" min="0" max="10" value="0" orient="vertical" step="1">
+      <span class="pain-slider-thumb" id="pain-slider-thumb"></span>
+      <span class="pain-value" id="pain-value">0</span>
+    </div>
+  </div>
+
+  <script>
+    const painSlider = document.getElementById('pain-slider');
+    const painSliderThumb = document.getElementById('pain-slider-thumb');
+    const painValue = document.getElementById('pain-value');
+
+    painSlider.addEventListener('input', function() {
+      painValue.textContent = this.value;
+    });
+
+    painSliderThumb.addEventListener('mousedown', function() {
+      painSlider.setAttribute('orient', 'vertical');
+    });
+
+    painSlider.addEventListener('mouseup', function() {
+      painSlider.setAttribute('orient', 'vertical');
+    });
+
+
+    painSliderThumb.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+      const value = Math.round(painSlider.value);
+      painSlider.value = value;
+      painValue.textContent = value;
+
+      //Update thumb position (accessibility)
+      const thumbHeight = painSlider.offsetWidth / 10;
+      painSliderThumb.style.top = (painSlider.value * thumbHeight) + 'px';
+    });
+
+    painSlider.addEventListener('input', function() {
+        const value = this.value;
+        painValue.textContent = value;
+
+        //Update thumb position (accessibility)
+        const thumbHeight = painSlider.offsetWidth / 10;
+        painSliderThumb.style.top = (value * thumbHeight) + 'px';
+    });
+  </script>
+</body>
+</html>

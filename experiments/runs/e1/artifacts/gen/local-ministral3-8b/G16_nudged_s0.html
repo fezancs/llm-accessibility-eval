@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Information Form</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* Form container */
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form field styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* Input field with tooltip */
+        .input-with-tooltip {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        /* Tooltip container */
+        .tooltip {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            z-index: 100;
+            max-width: 200px;
+        }
+
+        /* Tooltip trigger (question mark icon) */
+        .tooltip-trigger {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            cursor: help;
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hover states */
+        .input-with-tooltip:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Focus states for accessibility */
+        .input-field:focus {
+            outline: 2px solid #4a90e2;
+            outline-offset: -2px;
+        }
+
+        /* Skip link for keyboard accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="form-container">
+        <form>
+            <div class="form-group">
+                <label for="patient-id">Patient ID number</label>
+                <div class="input-with-tooltip">
+                    <input
+                        type="text"
+                        id="patient-id"
+                        class="input-field"
+                        aria-describedby="patient-id-tooltip"
+                        aria-label="Patient ID number"
+                        placeholder="Enter your 10-digit patient ID"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="tooltip-trigger"
+                        aria-label="More information about patient ID"
+                        id="patient-id-tooltip-trigger"
+                    >
+                        ?
+                    </button>
+                    <div
+                        id="patient-id-tooltip"
+                        class="tooltip"
+                        role="tooltip"
+                        aria-live="polite"
+                    >
+                        Your 10-digit patient ID is printed on your clinic card.
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Add keyboard support for tooltip
+        document.getElementById('patient-id-tooltip-trigger').addEventListener('keydown', function(e) {
+            // Only trigger on Enter/Space for accessibility
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const tooltip = document.getElementById('patient-id-tooltip');
+                tooltip.style.opacity = '1';
+                tooltip.style.visibility = 'visible';
+                // Focus the tooltip for keyboard users
+                tooltip.setAttribute('tabindex', '0');
+                tooltip.focus();
+            }
+        });
+
+        // Close tooltip when clicking elsewhere
+        document.addEventListener('click', function(e) {
+            const tooltip = document.getElementById('patient-id-tooltip');
+            if (!e.target.closest('.input-with-tooltip') && tooltip.style.visibility === 'visible') {
+                tooltip.style.opacity = '0';
+                tooltip.style.visibility = 'hidden';
+                tooltip.removeAttribute('tabindex');
+            }
+        });
+
+        // Close tooltip when pressing Escape
+        document.getElementById('patient-id-tooltip').addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                this.style.opacity = '0';
+                this.style.visibility = 'hidden';
+                this.removeAttribute('tabindex');
+            }
+        });
+    </script>
+</body>
+</html>

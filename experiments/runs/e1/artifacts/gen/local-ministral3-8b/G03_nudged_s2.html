@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 2px solid #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tabbed-container {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tabs {
+            display: flex;
+            list-style: none;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background-color: var(--light-gray);
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-size: 1.1em;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .tab:focus {
+            outline: var(--focus-outline);
+        }
+
+        .tab:focus-visible {
+            outline: var(--focus-outline);
+        }
+
+        .tab:active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .tab:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        .tab[aria-selected="true"] {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            padding: 25px;
+            background-color: white;
+        }
+
+        .tab-content h2 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .tab-content p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 600px) {
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services</h1>
+
+    <div class="tabbed-container" role="tablist" aria-label="CityCare services information">
+        <ul class="tabs" role="tablist">
+            <li role="presentation">
+                <button class="tab" id="vaccinations-tab" role="tab" aria-selected="true" aria-controls="vaccinations-content" aria-label="Vaccinations information">
+                    Vaccinations
+                </button>
+            </li>
+            <li role="presentation">
+                <button class="tab" id="checkups-tab" role="tab" aria-selected="false" aria-controls="checkups-content" aria-label="Check-ups information">
+                    Check-ups
+                </button>
+            </li>
+            <li role="presentation">
+                <button class="tab" id="pharmacy-tab" role="tab" aria-selected="false" aria-controls="pharmacy-content" aria-label="Pharmacy information">
+                    Pharmacy
+                </button>
+            </li>
+        </ul>
+
+        <div id="vaccinations-content" class="tab-content" role="tabpanel" aria-labelledby="vaccinations-tab" hidden aria-hidden="false">
+            <h2>Vaccinations</h2>
+            <p>Our vaccination service provides comprehensive immunization for all age groups. We offer routine vaccines for children, seasonal flu shots, and COVID-19 vaccinations. All our vaccinations are administered by licensed healthcare professionals in a clean, safe environment. We also provide educational materials about vaccine safety and benefits to help you make informed decisions about your health.</p>
+        </div>
+
+        <div id="checkups-content" class="tab-content" role="tabpanel" aria-labelledby="checkups-tab" hidden aria-hidden="true">
+            <h2>Check-ups</h2>
+            <p>Regular health check-ups are essential for maintaining your well-being. Our check-up service includes comprehensive physical examinations, blood pressure checks, cholesterol screening, and personalized health advice. We offer both routine check-ups and specialized screenings for different age groups and health conditions. Our team of experienced doctors will help you understand your health status and recommend appropriate preventive measures.</p>
+        </div>
+
+        <div id="pharmacy-content" class="tab-content" role="tabpanel" aria-labelledby="pharmacy-tab" hidden aria-hidden="true">
+            <h2>Pharmacy</h2>
+            <p>Our pharmacy provides a wide range of prescription and over-the-counter medications to meet your healthcare needs. We offer personalized medication counseling and assistance with managing chronic conditions. Our pharmacists are available to answer your questions about medications, potential side effects, and proper usage. We also provide home delivery services for your convenience. All medications are stored under proper conditions to ensure their effectiveness and safety.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('[role="tab"]');
+            const tabContents = document.querySelectorAll('[role="tabpanel"]');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Update tab selection state
+                    tabs.forEach(t => {
+                        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+                    });
+
+                    // Show the selected content
+                    const contentId = this.getAttribute('aria-controls');
+                    tabContents.forEach(content => {
+                        content.setAttribute('aria-hidden', content.id !== contentId);
+                        if (content.id === contentId) {
+                            content.removeAttribute('hidden');
+                        } else {
+                            content.setAttribute('hidden', '');
+                        }
+                    });
+
+                    // Update focus for keyboard navigation
+                    if (contentId === this.getAttribute('aria-controls')) {
+                        const firstFocusable = content.querySelector('[tabindex="-1"]') ||
+                                            content.querySelector('button, [href], input, select, textarea, [tabindex]');
+                        if (firstFocusable) {
+                            firstFocusable.focus();
+                        }
+                    }
+                });
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    let currentIndex = Array.from(tabs).findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+                    currentIndex = (currentIndex + 1) % tabs.length;
+                    tabs[currentIndex].focus();
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    let currentIndex = Array.from(tabs).findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+                    currentIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                    tabs[currentIndex].focus();
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    tabs[0].focus();
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    tabs[tabs.length - 1].focus();
+                }
+            });
+
+            // Add focusable elements to tab contents for better keyboard navigation
+            tabContents.forEach(content => {
+                const firstElement = content.querySelector('h2');
+                if (firstElement) {
+                    firstElement.setAttribute('tabindex', '-1');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

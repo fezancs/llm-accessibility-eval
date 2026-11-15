@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient ID Form</title>
+    <style>
+        .patient-id-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .patient-id-input {
+            margin-right: 10px;
+        }
+
+        .question-mark-icon {
+            cursor: pointer;
+        }
+
+        .tooltip {
+            position: absolute;
+            background-color: #333;
+            color: #fff;
+            padding: 5px;
+            border-radius: 3px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .question-mark-icon:hover .tooltip {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <form>
+        <div class="patient-id-container">
+            <label for="patientId">Patient ID number:</label>
+            <input type="text" id="patientId" class="patient-id-input" placeholder="Enter Patient ID">
+            <span class="question-mark-icon"><span data-tooltip="Your 10-digit patient ID is printed on your clinic card.">?</span></span>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        const questionMarkIcon = document.querySelector('.question-mark-icon');
+        const tooltip = document.querySelector('.tooltip');
+
+        questionMarkIcon.addEventListener('mouseover', (event) => {
+            tooltip.style.display = 'block';
+            tooltip.style.left = (event.clientX + 10) + 'px';
+            tooltip.style.top = (event.clientY + 10) + 'px';
+        });
+
+        questionMarkIcon.addEventListener('mouseout', () => {
+            tooltip.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>

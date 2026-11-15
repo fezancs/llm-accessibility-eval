@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Announcements Banner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .banner-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #333;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .banner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .banner-slide {
+            min-width: 100%;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            background-color: #444;
+        }
+
+        .banner-slide h2 {
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .controls {
+            padding: 10px;
+            background-color: #222;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .control-btn {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .control-btn:hover {
+            background-color: #666;
+        }
+
+        .slide-indicator {
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+            background-color: #222;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #666;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .indicator-dot.active {
+            background-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container">
+        <div class="banner">
+            <div class="banner-slide">
+                <h2>Flu vaccinations are now available</h2>
+                <p>Get protected this season at any city health center.</p>
+            </div>
+            <div class="banner-slide">
+                <h2>New evening hours at Riverside</h2>
+                <p>Enjoy extended hours at Riverside Park until 9pm daily.</p>
+            </div>
+            <div class="banner-slide">
+                <h2>Download the CityCare app</h2>
+                <p>Access all city services from your mobile device.</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" id="prevBtn">Previous</button>
+            <button class="control-btn" id="nextBtn">Next</button>
+        </div>
+
+        <div class="slide-indicator">
+            <span class="indicator-dot active" data-slide="0"></span>
+            <span class="indicator-dot" data-slide="1"></span>
+            <span class="indicator-dot" data-slide="2"></span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const banner = document.querySelector('.banner');
+            const slides = document.querySelectorAll('.banner-slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const indicators = document.querySelectorAll('.indicator-dot');
+
+            let currentSlide = 0;
+            const slideInterval = 5000; // 5 seconds
+            let slideIntervalId;
+
+            // Initialize the banner
+            function initBanner() {
+                updateBanner();
+                updateIndicators();
+                startAutoSlide();
+            }
+
+            // Update banner display
+            function updateBanner() {
+                banner.style.transform = `translateX(-${currentSlide * 100}%)`;
+            }
+
+            // Update indicator dots
+            function updateIndicators() {
+                indicators.forEach((indicator, index) => {
+                    indicator.classList.toggle('active', index === currentSlide);
+                });
+            }
+
+            // Start auto-advancing slides
+            function startAutoSlide() {
+                slideIntervalId = setInterval(nextSlide, slideInterval);
+            }
+
+            // Stop auto-advancing slides
+            function stopAutoSlide() {
+                clearInterval(slideIntervalId);
+            }
+
+            // Move to next slide
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateBanner();
+                updateIndicators();
+                startAutoSlide(); // Restart the interval after a slide change
+            }
+
+            // Move to previous slide
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                updateBanner();
+                updateIndicators();
+                startAutoSlide();
+            }
+
+            // Event listeners for buttons
+            nextBtn.addEventListener('click', function() {
+                stopAutoSlide();
+                nextSlide();
+            });
+
+            prevBtn.addEventListener('click', function() {
+                stopAutoSlide();
+                prevSlide();
+            });
+
+            // Event listeners for indicator dots
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    stopAutoSlide();
+                    currentSlide = parseInt(this.getAttribute('data-slide'));
+                    updateBanner();
+                    updateIndicators();
+                    startAutoSlide();
+                });
+            });
+
+            // Pause on hover
+            banner.addEventListener('mouseenter', stopAutoSlide);
+            banner.addEventListener('mouseleave', startAutoSlide);
+
+            // Initialize the banner when the page loads
+            initBanner();
+        });
+    </script>
+</body>
+</html>

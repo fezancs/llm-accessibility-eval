@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+        .form-container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="email"], input[type="tel"], select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #3e8e41;
+        }
+        .error-message {
+            color: red;
+            margin-top: 5px;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>CityCare Appointment Request</h2>
+        <form id="appointmentForm">
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+            <label for="dateOfBirth">Date of Birth (MM/DD/YYYY):</label>
+            <input type="text" id="dateOfBirth" name="dateOfBirth" required placeholder="MM/DD/YYYY">
+            <label for="emailAddress">Email Address:</label>
+            <input type="email" id="emailAddress" name="emailAddress" required placeholder="Enter your email address">
+            <label for="clinic">Preferred Clinic:</label>
+            <select id="clinic" name="clinic" required>
+                <option value="Northside">Northside</option>
+                <option value="Riverside">Riverside</option>
+                <option value="Old Town">Old Town</option>
+                <option value="Harbour">Harbour</option>
+            </select>
+            <label for="consultationType">Consultation Type:</label>
+            <select id="consultationType" name="consultationType" required>
+                <option value="in person">In Person</option>
+                <option value="video call">Video Call</option>
+                <option value="phone call">Phone Call</option>
+            </select>
+            <label for="notes">Notes:</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Enter any notes"></textarea>
+            <label for="privacyNotice">
+                <input type="checkbox" id="privacyNotice" name="privacyNotice" required>
+                I have read and agree to the <a href="#">Privacy Notice</a>
+            </label>
+            <button type="submit">Request Appointment</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+            const fullName = document.getElementById('fullName').value;
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            const emailAddress = document.getElementById('emailAddress').value;
+            const clinic = document.getElementById('clinic').value;
+            const consultationType = document.getElementById('consultationType').value;
+            const notes = document.getElementById('notes').value;
+            const privacyNotice = document.getElementById('privacyNotice').checked;
+
+            const errors = {};
+
+            if (!fullName) {
+                errors.fullName = "Full name is required.";
+            }
+            if (!dateOfBirth) {
+                errors.dateOfBirth = "Date of birth is required.";
+            }
+            if (!emailAddress) {
+                errors.emailAddress = "Email address is required.";
+            }
+            if (!clinic) {
+                errors.clinic = "Please select a clinic.";
+            }
+            if (!consultationType) {
+                errors.consultationType = "Please select a consultation type.";
+            }
+            if (!privacyNotice) {
+                errors.privacyNotice = "You must agree to the privacy notice.";
+            }
+
+            if (Object.keys(errors).length > 0) {
+                event.preventDefault();
+                let errorMessages = "";
+                for (const key in errors) {
+                    errorMessages += `<p class="error-message">${errors[key]}</p>`;
+                }
+                alert(errorMessages);
+            } else {
+                // Submission logic here - could send data to a server
+                alert("Appointment request submitted successfully!");
+            }
+        });
+    </script>
+
+</body>
+</html>

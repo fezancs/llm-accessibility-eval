@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities Gallery</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --dark-gray: #7f8c8d;
+            --focus-outline: 3px solid #3498db;
+            --max-width: 1200px;
+            --caption-font: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            padding: 20px;
+        }
+
+        .gallery-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item:focus-within {
+            outline: var(--focus-outline);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 15px 20px 10px;
+            text-align: center;
+            font-size: var(--caption-font);
+            line-height: 1.4;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            outline: none;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 10% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            background-color: transparent;
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 80vh;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .close-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+            transform: scale(1.1);
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Focus styles for accessibility */
+        a:focus, button:focus, input:focus, select:focus, textarea:focus {
+            outline: var(--focus-outline);
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .gallery-item:hover {
+                transform: none;
+                box-shadow: none;
+            }
+
+            .gallery-item:hover img {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <main id="main-content" class="gallery-container">
+        <h1>Our Facilities</h1>
+
+        <div class="gallery-grid">
+            <!-- Reception -->
+            <div class="gallery-item" role="button" aria-label="View larger image of our reception area">
+                <img src="images/reception.jpg" alt="Modern reception area with friendly staff" loading="lazy">
+                <figcaption class="caption">Our welcoming reception area</figcaption>
+            </div>
+
+            <!-- Play Area -->
+            <div class="gallery-item" role="button" aria-label="View larger image of our children's play area">
+                <img src="images/play-area.jpg" alt="Colorful children's play area with toys and seating" loading="lazy">
+                <figcaption class="caption">Engaging play area for children</figcaption>
+            </div>
+
+            <!-- Step-Free Entrance -->
+            <div class="gallery-item" role="button" aria-label="View larger image of our accessible entrance">
+                <img src="images/step-free-entrance.jpg" alt="Wide, accessible entrance with ramp" loading="lazy">
+                <figcaption class="caption">Step-free entrance for all visitors</figcaption>
+            </div>
+
+            <!-- Pharmacy Counter -->
+            <div class="gallery-item" role="button" aria-label="View larger image of our pharmacy counter">
+                <img src="images/pharmacy-counter.jpg" alt="Modern pharmacy counter with professional staff" loading="lazy">
+                <figcaption class="caption">Our professional pharmacy services</figcaption>
+            </div>
+
+            <!-- Waiting Room -->
+            <div class="gallery-item" role="button" aria-label="View larger image of our comfortable waiting room">
+                <img src="images/waiting-room.jpg" alt="Spacious waiting room with comfortable seating" loading="lazy">
+                <figcaption class="caption">Comfortable waiting area with amenities</figcaption>
+            </div>
+
+            <!-- Garden -->
+            <div class="gallery-item" role="button" aria-label="View larger image of our outdoor garden">
+                <img src="images/garden.jpg" alt="Beautiful garden with seating and greenery" loading="lazy">
+                <figcaption class="caption">Our peaceful outdoor garden</figcaption>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for large image view -->
+    <div id="imageModal" class="modal" role="dialog" aria-labelledby="modal-title" aria-describedby="modal-desc">
+        <span class="close-btn" aria-label="Close image" title="Close image">&times;</span>
+        <img id="modal-img" class="modal-img" alt="Enlarged view of facility" loading="lazy">
+        <div id="modal-caption" class="caption" aria-live="polite"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all gallery items
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            // Add click event to each gallery item
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Open modal
+                    const modal = document.getElementById('imageModal');
+                    const img = this.querySelector('img');
+                    const caption = this.querySelector('.caption');
+
+                    // Set modal content
+                    document.getElementById('modal-img').src = img.src;
+                    document.getElementById('modal-img').alt = img.alt;
+                    document.getElementById('modal-caption').textContent = caption.textContent;
+
+                    // Focus management
+                    modal.setAttribute('aria-hidden', 'false');
+                    modal.focus();
+
+                    // Close modal when clicking the close button
+                    document.querySelector('.close-btn').addEventListener('click', function() {
+                        modal.setAttribute('aria-hidden', 'true');
+                        modal.style.display = 'none';
+                        modal.removeAttribute('tabindex');
+                        document.activeElement.blur();
+                    });
+
+                    // Close modal when clicking outside the image
+                    modal.addEventListener('click', function(e) {
+                        if (e.target === modal) {
+                            modal.setAttribute('aria-hidden', 'true');
+                            modal.style.display = 'none';
+                            modal.removeAttribute('tabindex');
+                            document.activeElement.blur();
+                        }
+                    });
+
+                    // Show modal
+                    modal.style.display = 'block';
+                    modal.setAttribute('tabindex', '0');
+
+                    // Prevent text selection during modal display
+                    document.body.style.userSelect = 'none';
+                    document.body.style.mozUserSelect = 'none';
+                    document.body.style.webkitUserSelect = 'none';
+                });
+            });
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const modal = document.getElementById('imageModal');
+                    if (modal.style.display === 'block') {
+                        modal.setAttribute('aria-hidden', 'true');
+                        modal.style.display = 'none';
+                        modal.removeAttribute('tabindex');
+                        document.body.style.userSelect = '';
+                        document.body.style.mozUserSelect = '';
+                        document.body.style.webkitUserSelect = '';
+                    }
+                }
+            });
+
+            // Keyboard navigation for modal
+            document.getElementById('imageModal').addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const closeBtn = document.querySelector('.close-btn');
+                    const img = document.getElementById('modal-img');
+
+                    if (document.activeElement === closeBtn) {
+                        img.focus();
+                    } else {
+                        closeBtn.focus();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        /* WCAG 2.2 AA compliant: Sufficient color contrast, keyboard navigable, ARIA attributes */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: #003366;
+        }
+
+        .faq-container {
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: #fff;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 15px;
+            background-color: #f5f5f5;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #003366;
+            text-decoration: none;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .faq-question:hover {
+            background-color: #e6e6e6;
+        }
+
+        .faq-answer {
+            padding: 0 15px 15px;
+            color: #555;
+            display: none;
+            background-color: #fff;
+        }
+
+        /* Skip link for keyboard accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #003366;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Focus styles for keyboard navigation */
+        .faq-question:focus-visible,
+        .faq-answer:focus-visible {
+            outline: 3px solid #003366;
+            outline-offset: -2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <main id="main-content">
+        <h1>Frequently Asked Questions</h1>
+
+        <div class="faq-container">
+            <div class="faq-item" role="region" aria-labelledby="faq-question-1">
+                <button class="faq-question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1">
+                    How do I book an appointment?
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div id="faq-answer-1" class="faq-answer" role="presentation">
+                    <p>You can book an appointment by calling our office at (123) 456-7890 or using our online scheduling system available on our website. Appointments are recommended to ensure timely service.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" role="region" aria-labelledby="faq-question-2">
+                <button class="faq-question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">
+                    Can I bring someone with me?
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div id="faq-answer-2" class="faq-answer" role="presentation">
+                    <p>Yes, you are welcome to bring one support person with you to your appointment. Please inform our staff when you arrive so we can assist you both.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" role="region" aria-labelledby="faq-question-3">
+                <button class="faq-question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">
+                    Is parking available?
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div id="faq-answer-3" class="faq-answer" role="presentation">
+                    <p>Yes, we have a dedicated parking lot with accessible spaces. Please note that parking is free for our patients during business hours.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" role="region" aria-labelledby="faq-question-4">
+                <button class="faq-question" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">
+                    How do I get my test results?
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div id="faq-answer-4" class="faq-answer" role="presentation">
+                    <p>Your test results will be available through your patient portal within 3-5 business days. You can also request a copy by calling our office.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" role="region" aria-labelledby="faq-question-5">
+                <button class="faq-question" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5">
+                    What if I need an interpreter?
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div id="faq-answer-5" class="faq-answer" role="presentation">
+                    <p>We provide interpreters for all appointments. Please inform our staff in advance if you need an interpreter so we can arrange it for you.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // FAQ toggle functionality with keyboard accessibility
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                const answer = faqItem.querySelector('.faq-answer');
+
+                // Toggle expanded state
+                button.setAttribute('aria-expanded', !isExpanded);
+
+                // Show/hide answer with smooth transition
+                if (isExpanded) {
+                    answer.style.display = 'none';
+                    button.querySelector('span').textContent = '+';
+                } else {
+                    answer.style.display = 'block';
+                    button.querySelector('span').textContent = '−';
+                }
+            });
+
+            // Keyboard support (Enter/Space)
+            button.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    button.click();
+                }
+            });
+        });
+
+        // Focus management for keyboard users
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                const activeElement = document.activeElement;
+                if (activeElement.classList.contains('faq-question')) {
+                    const nextElement = activeElement.parentElement.querySelector('.faq-answer');
+                    if (nextElement && nextElement.style.display === 'block') {
+                        nextElement.focus();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

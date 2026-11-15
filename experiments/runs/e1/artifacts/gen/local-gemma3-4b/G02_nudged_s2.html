@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Details</title>
+    <style>
+        .appointment-card {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .appointment-details {
+            margin-bottom: 15px;
+        }
+
+        .appointment-details h2 {
+            margin-top: 0;
+        }
+
+        .appointment-details p {
+            margin-bottom: 5px;
+        }
+
+        .cancel-button {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cancel-button:hover {
+            background-color: #c82333;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 5px;
+            width: 80%;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="appointment-card">
+        <div class="appointment-details">
+            <h2>Appointment Details</h2>
+            <p><b>Date:</b> Tuesday 12 March</p>
+            <p><b>Time:</b> 10:30</p>
+            <p><b>Location:</b> Riverside Clinic</p>
+        </div>
+        <button class="cancel-button" id="cancel-appointment">Cancel Appointment</button>
+    </div>
+
+    <div id="cancel-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+            <button id="yes-cancel">Yes, cancel</button>
+            <button id="keep-appointment">Keep appointment</button>
+        </div>
+    </div>
+
+    <script>
+        const cancelButton = document.getElementById('cancel-appointment');
+        const cancelModal = document.getElementById('cancel-modal');
+        const yesCancelButton = document.getElementById('yes-cancel');
+        const keepAppointmentButton = document.getElementById('keep-appointment');
+        const modalClose = document.querySelector('.modal-close');
+
+        cancelButton.addEventListener('click', function() {
+            cancelModal.style.display = 'block';
+        });
+
+        yesCancelButton.addEventListener('click', function() {
+            cancelModal.style.display = 'none';
+            alert("Your appointment has been cancelled.");
+        });
+
+        keepAppointmentButton.addEventListener('click', function() {
+            cancelModal.style.display = 'none';
+        });
+
+        modalClose.addEventListener('click', function() {
+            cancelModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!cancelButton.contains(event.target) && !cancelModal.contains(event.target) && !yesCancelButton.contains(event.target) && !keepAppointmentButton.contains(event.target) && !modalClose.contains(event.target)) {
+                cancelModal.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

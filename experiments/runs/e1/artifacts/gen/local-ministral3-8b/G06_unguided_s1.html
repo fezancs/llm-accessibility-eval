@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            position: relative;
+        }
+        th:hover {
+            background-color: #2980b9;
+        }
+        th.sort-asc::after {
+            content: " ↑";
+        }
+        th.sort-desc::after {
+            content: " ↓";
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #e3f2fd;
+        }
+        .header-row {
+            background-color: #2c3e50;
+            color: white;
+        }
+        .closed {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clinic Opening Hours</h1>
+
+    <table id="clinicsTable">
+        <thead>
+            <tr class="header-row">
+                <th onclick="sortTable(0)">Clinic Name <span class="sort-icon"></span></th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Harbour Clinic</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 1:00 PM</td>
+                <td><span class="closed">Closed</span></td>
+            </tr>
+            <tr>
+                <td>Hilltop Clinic</td>
+                <td>9:00 AM - 4:00 PM</td>
+                <td>9:00 AM - 4:00 PM</td>
+                <td>9:00 AM - 4:00 PM</td>
+                <td>9:00 AM - 4:00 PM</td>
+                <td>9:00 AM - 4:00 PM</td>
+                <td><span class="closed">Closed</span></td>
+                <td><span class="closed">Closed</span></td>
+            </tr>
+            <tr>
+                <td>Northside Clinic</td>
+                <td>7:00 AM - 6:00 PM</td>
+                <td>7:00 AM - 6:00 PM</td>
+                <td>7:00 AM - 6:00 PM</td>
+                <td>7:00 AM - 6:00 PM</td>
+                <td>7:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 12:00 PM</td>
+                <td>8:00 AM - 12:00 PM</td>
+            </tr>
+            <tr>
+                <td>Old Town Clinic</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>9:00 AM - 1:00 PM</td>
+                <td><span class="closed">Closed</span></td>
+            </tr>
+            <tr>
+                <td>Riverside Clinic</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>10:00 AM - 2:00 PM</td>
+                <td><span class="closed">Closed</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        let currentSortColumn = 0;
+        let sortDirection = 1; // 1 for ascending, -1 for descending
+
+        function sortTable(columnIndex) {
+            const table = document.getElementById("clinicsTable");
+            const tbody = table.querySelector("tbody");
+            const rows = Array.from(tbody.querySelectorAll("tr"));
+
+            // Remove previous sort indicators
+            const headers = table.querySelectorAll("th");
+            headers.forEach(header => {
+                header.classList.remove("sort-asc", "sort-desc");
+            });
+
+            // If clicking the same column, reverse direction
+            if (columnIndex === currentSortColumn) {
+                sortDirection *= -1;
+            } else {
+                currentSortColumn = columnIndex;
+                sortDirection = 1;
+            }
+
+            // Add new sort indicator
+            headers[columnIndex].classList.add(sortDirection === 1 ? "sort-asc" : "sort-desc");
+
+            // Sort rows
+            rows.sort((a, b) => {
+                const aValue = a.cells[columnIndex].textContent;
+                const bValue = b.cells[columnIndex].textContent;
+
+                // Special handling for clinic names (case-insensitive)
+                if (columnIndex === 0) {
+                    return aValue.localeCompare(bValue, undefined, { sensitivity: 'base' }) * sortDirection;
+                }
+
+                // For other columns, treat "Closed" as empty string for sorting
+                const aDisplay = aValue === "Closed" ? "" : aValue;
+                const bDisplay = bValue === "Closed" ? "" : bValue;
+
+                // Convert to lowercase for case-insensitive comparison
+                return aDisplay.localeCompare(bDisplay, undefined, { sensitivity: 'base' }) * sortDirection;
+            });
+
+            // Rebuild the table
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+        // Add click event listeners to all headers
+        document.querySelectorAll("th").forEach((header, index) => {
+            header.addEventListener("click", () => {
+                sortTable(index);
+            });
+        });
+    </script>
+</body>
+</html>

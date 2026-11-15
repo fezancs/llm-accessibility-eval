@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        .question {
+            cursor: pointer;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .question:hover {
+            background-color: #f5f5f5;
+        }
+
+        .answer {
+            padding: 10px;
+            margin-left: 20px;
+            display: none;
+        }
+
+        .answer.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Frequently Asked Questions</h1>
+
+    <div class="question" onclick="toggleAnswer('how-do-i-book')">How do I book an appointment?</div>
+    <div class="answer" id="how-do-i-book" class="visible">You can book an appointment online through our website or by calling our office at 555-123-4567.  Please have your insurance information ready when booking.</div>
+
+    <div class="question" onclick="toggleAnswer('can-i-bring-someone')">Can I bring someone with me?</div>
+    <div class="answer" id="can-i-bring-someone" class="visible">Yes, you are welcome to bring a single guest for support; however, they cannot be a patient or accompany you during the examination. Please inform the receptionist of your guest's presence upon arrival.</div>
+
+    <div class="question" onclick="toggleAnswer('is-parking-available')">Is parking available?</div>
+    <div class="answer" id="is-parking-available" class="visible">We offer limited free parking in our lot, but it can fill up quickly.  Alternatively, there is paid street parking available nearby.</div>
+
+    <div class="question" onclick="toggleAnswer('how-do-i-get-results')">How do I get my test results?</div>
+    <div class="answer" id="how-do-i-get-results" class="visible">Your test results will be available online through our patient portal within 24-48 hours of completion.  You will receive an email notification with instructions on how to access your results securely.</div>
+
+    <div class="question" onclick="toggleAnswer('what-if-i-need-interpreter')">What if I need an interpreter?</div>
+    <div class="answer" id="what-if-i-need-interpreter" class="visible">We provide interpreter services free of charge.  Please let us know in advance of your appointment if you require an interpreter, or we will do our best to assist you upon arrival.</div>
+
+    <script>
+        function toggleAnswer(id) {
+            const question = document.getElementById(id);
+            const answer = document.getElementById(id + '-answer');
+
+            if (answer.classList.contains('visible')) {
+                answer.classList.remove('visible');
+            } else {
+                answer.classList.add('visible');
+            }
+        }
+    </script>
+
+</body>
+</html>

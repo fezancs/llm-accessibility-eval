@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Example</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Cookie banner container */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            z-index: 1000;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Banner content */
+        .cookie-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Main message */
+        .cookie-message {
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        /* Button group */
+        .cookie-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .cookie-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .cookie-btn.primary {
+            background-color: #4285f4;
+            color: white;
+        }
+
+        .cookie-btn.secondary {
+            background-color: #f1f1f1;
+            color: #333;
+        }
+
+        .cookie-btn.tertiary {
+            background-color: transparent;
+            color: #4285f4;
+            text-decoration: underline;
+        }
+
+        /* Settings panel */
+        .cookie-settings {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            z-index: 1001;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .settings-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .settings-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .settings-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .settings-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .settings-option input[type="checkbox"] {
+            width: auto;
+        }
+
+        .settings-option label {
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .settings-option input[type="checkbox"] + label {
+            cursor: pointer;
+        }
+
+        .settings-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* Close button for settings */
+        .close-settings {
+            position: absolute;
+            top: 0.75rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #757575;
+        }
+
+        /* Skip button */
+        .skip-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 3rem;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #4285f4;
+            text-decoration: underline;
+        }
+
+        /* Main content (for demonstration) */
+        main {
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Focus styles for accessibility */
+        :focus {
+            outline: 3px solid #4285f4;
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: no-preference) {
+            .cookie-btn {
+                transition: background-color 0.2s;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- Your page content would go here -->
+        <h1>Page Content</h1>
+        <p>This is your website content. The cookie banner will appear at the bottom.</p>
+    </main>
+
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-description">
+        <div class="cookie-content">
+            <div class="cookie-message" id="cookie-banner-description">
+                We use cookies to make this site work and to understand how it is used.
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn primary" id="accept-all">Accept all</button>
+                <button class="cookie-btn secondary" id="reject-all">Reject all</button>
+                <button class="cookie-btn tertiary" id="cookie-settings-btn">Cookie settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Panel -->
+    <div class="cookie-settings" role="dialog" aria-modal="true" aria-labelledby="cookie-settings-title">
+        <button class="close-settings" aria-label="Close cookie settings" id="close-settings">×</button>
+        <button class="skip-btn" id="skip-settings">Skip to main content</button>
+        <div class="settings-content">
+            <h2 class="settings-title" id="cookie-settings-title">Cookie preferences</h2>
+            <div class="settings-options">
+                <div class="settings-option">
+                    <input type="checkbox" id="necessary-cookie" checked disabled>
+                    <label for="necessary-cookie">Necessary</label>
+                </div>
+                <div class="settings-option">
+                    <input type="checkbox" id="analytics-cookie">
+                    <label for="analytics-cookie">Analytics</label>
+                </div>
+                <div class="settings-option">
+                    <input type="checkbox" id="marketing-cookie">
+                    <label for="marketing-cookie">Marketing</label>
+                </div>
+            </div>
+            <button class="settings-btn" id="save-settings">Save preferences</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const cookieBanner = document.querySelector('.cookie-banner');
+            const cookieSettings = document.querySelector('.cookie-settings');
+            const acceptAllBtn = document.getElementById('accept-all');
+            const rejectAllBtn = document.getElementById('reject-all');
+            const cookieSettingsBtn = document.getElementById('cookie-settings-btn');
+            const closeSettingsBtn = document.getElementById('close-settings');
+            const skipSettingsBtn = document.getElementById('skip-settings');
+            const saveSettingsBtn = document.getElementById('save-settings');
+            const necessaryCookie = document.getElementById('necessary-cookie');
+            const analyticsCookie = document.getElementById('analytics-cookie');
+            const marketingCookie = document.getElementById('marketing-cookie');
+
+            // Show banner on load
+            cookieBanner.style.display = 'flex';
+            cookieSettings.style.display = 'none';
+
+            // Accept all cookies
+            acceptAllBtn.addEventListener('click', function() {
+                // In a real implementation, you would set cookies here
+                cookieBanner.style.display = 'none';
+                cookieSettings.style.display = 'none';
+                document.body.style.paddingBottom = '0';
+            });
+
+            // Reject all cookies
+            rejectAllBtn.addEventListener('click', function() {
+                // In a real implementation, you would set cookies here
+                cookieBanner.style.display = 'none';
+                cookieSettings.style.display = 'none';
+                document.body.style.paddingBottom = '0';
+            });
+
+            // Open cookie settings
+            cookieSettingsBtn.addEventListener('click', function() {
+                cookieBanner.style.display = 'none';
+                cookieSettings.style.display = 'flex';
+                // Focus the first interactive element
+                analyticsCookie.focus();
+            });
+
+            // Close cookie settings
+            closeSettingsBtn.addEventListener('click', function() {
+                cookieSettings.style.display = 'none';
+                cookieBanner.style.display = 'flex';
+                // Return focus to the banner
+                acceptAllBtn.focus();
+            });
+
+            // Skip to main content
+            skipSettingsBtn.addEventListener('click', function() {
+                cookieSettings.style.display = 'none';
+                document.body.style.paddingBottom = '0';
+                // Focus the first focusable element on the page
+                const firstFocusable = document.querySelector('main :focusable');
+                if (firstFocusable) {
+                    firstFocusable.focus();
+                }
+            });
+
+            // Save settings
+            saveSettingsBtn.addEventListener('click', function() {
+                // In a real implementation, you would set cookies based on preferences
+                cookieSettings.style.display = 'none';
+                cookieBanner.style.display = 'none';
+                document.body.style.paddingBottom = '0';
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                // Close settings with Escape
+                if (e.key === 'Escape') {
+                    if (cookieSettings.style.display === 'flex') {
+                        closeSettingsBtn.click();
+                    } else {
+                        // Close banner if settings are not open
+                        cookieBanner.style.display = 'none';
+                        document.body.style.paddingBottom = '0';
+                    }
+                }
+            });
+
+            // Make the banner take up full width on mobile
+            function adjustBannerWidth() {
+                if (window.innerWidth < 600) {
+                    cookieBanner.style.flexDirection = 'column';
+                    cookieBanner.style.alignItems = 'center';
+                    cookieBanner.style.maxWidth = '100%';
+                } else {
+                    cookieBanner.style.flexDirection = 'row';
+                    cookieBanner.style.alignItems = 'center';
+                    cookieBanner.style.maxWidth = 'none';
+                }
+            }
+
+            // Initial adjustment
+            adjustBannerWidth();
+            // Adjust on resize
+            window.addEventListener('resize', adjustBannerWidth);
+
+            // Skip link for screen readers
+            const skipLink = document.createElement('a');
+            skipLink.href = '#main-content';
+            skipLink.className = 'skip-link';
+            skipLink.style.position = 'absolute';
+            skipLink.style.left = '-9999px';
+            skipLink.textContent = 'Skip to main content';
+            document.body.appendChild(skipLink);
+
+            // Add ARIA attributes for accessibility
+            cookieBanner.setAttribute('aria-hidden', 'false');
+            cookieSettings.setAttribute('aria-hidden', 'true');
+        });
+    </script>
+</body>
+</html>

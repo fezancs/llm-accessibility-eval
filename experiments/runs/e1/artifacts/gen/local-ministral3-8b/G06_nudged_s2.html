@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --hover-color: #e0e0e0;
+            --focus-outline: 2px solid #3498db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--light-gray);
+        }
+
+        caption {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: left;
+            padding: 10px;
+            color: var(--primary-color);
+            caption-side: top;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        th:hover, th:focus {
+            background-color: var(--secondary-color);
+            outline: var(--focus-outline);
+        }
+
+        th.sort-asc::after {
+            content: " ↑";
+        }
+
+        th.sort-desc::after {
+            content: " ↓";
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: var(--hover-color);
+        }
+
+        .closed {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            th, td {
+                padding: 8px 10px;
+                font-size: 0.9em;
+            }
+        }
+
+        /* Skip link for keyboard accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <h1>Clinic Opening Hours</h1>
+
+    <div class="table-container" role="region" aria-labelledby="hours-caption">
+        <table id="hours-table">
+            <caption id="hours-caption">Standard opening hours for our five clinics (Monday to Sunday)</caption>
+            <thead>
+                <tr>
+                    <th scope="col" tabindex="0" aria-sort="none" aria-controls="hours-table">Clinic Name <span class="sr-only">(click to sort)</span></th>
+                    <th scope="col">Monday</th>
+                    <th scope="col">Tuesday</th>
+                    <th scope="col">Wednesday</th>
+                    <th scope="col">Thursday</th>
+                    <th scope="col">Friday</th>
+                    <th scope="col">Saturday</th>
+                    <th scope="col">Sunday</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Harbour Clinic</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>Closed</td>
+                </tr>
+                <tr>
+                    <td>Hilltop Clinic</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>10:00 AM - 4:00 PM</td>
+                    <td>Closed</td>
+                </tr>
+                <tr>
+                    <td>Northside Clinic</td>
+                    <td>8:00 AM - 7:00 PM</td>
+                    <td>8:00 AM - 7:00 PM</td>
+                    <td>8:00 AM - 7:00 PM</td>
+                    <td>8:00 AM - 7:00 PM</td>
+                    <td>8:00 AM - 7:00 PM</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>Closed</td>
+                </tr>
+                <tr>
+                    <td>Old Town Clinic</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>10:00 AM - 5:00 PM</td>
+                    <td>Closed</td>
+                </tr>
+                <tr>
+                    <td>Riverside Clinic</td>
+                    <td>8:00 AM - 5:00 PM</td>
+                    <td>8:00 AM - 5:00 PM</td>
+                    <td>8:00 AM - 5:00 PM</td>
+                    <td>8:00 AM - 5:00 PM</td>
+                    <td>8:00 AM - 5:00 PM</td>
+                    <td>9:00 AM - 4:00 PM</td>
+                    <td>Closed</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const table = document.getElementById('hours-table');
+            const header = table.querySelector('th:first-child');
+            const rows = Array.from(table.querySelectorAll('tbody tr'));
+            let currentSortDirection = 'none';
+
+            header.addEventListener('click', function() {
+                // Remove existing sort indicators
+                table.querySelectorAll('th').forEach(th => {
+                    th.classList.remove('sort-asc', 'sort-desc');
+                    th.setAttribute('aria-sort', 'none');
+                });
+
+                // Toggle sort direction
+                currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+
+                // Sort rows
+                rows.sort((a, b) => {
+                    const aText = a.cells[0].textContent;
+                    const bText = b.cells[0].textContent;
+                    return currentSortDirection === 'asc'
+                        ? aText.localeCompare(bText)
+                        : bText.localeCompare(aText);
+                });
+
+                // Rebuild table body
+                const tbody = table.querySelector('tbody');
+                tbody.innerHTML = '';
+                rows.forEach(row => tbody.appendChild(row));
+
+                // Add sort indicator
+                header.classList.add(`sort-${currentSortDirection}`);
+                header.setAttribute('aria-sort', currentSortDirection);
+            });
+
+            // Keyboard accessibility
+            header.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    header.click();
+                }
+            });
+
+            // Focus management for keyboard users
+            const focusableElements = table.querySelectorAll(
+                'th, td, caption, [tabindex="0"]'
+            );
+
+            focusableElements.forEach((el, index) => {
+                el.setAttribute('tabindex', '0');
+            });
+
+            focusableElements.forEach((el, index) => {
+                el.addEventListener('focus', function() {
+                    if (this.tagName === 'TH') {
+                        this.classList.add('focused-header');
+                    }
+                });
+
+                el.addEventListener('blur', function() {
+                    if (this.tagName === 'TH') {
+                        this.classList.remove('focused-header');
+                    }
+                });
+            });
+
+            // Skip link functionality
+            document.querySelector('.skip-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.getElementById('main-content');
+                target.focus();
+                this.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

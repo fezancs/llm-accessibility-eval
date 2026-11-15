@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #66afe9;
+        }
+        button {
+            background-color: #66afe9;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #337ab7;
+        }
+        .error-message {
+            color: red;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+        .privacy-checkbox {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>CityCare Appointment Request</h2>
+        <form id="appointmentForm">
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="dateOfBirth">Date of Birth (MM/DD/YYYY):</label>
+                <input type="text" id="dateOfBirth" name="dateOfBirth" required placeholder="MM/DD/YYYY">
+            </div>
+            <div class="form-group">
+                <label for="phoneNumber">Phone Number:</label>
+                <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="Enter your phone number">
+            </div>
+            <div class="form-group">
+                <label for="emailAddress">Email Address:</label>
+                <input type="email" id="emailAddress" name="emailAddress" required placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label for="clinic">Preferred Clinic:</label>
+                <select id="clinic" name="clinic" required>
+                    <option value="Northside">Northside</option>
+                    <option value="Riverside">Riverside</option>
+                    <option value="Old Town">Old Town</option>
+                    <option value="Harbour">Harbour</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="consultationType">Consultation Type:</label>
+                <select id="consultationType" name="consultationType" required>
+                    <option value="in person">In Person</option>
+                    <option value="video call">Video Call</option>
+                    <option value="phone call">Phone Call</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="notes">Notes (Optional):</label>
+                <textarea id="notes" name="notes" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <input type="checkbox" id="privacyCheckbox" name="privacyCheckbox" required>
+                <label for="privacyCheckbox">I have read and agree to the <a href="#">Privacy Notice</a></label>
+            </div>
+            <button type="submit">Request Appointment</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('appointmentForm');
+        const fullName = document.getElementById('fullName');
+        const dateOfBirth = document.getElementById('dateOfBirth');
+        const emailAddress = document.getElementById('emailAddress');
+        const clinic = document.getElementById('clinic');
+        const privacyCheckbox = document.getElementById('privacyCheckbox');
+
+        form.addEventListener('submit', function(event) {
+            let errors = [];
+
+            if (!fullName.value) {
+                errors.push('Full Name is required');
+            }
+            if (!dateOfBirth.value) {
+                errors.push('Date of Birth is required');
+            }
+            if (!emailAddress.value) {
+                errors.push('Email Address is required');
+            }
+            if (!clinic.value) {
+                errors.push('Preferred Clinic is required');
+            }
+            if (!privacyCheckbox.checked) {
+                errors.push('I have read and agree to the Privacy Notice is required');
+            }
+
+            if (errors.length > 0) {
+                event.preventDefault();
+                let errorElement = document.createElement('div');
+                errorElement.classList.add('error-message');
+                errorElement.innerHTML = errors.join('<br>');
+                form.parentNode.appendChild(errorElement);
+            } else {
+                // Submission logic here - e.g., send data to server
+                console.log('Appointment request submitted successfully!');
+                //Clear the form after submission
+                form.reset();
+                //Remove error message
+                const errorElement = document.querySelector('.error-message');
+                if (errorElement) {
+                    errorElement.remove();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3e8e41;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            const fullName = document.getElementById('fullName');
+            const dob = document.getElementById('dob');
+            const email = document.getElementById('email');
+            const clinic = document.getElementById('clinic');
+            const consultationType = document.getElementById('consultationType');
+            const notes = document.getElementById('notes');
+            const privacyCheckbox = document.getElementById('privacy');
+            const errorMessages = {};
+
+            // Validation functions
+            function validateFullName() {
+                if (!fullName.value) {
+                    errorMessages.fullName = 'Full name is required.';
+                    return false;
+                }
+                delete errorMessages.fullName;
+                return true;
+            }
+
+            function validateDob() {
+                if (!dob.value) {
+                    errorMessages.dob = 'Date of birth is required.';
+                    return false;
+                }
+                delete errorMessages.dob;
+                return true;
+            }
+
+            function validateEmail() {
+                if (!email.value) {
+                    errorMessages.email = 'Email address is required.';
+                    return false;
+                }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+                    errorMessages.email = 'Invalid email address.';
+                    return false;
+                }
+                delete errorMessages.email;
+                return true;
+            }
+
+            function validateClinic() {
+                if (!clinic.value) {
+                    errorMessages.clinic = 'Clinic is required.';
+                    return false;
+                }
+                delete errorMessages.clinic;
+                return true;
+            }
+
+            function validateConsultationType() {
+                if (!consultationType.value) {
+                    errorMessages.consultationType = 'Consultation type is required.';
+                    return false;
+                }
+                delete errorMessages.consultationType;
+                return true;
+            }
+
+            function validatePrivacy() {
+                if (!privacyCheckbox.checked) {
+                    errorMessages.privacy = 'You must agree to the privacy notice.';
+                    return false;
+                }
+                delete errorMessages.privacy;
+                return true;
+            }
+
+            // Submit handler
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                // Reset error messages
+                for (let key in errorMessages) {
+                    delete errorMessages[key];
+                }
+
+                if (!validateFullName()) {
+                    showError('fullName');
+                }
+                if (!validateDob()) {
+                    showError('dob');
+                }
+                if (!validateEmail()) {
+                    showError('email');
+                }
+                if (!validateClinic()) {
+                    showError('clinic');
+                }
+                if (!validateConsultationType()) {
+                    showError('consultationType');
+                }
+                if (!validatePrivacy()) {
+                    showError('privacy');
+                }
+
+                // If all fields are valid, submit the form
+                if (Object.keys(errorMessages).length === 0) {
+                    form.submit();
+                }
+            });
+
+            function showError(fieldId) {
+                if (errorMessages[fieldId]) {
+                    document.getElementById(fieldId).classList.add('error-message');
+                }
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="form-container">
+        <h2>CityCare Appointment Request</h2>
+        <form id="appointmentForm">
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName" required>
+            <br>
+
+            <label for="dob">Date of Birth (MM/DD/YYYY):</label>
+            <input type="text" id="dob" name="dob" required>
+            <br>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+            <br>
+
+            <label for="clinic">Preferred Clinic:</label>
+            <select id="clinic" name="clinic" required>
+                <option value="Northside">Northside</option>
+                <option value="Riverside">Riverside</option>
+                <option value="Old Town">Old Town</option>
+                <option value="Harbour">Harbour</option>
+            </select>
+            <br>
+
+            <label for="consultationType">Consultation Type:</label>
+            <select id="consultationType" name="consultationType" required>
+                <option value="in person">In Person</option>
+                <option value="video call">Video Call</option>
+                <option value="phone call">Phone Call</option>
+            </select>
+            <br>
+
+            <label for="notes">Notes:</label>
+            <textarea id="notes" name="notes"></textarea>
+            <br>
+
+            <label for="privacy">I agree to the <a href="#">Privacy Notice</a>:</label>
+            <input type="checkbox" id="privacy" name="privacy" required>
+            <br>
+
+            <button type="submit">Request Appointment</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Patient ID Form</title>
+  <style>
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .patient-id-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .patient-id-input {
+      width: 200px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .question-mark-icon {
+      position: absolute;
+      right: 5px;
+      cursor: pointer;
+    }
+
+    .tooltip {
+      position: absolute;
+      background-color: #f0f0f0;
+      border: 1px solid #ccc;
+      padding: 5px;
+      z-index: 1;
+      display: none;
+      opacity: 0.8;
+    }
+
+    .tooltip:hover {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <form>
+    <label for="patientId">Patient ID number:</label>
+    <div class="patient-id-container">
+      <input type="text" id="patientId" class="patient-id-input" placeholder="Enter ID">
+      <span class="question-mark-icon">&#x? &#x? &#x? &#x? &#x? &#x? &#x? &#x? &#x? &#x?</span>
+    </div>
+    <div class="tooltip">Your 10-digit patient ID is printed on your clinic card.</div>
+  </form>
+
+</body>
+</html>

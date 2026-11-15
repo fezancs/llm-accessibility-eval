@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pain Scale Control</title>
+  <style>
+    .pain-scale {
+      width: 300px;
+      margin: 20px auto;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 15px;
+      background: #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      background: #007bff;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      background: #007bff;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-ms-thumb {
+      width: 15px;
+      height: 15px;
+      background: #007bff;
+      cursor: pointer;
+    }
+
+    #pain-level {
+      display: block;
+      font-size: 18px;
+      text-align: center;
+      margin-top: -10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pain-scale">
+    <div class="slider-container">
+      <input type="range" id="painSlider" min="0" max="10" value="0">
+      <div id="pain-level">0</div>
+    </div>
+  </div>
+
+  <script>
+    const painSlider = document.getElementById('painSlider');
+    const painLevelDisplay = document.getElementById('pain-level');
+
+    painSlider.addEventListener('input', function() {
+      painLevelDisplay.textContent = this.value;
+    });
+  </script>
+
+</body>
+</html>

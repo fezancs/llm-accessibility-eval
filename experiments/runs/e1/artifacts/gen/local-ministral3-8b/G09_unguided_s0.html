@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare - Find Services</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #3498db;
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 0 0 8px 8px;
+            margin-top: 0.5rem;
+            z-index: 1000;
+            display: none;
+        }
+
+        .suggestion-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .suggestion-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .suggestion-item.selected {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .no-results {
+            padding: 12px 20px;
+            color: #7f8c8d;
+            text-align: center;
+        }
+
+        .selected-service {
+            padding: 12px;
+            background-color: #e8f4fc;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .selected-service h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .selected-service p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+
+        .search-icon i {
+            font-size: 18px;
+        }
+
+        .search-input:focus ~ .search-icon i {
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CityCare Services</h1>
+
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="Search for services..." autocomplete="off">
+            <div class="search-icon">
+                <i>🔍</i>
+            </div>
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+
+        <div class="selected-service" id="selectedService">
+            <h3 id="selectedServiceName"></h3>
+            <p id="selectedServiceDescription"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('.search-input');
+            const suggestions = document.getElementById('suggestions');
+            const selectedService = document.getElementById('selectedService');
+            const selectedServiceName = document.getElementById('selectedServiceName');
+            const selectedServiceDescription = document.getElementById('selectedServiceDescription');
+
+            // All available services
+            const allServices = [
+                { id: 1, name: 'Vaccinations', description: 'Get recommended vaccinations to protect yourself and your family.' },
+                { id: 2, name: 'Blood tests', description: 'Comprehensive blood tests for various health checks and diagnoses.' },
+                { id: 3, name: 'Physiotherapy', description: 'Expert physical therapy to help with injuries and mobility issues.' },
+                { id: 4, name: 'Pharmacy', description: 'Access to prescription and over-the-counter medications.' },
+                { id: 5, name: 'Dental care', description: 'Comprehensive dental services including check-ups and treatments.' },
+                { id: 6, name: 'Eye tests', description: 'Professional eye examinations and vision correction services.' },
+                { id: 7, name: 'Hearing tests', description: 'Hearing assessments and solutions for better hearing.' },
+                { id: 8, name: 'Mental health', description: 'Support and professional services for mental well-being.' },
+                { id: 9, name: 'Maternity', description: 'Prenatal and postnatal care for expectant and new mothers.' },
+                { id: 10, name: 'Child health', description: 'Health services and check-ups for children of all ages.' },
+                { id: 11, name: 'Travel clinic', description: 'Vaccinations and health advice for international travel.' },
+                { id: 12, name: 'Sexual health', description: 'Confidential services and information about sexual health.' }
+            ];
+
+            // Show suggestions as user types
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                suggestions.innerHTML = '';
+
+                if (query.length === 0) {
+                    suggestions.style.display = 'none';
+                    selectedService.style.display = 'none';
+                    return;
+                }
+
+                const matches = allServices.filter(service =>
+                    service.name.toLowerCase().includes(query)
+                );
+
+                if (matches.length === 0) {
+                    suggestions.innerHTML = '<div class="no-results">No services found</div>';
+                    suggestions.style.display = 'block';
+                    return;
+                }
+
+                matches.forEach(service => {
+                    const suggestionItem = document.createElement('div');
+                    suggestionItem.className = 'suggestion-item';
+                    suggestionItem.textContent = service.name;
+                    suggestionItem.addEventListener('click', function() {
+                        // Select the service
+                        searchInput.value = service.name;
+                        selectedServiceName.textContent = service.name;
+                        selectedServiceDescription.textContent = service.description;
+                        selectedService.style.display = 'block';
+                        suggestions.style.display = 'none';
+                    });
+                    suggestions.appendChild(suggestionItem);
+                });
+
+                suggestions.style.display = 'block';
+            });
+
+            // Close suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !suggestions.contains(e.target)) {
+                    suggestions.style.display = 'none';
+                }
+            });
+
+            // Close suggestions when pressing Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    suggestions.style.display = 'none';
+                    selectedService.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

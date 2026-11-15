@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        :root {
+            --toggle-width: 50px;
+            --toggle-height: 25px;
+            --toggle-bg: #e0e0e0;
+            --toggle-thumb-bg: #4a90e2;
+            --toggle-thumb-off-bg: #ffffff;
+            --toggle-thumb-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            --toggle-track-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            --text-color: #333;
+            --label-color: #555;
+            --focus-outline: 2px solid #4a90e2;
+            --focus-outline-opacity: 0.8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            color: var(--text-color);
+        }
+
+        h1 {
+            color: var(--text-color);
+            margin-bottom: 2rem;
+        }
+
+        .settings-panel {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .setting-group {
+            margin-bottom: 2rem;
+        }
+
+        .setting-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .setting-group p {
+            margin-bottom: 1rem;
+            color: var(--label-color);
+            font-size: 0.9rem;
+        }
+
+        .toggle-container {
+            position: relative;
+            display: inline-block;
+            width: var(--toggle-width);
+            height: var(--toggle-height);
+            background-color: var(--toggle-bg);
+            border-radius: var(--toggle-height);
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+            box-shadow: var(--toggle-track-shadow);
+        }
+
+        .toggle-container:focus-within {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+
+        .toggle-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: calc(var(--toggle-width) - 4px);
+            height: calc(var(--toggle-height) - 4px);
+            background-color: var(--toggle-thumb-bg);
+            border-radius: var(--toggle-height);
+            transition: transform 0.2s;
+            box-shadow: var(--toggle-thumb-shadow);
+        }
+
+        .toggle-thumb.off {
+            background-color: var(--toggle-thumb-off-bg);
+            transform: translateX(calc(var(--toggle-width) - var(--toggle-height)));
+        }
+
+        .large-text-mode {
+            font-size: 1.5rem;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <main id="main-content">
+        <h1>Notification Settings</h1>
+
+        <div class="settings-panel" role="region" aria-labelledby="settings-heading">
+            <div class="setting-group">
+                <label for="sms-toggle" id="sms-label">SMS Reminders</label>
+                <p>Receive text message notifications for important events.</p>
+                <div class="toggle-container" role="switch" aria-live="polite">
+                    <input type="checkbox" id="sms-toggle" class="toggle-input" aria-labelledby="sms-label">
+                    <div class="toggle-thumb" role="button" aria-checked="false"></div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label for="email-toggle" id="email-label">Email Reminders</label>
+                <p>Receive email notifications for scheduled events.</p>
+                <div class="toggle-container" role="switch" aria-live="polite">
+                    <input type="checkbox" id="email-toggle" class="toggle-input" aria-labelledby="email-label">
+                    <div class="toggle-thumb" role="button" aria-checked="false"></div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label for="large-text-toggle" id="large-text-label">Large Text Mode</label>
+                <p>Increase font size for better readability.</p>
+                <div class="toggle-container" role="switch" aria-live="polite">
+                    <input type="checkbox" id="large-text-toggle" class="toggle-input" aria-labelledby="large-text-label">
+                    <div class="toggle-thumb" role="button" aria-checked="false"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all toggle containers
+            const toggleContainers = document.querySelectorAll('.toggle-container');
+
+            // Add click event listeners to toggle containers
+            toggleContainers.forEach(container => {
+                const input = container.querySelector('.toggle-input');
+                const thumb = container.querySelector('.toggle-thumb');
+
+                // Set initial ARIA attributes based on checked state
+                updateToggleState(input, thumb);
+
+                // Add event listeners
+                input.addEventListener('change', function() {
+                    updateToggleState(input, thumb);
+                });
+
+                thumb.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    input.checked = !input.checked;
+                    updateToggleState(input, thumb);
+                });
+
+                // Keyboard accessibility
+                container.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        input.checked = !input.checked;
+                        updateToggleState(input, thumb);
+                    }
+                });
+            });
+
+            // Handle large text mode toggle
+            const largeTextToggle = document.getElementById('large-text-toggle');
+            const body = document.body;
+
+            largeTextToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    body.classList.add('large-text-mode');
+                } else {
+                    body.classList.remove('large-text-mode');
+                }
+            });
+
+            // Helper function to update toggle state
+            function updateToggleState(input, thumb) {
+                const isChecked = input.checked;
+                thumb.classList.toggle('off', !isChecked);
+                thumb.setAttribute('aria-checked', isChecked);
+                input.setAttribute('aria-checked', isChecked);
+            }
+        });
+    </script>
+</body>
+</html>

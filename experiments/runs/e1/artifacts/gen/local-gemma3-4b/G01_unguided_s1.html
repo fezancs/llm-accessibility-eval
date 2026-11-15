@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #3e8e41;
+        }
+
+        .error-message {
+            color: red;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CityCare Appointment Request</h1>
+
+    <form id="appointmentForm">
+        <div class="form-group">
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+        </div>
+
+        <div class="form-group">
+            <label for="dateOfBirth">Date of Birth:</label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" required placeholder="MM/DD/YYYY">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="clinic">Preferred Clinic:</label>
+            <select id="clinic" name="clinic" required>
+                <option value="Northside">Northside</option>
+                <option value="Riverside">Riverside</option>
+                <option value="Old Town">Old Town</option>
+                <option value="Harbour">Harbour</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="consultationType">Consultation Type:</label>
+            <select id="consultationType" name="consultationType" required>
+                <option value="in person">In Person</option>
+                <option value="video call">Video Call</option>
+                <option value="phone call">Phone Call</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes:</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Any additional information"></textarea>
+        </div>
+
+        <div class="form-group">
+            <input type="checkbox" id="privacyCheckbox" name="privacyCheckbox" required>
+            <label for="privacyCheckbox">I have read and agree to the <a href="#">Privacy Notice</a></label>
+        </div>
+
+        <button type="submit">Request Appointment</button>
+    </form>
+
+    <script>
+        document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+            const fullName = document.getElementById('fullName').value;
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            const email = document.getElementById('email').value;
+            const clinic = document.getElementById('clinic').value;
+            const consultationType = document.getElementById('consultationType').value;
+            const notes = document.getElementById('notes').value;
+            const privacyCheckbox = document.getElementById('privacyCheckbox').checked;
+
+            if (!fullName || !dateOfBirth || !email || !clinic || !consultationType || !privacyCheckbox) {
+                event.preventDefault();
+                document.getElementById('fullName').style.border = '1px solid red';
+                document.getElementById('dateOfBirth').style.border = '1px solid red';
+                document.getElementById('email').style.border = '1px solid red';
+                document.getElementById('clinic').style.border = '1px solid red';
+                document.getElementById('consultationType').style.border = '1px solid red';
+                document.getElementById('privacyCheckbox').style.border = '1px solid red';
+
+                document.getElementById('fullName').after = '<span class="error-message">Full Name is required.</span>';
+                document.getElementById('dateOfBirth').after = '<span class="error-message">Date of Birth is required.</span>';
+                document.getElementById('email').after = '<span class="error-message">Email Address is required.</span>';
+                document.getElementById('clinic').after = '<span class="error-message">Clinic is required.</span>';
+                document.getElementById('consultationType').after = '<span class="error-message">Consultation Type is required.</span>';
+                document.getElementById('privacyCheckbox').after = '<span class="error-message">You must agree to the Privacy Notice.</span>';
+            } else {
+                alert('Appointment request submitted successfully!');
+                // You can add submission logic here, such as sending data to a server.
+            }
+        });
+    </script>
+
+</body>
+</html>

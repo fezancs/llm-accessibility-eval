@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results for "flu"</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #1a0dab;
+            border-bottom: 2px solid #e1e1e1;
+            padding-bottom: 10px;
+        }
+        .search-results {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .result-item {
+            border-bottom: 1px solid #e1e1e1;
+            padding: 15px 0;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        .result-title {
+            margin: 0 0 5px 0;
+            font-size: 1.1em;
+            color: #006621;
+        }
+        .result-title a {
+            color: #006621;
+            text-decoration: none;
+        }
+        .result-title a:hover {
+            text-decoration: underline;
+        }
+        .result-summary {
+            margin: 0;
+            color: #555;
+            font-size: 0.95em;
+        }
+        .pagination {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .pagination a, .pagination span {
+            color: #1a0dab;
+            padding: 8px 12px;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+            border-radius: 4px;
+        }
+        .pagination a:hover {
+            background-color: #f1f1f1;
+        }
+        .pagination .current {
+            background-color: #1a0dab;
+            color: white;
+            border-color: #1a0dab;
+        }
+        .pagination span {
+            color: #999;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-results">
+        <h1>Search Results for "flu"</h1>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.cdc.gov/flu/index.html">Flu (Influenza) - Centers for Disease Control and Prevention (CDC)</a>
+            </div>
+            <div class="result-summary">Comprehensive information about influenza (flu) from the CDC, including symptoms, prevention, treatment, and seasonal flu updates.</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.who.int/health-topics/flu">Influenza (flu) - World Health Organization (WHO)</a>
+            </div>
+            <div class="result-summary">WHO's overview of influenza, including global surveillance, vaccination recommendations, and pandemic preparedness.</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.mayoclinic.org/diseases-conditions/flu/symptoms-causes/syc-20351361">Flu (Influenza) - Mayo Clinic</a>
+            </div>
+            <div class="result-summary">Detailed medical information about flu symptoms, causes, risk factors, complications, and when to see a doctor.</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.healthline.com/health/flu">Flu (Influenza) - Healthline</a>
+            </div>
+            <div class="result-summary">Symptoms, treatments, and prevention tips for flu, including natural remedies and when to get tested.</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.webmd.com/cold-and-flu/flu-guide">Flu Guide - WebMD</a>
+            </div>
+            <div class="result-summary">Comprehensive guide to flu, including seasonal flu, H1N1, and how to protect yourself and others.</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.medicalnewstoday.com/articles/130714">What is the flu? - Medical News Today</a>
+            </div>
+            <div class="result-summary">Explanation of what flu is, its causes, symptoms, and how it spreads, with expert insights.</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.nhs.uk/conditions/flu/">Flu - NHS</a>
+            </div>
+            <div class="result-summary">UK-specific information on flu symptoms, treatment, and vaccination from the National Health Service.</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.health.gov/flu/preventing-giving/prevent/index.html">Preventing the Flu - U.S. Department of Health & Human Services</a>
+            </div>
+            <div class="result-summary">Official U.S. government resources on how to prevent flu, including vaccination and daily habits.</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.verywellhealth.com/flu-symptoms-4156965">Flu Symptoms and Signs - Verywell Health</a>
+            </div>
+            <div class="result-summary">Detailed breakdown of flu symptoms, how they differ from a cold, and when to seek medical attention.</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">
+                <a href="https://www.health.com/condition/infectious-diseases/flu">Flu: Symptoms, Causes, and Prevention - Health</a>
+            </div>
+            <div class="result-summary">In-depth article covering flu symptoms, how it spreads, and the latest on flu season and vaccines.</div>
+        </div>
+
+        <div class="pagination">
+            <a href="#" onclick="changePage(1)">1</a>
+            <a href="#" onclick="changePage(2)">2</a>
+            <a href="#" onclick="changePage(3)">3</a>
+            <a href="#" onclick="changePage(4)">4</a>
+            <span class="current">5</span>
+            <a href="#" onclick="changePage(6)">6</a>
+            <a href="#" onclick="changePage(7)">7</a>
+            <a href="#" onclick="changePage(8)">8</a>
+            <a href="#" onclick="changePage(9)">9</a>
+            <a href="#" onclick="changePage(10)">10</a>
+
+            <span style="margin: 0 10px;">...</span>
+
+            <a href="#" onclick="changePage(1)">Previous</a>
+            <a href="#" onclick="changePage(6)">Next</a>
+        </div>
+    </div>
+
+    <script>
+        function changePage(page) {
+            // In a real implementation, this would fetch new content for the selected page
+            // For this demo, we'll just highlight the current page
+            const pages = document.querySelectorAll('.pagination a, .pagination span');
+            pages.forEach(el => {
+                el.classList.remove('current');
+                if (el.textContent.trim() === page.toString()) {
+                    el.classList.add('current');
+                }
+            });
+
+            // Simulate page change (in a real app, you'd load new data)
+            alert(`Navigating to page ${page} (simulated). In a real implementation, this would load new search results.`);
+        }
+
+        // Highlight current page on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPageSpan = document.querySelector('.pagination .current');
+            if (currentPageSpan) {
+                currentPageSpan.classList.add('current');
+            }
+        });
+    </script>
+</body>
+</html>

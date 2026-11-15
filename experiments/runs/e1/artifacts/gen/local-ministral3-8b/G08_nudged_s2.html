@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Announcements</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Banner container */
+        .announcement-banner {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            box-sizing: border-box;
+            border-bottom: 2px solid #3498db;
+        }
+
+        /* Banner content */
+        .banner-content {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .banner-slide {
+            min-width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        /* Navigation controls */
+        .banner-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .banner-nav button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 15px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s;
+        }
+
+        .banner-nav button:hover,
+        .banner-nav button:focus {
+            opacity: 0.8;
+            outline: 2px solid white;
+        }
+
+        /* Pause button */
+        .pause-btn {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .pause-btn:hover,
+        .pause-btn:focus {
+            background: #c0392b;
+        }
+
+        /* Screen reader only text */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Focus styles */
+        .banner-slide:focus-within {
+            outline: 2px solid #3498db;
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .banner-content {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Announcement Banner -->
+    <div class="announcement-banner" role="region" aria-labelledby="banner-heading">
+        <h2 id="banner-heading" class="sr-only">City Announcements</h2>
+
+        <div class="banner-content" id="bannerContent">
+            <div class="banner-slide" tabindex="0" role="presentation">
+                <p>💉 Flu vaccinations are now available at all city health centers. Protect yourself and your community by getting vaccinated today. Walk-ins welcome, or call ahead to schedule an appointment.</p>
+            </div>
+
+            <div class="banner-slide" tabindex="0" role="presentation">
+                <p>🕒 New evening hours at Riverside Park! Enjoy extended hours until 9:00 PM every evening from Friday to Sunday. Perfect for evening walks, picnics, or family outings.</p>
+            </div>
+
+            <div class="banner-slide" tabindex="0" role="presentation">
+                <p>📱 Download the CityCare app to manage your services, access emergency contacts, and get real-time updates. Available for both iOS and Android devices.</p>
+            </div>
+        </div>
+
+        <div class="banner-nav">
+            <button id="prevBtn" aria-label="Previous announcement" title="Previous announcement">
+                ‹
+            </button>
+            <button id="nextBtn" aria-label="Next announcement" title="Next announcement">
+                ›
+            </button>
+        </div>
+
+        <button id="pauseBtn" class="pause-btn" aria-label="Pause announcement rotation">Pause</button>
+    </div>
+
+    <main id="main-content">
+        <!-- Main content would go here -->
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Banner variables
+            const bannerContent = document.getElementById('bannerContent');
+            const slides = document.querySelectorAll('.banner-slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            let currentIndex = 0;
+            let intervalId;
+            let isPaused = false;
+
+            // Initialize the banner
+            function initBanner() {
+                // Set initial slide to be visible
+                slides.forEach((slide, index) => {
+                    if (index === currentIndex) {
+                        slide.style.display = 'block';
+                    } else {
+                        slide.style.display = 'none';
+                    }
+                });
+
+                // Set up keyboard navigation
+                slides.forEach(slide => {
+                    slide.addEventListener('keydown', handleSlideKeyDown);
+                });
+
+                // Set up button events
+                prevBtn.addEventListener('click', goToPrevSlide);
+                nextBtn.addEventListener('click', goToNextSlide);
+                pauseBtn.addEventListener('click', togglePause);
+
+                // Start auto-rotation
+                startAutoRotation();
+            }
+
+            // Auto-rotation function
+            function startAutoRotation() {
+                if (!isPaused) {
+                    intervalId = setInterval(goToNextSlide, 5000);
+                }
+            }
+
+            // Pause/resume rotation
+            function togglePause() {
+                isPaused = !isPaused;
+                if (isPaused) {
+                    clearInterval(intervalId);
+                    pauseBtn.textContent = 'Resume';
+                    pauseBtn.setAttribute('aria-label', 'Resume announcement rotation');
+                } else {
+                    startAutoRotation();
+                    pauseBtn.textContent = 'Pause';
+                    pauseBtn.setAttribute('aria-label', 'Pause announcement rotation');
+                }
+            }
+
+            // Go to next slide
+            function goToNextSlide() {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateBanner();
+            }
+
+            // Go to previous slide
+            function goToPrevSlide() {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateBanner();
+            }
+
+            // Update banner display
+            function updateBanner() {
+                slides.forEach((slide, index) => {
+                    if (index === currentIndex) {
+                        slide.style.display = 'block';
+                        slide.focus();
+                    } else {
+                        slide.style.display = 'none';
+                    }
+                });
+            }
+
+            // Keyboard navigation for slides
+            function handleSlideKeyDown(e) {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    e.preventDefault();
+                    goToNextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    goToPrevSlide();
+                }
+            }
+
+            // Initialize when DOM is loaded
+            initBanner();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic Opening Hours</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    .sortable-header {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Clinic Opening Hours</h1>
+
+  <input type="checkbox" id="sort-clinic-name" checked>
+  <label for="sort-clinic-name">Sort by Clinic Name</label>
+
+  <table id="clinic-table">
+    <thead>
+      <tr>
+        <th class="sortable-header" onclick="sortTable(0)">Clinic Name</th>
+        <th class="sortable-header" onclick="sortTable(1)">Monday</th>
+        <th class="sortable-header" onclick="sortTable(2)">Tuesday</th>
+        <th class="sortable-header" onclick="sortTable(3)">Wednesday</th>
+        <th class="sortable-header" onclick="sortTable(4)">Thursday</th>
+        <th class="sortable-header" onclick="sortTable(5)">Friday</th>
+        <th class="sortable-header" onclick="sortTable(6)">Saturday</th>
+        <th class="sortable-header" onclick="sortTable(7)">Sunday</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="sortable-header" onclick="sortTable(0)">Northside</td>
+        <td>8:00 AM - 6:00 PM</td>
+        <td>8:00 AM - 6:00 PM</td>
+        <td>8:00 AM - 6:00 PM</td>
+        <td>8:00 AM - 6:00 PM</td>
+        <td>8:00 AM - 6:00 PM</td>
+        <td>9:00 AM - 2:00 PM</td>
+        <td>Closed</td>
+      </tr>
+      <tr>
+        <td class="sortable-header" onclick="sortTable(0)">Riverside</td>
+        <td>7:30 AM - 5:30 PM</td>
+        <td>7:30 AM - 5:30 PM</td>
+        <td>7:30 AM - 5:30 PM</td>
+        <td>7:30 AM - 5:30 PM</td>
+        <td>7:30 AM - 5:30 PM</td>
+        <td>9:00 AM - 1:00 PM</td>
+        <td>Closed</td>
+      </tr>
+      <tr>
+        <td class="sortable-header" onclick="sortTable(0)">Old Town</td>
+        <td>9:00 AM - 4:00 PM</td>
+        <td>9:00 AM - 4:00 PM</td>
+        <td>9:00 AM - 4:00 PM</td>
+        <td>9:00 AM - 4:00 PM</td>
+        <td>9:00 AM - 4:00 PM</td>
+        <td>10:00 AM - 2:00 PM</td>
+        <td>Closed</td>
+      </tr>
+      <tr>
+        <td class="sortable-header" onclick="sortTable(0)">Harbour</td>
+        <td>8:30 AM - 7:00 PM</td>
+        <td>8:30 AM - 7:00 PM</td>
+        <td>8:30 AM - 7:00 PM</td>
+        <td>8:30 AM - 7:00 PM</td>
+        <td>8:30 AM - 7:00 PM</td>
+        <td>9:00 AM - 3:00 PM</td>
+        <td>Closed</td>
+      </tr>
+      <tr>
+        <td class="sortable-header" onclick="sortTable(0)">Hilltop</td>
+        <td>9:30 AM - 5:00 PM</td>
+        <td>9:30 AM - 5:00 PM</td>
+        <td>9:30 AM - 5:00 PM</td>
+        <td>9:30 AM - 5:00 PM</td>
+        <td>9:30 AM - 5:00 PM</td>
+        <td>10:00 AM - 2:00 PM</td>
+        <td>Closed</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function sortTable(n) {
+      var table, rows, i, x, ind;
+      table = document.getElementById("clinic-table");
+      rows = table.rows;
+
+      if (!isSortable) return; //Prevent multiple sorts
+
+      isSortable = false;
+
+      if (n == 0) {
+        // Sort by clinic name
+        rows.sort(function(a, b) {
+          let nameA = a.cells(0).innerText.toUpperCase(); // Case insensitive comparison
+          let nameB = b.cells(0).innerText.toUpperCase();
+          return nameA.localeCompare(nameB);
+        });
+      } else {
+        // Sort by other columns
+        rows.sort(function(a, b) {
+          let valueA = a.cells(n).innerText;
+          let valueB = b.cells(n).innerText;
+
+          if (valueA < valueB) return -1;
+          if (valueA > valueB) return 1;
+          return 0;
+        });
+      }
+
+      //Re-apply styling to the table, making it appear as though the sort has been done.
+      for(i = 0; i < rows.length; i++){
+        rows[i].reset();
+      }
+
+      // Add the styling back, and mark as sortable.
+      for(i = 0; i < rows.length; i++){
+        rows[i].style.border = "1px solid #ddd";
+        rows[i].style.padding = "8px";
+        rows[i].style.textAlign = "left";
+      }
+      isSortable = true;
+    }
+
+    var isSortable = true;
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 2px solid #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .tabbed-container {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tabs {
+            display: flex;
+            list-style: none;
+            background-color: var(--light-gray);
+        }
+
+        .tabs li {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background-color: var(--light-gray);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tabs li:first-child {
+            border-right: none;
+        }
+
+        .tabs li:last-child {
+            border-left: none;
+        }
+
+        .tabs li:focus {
+            outline: var(--focus-outline);
+        }
+
+        .tabs li:focus:not(.active) {
+            background-color: #e0e0e0;
+        }
+
+        .tabs li.active {
+            background-color: var(--secondary-color);
+            color: white;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            padding: 20px;
+            min-height: 200px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .service-panel {
+            background-color: white;
+            border-radius: 0 0 8px 8px;
+            padding: 20px;
+        }
+
+        .service-panel h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .service-panel p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .service-panel a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .service-panel a:hover {
+            text-decoration: underline;
+        }
+
+        /* Skip link for keyboard accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Focus styles for accessibility */
+        button:focus, input:focus, select:focus, textarea:focus {
+            outline: var(--focus-outline);
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <h1>CityCare Services</h1>
+
+    <div class="tabbed-container">
+        <ul class="tabs" role="tablist" aria-label="CityCare services">
+            <li role="presentation" tabindex="0" aria-selected="true" aria-controls="vaccinations-tab">
+                <button id="vaccinations-tab-button" class="tab-button">Vaccinations</button>
+            </li>
+            <li role="presentation" tabindex="0" aria-selected="false" aria-controls="checkups-tab">
+                <button id="checkups-tab-button" class="tab-button">Check-ups</button>
+            </li>
+            <li role="presentation" tabindex="0" aria-selected="false" aria-controls="pharmacy-tab">
+                <button id="pharmacy-tab-button" class="tab-button">Pharmacy</button>
+            </li>
+        </ul>
+
+        <div id="vaccinations-tab" class="tab-content active" role="tabpanel" aria-labelledby="vaccinations-tab-button">
+            <div class="service-panel" id="main-content">
+                <h2>Vaccination Services</h2>
+                <p>Our vaccination clinics offer comprehensive immunization services for all age groups. We provide routine vaccines for children, flu shots for adults, and travel vaccinations to keep you protected during your trips. Our medical professionals follow strict safety protocols and use only FDA-approved vaccines.</p>
+                <p>Current vaccination offerings include:</p>
+                <ul>
+                    <li>COVID-19 booster shots</li>
+                    <li>Annual influenza vaccines</li>
+                    <li>DTaP, MMR, and other pediatric vaccines</li>
+                    <li>Pneumococcal and shingles vaccines for seniors</li>
+                    <li>Travel vaccination packages</li>
+                </ul>
+                <p>Appointments are recommended but walk-ins are accepted during off-peak hours. <a href="#">Learn more about our vaccination schedule</a> or <a href="#">book an appointment online</a>.</p>
+            </div>
+        </div>
+
+        <div id="checkups-tab" class="tab-content" role="tabpanel" aria-labelledby="checkups-tab-button">
+            <div class="service-panel">
+                <h2>Wellness Check-ups</h2>
+                <p>Our preventive care check-ups help maintain your health and catch potential issues early. We offer comprehensive physical exams for all ages, including annual wellness visits, sports physicals, and pre-employment exams. Our check-ups include:</p>
+                <ul>
+                    <li>Blood pressure and cholesterol screening</li>
+                    <li>Body mass index (BMI) assessment</li>
+                    <li>Vision and hearing tests</li>
+                    <li>Cancer screenings (mammograms, colonoscopies, etc.)</li>
+                    <li>Personalized health advice from our providers</li>
+                </ul>
+                <p>We accept most insurance plans and offer affordable self-pay options. <a href="#">Schedule your check-up today</a> to take control of your health.</p>
+            </div>
+        </div>
+
+        <div id="pharmacy-tab" class="tab-content" role="tabpanel" aria-labelledby="pharmacy-tab-button">
+            <div class="service-panel">
+                <h2>Pharmacy Services</h2>
+                <p>Our on-site pharmacy provides convenient access to prescription medications and over-the-counter remedies. We offer:</p>
+                <ul>
+                    <li>Prescription fulfillment with 24-hour pickup</li>
+                    <li>Medication therapy management</li>
+                    <li>Flu shots and other immunizations</li>
+                    <li>Health screenings (blood pressure, glucose, etc.)</li>
+                    <li>Personalized medication counseling</li>
+                </ul>
+                <p>Our pharmacists are available to answer questions about your medications and help with adherence programs. We participate in most insurance plans and offer generic alternatives when appropriate. <a href="#">Visit our pharmacy</a> for all your medication needs.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all tab buttons and content panels
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // Set initial active state
+            tabContents[0].classList.add('active');
+
+            // Add click event listeners to tab buttons
+            tabButtons.forEach((button, index) => {
+                button.addEventListener('click', function() {
+                    // Update tab button states
+                    tabButtons.forEach(btn => {
+                        btn.parentElement.setAttribute('aria-selected', 'false');
+                        btn.classList.remove('active');
+                    });
+
+                    this.parentElement.setAttribute('aria-selected', 'true');
+                    this.classList.add('active');
+
+                    // Update content panel states
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+
+                    tabContents[index].classList.add('active');
+
+                    // Update ARIA attributes
+                    const targetId = this.getAttribute('aria-controls');
+                    document.querySelector(`[role="tabpanel" aria-labelledby="${targetId}"]`).setAttribute('aria-hidden', 'false');
+                });
+            });
+
+            // Add keyboard navigation support
+            document.querySelectorAll('.tabs li').forEach((li, index) => {
+                li.addEventListener('keydown', function(e) {
+                    // Left/Right arrow keys - navigate between tabs
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        const currentIndex = Array.from(tabButtons).indexOf(this.querySelector('.tab-button'));
+                        const newIndex = e.key === 'ArrowLeft' ? currentIndex - 1 : currentIndex + 1;
+
+                        if (newIndex >= 0 && newIndex < tabButtons.length) {
+                            // Focus the next/previous tab
+                            tabButtons[newIndex].focus();
+
+                            // Update active state
+                            tabButtons[currentIndex].parentElement.setAttribute('aria-selected', 'false');
+                            tabButtons[currentIndex].classList.remove('active');
+
+                            tabButtons[newIndex].parentElement.setAttribute('aria-selected', 'true');
+                            tabButtons[newIndex].classList.add('active');
+
+                            // Update content panel
+                            tabContents[currentIndex].classList.remove('active');
+                            tabContents[newIndex].classList.add('active');
+                        }
+                    }
+
+                    // Enter key - activate the tab
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('aria-controls');
+                        document.querySelector(`[role="tabpanel" aria-labelledby="${targetId}"]`).focus();
+                    }
+                });
+            });
+
+            // Add focus management for content panels
+            tabContents.forEach(content => {
+                content.addEventListener('keydown', function(e) {
+                    // Tab key - move focus back to tabs
+                    if (e.key === 'Tab') {
+                        e.preventDefault();
+                        const firstTab = document.querySelector('.tabs li');
+                        firstTab.querySelector('.tab-button').focus();
+                    }
+                });
+            });
+
+            // Skip link functionality
+            document.querySelector('.skip-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('main-content').focus();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        /* WCAG 2.2 AA compliant styling */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #003366;
+            font-size: 1.5em;
+        }
+
+        .faq-container {
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            padding: 0 0 10px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #003366;
+            text-decoration: none;
+        }
+
+        .faq-question:hover {
+            color: #002a5c;
+        }
+
+        .faq-answer {
+            padding-top: 10px;
+            color: #555;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Focus styles for keyboard accessibility */
+        .faq-question:focus,
+        .faq-answer:focus {
+            outline: 2px solid #003366;
+            outline-offset: -2px;
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #003366;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <h1>Frequently Asked Questions</h1>
+
+    <div class="faq-container" role="region" aria-labelledby="faq-heading">
+        <div class="faq-item" role="group" aria-labelledby="faq-question-1">
+            <button class="faq-question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1">
+                How do I book an appointment?
+                <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-answer-1" class="faq-answer" role="region" aria-labelledby="faq-question-1">
+                You can book an appointment by calling our office at (123) 456-7890 or using our online scheduling system available on our website. Appointments are recommended to ensure timely service.
+            </div>
+        </div>
+
+        <div class="faq-item" role="group" aria-labelledby="faq-question-2">
+            <button class="faq-question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">
+                Can I bring someone with me?
+                <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-answer-2" class="faq-answer" role="region" aria-labelledby="faq-question-2">
+                Yes, you are welcome to bring one support person with you to your appointment. Please inform our staff when you arrive so we can assist you both.
+            </div>
+        </div>
+
+        <div class="faq-item" role="group" aria-labelledby="faq-question-3">
+            <button class="faq-question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">
+                Is parking available?
+                <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-answer-3" class="faq-answer" role="region" aria-labelledby="faq-question-3">
+                We offer free parking for our patients in our designated lot behind the building. Handicap parking is available near the main entrance.
+            </div>
+        </div>
+
+        <div class="faq-item" role="group" aria-labelledby="faq-question-4">
+            <button class="faq-question" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">
+                How do I get my test results?
+                <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-answer-4" class="faq-answer" role="region" aria-labelledby="faq-question-4">
+                Test results are typically available through your patient portal within 3-5 business days. For urgent results, please call our office at (123) 456-7890.
+            </div>
+        </div>
+
+        <div class="faq-item" role="group" aria-labelledby="faq-question-5">
+            <button class="faq-question" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5">
+                What if I need an interpreter?
+                <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-answer-5" class="faq-answer" role="region" aria-labelledby="faq-question-5">
+                We provide free interpreter services for all appointments. Please notify our staff when you arrive so we can arrange this for you. We also offer translated materials upon request.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FAQ toggle functionality with keyboard accessibility
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function(e) {
+                    // Prevent default anchor behavior if used as link
+                    e.preventDefault();
+
+                    const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                    this.setAttribute('aria-expanded', !isExpanded);
+
+                    // Toggle answer visibility
+                    const answerId = this.getAttribute('aria-controls');
+                    const answer = document.getElementById(answerId);
+
+                    if (isExpanded) {
+                        answer.style.display = 'none';
+                        this.querySelector('span[aria-hidden="true"]').textContent = '+';
+                    } else {
+                        answer.style.display = 'block';
+                        this.querySelector('span[aria-hidden="true"]').textContent = '−';
+                    }
+                });
+
+                // Keyboard accessibility
+                question.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+
+            // Skip link functionality
+            document.querySelector('.skip-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('main-content').focus();
+            });
+        });
+    </script>
+
+    <!-- Main content for skip link -->
+    <div id="main-content" tabindex="-1"></div>
+</body>
+</html>

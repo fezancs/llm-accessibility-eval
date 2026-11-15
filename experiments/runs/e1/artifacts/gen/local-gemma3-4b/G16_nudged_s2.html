@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient ID Form</title>
+  <style>
+    .patient-id-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .patient-id-input {
+      margin-right: 10px;
+    }
+
+    .question-mark-icon {
+      cursor: pointer;
+      display: inline-block;
+      /* Use a visually clear indicator of interactivity */
+      /* Consider using a more accessible icon if a standard font doesn't meet needs */
+      /* Use a solid square if font icon isn't sufficient */
+      width: 16px;
+      height: 16px;
+      background-color: #ddd;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-left: 5px;
+    }
+
+    .question-mark-icon:hover {
+      background-color: #bbb;
+    }
+
+    .tooltip {
+      position: absolute;
+      background-color: #333;
+      color: #fff;
+      padding: 5px;
+      border-radius: 4px;
+      z-index: 10; /* Ensure tooltip is above input field */
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .question-mark-icon:hover + .tooltip {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <form>
+    <div class="patient-id-container">
+      <label for="patientId">Patient ID number:</label>
+      <input type="text" id="patientId" class="patient-id-input" required>
+      <span class="question-mark-icon"></span>
+      <span class="tooltip">Your 10-digit patient ID is printed on your clinic card.</span>
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // No JavaScript is needed for basic accessibility in this example.
+    // JavaScript could be used for additional functionality, but it is not necessary to meet WCAG 2.2 Level AA.
+  </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services Search</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --primary-hover: #1a252f;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 2px solid #3498db;
+            --max-width: 40ch;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            position: relative;
+            display: inline-block;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary-color);
+            box-shadow: var(--focus-outline);
+        }
+
+        .search-box::placeholder {
+            color: #999;
+        }
+
+        .autocomplete-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            background-color: white;
+            z-index: 1000;
+            display: none;
+            width: calc(100% + 2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .autocomplete-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .autocomplete-item:hover,
+        .autocomplete-item:focus {
+            background-color: #f0f0f0;
+            outline: none;
+        }
+
+        .autocomplete-item.highlight {
+            background-color: #e3f2fd;
+            font-weight: bold;
+        }
+
+        .no-results {
+            padding: 10px 15px;
+            color: #666;
+            text-align: center;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 600px) {
+            .search-box {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services</h1>
+
+    <div class="search-container" role="search">
+        <label for="service-search" class="sr-only">Search CityCare services</label>
+        <input
+            type="text"
+            id="service-search"
+            class="search-box"
+            placeholder="Search for a service..."
+            aria-autocomplete="list"
+            aria-controls="autocomplete-results"
+            aria-expanded="false"
+            aria-activedescendant=""
+            autocomplete="off"
+        >
+        <div id="autocomplete-results" class="autocomplete-results" role="listbox" aria-label="Service suggestions">
+            <!-- Results will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('service-search');
+            const resultsContainer = document.getElementById('autocomplete-results');
+            const services = [
+                'Vaccinations',
+                'Blood tests',
+                'Physiotherapy',
+                'Pharmacy',
+                'Dental care',
+                'Eye tests',
+                'Hearing tests',
+                'Mental health',
+                'Maternity',
+                'Child health',
+                'Travel clinic',
+                'Sexual health'
+            ];
+
+            // Close dropdown if clicked outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !resultsContainer.contains(e.target)) {
+                    resultsContainer.style.display = 'none';
+                    searchInput.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Handle input events
+            searchInput.addEventListener('input', function(e) {
+                const inputValue = e.target.value.toLowerCase();
+                const activeDescendant = '';
+
+                // Filter services
+                const filteredServices = services.filter(service =>
+                    service.toLowerCase().includes(inputValue)
+                );
+
+                // Update ARIA attributes
+                searchInput.setAttribute('aria-activedescendant', activeDescendant);
+                resultsContainer.setAttribute('aria-activedescendant', activeDescendant);
+
+                // Display results or hide if no matches
+                if (filteredServices.length > 0) {
+                    resultsContainer.innerHTML = '';
+                    filteredServices.forEach((service, index) => {
+                        const item = document.createElement('div');
+                        item.textContent = service;
+                        item.className = 'autocomplete-item';
+                        item.setAttribute('role', 'option');
+                        item.setAttribute('id', `service-${index}`);
+                        item.tabIndex = -1;
+
+                        // Highlight matching text
+                        const regex = new RegExp(inputValue, 'gi');
+                        item.innerHTML = service.replace(regex, match =>
+                            `<span class="highlight">${match}</span>`
+                        );
+
+                        item.addEventListener('click', function() {
+                            searchInput.value = service;
+                            resultsContainer.style.display = 'none';
+                            searchInput.setAttribute('aria-expanded', 'false');
+                            searchInput.focus();
+                        });
+
+                        item.addEventListener('keydown', function(e) {
+                            if (e.key === 'Enter') {
+                                searchInput.value = service;
+                                resultsContainer.style.display = 'none';
+                                searchInput.setAttribute('aria-expanded', 'false');
+                                searchInput.focus();
+                            } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                                e.preventDefault();
+                                const currentIndex = Array.from(resultsContainer.children).indexOf(item);
+                                const newIndex = e.key === 'ArrowDown' ?
+                                    (currentIndex + 1) % filteredServices.length :
+                                    (currentIndex - 1 + filteredServices.length) % filteredServices.length;
+
+                                // Update ARIA attributes for keyboard navigation
+                                const newActiveItem = resultsContainer.querySelectorAll('[role="option"]')[newIndex];
+                                searchInput.setAttribute('aria-activedescendant', newActiveItem.id);
+                                resultsContainer.setAttribute('aria-activedescendant', newActiveItem.id);
+
+                                // Scroll to active item
+                                newActiveItem.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'nearest'
+                                });
+                            }
+                        });
+
+                        resultsContainer.appendChild(item);
+                    });
+                    resultsContainer.style.display = 'block';
+                    searchInput.setAttribute('aria-expanded', 'true');
+                } else {
+                    resultsContainer.innerHTML = '<div class="no-results">No matching services found</div>';
+                    resultsContainer.style.display = 'block';
+                    searchInput.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            // Handle focus/blur for dropdown
+            searchInput.addEventListener('focus', function() {
+                if (searchInput.value.trim() === '') {
+                    resultsContainer.style.display = 'none';
+                    searchInput.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Handle Escape key
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    resultsContainer.style.display = 'none';
+                    searchInput.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

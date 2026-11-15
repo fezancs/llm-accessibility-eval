@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Control</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+
+        .pain-scale-container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .pain-scale-label {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            height: 40px;
+        }
+
+        .slider {
+            flex-grow: 1;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4CAF50;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #4CAF50;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .slider-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .scale-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .scale-end {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="pain-scale-container">
+        <div class="pain-scale-label">How would you rate your pain?</div>
+
+        <div class="slider-container">
+            <div class="scale-end">
+                <div>0</div>
+                <div style="font-size: 0.8rem; color: #666;">No pain</div>
+            </div>
+
+            <input type="range" class="slider" min="0" max="10" value="0" step="1">
+            <span class="slider-value">0</span>
+
+            <div class="scale-end">
+                <div>10</div>
+                <div style="font-size: 0.8rem; color: #666;">Worst pain<br>imaginable</div>
+            </div>
+        </div>
+
+        <div class="scale-ends">
+            <div class="scale-end">
+                <div>1</div>
+                <div style="font-size: 0.8rem; color: #666;">Very mild</div>
+            </div>
+            <div class="scale-end">
+                <div>5</div>
+                <div style="font-size: 0.8rem; color: #666;">Moderate</div>
+            </div>
+            <div class="scale-end">
+                <div>9</div>
+                <div style="font-size: 0.8rem; color: #666;">Very severe</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.querySelector('.slider');
+            const sliderValue = document.querySelector('.slider-value');
+
+            slider.addEventListener('input', function() {
+                sliderValue.textContent = this.value;
+            });
+
+            // Initialize with the slider's current value
+            sliderValue.textContent = slider.value;
+        });
+    </script>
+</body>
+</html>

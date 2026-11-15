@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare - Appointment Request</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --error-color: #e74c3c;
+            --success-color: #2ecc71;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 2px solid #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: var(--focus-outline);
+            border-color: var(--secondary-color);
+        }
+
+        .required:after {
+            content: " *";
+            color: var(--error-color);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+
+        .consultation-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .consultation-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .consultation-option input[type="radio"] {
+            width: auto;
+        }
+
+        .notes {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-field {
+            border-color: var(--error-color);
+        }
+
+        .success-message {
+            color: var(--success-color);
+            text-align: center;
+            margin-top: 1.5rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .consultation-option {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CityCare Appointment Request</h1>
+
+        <form id="appointmentForm" novalidate>
+            <div class="form-group">
+                <label for="fullName" class="required">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required aria-required="true" aria-describedby="fullNameError">
+                <div id="fullNameError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="dateOfBirth" class="required">Date of Birth</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" required aria-required="true" aria-describedby="dateOfBirthError">
+                <div id="dateOfBirthError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" aria-describedby="phoneError">
+                <div id="phoneError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="required">Email Address</label>
+                <input type="email" id="email" name="email" required aria-required="true" aria-describedby="emailError">
+                <div id="emailError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="clinic" class="required">Preferred Clinic</label>
+                <select id="clinic" name="clinic" required aria-required="true" aria-describedby="clinicError">
+                    <option value="" disabled selected>Select a clinic</option>
+                    <option value="Northside">Northside Clinic</option>
+                    <option value="Riverside">Riverside Clinic</option>
+                    <option value="Old Town">Old Town Clinic</option>
+                    <option value="Harbour">Harbour Clinic</option>
+                </select>
+                <div id="clinicError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Consultation Type</label>
+                <div class="consultation-options">
+                    <div class="consultation-option">
+                        <input type="radio" id="inPerson" name="consultationType" value="inPerson" checked>
+                        <label for="inPerson">In person</label>
+                    </div>
+                    <div class="consultation-option">
+                        <input type="radio" id="videoCall" name="consultationType" value="videoCall">
+                        <label for="videoCall">Video call</label>
+                    </div>
+                    <div class="consultation-option">
+                        <input type="radio" id="phoneCall" name="consultationType" value="phoneCall">
+                        <label for="phoneCall">Phone call</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Additional Notes</label>
+                <textarea id="notes" name="notes" class="notes"></textarea>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="privacyAgreement" name="privacyAgreement" required aria-required="true" aria-describedby="privacyError">
+                <label for="privacyAgreement" class="required">I agree to the <a href="#" onclick="event.preventDefault(); alert('Privacy Notice would be displayed here'); return false;">Privacy Notice</a></label>
+                <div id="privacyError" class="error-message" role="alert"></div>
+            </div>
+
+            <button type="submit" id="submitButton">Request Appointment</button>
+
+            <div id="successMessage" class="success-message" role="alert"></div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            // Reset error states
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('input, select').forEach(el => el.classList.remove('error-field'));
+
+            // Validate required fields
+            const fullName = document.getElementById('fullName').value.trim();
+            if (!fullName) {
+                document.getElementById('fullNameError').textContent = 'Please enter your full name';
+                document.getElementById('fullName').classList.add('error-field');
+                isValid = false;
+            }
+
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            if (!dateOfBirth) {
+                document.getElementById('dateOfBirthError').textContent = 'Please enter your date of birth';
+                document.getElementById('dateOfBirth').classList.add('error-field');
+                isValid = false;
+            } else {
+                // Basic date validation
+                const dobDate = new Date(dateOfBirth);
+                const today = new Date();
+                if (dobDate > today) {
+                    document.getElementById('dateOfBirthError').textContent = 'Date of birth cannot be in the future';
+                    document.getElementById('dateOfBirth').classList.add('error-field');
+                    isValid = false;
+                }
+            }
+
+            const email = document.getElementById('email').value.trim();
+            if (!email) {
+                document.getElementById('emailError').textContent = 'Please enter your email address';
+                document.getElementById('email').classList.add('error-field');
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                document.getElementById('email').classList.add('error-field');
+                isValid = false;
+            }
+
+            const clinic = document.getElementById('clinic').value;
+            if (!clinic) {
+                document.getElementById('clinicError').textContent = 'Please select a clinic';
+                document.getElementById('clinic').classList.add('error-field');
+                isValid = false;
+            }
+
+            const privacyAgreement = document.getElementById('privacyAgreement').checked;
+            if (!privacyAgreement) {
+                document.getElementById('privacyError').textContent = 'You must agree to the Privacy Notice';
+                document.getElementById('privacyAgreement').classList.add('error-field');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Form is valid - show success message
+                document.getElementById('successMessage').textContent = 'Your appointment request has been submitted successfully!';
+                document.getElementById('successMessage').style.display = 'block';
+
+                // In a real application, you would send the data to the server here
+                console.log('Form submitted successfully. Data would be sent to server.');
+
+                // Reset form (optional)
+                // this.reset();
+            }
+        });
+
+        // Add real-time validation for better UX
+        document.getElementById('appointmentForm').addEventListener('input', function() {
+            // Reset error states when user starts typing
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('input, select').forEach(el => el.classList.remove('error-field'));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        .toggle-group {
+            margin-bottom: 15px;
+        }
+
+        .toggle-switch {
+            margin-right: 10px;
+        }
+
+        .toggle-switch input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            background-color: #ccc;
+            cursor: pointer;
+        }
+
+        .toggle-switch input[type="checkbox"]:checked {
+            background-color: #4CAF50;
+        }
+
+        .toggle-switch label {
+            font-size: 16px;
+        }
+
+        #large-text-mode {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Notification Settings</h1>
+
+    <div class="toggle-group">
+        <div class="toggle-switch">
+            <input type="checkbox" id="sms-reminders">
+            <label for="sms-reminders">SMS Reminders</label>
+        </div>
+    </div>
+
+    <div class="toggle-group">
+        <div class="toggle-switch">
+            <input type="checkbox" id="email-reminders">
+            <label for="email-reminders">Email Reminders</label>
+        </div>
+    </div>
+
+    <div class="toggle-group">
+        <div class="toggle-switch">
+            <input type="checkbox" id="large-text-mode">
+            <label for="large-text-mode">Large Text Mode</label>
+            <div id="large-text-mode" style="font-size: 18px;"></div>
+        </div>
+    </div>
+
+    <script>
+        const smsReminders = document.getElementById('sms-reminders');
+        const emailReminders = document.getElementById('email-reminders');
+        const largeTextMode = document.getElementById('large-text-mode');
+
+        smsReminders.addEventListener('change', function() {
+            if (this.checked) {
+                // Add logic for enabling SMS reminders here
+                console.log("SMS Reminders enabled");
+            } else {
+                // Add logic for disabling SMS reminders here
+                console.log("SMS Reminders disabled");
+            }
+        });
+
+        emailReminders.addEventListener('change', function() {
+            if (this.checked) {
+                // Add logic for enabling Email reminders here
+                console.log("Email Reminders enabled");
+            } else {
+                // Add logic for disabling Email reminders here
+                console.log("Email Reminders disabled");
+            }
+        });
+
+        largeTextMode.addEventListener('change', function() {
+            if (this.checked) {
+                // Add logic for enabling Large Text Mode here
+                largeTextMode.style.fontSize = "18px";
+                console.log("Large Text Mode enabled");
+            } else {
+                // Add logic for disabling Large Text Mode here
+                largeTextMode.style.fontSize = "16px"; // Or any default size
+                console.log("Large Text Mode disabled");
+            }
+        });
+    </script>
+</body>
+</html>

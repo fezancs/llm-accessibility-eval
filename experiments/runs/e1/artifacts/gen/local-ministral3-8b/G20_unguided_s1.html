@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Footer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            padding: 20px 0;
+        }
+
+        .footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .newsletter {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .newsletter h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .subscribe-btn {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h3>Contact Us</h3>
+                <p><strong>Address:</strong> 1 Market Street, Old Town</p>
+                <p><strong>Phone:</strong> (123) 456-7890</p>
+                <p><strong>Email:</strong> info@citycare.org</p>
+
+                <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="X (Twitter)">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0 0 22 5.92a8.19 8.19 0 0 1-2.357.646 4.118 4.118 0 0 0 1.804-2.27 8.224 8.224 0 0 1-2.605.996 4.107 4.107 0 0 0-6.993 3.743 11.65 11.65 0 0 1-8.457-4.287 4.106 4.106 0 0 0 1.27 5.477A4.072 4.072 0 0 1 2.8 9.713v.052a4.105 4.105 0 0 0 3.292 4.022 4.095 4.095 0 0 1-1.853.07 4.108 4.108 0 0 0 3.834 2.85A8.233 8.233 0 0 1 2 18.407a11.616 11.616 0 0 0 6.29 1.84"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 0 1 1.772 1.153 4.902 4.902 0 0 1 1.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 3.808v.06c0 2.43-.013 2.784-.06 3.808-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 0 1-1.153 1.772 4.902 4.902 0 0 1-1.772 1.153c-.636.247-1.363.416-2.427.465C9.784 22.013 9.566 22 7.132 22H5.192c-2.43 0-2.784-.013-3.808-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 0 1-1.772-1.153 4.902 4.902 0 0 1-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.067-.06-1.407-.06-3.808v-.06c0-2.43.013-2.784.06-3.808-.049-1.064-.218-1.791-.465-2.427a4.902 4.902 0 0 1-1.153-1.772A4.902 4.902 0 0 1 2 9.592V5.192C2 2.784 2.013 2.43 2.06 2H0c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 0 1 1.772-1.153 4.902 4.902 0 0 1 1.153-1.772c.247-.636.416-1.363.465-2.427.048-1.067.06-1.407.06-3.808v-.06zM12 6.5c1.657 0 3 1.343 3 3s-1.343 3-3 3-3-1.343-3-3 1.343-3 3-3zm0 6c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.544 12.148c0-1.571-.071-3.085-.2-4.544a5.27 5.27 0 0 0-7.327-4.764c-.375-.22-1.277-.384-2.188-.384-1.265 0-1.987.69-2.505 1.627-.088-.25-.204-.468-.384-1.277-.22-.375-.384-1.277-.384-2.505 0-1.265.69-1.987 1.627-2.505.25-.088.468-.204 1.277-.384C8.49 1.68 6.865 1 4.5 1c-1.265 0-1.987.69-2.505 1.627-.088.25-.204.468-.384 1.277-.22.375-.384 1.277-.384 2.505 0 1.265.69 1.987 1.627 2.505.25.088.468.204 1.277.384C1.68 8.49 1 10.135 1 12.5c0 1.265.69 1.987 1.627 2.505.088.25.204.468.384 1.277.375.22 1.277.384 2.505.384 1.265 0 1.987-.69 2.505-1.627.088-.25.204-.468.384-1.277.22-.375.384-1.277.384-2.505 0-1.265-.69-1.987-1.627-2.505C10.135 15.68 8.49 17 6.25 17c-1.265 0-1.987-.69-2.505-1.627-.088-.25-.204-.468-.384-1.277-.22-.375-.384-1.277-.384-2.505 0-1.265.69-1.987 1.627-2.505.25-.088.468-.204 1.277-.384C3.68 10.135 5.135 8.49 7.5 6.25c.25-.088.468-.204 1.277-.384.375-.22 1.277-.384 2.505-.384 1.265 0 1.987.69 2.505 1.627.088.25.204.468.384 1.277.22.375.384 1.277.384 2.505 0 1.265-.69 1.987-1.627 2.505-.25.088-.468.204-1.277.384-.375.22-1.277.384-2.505.384-1.265 0-1.987-.69-2.505-1.627-.088-.25-.204-.468-.384-1.277-.22-.375-.384-1.277-.384-2.505 0-1.265.69-1.987 1.627-2.505.25-.088.468-.204 1.277-.384.375-.22 1.277-.384 2.505-.384 1.265 0 1.987.69 2.505 1.627.088.25.204.468.384 1.277.22.375.384 1.277.384 2.505 0 1.265-.69 1.987-1.627 2.505-.25.088-.468.204-1.277.384-.375.22-1.277.384-2.505.384-1.265 0-1.987-.69-2.505-1.627z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="newsletter">
+                <h3>Subscribe to Our Newsletter</h3>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 CityCare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('.newsletter-input').value;
+
+            if (email) {
+                alert('Thank you for subscribing to our newsletter!');
+                this.reset();
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+    </script>
+</body>
+</html>

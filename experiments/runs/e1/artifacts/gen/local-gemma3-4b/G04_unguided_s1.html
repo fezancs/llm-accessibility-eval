@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        .question {
+            cursor: pointer;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .answer {
+            padding: 10px;
+            margin-left: 20px;
+            display: none;
+        }
+
+        .show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Frequently Asked Questions</h1>
+
+    <div class="question" onclick="toggleVisibility('question1')">How do I book an appointment?</div>
+    <div id="question1" class="answer">
+        To book an appointment, please visit our website at [website address] or call us at [phone number].  You can select a date and time that works best for you through our online scheduling system.
+    </div>
+
+    <div class="question" onclick="toggleVisibility('question2')">Can I bring someone with me?</div>
+    <div id="question2" class="answer">
+        Yes, you are welcome to bring a companion with you to your appointment. However, only one guest is permitted at a time and must remain in the waiting area.
+    </div>
+
+    <div class="question" onclick="toggleVisibility('question3')">Is parking available?</div>
+    <div id="question3" class="answer">
+        There is ample parking available in our designated lot located directly behind the building.  Please follow the signs for visitor parking for optimal access.
+    </div>
+
+    <div class="question" onclick="toggleVisibility('question4')">How do I get my test results?</div>
+    <div id="question4" class="answer">
+        Your test results will be available online through our patient portal within 24-48 hours of completion.  You will receive an email notification when your results are ready to view.
+    </div>
+
+    <div class="question" onclick="toggleVisibility('question5')">What if I need an interpreter?</div>
+    <div id="question5" class="answer">
+        Please let us know in advance if you require an interpreter. We can arrange for a professional interpreter to be present during your appointment to ensure effective communication.
+    </div>
+
+    <script>
+        function toggleVisibility(id) {
+            var element = document.getElementById(id);
+            if (element.style.display === "none") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

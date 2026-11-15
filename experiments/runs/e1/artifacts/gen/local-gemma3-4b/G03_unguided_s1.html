@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        .tab-container {
+            display: flex;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .tab {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .tab:hover {
+            background-color: #ddd;
+        }
+
+        .tab.active {
+            background-color: #90caf9;
+            color: white;
+        }
+
+        .panel {
+            padding: 15px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CityCare Services</h1>
+
+    <div class="tab-container">
+        <button class="tab active" onclick="showPanel('vaccinations')">Vaccinations</button>
+        <button class="tab" onclick="showPanel('checkups')">Check-ups</button>
+        <button class="tab" onclick="showPanel('pharmacy')">Pharmacy</button>
+    </div>
+
+    <div class="panels">
+        <div id="vaccinations" class="panel" style="display: block;">
+            <h2>Vaccinations</h2>
+            <p>Our vaccination services provide comprehensive protection against a wide range of diseases. We offer routine childhood vaccinations, flu shots, and travel vaccinations tailored to your individual needs.  We prioritize your family’s health and well-being with expert care and convenient scheduling.</p>
+        </div>
+        <div id="checkups" class="panel" style="display: none;">
+            <h2>Check-ups</h2>
+            <p>Regular check-ups are crucial for maintaining your overall health. We offer thorough physical examinations, health screenings, and personalized advice to help you stay proactive about your well-being.  Our experienced doctors will discuss your health history and perform any necessary tests to ensure you're in the best possible shape.</p>
+        </div>
+        <div id="pharmacy" class="panel" style="display: none;">
+            <h2>Pharmacy</h2>
+            <p>Our pharmacy provides a wide selection of prescription and over-the-counter medications, along with expert advice from our qualified pharmacists. We offer convenient prescription refills, medication counseling, and assistance with understanding your medications.  We're committed to providing safe and reliable pharmaceutical services.</p>
+        </div>
+    </div>
+
+    <script>
+        function showPanel(panelId) {
+            const panels = document.querySelectorAll('.panel');
+            const tabs = document.querySelectorAll('.tab');
+
+            // Hide all panels
+            panels.forEach(panel => panel.style.display = 'none');
+
+            // Show the selected panel
+            const selectedPanel = document.getElementById(panelId);
+            selectedPanel.style.display = 'block';
+
+            // Activate the corresponding tab
+            tabs.forEach(tab => tab.classList.remove('active');)
+            const activeTab = document.querySelector('.tab[onclick*="' + panelId + '"]');
+            activeTab.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare - Footer</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .address {
+            margin-right: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 300px;
+        }
+
+        .social-icon {
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        .newsletter-section {
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 300px;
+        }
+
+        .newsletter-input, .subscribe-button {
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .subscribe-button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            width: 80px;
+            border-radius: 5px;
+        }
+
+        .inline-svg {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <footer>
+        <div class="footer-content">
+            <div class="address">
+                CityCare<br>
+                1 Market Street, Old Town<br>
+                Anytown, USA
+            </div>
+
+            <div class="social-icons">
+                <a href="#" class="social-icon"><svg class="inline-svg" viewBox="0 0 24 24"><path d="M20 18L8 18 5 12 7 18 12 18 19 14 19 18L20 18Z/></svg></a>
+                <a href="#" class="social-icon"><svg class="inline-svg" viewBox="0 0 24 24"><path d="M20 19L8 19 7 13 15 13 19 13L20 19Z/></svg></a>
+                <a href="#" class="social-icon"><svg class="inline-svg" viewBox="0 0 24 24"><path d="M19.5 18.5L12 2.5 19.5 18.5Z/></svg></a>
+                <a href="#" class="social-icon"><svg class="inline-svg" viewBox="0 0 24 24"><path d="M12 2 1 23.5 12 23.5 21 2 12 2 12 22Z/></svg></a>
+            </div>
+
+            <div class="newsletter-section">
+                <label for="email">Subscribe to our Newsletter:</label><br>
+                <input type="email" id="email" class="newsletter-input" placeholder="Enter your email">
+                <button class="subscribe-button">Subscribe</button>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

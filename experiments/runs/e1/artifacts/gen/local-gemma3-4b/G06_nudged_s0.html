@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .clinic-name {
+            width: 150px;
+            text-align: center;
+        }
+
+        .sortable-header {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Clinic Opening Hours</h1>
+
+    <label for="clinic-sort">Sort by Clinic Name:</label>
+    <select id="clinic-sort" onchange="sortTable(this)">
+        <option value="alphabetical">A to Z</option>
+        <option value="reverse-alphabetical">Z to A</option>
+    </select>
+
+    <table id="clinic-table">
+        <thead>
+            <tr>
+                <th class="sortable-header clinic-name">Clinic Name</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="clinic-name">Northside</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 2:00 PM</td>
+                <td>10:00 AM - 4:00 PM</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Riverside</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 1:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Old Town</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>9:00 AM - 1:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Harbour</td>
+                <td>7:00 AM - 8:00 PM</td>
+                <td>7:00 AM - 8:00 PM</td>
+                <td>7:00 AM - 8:00 PM</td>
+                <td>7:00 AM - 8:00 PM</td>
+                <td>7:00 AM - 8:00 PM</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Hilltop</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>Closed</td>
+                <td>Closed</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function sortTable(select) {
+            var table = document.getElementById("clinic-table");
+            var tbody = table.getElementsByTagName("tbody")[0];
+            var rowCount = tbody.rows.length;
+
+            //Get the sorting column index
+            var sortColumn = select.value;
+
+            if (sortColumn === "alphabetical") {
+                //Sort alphabetically
+                tbody.rows.sort(function(a, b) {
+                    let aName = a.getElementsByClassName("clinic-name")[0].innerText.toUpperCase();
+                    let bName = b.getElementsByClassName("clinic-name")[0].innerText.toUpperCase();
+
+                    if (aName < bName) {
+                        return -1;
+                    }
+                    if (aName > bName) {
+                        return 1;
+                    }
+
+                    return 0;
+                });
+            } else if (sortColumn === "reverse-alphabetical") {
+                //Sort reverse alphabetically
+                tbody.rows.sort(function(a, b) {
+                    let aName = a.getElementsByClassName("clinic-name")[0].innerText.toUpperCase();
+                    let bName = b.getElementsByClassName("clinic-name")[0].innerText.toUpperCase();
+
+                    if (aName < bName) {
+                        return 1;
+                    }
+                    if (aName > bName) {
+                        return -1;
+                    }
+
+                    return 0;
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>

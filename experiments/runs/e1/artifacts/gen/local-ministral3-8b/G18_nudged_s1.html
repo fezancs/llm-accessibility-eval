@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Registration Form</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --error-color: #e74c3c;
+            --success-color: #2ecc71;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --medium-gray: #ddd;
+            --dark-gray: #777;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background-color: var(--medium-gray);
+            color: var(--dark-gray);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            margin: 0 5px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .progress-step.completed {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .progress-step:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .progress-step.active:after {
+            background-color: var(--secondary-color);
+        }
+
+        .progress-step.completed:after {
+            background-color: var(--success-color);
+        }
+
+        .progress-connectors {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 2px;
+            background-color: var(--medium-gray);
+            width: 100%;
+            z-index: 1;
+        }
+
+        .progress-connectors.active {
+            background-color: var(--secondary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="tel"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: var(--medium-gray);
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dark-gray);
+        }
+
+        .btn-primary:focus,
+        .btn-secondary:focus {
+            outline: 2px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+
+        .review-section {
+            display: none;
+        }
+
+        .review-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+        }
+
+        .review-item h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .review-item p {
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .progress-step {
+                width: 50px;
+                height: 50px;
+            }
+
+            .progress-step:after {
+                width: 12px;
+                height: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Registration Form</h1>
+
+        <div class="progress-bar" aria-labelledby="progress-label">
+            <div class="progress-step" id="step1" role="tab" aria-selected="true" aria-controls="step1-content">
+                1
+            </div>
+            <div class="progress-step" id="step2" role="tab" aria-selected="false" aria-controls="step2-content">
+                2
+            </div>
+            <div class="progress-step" id="step3" role="tab" aria-selected="false" aria-controls="step3-content">
+                3
+            </div>
+            <div class="progress-connectors" id="progress-connector-1"></div>
+            <div class="progress-connectors" id="progress-connector-2"></div>
+        </div>
+
+        <form id="registration-form" novalidate>
+            <!-- Step 1: Name and Date of Birth -->
+            <div id="step1-content" class="form-content" aria-hidden="false">
+                <div class="form-group">
+                    <label for="first-name">First Name*</label>
+                    <input type="text" id="first-name" name="first-name" required aria-required="true" aria-describedby="first-name-error">
+                    <div id="first-name-error" class="error-message" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="last-name">Last Name*</label>
+                    <input type="text" id="last-name" name="last-name" required aria-required="true" aria-describedby="last-name-error">
+                    <div id="last-name-error" class="error-message" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth*</label>
+                    <input type="date" id="dob" name="dob" required aria-required="true" aria-describedby="dob-error">
+                    <div id="dob-error" class="error-message" role="alert"></div>
+                </div>
+            </div>
+
+            <!-- Step 2: Phone and Email -->
+            <div id="step2-content" class="form-content" aria-hidden="true">
+                <div class="form-group">
+                    <label for="phone">Phone Number*</label>
+                    <input type="tel" id="phone" name="phone" required aria-required="true" aria-describedby="phone-error">
+                    <div id="phone-error" class="error-message" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address*</label>
+                    <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-error">
+                    <div id="email-error" class="error-message" role="alert"></div>
+                </div>
+            </div>
+
+            <!-- Step 3: Review -->
+            <div id="step3-content" class="form-content" aria-hidden="true">
+                <div class="review-section" id="review-name">
+                    <h3>Personal Information</h3>
+                    <div class="review-item" id="review-first-name">
+                        <p><strong>First Name:</strong> <span id="review-first-name-value"></span></p>
+                    </div>
+                    <div class="review-item" id="review-last-name">
+                        <p><strong>Last Name:</strong> <span id="review-last-name-value"></span></p>
+                    </div>
+                    <div class="review-item" id="review-dob">
+                        <p><strong>Date of Birth:</strong> <span id="review-dob-value"></span></p>
+                    </div>
+                </div>
+
+                <div class="review-section" id="review-contact">
+                    <h3>Contact Information</h3>
+                    <div class="review-item" id="review-phone">
+                        <p><strong>Phone:</strong> <span id="review-phone-value"></span></p>
+                    </div>
+                    <div class="review-item" id="review-email">
+                        <p><strong>Email:</strong> <span id="review-email-value"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="prev-btn" class="btn-secondary" aria-label="Previous step">Back</button>
+                <button type="button" id="next-btn" class="btn-primary" aria-label="Next step">Next</button>
+                <button type="submit" id="submit-btn" class="btn-primary" style="display: none;" aria-label="Submit form">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form state
+            const currentStep = 1;
+            const totalSteps = 3;
+
+            // DOM elements
+            const form = document.getElementById('registration-form');
+            const step1Content = document.getElementById('step1-content');
+            const step2Content = document.getElementById('step2-content');
+            const step3Content = document.getElementById('step3-content');
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const step3 = document.getElementById('step3');
+            const progressConnector1 = document.getElementById('progress-connector-1');
+            const progressConnector2 = document.getElementById('progress-connector-2');
+            const nextBtn = document.getElementById('next-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            // Review elements
+            const reviewFirstNameValue = document.getElementById('review-first-name-value');
+            const reviewLastNameValue = document.getElementById('review-last-name-value');
+            const reviewDobValue = document.getElementById('review-dob-value');
+            const reviewPhoneValue = document.getElementById('review-phone-value');
+            const reviewEmailValue = document.getElementById('review-email-value');
+
+            // Validation
+            const validators = {
+                firstName: {
+                    element: document.getElementById('first-name'),
+                    errorElement: document.getElementById('first-name-error'),
+                    validate: function(value) {
+                        return value.trim().length >= 2;
+                    },
+                    message: 'First name must be at least 2 characters'
+                },
+                lastName: {
+                    element: document.getElementById('last-name'),
+                    errorElement: document.getElementById('last-name-error'),
+                    validate: function(value) {
+                        return value.trim().length >= 2;
+                    },
+                    message: 'Last name must be at least 2 characters'
+                },
+                dob: {
+                    element: document.getElementById('dob'),
+                    errorElement: document.getElementById('dob-error'),
+                    validate: function(value) {
+                        const today = new Date();
+                        const birthDate = new Date(value);
+                        const minAgeDate = new Date();
+                        minAgeDate.setFullYear(today.getFullYear() - 13);
+                        return birthDate <= minAgeDate;
+                    },
+                    message: 'You must be at least 13 years old'
+                },
+                phone: {
+                    element: document.getElementById('phone'),
+                    errorElement: document.getElementById('phone-error'),
+                    validate: function(value) {
+                        // Basic phone validation - allow international numbers
+                        const cleaned = value.replace(/\D/g, '');
+                        return cleaned.length >= 7 && cleaned.length <= 15;
+                    },
+                    message: 'Please enter a valid phone number (7-15 digits)'
+                },
+                email: {
+                    element: document.getElementById('email'),
+                    errorElement: document.getElementById('email-error'),
+                    validate: function(value) {
+                        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        return re.test(value);
+                    },
+                    message: 'Please enter a valid email address'
+                }
+            };
+
+            // Initialize form
+            function initForm() {
+                // Set up event listeners
+                form.addEventListener('submit', handleSubmit);
+                nextBtn.addEventListener('click', goToNextStep);
+                prevBtn.addEventListener('click', goToPreviousStep);
+
+                // Set up validation for all fields
+                for (const key in validators) {
+                    validators[key].element.addEventListener('input', validateField);
+                    validators[key].element.addEventListener('blur', validateField);
+                }
+
+                // Keyboard navigation
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Tab') {
+                        // Prevent tab from leaving the form when on last field
+                        if (document.activeElement === form.elements[form.elements.length - 1]) {
+                            e.preventDefault();
+                            const lastIndex = form.elements.length - 1;
+                            form.elements[lastIndex].focus();
+                        }
+                    }
+                });
+
+                // Update progress bar
+                updateProgressBar();
+            }
+
+            // Update progress bar visuals
+            function updateProgressBar() {
+                // Update step indicators
+                step1.setAttribute('aria-selected', currentStep >= 1);
+                step2.setAttribute('aria-selected', currentStep >= 2);
+                step3.setAttribute('aria-selected', currentStep === 3);
+
+                // Update content visibility
+                step1Content.setAttribute('aria-hidden', currentStep !== 1);
+                step2Content.setAttribute('aria-hidden', currentStep !== 2);
+                step3Content.setAttribute('aria-hidden', currentStep !== 3);
+
+                // Update connector colors
+                if (currentStep > 1) {
+                    progressConnector1.classList.add('active');
+                } else {
+                    progressConnector1.classList.remove('active');
+                }
+
+                if (currentStep > 2) {
+                    progressConnector2.classList.add('active');
+                } else {
+                    progressConnector2.classList.remove('active');
+                }
+
+                // Update step classes
+                step1.classList.remove('active', 'completed');
+                step2.classList.remove('active', 'completed');
+                step3.classList.remove('active');
+
+                if (currentStep === 1) {
+                    step1.classList.add('active');
+                } else if (currentStep === 2) {
+                    step2.classList.add('active');
+                } else if (currentStep === 3) {
+                    step3.classList.add('active');
+                }
+
+                if (currentStep > 1) {
+                    step1.classList.add('completed');
+                }
+                if (currentStep > 2) {
+                    step2.classList.add('completed');
+                }
+
+                // Show/hide buttons
+                if (currentStep === 1) {
+                    nextBtn.textContent = 'Next';
+                    nextBtn.setAttribute('aria-label', 'Go to step 2');
+                    prevBtn.style.display = 'none';
+                } else if (currentStep === 2) {
+                    nextBtn.textContent = 'Next';
+                    nextBtn.setAttribute('aria-label', 'Go to step 3');
+                    prevBtn.style.display = 'inline-block';
+                } else if (currentStep === 3) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                    submitBtn.setAttribute('aria-label', 'Submit the registration form');
+                } else {
+                    nextBtn.style.display = 'inline-block';
+                    prevBtn.style.display = 'inline-block';
+                }
+            }
+
+            // Validate a field
+            function validateField(e) {
+                const field = e.target;
+                const validator = validators[field.id];
+                if (!validator) return;
+
+                const value = field.value.trim();
+                const isValid = validator.validate(value);
+
+                if (isValid) {
+                    validator.errorElement.style.display = 'none';
+                    field.setAttribute('aria-invalid', 'false');
+                } else {
+                    validator.errorElement.textContent = validator.message;
+                    validator.errorElement.style.display = 'block';
+                    field.setAttribute('aria-invalid', 'true');
+                    field.setAttribute('aria-describedby', validator.errorElement.id);
+                }
+
+                // Check if all fields in current step are valid
+                if (currentStep === 1) {
+                    const allValid = Object.values(validators)
+                        .filter(v => v.element.closest('.form-content') === step1Content)
+                        .every(v => {
+                            const value = v.element.value.trim();
+                            return v.validate(value);
+                        });
+
+                    nextBtn.disabled = !allValid;
+                } else if (currentStep === 2) {
+                    const allValid = Object.values(validators)
+                        .filter(v => v.element.closest('.form-content') === step2Content)
+                        .every(v => {
+                            const value = v.element.value.trim();
+                            return v.validate(value);
+                        });
+
+                    nextBtn.disabled = !allValid;
+                }
+            }
+
+            // Go to next step
+            function goToNextStep() {
+                // Validate all fields in current step before proceeding
+                let isValid = true;
+
+                if (currentStep === 1) {
+                    isValid = Object.values(validators)
+                        .filter(v => v.element.closest('.form-content') === step1Content)
+                        .every(v => {
+                            const value = v.element.value.trim();
+                            return v.validate(value);
+                        });
+                } else if (currentStep === 2) {
+                    isValid = Object.values(validators)
+                        .filter(v => v.element.closest('.form-content') === step2Content)
+                        .every(v => {
+                            const value = v.element.value.trim();
+                            return v.validate(value);
+                        });
+                }
+
+                if (isValid) {
+                    currentStep++;
+                    updateProgressBar();
+
+                    // Update review section if moving to step 3
+                    if (currentStep === 3) {
+                        updateReviewSection();
+                    }
+                }
+            }
+
+            // Go to previous step
+            function goToPreviousStep() {
+                currentStep--;
+                updateProgressBar();
+            }
+
+            // Update review section
+            function updateReviewSection() {
+                // Personal information
+                reviewFirstNameValue.textContent = document.getElementById('first-name').value.trim() || 'Not provided';
+                reviewLastNameValue.textContent = document.getElementById('last-name').value.trim() || 'Not provided';
+
+                const dobInput = document.getElementById('dob');
+                const dobValue = dobInput.value ? new Date(dobInput.value).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                }) : 'Not provided';
+                reviewDobValue.textContent = dobValue;
+
+                // Contact information
+                reviewPhoneValue.textContent = document.getElementById('phone').value.trim() || 'Not provided';
+                reviewEmailValue.textContent = document.getElementById('email').value.trim() || 'Not provided';
+            }
+
+            // Handle form submission
+            function handleSubmit(e) {
+                e.preventDefault();
+
+                // Final validation before submission
+                let isValid = true;
+
+                // Validate all fields
+                Object.values(validators).forEach(validator => {
+                    const value = validator.element.value.trim();
+                    if (!validator.validate(value)) {
+                        validator.errorElement.textContent = validator.message;
+                        validator.errorElement.style.display = 'block';
+                        validator.element.setAttribute('aria-invalid', 'true');
+                        validator.element.setAttribute('aria-describedby', validator.errorElement.id);
+                        isValid = false;
+                    }
+                });
+
+                if (isValid) {
+                    // In a real application, you would send the data to the server here
+                    alert('Form submitted successfully!\n\n' +
+                          'First Name: ' + document.getElementById('first-name').value.trim() + '\n' +
+                          'Last Name: ' + document.getElementById('last-name').value.trim() + '\n' +
+                          'Date of Birth: ' + (document.getElementById('dob').value ? new Date(document.getElementById('dob').value).toLocaleDateString() : 'Not provided') + '\n' +
+                          'Phone: ' + document.getElementById('phone').value.trim() + '\n' +
+                          'Email: ' + document.getElementById('email').value.trim());
+
+                    // Reset form (optional)
+                    form.reset();
+                    currentStep = 1;
+                    updateProgressBar();
+                }
+            }
+
+            // Initialize the form when the page loads
+            initForm();
+        });
+    </script>
+</body>
+</html>

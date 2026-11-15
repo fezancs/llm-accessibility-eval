@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal Guide</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --focus-outline: 3px solid #3498db;
+            --caption-bg: #ffffff;
+            --caption-text: #000000;
+            --caption-border: 1px solid #cccccc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--light-bg);
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+        }
+
+        .content-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background-color: #f0f0f0;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .video-caption {
+            background-color: var(--caption-bg);
+            border: var(--caption-border) solid;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .transcript-link {
+            display: inline-block;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 2px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+
+        .transcript-link:hover,
+        .transcript-link:focus {
+            color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+            outline: var(--focus-outline);
+        }
+
+        .accessibility-info {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .accessibility-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .accessibility-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Focus styles for keyboard navigation */
+        a:focus, button:focus, input:focus, select:focus, textarea:focus {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <main id="main-content">
+        <section class="content-section">
+            <h2 class="section-title">Watch: how to use the patient portal</h2>
+
+            <div class="video-container">
+                <iframe
+                    src="portal.mp4"
+                    title="How to use the patient portal - tutorial video"
+                    aria-label="Video tutorial showing how to use the patient portal"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen
+                    controls
+                    poster="https://via.placeholder.com/800x450/cccccc/ffffff?text=Patient+Portal+Tutorial"
+                ></iframe>
+            </div>
+
+            <div class="video-caption">
+                <p>This video demonstrates the basic features of our patient portal, including:</p>
+                <ul>
+                    <li>How to log in and reset your password</li>
+                    <li>Viewing and managing your medical records</li>
+                    <li>Scheduling and canceling appointments</li>
+                    <li>Accessing prescription refills</li>
+                    <li>Viewing lab results and test summaries</li>
+                    <li>Communicating securely with your healthcare provider</li>
+                </ul>
+                <p>For more detailed information, please refer to the transcript below.</p>
+            </div>
+
+            <p>For those who prefer reading, here's the <a href="transcript.html" class="transcript-link">complete text transcript</a> of this tutorial.</p>
+
+            <div class="accessibility-info">
+                <p>Accessibility features:</p>
+                <ul>
+                    <li>Video includes captions (CC) - <a href="#">Enable captions</a></li>
+                    <li>Transcript available for text-based access</li>
+                    <li>Keyboard navigable controls</li>
+                    <li>Color contrast meets WCAG 2.2 Level AA standards</li>
+                    <li>Video aspect ratio maintained for all screen sizes</li>
+                </ul>
+                <p>For additional accessibility options, please contact our support team at <a href="mailto:support@healthcare.com">support@healthcare.com</a>.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

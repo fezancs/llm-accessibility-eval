@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Announcements</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevent scrollbars */
+        }
+
+        .banner {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 24px;
+            color: #333;
+            transition: opacity 1s ease-in-out; /* Smooth transition for fading */
+        }
+
+        .slide:nth-child(1) {
+            background-color: #e9d8a6;
+            color: #774b00;
+        }
+
+        .slide:nth-child(2) {
+            background-color: #b3d9ff;
+            color: #0077cc;
+        }
+
+        .slide:nth-child(3) {
+            background-color: #f2f5f7;
+            color: #4d6291;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-between;
+            width: 200px;
+        }
+
+        .navigation button {
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: #555;
+            padding: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .navigation button:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Accessibility Enhancements */
+        .banner:focus {
+            outline: 2px solid blue;
+        }
+        .navigation button:focus {
+          outline: 2px solid blue;
+        }
+
+        /* Screen Reader Enhancement - ARIA attributes */
+        .banner[role="region"] {
+            role="region"
+        }
+
+        .slide[role="region"] {
+            role="region"
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="banner" role="region" aria-label="Rotating Announcements Banner">
+        <div class="slide" id="slide1">Flu vaccinations are now available</div>
+        <div class="slide" id="slide2">New evening hours at Riverside</div>
+        <div class="slide" id="slide3">Download the CityCare app</div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevButton">Previous</button>
+        <button id="nextButton">Next</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentIndex = 0;
+        const interval = 5000; // 5 seconds
+
+        function showSlide(index) {
+            while (slides[currentIndex]) {
+                slides[currentIndex].style.opacity = '0';
+            }
+
+            slides[index].style.opacity = '1';
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        // Initial slide display
+        showSlide(currentIndex);
+
+        // Automatic slide advancement
+        setInterval(nextSlide, interval);
+
+        // Event listeners for buttons
+        document.getElementById('nextButton').addEventListener('click', nextSlide);
+        document.getElementById('prevButton').addEventListener('click', prevSlide);
+    </script>
+
+</body>
+</html>

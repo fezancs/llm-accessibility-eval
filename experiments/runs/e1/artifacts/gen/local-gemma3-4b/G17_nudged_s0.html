@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        .upload-area {
+            width: 80%;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            font-family: sans-serif;
+        }
+
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            padding: 5px;
+            background-color: #fff;
+            border: 1px solid #eee;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .file-name {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .file-size {
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        .remove-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 20px;
+            height: 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .remove-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Accessibility Enhancements */
+        .upload-area:focus {
+            outline: 2px solid #007bff;
+            box-shadow: 0 0 0 2px #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="upload-area">
+        <h2>Upload Referral Letter</h2>
+
+        <input type="file" id="referralFile" multiple>
+
+        <ul class="file-list" id="fileList">
+            <!-- File items will be dynamically added here -->
+        </ul>
+
+        <p>Drag and drop files here or click to select.</p>
+
+        <script>
+            const referralFile = document.getElementById('referralFile');
+            const fileList = document.getElementById('fileList');
+            const removeButtons = fileList.querySelectorAll('.remove-button');
+
+            if (referralFile) {
+                referralFile.addEventListener('change', (event) => {
+                    const files = event.target.files;
+
+                    if (files.length > 0) {
+                        fileList.innerHTML = ''; // Clear existing list
+                        for (let i = 0; i < files.length; i++) {
+                            const file = files[i];
+                            const listItem = document.createElement('li');
+                            listItem.classList.add('file-item');
+
+                            const fileName = document.createElement('span');
+                            fileName.textContent = file.name;
+                            fileName.classList.add('file-name');
+                            listItem.appendChild(fileName);
+
+                            const fileSize = document.createElement('span');
+                            fileSize.textContent = `${(file.size / 1024).toFixed(2)} KB`;
+                            fileSize.classList.add('file-size');
+                            listItem.appendChild(fileSize);
+
+                            const removeButton = document.createElement('button');
+                            removeButton.classList.add('remove-button');
+                            removeButton.textContent = 'x';
+                            removeButton.addEventListener('click', () => {
+                                removeFile(i);
+                            });
+                            listItem.appendChild(removeButton);
+
+                            fileList.appendChild(listItem);
+                        }
+                    }
+                });
+            }
+
+            function removeFile(index) {
+                const files = referralFile.files;
+                if (files && files.length > index) {
+                    files[index].remove();
+                }
+            }
+        </script>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Portal Tutorial</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+
+    .video-container {
+      position: relative;
+      width: 80%;
+      margin: 0 auto;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: auto;
+    }
+
+    .controls {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .controls button {
+      padding: 8px 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Patient Portal Tutorial</h1>
+
+  <div class="video-container">
+    <video id="patientPortalVideo" controls src="portal.mp4" width="640" height="360"></video>
+  </div>
+
+  <div class="controls">
+    <button onclick="pauseVideo()">Pause</button>
+    <button onclick="playVideo()">Play</button>
+  </div>
+
+  <p>For a full transcript of this video, please see <a href="transcript.html">transcript.html</a></p>
+
+
+  <script>
+    const video = document.getElementById('patientPortalVideo');
+
+    function playVideo() {
+      video.play();
+    }
+
+    function pauseVideo() {
+      video.pause();
+    }
+  </script>
+
+</body>
+</html>

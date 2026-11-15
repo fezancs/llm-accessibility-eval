@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Portal Tutorial</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    video {
+      width: 100%;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    video iframe {
+        border: none; /* Remove default iframe border */
+    }
+
+    video::-webkit-keyframes autoplay {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    video::-webkit-keyframes animation {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-10px);
+      }
+    }
+
+    video {
+      animation: autoplay 2s infinite;
+    }
+
+    .controls {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .controls button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .controls button:hover {
+      background-color: #3e8e41;
+    }
+
+    .transcript {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+
+    .transcript h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .transcript p {
+      margin: 0;
+      padding: 10px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Watch: How to Use the Patient Portal</h1>
+
+    <video controls>
+      <source src="portal.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="controls">
+      <button onclick="location.href='transcript.html'">Read Transcript</button>
+    </div>
+
+    <div class="transcript">
+      <h2>Transcript</h2>
+      <p>
+        [Transcript content goes here.  Replace this placeholder with the actual transcript text.]
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // No JavaScript needed for this basic example.
+  </script>
+</body>
+</html>

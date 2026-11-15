@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        .upload-area {
+            margin: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+
+        .file-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            padding: 5px;
+            border: 1px solid #eee;
+            background-color: #fff;
+        }
+
+        .file-name {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .file-size {
+            width: 80px;
+            text-align: center;
+        }
+
+        .remove-button {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #ff6666;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .remove-button:hover {
+            background-color: #e63946;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="upload-area">
+        <h2>Upload Referral Letter</h2>
+
+        <input type="file" id="fileInput" multiple>
+
+        <div id="fileList" class="file-list">
+            <!-- File list will be populated here by JavaScript -->
+        </div>
+
+        <button id="clearButton">Clear Files</button>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const clearButton = document.getElementById('clearButton');
+
+        function renderFileList() {
+            fileList.innerHTML = ''; // Clear existing list
+
+            for (let i = 0; i < fileInput.files.length; i++) {
+                const file = fileInput.files[i];
+                const listItem = document.createElement('div');
+                listItem.classList.add('file-item');
+
+                const fileNameDiv = document.createElement('div');
+                fileNameDiv.classList.add('file-name');
+                fileNameDiv.textContent = file.name;
+                listItem.appendChild(fileNameDiv);
+
+                const fileSizeDiv = document.createElement('div');
+                fileSizeDiv.classList.add('file-size');
+                fileSizeDiv.textContent = file.size + ' bytes';
+                listItem.appendChild(fileSizeDiv);
+
+                const removeButton = document.createElement('button');
+                removeButton.classList.add('remove-button');
+                removeButton.textContent = 'x';
+                removeButton.addEventListener('click', () => {
+                    fileInput.remove(i);
+                });
+                listItem.appendChild(removeButton);
+
+                fileList.appendChild(listItem);
+            }
+        }
+
+
+        fileInput.addEventListener('change', renderFileList);
+        clearButton.addEventListener('click', () => {
+            fileInput.value = '';
+            renderFileList();
+        });
+    </script>
+</body>
+</html>

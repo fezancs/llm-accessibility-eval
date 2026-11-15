@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tab-container {
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        .tab {
+            display: inline-block;
+            padding: 10px 20px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+
+        .tab:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .tab-panel {
+            padding: 20px;
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="tab-container">
+        <div class="tabs">
+            <button class="tab active" id="vaccinationsTab" onclick="setActiveTab('vaccinationsTab')">Vaccinations</button>
+            <button class="tab" id="checkupsTab" onclick="setActiveTab('checkupsTab')">Check-ups</button>
+            <button class="tab" id="pharmacyTab" onclick="setActiveTab('pharmacyTab')">Pharmacy</button>
+        </div>
+
+        <div class="tab-panels">
+            <div class="tab-panel active" id="vaccinationsPanel">
+                <h2>Vaccinations</h2>
+                <p>Our vaccination services offer a comprehensive range of immunizations to protect you and your family from preventable diseases. We provide vaccinations for children and adults, following recommended schedules and addressing individual needs.</p>
+            </div>
+
+            <div class="tab-panel" id="checkupsPanel">
+                <h2>Check-ups</h2>
+                <p>Regular check-ups are crucial for maintaining your health. We offer comprehensive health assessments, including physical examinations, vital sign measurements, and health screenings, to identify potential health issues early on.</p>
+            </div>
+
+            <div class="tab-panel" id="pharmacyPanel">
+                <h2>Pharmacy</h2>
+                <p>Our pharmacy provides a wide selection of medications, over-the-counter products, and health and wellness supplies.  We offer prescription fulfillment, medication counseling, and assistance with understanding your medications.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setActiveTab(tabId) {
+            const tabs = document.querySelectorAll('.tab');
+            const panels = document.querySelectorAll('.tab-panel');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            panels.forEach(panel => panel.classList.remove('active'));
+
+            const tab = document.getElementById(tabId);
+            const panel = document.getElementById(tabId.replace("Tab", "Panel"));
+
+            tab.classList.add('active');
+            panel.classList.add('active');
+        }
+    </script>
+</body>
+</html>

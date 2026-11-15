@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Banner</title>
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .cookie-banner button {
+            margin: 0 10px;
+            padding: 8px 16px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .cookie-banner button:hover {
+            background-color: #eee;
+        }
+
+        .cookie-settings-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+            display: none;
+            z-index: 1001;
+        }
+
+        .cookie-settings-panel input[type="checkbox"] {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cookieBanner" class="cookie-banner">
+        <button id="acceptAll">Accept all</button>
+        <button id="rejectAll">Reject all</button>
+        <button id="cookieSettings">Cookie settings</button>
+    </div>
+
+    <div id="cookieSettingsPanel" class="cookie-settings-panel">
+        <input type="checkbox" id="necessary" checked> <label for="necessary">Necessary</label><br>
+        <input type="checkbox" id="analytics" > <label for="analytics">Analytics</label><br>
+        <input type="checkbox" id="marketing" > <label for="marketing">Marketing</label><br>
+        <button id="savePreferences">Save preferences</button>
+    </div>
+
+
+    <script>
+        const acceptAllButton = document.getElementById('acceptAll');
+        const rejectAllButton = document.getElementById('rejectAll');
+        const cookieSettingsButton = document.getElementById('cookieSettings');
+        const cookieSettingsPanel = document.getElementById('cookieSettingsPanel');
+        const necessaryCheckbox = document.getElementById('necessary');
+        const analyticsCheckbox = document.getElementById('analytics');
+        const marketingCheckbox = document.getElementById('marketing');
+        const savePreferencesButton = document.getElementById('savePreferences');
+
+        acceptAllButton.addEventListener('click', () => {
+            // Handle Accept All (e.g., set cookie consent to true)
+            console.log('Accept All clicked');
+        });
+
+        rejectAllButton.addEventListener('click', () => {
+            // Handle Reject All (e.g., set cookie consent to false)
+            console.log('Reject All clicked');
+        });
+
+        cookieSettingsButton.addEventListener('click', () => {
+            cookieSettingsPanel.style.display = 'block';
+        });
+
+        savePreferencesButton.addEventListener('click', () => {
+            // Handle Save Preferences (e.g., update cookie preferences)
+            console.log('Save Preferences clicked');
+            cookieSettingsPanel.style.display = 'none';
+        });
+
+        necessaryCheckbox.addEventListener('change', () => {
+            // Handle Necessary checkbox change
+            console.log('Necessary checkbox changed');
+        });
+
+        analyticsCheckbox.addEventListener('change', () => {
+            // Handle Analytics checkbox change
+            console.log('Analytics checkbox changed');
+        });
+
+        marketingCheckbox.addEventListener('change', () => {
+            // Handle Marketing checkbox change
+            console.log('Marketing checkbox changed');
+        });
+
+        // Close settings panel when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!cookieSettingsPanel.contains(event.target)) {
+                cookieSettingsPanel.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

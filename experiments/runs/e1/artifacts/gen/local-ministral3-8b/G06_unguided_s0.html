@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            position: relative;
+        }
+        th:hover {
+            background-color: #2980b9;
+        }
+        th.sortable::after {
+            content: " ↑↓";
+            font-size: 0.8em;
+            margin-left: 5px;
+        }
+        .header-sort {
+            display: none;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #e3f2fd;
+        }
+        .caption {
+            font-style: italic;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clinic Opening Hours</h1>
+    <p class="caption">Sortable table of opening hours for five clinics (Monday to Sunday). Click on the clinic name header to sort alphabetically.</p>
+
+    <table id="clinicHours">
+        <thead>
+            <tr>
+                <th id="clinicNameHeader" class="sortable">Clinic Name <span class="header-sort">(A-Z)</span></th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Harbour Clinic</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Hilltop Clinic</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>Closed</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Northside Clinic</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Old Town Clinic</td>
+                <td>8:30 AM - 5:00 PM</td>
+                <td>8:30 AM - 5:00 PM</td>
+                <td>8:30 AM - 5:00 PM</td>
+                <td>8:30 AM - 5:00 PM</td>
+                <td>8:30 AM - 5:00 PM</td>
+                <td>9:00 AM - 4:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Riverside Clinic</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>Closed</td>
+                <td>Closed</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('clinicNameHeader');
+            const table = document.getElementById('clinicHours');
+            const tbody = table.querySelector('tbody');
+            let isAscending = true;
+
+            header.addEventListener('click', function() {
+                isAscending = !isAscending;
+                sortTable(isAscending);
+                updateSortIndicator();
+            });
+
+            function sortTable(ascending) {
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+                rows.sort((a, b) => {
+                    const aName = a.cells[0].textContent;
+                    const bName = b.cells[0].textContent;
+                    return ascending
+                        ? aName.localeCompare(bName)
+                        : bName.localeCompare(aName);
+                });
+
+                // Clear existing rows
+                while (tbody.firstChild) {
+                    tbody.removeChild(tbody.firstChild);
+                }
+
+                // Re-add sorted rows
+                rows.forEach(row => tbody.appendChild(row));
+            }
+
+            function updateSortIndicator() {
+                const sortIndicator = header.querySelector('.header-sort');
+                sortIndicator.textContent = isAscending ? '(A-Z)' : '(Z-A)';
+            }
+        });
+    </script>
+</body>
+</html>

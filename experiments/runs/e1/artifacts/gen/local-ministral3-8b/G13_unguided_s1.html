@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to prepare for a blood test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .breadcrumb {
+            padding: 10px 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #3498db;
+        }
+        .print-btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        .feedback {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        .feedback h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .feedback-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .feedback-btn.yes {
+            background-color: #27ae60;
+            color: white;
+        }
+        .feedback-btn.no {
+            background-color: #e74c3c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="breadcrumb">
+        <a href="#">Home</a> > <a href="#">Health information</a> > Tests
+    </div>
+
+    <h1>How to prepare for a blood test</h1>
+
+    <p>Preparing properly for a blood test can help ensure accurate results and make the process smoother. Follow these guidelines to get ready for your appointment.</p>
+
+    <a href="#" class="print-btn" onclick="window.print()">Print this page</a>
+
+    <div class="section">
+        <h2>Before your test</h2>
+        <p>Check with your healthcare provider about any specific preparations needed. For most blood tests, you'll be asked to fast for 8 to 12 hours beforehand, typically meaning no food or drink except water. Avoid alcohol, caffeine, and smoking before your test. If you're taking medications, ask if you should adjust your schedule. Stay hydrated by drinking plenty of water in the days leading up to your test.</p>
+    </div>
+
+    <div class="section">
+        <h2>On the day</h2>
+        <p>Arrive at your appointment on time. Wear comfortable clothing with easy access to your arm. Bring any necessary identification and a list of medications you're currently taking. If you're required to fast, avoid eating or drinking anything except water. Relax and stay calm before the test. If you feel anxious, deep breathing exercises can help. Inform the healthcare professional if you have any concerns or special needs.</p>
+    </div>
+
+    <div class="section">
+        <h2>After your test</h2>
+        <p>After the blood draw, you can usually resume normal activities immediately. You may feel lightheaded or experience minor bruising at the site. Apply gentle pressure to the area if bleeding continues. Stay hydrated and rest if needed. Results will be sent to your healthcare provider, who will discuss them with you. Follow up as advised to address any questions or concerns about your test results.</p>
+    </div>
+
+    <div class="feedback">
+        <h3>Was this page helpful?</h3>
+        <button class="feedback-btn yes" onclick="feedback('yes')">Yes</button>
+        <button class="feedback-btn no" onclick="feedback('no')">No</button>
+    </div>
+
+    <script>
+        function feedback(response) {
+            alert('Thank you for your feedback! We appreciate it.');
+            if (response === 'yes') {
+                alert('We're glad you found this information helpful!');
+            } else {
+                alert('We're sorry to hear that. Please consider contacting us for further assistance.');
+            }
+        }
+    </script>
+</body>
+</html>

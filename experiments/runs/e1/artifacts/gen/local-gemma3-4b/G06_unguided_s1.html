@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .clinic-name {
+            width: 200px;
+        }
+
+        .sortable-header {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Clinic Opening Hours</h1>
+
+    <input type="checkbox" id="sort-monday" checked> Sort by Monday
+    <input type="checkbox" id="sort-tuesday" checked> Sort by Tuesday
+    <input type="checkbox" id="sort-wednesday" checked> Sort by Wednesday
+    <input type="checkbox" id="sort-thursday" checked> Sort by Thursday
+    <input type="checkbox" id="sort-friday" checked> Sort by Friday
+    <input type="checkbox" id="sort-saturday" checked> Sort by Saturday
+    <input type="checkbox" id="sort-sunday" checked> Sort by Sunday
+
+
+
+    <table id="clinic-table">
+        <thead>
+            <tr>
+                <th class="clinic-name sortable-header" onclick="sortTable(1)">Clinic Name</th>
+                <th onclick="sortTable(0)">Monday</th>
+                <th onclick="sortTable(0)">Tuesday</th>
+                <th onclick="sortTable(0)">Wednesday</th>
+                <th onclick="sortTable(0)">Thursday</th>
+                <th onclick="sortTable(0)">Friday</th>
+                <th onclick="sortTable(0)">Saturday</th>
+                <th onclick="sortTable(0)">Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="clinic-name">Northside</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 2:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Riverside</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 1:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Old Town</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>9:00 AM - 12:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Harbour</td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>7:30 AM - 3:30 PM</td>
+                <td>8:00 AM - 2:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Hilltop</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:00 AM - 4:00 PM</td>
+                <td>Closed</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function sortTable(n) {
+            var table, rows, i, x, row, key, length;
+            table = document.getElementById("clinic-table");
+            rows = table.rows;
+
+            if (!rows) return;
+
+            key = n;
+            length = rows.length;
+
+            for (i = 0; i < length; i++) {
+                x = rows[i];
+                if (x.cells(0).innerHTML === "Closed") continue;
+
+                if (key == 1) {
+                    x.bgColor = "white";
+                } else {
+                    x.bgColor = "";
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>

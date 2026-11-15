@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Banner</title>
+    <style>
+        /* Cookie Banner Styles */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #f0f0f0;
+            border-top: 1px solid #ccc;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .cookie-banner button {
+            margin: 0 10px;
+            padding: 8px 16px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .cookie-banner button:hover {
+            background-color: #eee;
+        }
+
+        .cookie-settings-panel {
+            position: fixed;
+            bottom: 0;
+            left: 100%;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 20px;
+            z-index: 1001;
+            width: 300px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .cookie-settings-panel h2 {
+            margin-top: 0;
+        }
+
+        .cookie-settings-panel label {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cookieBanner" class="cookie-banner">
+        <button id="acceptAll">Accept all</button>
+        <button id="rejectAll">Reject all</button>
+        <button id="cookieSettings">Cookie settings</button>
+    </div>
+
+    <div id="cookieSettingsPanel" class="cookie-settings-panel">
+        <h2>Cookie Settings</h2>
+        <label>
+            <input type="checkbox" id="necessary" checked> Necessary
+        </label>
+        <label>
+            <input type="checkbox" id="analytics"> Analytics
+        </label>
+        <label>
+            <input type="checkbox" id="marketing"> Marketing
+        </label>
+        <button id="savePreferences">Save preferences</button>
+    </div>
+
+
+    <script>
+        const acceptAllButton = document.getElementById('acceptAll');
+        const rejectAllButton = document.getElementById('rejectAll');
+        const cookieSettingsButton = document.getElementById('cookieSettings');
+        const cookieSettingsPanel = document.getElementById('cookieSettingsPanel');
+        const necessaryCheckbox = document.getElementById('necessary');
+        const analyticsCheckbox = document.getElementById('analytics');
+        const marketingCheckbox = document.getElementById('marketing');
+        const savePreferencesButton = document.getElementById('savePreferences');
+
+        acceptAllButton.addEventListener('click', () => {
+            // Handle "Accept all" - e.g., set a cookie
+            console.log("Accept all clicked");
+            closeCookieBanner();
+        });
+
+        rejectAllButton.addEventListener('click', () => {
+            // Handle "Reject all" - e.g., set a cookie
+            console.log("Reject all clicked");
+            closeCookieBanner();
+        });
+
+        cookieSettingsButton.addEventListener('click', () => {
+            cookieSettingsPanel.style.display = 'block';
+        });
+
+        savePreferencesButton.addEventListener('click', () => {
+            // Handle "Save preferences" - e.g., set cookies based on checkboxes
+            console.log("Save preferences clicked");
+            // Implement cookie setting logic here based on checked checkboxes
+            closeCookieSettingsPanel();
+        });
+
+        // Close cookie banner and settings panel on clicking outside
+        document.addEventListener('click', (event) => {
+            if (!cookieSettingsPanel.contains(event.target) && !acceptAllButton.contains(event.target) && !rejectAllButton.contains(event.target) && !cookieSettingsButton.contains(event.target)) {
+                closeCookieBanner();
+                cookieSettingsPanel.style.display = 'none';
+            }
+        });
+
+        function closeCookieBanner() {
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+
+        function closeCookieSettingsPanel() {
+            document.getElementById('cookieSettingsPanel').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

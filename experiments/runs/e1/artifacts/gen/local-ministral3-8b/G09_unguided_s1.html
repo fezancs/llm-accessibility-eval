@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare - Find Services</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .search-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        #search-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            outline: none;
+        }
+        #search-input:focus {
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+        .suggestions {
+            display: none;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            border-top: none;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+        .suggestion-item:hover {
+            background-color: #f5f5f5;
+        }
+        .suggestion-item.selected {
+            background-color: #4a90e2;
+            color: white;
+        }
+        .no-results {
+            padding: 10px;
+            color: #666;
+            text-align: center;
+        }
+        .citycare-logo {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4a90e2;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="citycare-logo">CityCare</div>
+
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="Search CityCare services..." autocomplete="off">
+        <div id="suggestions" class="suggestions"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const suggestions = document.getElementById('suggestions');
+            const services = [
+                "Vaccinations",
+                "Blood tests",
+                "Physiotherapy",
+                "Pharmacy",
+                "Dental care",
+                "Eye tests",
+                "Hearing tests",
+                "Mental health",
+                "Maternity",
+                "Child health",
+                "Travel clinic",
+                "Sexual health"
+            ];
+
+            searchInput.addEventListener('input', function() {
+                const input = this.value.toLowerCase();
+                suggestions.innerHTML = '';
+
+                if (input.length === 0) {
+                    suggestions.style.display = 'none';
+                    return;
+                }
+
+                const filtered = services.filter(service =>
+                    service.toLowerCase().includes(input)
+                );
+
+                if (filtered.length === 0) {
+                    suggestions.innerHTML = '<div class="no-results">No services found</div>';
+                } else {
+                    filtered.forEach(service => {
+                        const item = document.createElement('div');
+                        item.className = 'suggestion-item';
+                        item.textContent = service;
+                        item.addEventListener('click', function() {
+                            searchInput.value = service;
+                            suggestions.style.display = 'none';
+                        });
+                        suggestions.appendChild(item);
+                    });
+                }
+
+                suggestions.style.display = 'block';
+            });
+
+            searchInput.addEventListener('blur', function() {
+                setTimeout(() => {
+                    suggestions.style.display = 'none';
+                }, 200);
+            });
+
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    // Arrow down functionality can be added here if needed
+                } else if (e.key === 'Escape') {
+                    suggestions.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

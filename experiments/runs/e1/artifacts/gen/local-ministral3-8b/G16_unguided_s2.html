@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Information Form</title>
+    <style>
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .help-icon {
+            width: 16px;
+            height: 16px;
+            cursor: help;
+            background-color: #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .help-icon:hover {
+            background-color: #999;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <div class="form-group">
+            <label class="form-label">Patient ID number</label>
+            <div class="tooltip">
+                <span class="help-icon">?</span>
+                <span class="tooltiptext">Your 10-digit patient ID is printed on your clinic card.</span>
+            </div>
+            <input type="text" placeholder="Enter your 10-digit ID">
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Banner</title>
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+            box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .cookie-banner button {
+            padding: 8px 16px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            cursor: pointer;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .cookie-banner button:hover {
+            background-color: #ddd;
+        }
+
+        .cookie-settings-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+            box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1001;
+        }
+
+        .cookie-settings-panel label {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cookie-banner">
+        <p>We use cookies to make this site work and to understand how it is used.</p>
+        <div>
+            <button id="accept-all">Accept all</button>
+            <button id="reject-all">Reject all</button>
+            <button id="cookie-settings">Cookie settings</button>
+        </div>
+    </div>
+
+    <div class="cookie-settings-panel" id="cookie-settings-panel">
+        <label>Necessary</label>
+        <input type="checkbox" id="necessary" checked>
+        <label>Analytics</label>
+        <input type="checkbox" id="analytics">
+        <label>Marketing</label>
+        <input type="checkbox" id="marketing">
+        <button id="save-preferences">Save preferences</button>
+        <button id="close-settings">Close</button>
+    </div>
+
+
+    <script>
+        const acceptAllButton = document.getElementById('accept-all');
+        const rejectAllButton = document.getElementById('reject-all');
+        const cookieSettingsButton = document.getElementById('cookie-settings');
+        const cookieSettingsPanel = document.getElementById('cookie-settings-panel');
+        const necessaryCheckbox = document.getElementById('necessary');
+        const analyticsCheckbox = document.getElementById('analytics');
+        const marketingCheckbox = document.getElementById('marketing');
+        const savePreferencesButton = document.getElementById('save-preferences');
+        const closeSettingsButton = document.getElementById('close-settings');
+
+        // Initially hide the cookie settings panel
+        cookieSettingsPanel.style.display = 'none';
+
+        // Open/Close the cookie settings panel
+        cookieSettingsButton.addEventListener('click', () => {
+            if (cookieSettingsPanel.style.display === 'none') {
+                cookieSettingsPanel.style.display = 'block';
+            } else {
+                cookieSettingsPanel.style.display = 'none';
+            }
+        });
+
+        closeSettingsButton.addEventListener('click', () => {
+            cookieSettingsPanel.style.display = 'none';
+        });
+
+        // Handle Accept All and Reject All (Placeholder - Implement actual consent logic here)
+        acceptAllButton.addEventListener('click', () => {
+            // Implement your "accept all" logic here
+            alert("Accept all cookies");
+        });
+
+        rejectAllButton.addEventListener('click', () => {
+            // Implement your "reject all" logic here
+            alert("Reject all cookies");
+        });
+
+
+        // Handle Cookie Settings (Placeholder - Implement actual consent logic here)
+        savePreferencesButton.addEventListener('click', () => {
+            // Implement your "save preferences" logic here
+            alert("Save preferences");
+        });
+
+        // Handle checkbox changes
+        necessaryCheckbox.addEventListener('change', () => {
+            // Implement necessary checkbox logic here
+            alert("Necessary checkbox changed");
+        });
+
+        analyticsCheckbox.addEventListener('change', () => {
+            // Implement analytics checkbox logic here
+            alert("Analytics checkbox changed");
+        });
+
+        marketingCheckbox.addEventListener('change', () => {
+            // Implement marketing checkbox logic here
+            alert("Marketing checkbox changed");
+        });
+
+    </script>
+
+</body>
+</html>

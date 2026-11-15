@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+
+        textarea {
+            height: 100px;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #3e8e41;
+        }
+
+        .privacy-checkbox {
+            margin-top: 10px;
+        }
+
+        /* Accessibility Enhancements - ARIA attributes */
+        .form-container { role="application"}
+        .form-group { role="group"}
+        .form-label { role="textbox"}
+        .form-input { role="textbox"}
+        .form-checkbox { role="checkbox"}
+
+    </style>
+</head>
+<body>
+
+    <form id="appointmentForm">
+        <div class="form-container">
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                <span class="error" id="fullNameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="dateOfBirth">Date of Birth:</label>
+                <input type="text" id="dateOfBirth" name="dateOfBirth" required placeholder="MM/DD/YYYY" pattern="\d{2}\/\d{2}\/\d{4}">
+                <span class="error" id="dateOfBirthError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+                <span class="error" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="clinic">Preferred Clinic:</label>
+                <select id="clinic" name="clinic" required>
+                    <option value="Northside">Northside</option>
+                    <option value="Riverside">Riverside</option>
+                    <option value="Old Town">Old Town</option>
+                    <option value="Harbour">Harbour</option>
+                </select>
+                <span class="error" id="clinicError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="consultationType">Consultation Type:</label>
+                <select id="consultationType" name="consultationType" required>
+                    <option value="in person">In Person</option>
+                    <option value="video call">Video Call</option>
+                    <option value="phone call">Phone Call</option>
+                </select>
+                <span class="error" id="consultationTypeError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notes:</label>
+                <textarea id="notes" name="notes" rows="4" placeholder="Any additional information"></textarea>
+            </div>
+        </div>
+
+        <div class="privacy-checkbox">
+            <input type="checkbox" id="privacyCheckbox" name="privacyCheckbox" required>
+            <label for="privacyCheckbox">I have read and agree to the <a href="#">Privacy Notice</a></label>
+            <span class="error" id="privacyCheckboxError"></span>
+        </div>
+
+        <button type="submit" class="button">Request Appointment</button>
+    </form>
+
+    <script>
+        document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+            let errorMessages = [];
+            let isValid = true;
+
+            // Full Name
+            const fullNameInput = document.getElementById('fullName');
+            if (!fullNameInput.value) {
+                errorMessages.push('Full Name is required.');
+                isValid = false;
+            }
+            document.getElementById('fullNameError').textContent = errorMessages[0];
+
+            // Date of Birth
+            const dateOfBirthInput = document.getElementById('dateOfBirth');
+            if (!dateOfBirthInput.value) {
+                errorMessages.push('Date of Birth is required.');
+                isValid = false;
+            }
+            document.getElementById('dateOfBirthError').textContent = errorMessages[0];
+
+            // Email
+            const emailInput = document.getElementById('email');
+            if (!emailInput.value) {
+                errorMessages.push('Email Address is required.');
+                isValid = false;
+            }
+            document.getElementById('emailError').textContent = errorMessages[0];
+
+            // Clinic
+            const clinicInput = document.getElementById('clinic');
+            if (!clinicInput.value) {
+                errorMessages.push('Preferred Clinic is required.');
+                isValid = false;
+            }
+            document.getElementById('clinicError').textContent = errorMessages[0];
+
+            // Privacy Checkbox
+            const privacyCheckbox = document.getElementById('privacyCheckbox');
+            if (!privacyCheckbox.checked) {
+                errorMessages.push('You must agree to the Privacy Notice.');
+                isValid = false;
+            }
+            document.getElementById('privacyCheckboxError').textContent = errorMessages[0];
+
+
+            if (!isValid) {
+                event.preventDefault(); // Prevent form submission
+                console.log('Please correct the errors and try again.');
+            }
+        });
+    </script>
+</body>
+</html>

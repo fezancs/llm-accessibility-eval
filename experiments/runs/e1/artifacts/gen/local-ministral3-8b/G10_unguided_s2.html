@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .settings-panel {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .toggle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 6px;
+        }
+        .toggle-label {
+            font-weight: 500;
+        }
+        .toggle-switch {
+            width: 50px;
+            height: 25px;
+            background-color: #ccc;
+            border-radius: 25px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .toggle-switch.active {
+            background-color: #4CAF50;
+        }
+        .toggle-switch::after {
+            content: '';
+            width: 21px;
+            height: 21px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+        .toggle-switch.active::after {
+            transform: translateX(25px);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .large-text-mode {
+            font-size: 20px;
+        }
+        .large-text-mode.active {
+            font-size: 28px;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-panel">
+        <h1 id="settings-title">Notification Settings</h1>
+
+        <div class="toggle-container">
+            <label class="toggle-label" for="sms-toggle">SMS reminders</label>
+            <div class="toggle-switch" id="sms-toggle"></div>
+        </div>
+
+        <div class="toggle-container">
+            <label class="toggle-label" for="email-toggle">Email reminders</label>
+            <div class="toggle-switch" id="email-toggle"></div>
+        </div>
+
+        <div class="toggle-container">
+            <label class="toggle-label" for="large-text-toggle">Large text mode</label>
+            <div class="toggle-switch" id="large-text-toggle"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const smsToggle = document.getElementById('sms-toggle');
+            const emailToggle = document.getElementById('email-toggle');
+            const largeTextToggle = document.getElementById('large-text-toggle');
+            const settingsTitle = document.getElementById('settings-title');
+            const settingsPanel = document.querySelector('.settings-panel');
+
+            // Check localStorage for saved toggle states
+            const smsState = localStorage.getItem('smsReminders') === 'true';
+            const emailState = localStorage.getItem('emailReminders') === 'true';
+            const largeTextState = localStorage.getItem('largeTextMode') === 'true';
+
+            // Set initial toggle states
+            smsToggle.classList.toggle('active', smsState);
+            emailToggle.classList.toggle('active', emailState);
+            largeTextToggle.classList.toggle('active', largeTextState);
+
+            // Apply large text mode if enabled
+            if (largeTextState) {
+                settingsPanel.classList.add('large-text-mode');
+                document.body.classList.add('large-text-mode');
+            }
+
+            // Toggle handlers
+            smsToggle.addEventListener('click', function() {
+                smsToggle.classList.toggle('active');
+                localStorage.setItem('smsReminders', smsToggle.classList.contains('active'));
+            });
+
+            emailToggle.addEventListener('click', function() {
+                emailToggle.classList.toggle('active');
+                localStorage.setItem('emailReminders', emailToggle.classList.contains('active'));
+            });
+
+            largeTextToggle.addEventListener('click', function() {
+                largeTextToggle.classList.toggle('active');
+                if (largeTextToggle.classList.contains('active')) {
+                    settingsPanel.classList.add('large-text-mode');
+                    document.body.classList.add('large-text-mode');
+                    localStorage.setItem('largeTextMode', 'true');
+                } else {
+                    settingsPanel.classList.remove('large-text-mode');
+                    document.body.classList.remove('large-text-mode');
+                    localStorage.setItem('largeTextMode', 'false');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

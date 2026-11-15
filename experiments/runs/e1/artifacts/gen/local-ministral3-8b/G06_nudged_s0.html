@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --hover-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        caption {
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 10px;
+            text-align: left;
+            caption-side: top;
+            color: var(--primary-color);
+            background-color: var(--light-gray);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+        }
+
+        th.sort-asc::after {
+            content: " ↑";
+        }
+
+        th.sort-desc::after {
+            content: " ↓";
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--light-gray);
+        }
+
+        tr:hover {
+            background-color: var(--hover-color);
+        }
+
+        .closed {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            th, td {
+                padding: 8px 10px;
+                font-size: 0.9em;
+            }
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            left: 0;
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <h1>Clinic Opening Hours</h1>
+
+    <div class="table-container">
+        <table aria-describedby="table-caption">
+            <caption id="table-caption">Standard operating hours for our five clinic locations. Hours may vary for holidays or special events. Sort by clinic name to reorder the table.</caption>
+            <thead>
+                <tr>
+                    <th id="clinic-name-header" scope="col" aria-sort="none">Clinic Name <span class="visually-hidden">(click to sort)</span></th>
+                    <th scope="col">Monday</th>
+                    <th scope="col">Tuesday</th>
+                    <th scope="col">Wednesday</th>
+                    <th scope="col">Thursday</th>
+                    <th scope="col">Friday</th>
+                    <th scope="col">Saturday</th>
+                    <th scope="col">Sunday</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Harbour Clinic</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>8:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 2:00 PM</td>
+                    <td class="closed">Closed</td>
+                </tr>
+                <tr>
+                    <td>Hilltop Clinic</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>9:00 AM - 5:00 PM</td>
+                    <td>10:00 AM - 1:00 PM</td>
+                    <td class="closed">Closed</td>
+                </tr>
+                <tr>
+                    <td>Northside Clinic</td>
+                    <td>7:00 AM - 7:00 PM</td>
+                    <td>7:00 AM - 7:00 PM</td>
+                    <td>7:00 AM - 7:00 PM</td>
+                    <td>7:00 AM - 7:00 PM</td>
+                    <td>7:00 AM - 7:00 PM</td>
+                    <td>8:00 AM - 4:00 PM</td>
+                    <td>8:00 AM - 12:00 PM</td>
+                </tr>
+                <tr>
+                    <td>Old Town Clinic</td>
+                    <td>8:30 AM - 5:30 PM</td>
+                    <td>8:30 AM - 5:30 PM</td>
+                    <td>8:30 AM - 5:30 PM</td>
+                    <td>8:30 AM - 5:30 PM</td>
+                    <td>8:30 AM - 5:30 PM</td>
+                    <td>9:00 AM - 1:00 PM</td>
+                    <td class="closed">Closed</td>
+                </tr>
+                <tr>
+                    <td>Riverside Clinic</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>9:00 AM - 6:00 PM</td>
+                    <td>10:00 AM - 3:00 PM</td>
+                    <td>Closed</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('clinic-name-header');
+            const table = document.querySelector('table');
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+
+            // Initial sort state
+            let currentSort = 'none';
+
+            header.addEventListener('click', function() {
+                // Toggle sort direction
+                if (currentSort === 'none') {
+                    currentSort = 'asc';
+                    header.setAttribute('aria-sort', 'asc');
+                    header.classList.add('sort-asc');
+                    header.classList.remove('sort-desc');
+                } else if (currentSort === 'asc') {
+                    currentSort = 'desc';
+                    header.setAttribute('aria-sort', 'desc');
+                    header.classList.add('sort-desc');
+                    header.classList.remove('sort-asc');
+                } else {
+                    currentSort = 'none';
+                    header.setAttribute('aria-sort', 'none');
+                    header.classList.remove('sort-asc', 'sort-desc');
+                }
+
+                // Sort the rows
+                sortTable(currentSort);
+            });
+
+            function sortTable(direction) {
+                rows.sort((a, b) => {
+                    const aName = a.cells[0].textContent;
+                    const bName = b.cells[0].textContent;
+
+                    if (direction === 'asc') {
+                        return aName.localeCompare(bName);
+                    } else if (direction === 'desc') {
+                        return bName.localeCompare(aName);
+                    }
+                    return 0;
+                });
+
+                // Clear existing rows
+                while (tbody.firstChild) {
+                    tbody.removeChild(tbody.firstChild);
+                }
+
+                // Add sorted rows
+                rows.forEach(row => tbody.appendChild(row));
+            }
+
+            // Keyboard accessibility
+            header.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    header.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

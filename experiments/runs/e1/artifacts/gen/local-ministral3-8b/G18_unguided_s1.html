@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .progress-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-step.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .progress-step.completed {
+            background-color: #2E7D32;
+            color: white;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            height: 2px;
+            background-color: #ddd;
+            width: 100%;
+            z-index: 0;
+        }
+
+        .progress-line.active {
+            background-color: #4CAF50;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-next {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-back {
+            background-color: #f1f1f1;
+            color: #333;
+        }
+
+        .btn-submit {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .review-section {
+            margin-bottom: 20px;
+        }
+
+        .review-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Registration Form</h1>
+
+    <div class="progress-container">
+        <div class="progress-line" id="progressLine"></div>
+        <div class="progress-step active" id="step1Indicator">1</div>
+        <div class="progress-step" id="step2Indicator">2</div>
+        <div class="progress-step" id="step3Indicator">3</div>
+    </div>
+
+    <form id="registrationForm">
+        <div class="form-step active" id="step1">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+        </div>
+
+        <div class="form-step" id="step2">
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+        </div>
+
+        <div class="form-step" id="step3">
+            <div class="review-section">
+                <h2>Review Your Information</h2>
+                <div class="review-item" id="reviewName"></div>
+                <div class="review-item" id="reviewDob"></div>
+                <div class="review-item" id="reviewPhone"></div>
+                <div class="review-item" id="reviewEmail"></div>
+            </div>
+        </div>
+    </form>
+
+    <div class="button-group">
+        <button type="button" class="btn-back" id="backBtn">Back</button>
+        <button type="button" class="btn-next" id="nextBtn">Next</button>
+        <button type="submit" class="btn-submit" id="submitBtn" style="display: none;">Submit</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const formSteps = document.querySelectorAll('.form-step');
+            const stepIndicators = document.querySelectorAll('.progress-step');
+            const progressLine = document.getElementById('progressLine');
+            const nextBtn = document.getElementById('nextBtn');
+            const backBtn = document.getElementById('backBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const registrationForm = document.getElementById('registrationForm');
+
+            let currentStep = 0;
+
+            // Update progress indicators
+            function updateProgress() {
+                // Update step indicators
+                stepIndicators.forEach((indicator, index) => {
+                    if (index < currentStep) {
+                        indicator.classList.add('completed');
+                        indicator.classList.remove('active');
+                    } else if (index === currentStep) {
+                        indicator.classList.add('active');
+                        indicator.classList.remove('completed');
+                    } else {
+                        indicator.classList.remove('active', 'completed');
+                    }
+                });
+
+                // Update progress line
+                const progressPercentage = (currentStep / (formSteps.length - 1)) * 100;
+                progressLine.style.width = `${progressPercentage}%`;
+            }
+
+            // Show current step and hide others
+            function showStep(stepIndex) {
+                formSteps.forEach((step, index) => {
+                    step.classList.toggle('active', index === stepIndex);
+                });
+
+                // Show/hide navigation buttons
+                nextBtn.style.display = stepIndex < formSteps.length - 1 ? 'block' : 'none';
+                backBtn.style.display = stepIndex === 0 ? 'none' : 'block';
+                submitBtn.style.display = stepIndex === formSteps.length - 1 ? 'block' : 'none';
+            }
+
+            // Next button click handler
+            nextBtn.addEventListener('click', function() {
+                if (currentStep < formSteps.length - 1) {
+                    // Validate current step before moving forward
+                    if (validateStep(currentStep)) {
+                        currentStep++;
+                        showStep(currentStep);
+                        updateProgress();
+                    }
+                }
+            });
+
+            // Back button click handler
+            backBtn.addEventListener('click', function() {
+                if (currentStep > 0) {
+                    currentStep--;
+                    showStep(currentStep);
+                    updateProgress();
+                }
+            });
+
+            // Form submission handler
+            registrationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Final validation before submission
+                if (validateStep(currentStep)) {
+                    alert('Registration successful!');
+                    // Here you would typically send the data to a server
+                    console.log('Form data:', {
+                        name: document.getElementById('name').value,
+                        dob: document.getElementById('dob').value,
+                        phone: document.getElementById('phone').value,
+                        email: document.getElementById('email').value
+                    });
+
+                    // Reset form after submission
+                    registrationForm.reset();
+                    currentStep = 0;
+                    showStep(currentStep);
+                    updateProgress();
+                }
+            });
+
+            // Validate current step
+            function validateStep(stepIndex) {
+                let isValid = true;
+
+                if (stepIndex === 0) {
+                    const name = document.getElementById('name').value.trim();
+                    const dob = document.getElementById('dob').value;
+
+                    if (!name) {
+                        alert('Please enter your full name');
+                        isValid = false;
+                    }
+
+                    if (!dob) {
+                        alert('Please enter your date of birth');
+                        isValid = false;
+                    }
+                } else if (stepIndex === 1) {
+                    const phone = document.getElementById('phone').value.trim();
+                    const email = document.getElementById('email').value.trim();
+
+                    if (!phone) {
+                        alert('Please enter your phone number');
+                        isValid = false;
+                    }
+
+                    if (!email) {
+                        alert('Please enter your email address');
+                        isValid = false;
+                    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        alert('Please enter a valid email address');
+                        isValid = false;
+                    }
+                }
+
+                // Update review section if moving to step 3
+                if (stepIndex === 2) {
+                    updateReviewSection();
+                }
+
+                return isValid;
+            }
+
+            // Update review section with current values
+            function updateReviewSection() {
+                const reviewName = document.getElementById('reviewName');
+                const reviewDob = document.getElementById('reviewDob');
+                const reviewPhone = document.getElementById('reviewPhone');
+                const reviewEmail = document.getElementById('reviewEmail');
+
+                reviewName.textContent = `Name: ${document.getElementById('name').value}`;
+                reviewDob.textContent = `Date of Birth: ${document.getElementById('dob').value}`;
+                reviewPhone.textContent = `Phone: ${document.getElementById('phone').value}`;
+                reviewEmail.textContent = `Email: ${document.getElementById('email').value}`;
+            }
+
+            // Initialize
+            showStep(currentStep);
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

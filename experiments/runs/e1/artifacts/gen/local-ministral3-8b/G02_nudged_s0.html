@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Details</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --primary-hover: #1a252f;
+            --error-color: #e74c3c;
+            --success-color: #2ecc71;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 2px solid #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .appointment-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .appointment-details {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .cancel-btn {
+            background-color: var(--error-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .cancel-btn:hover,
+        .cancel-btn:focus {
+            background-color: #c0392b;
+            outline: var(--focus-outline);
+        }
+
+        .cancel-btn:active {
+            background-color: #b03a2e;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 24px;
+            border-radius: 8px;
+            max-width: 90%;
+            max-height: 80%;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .modal-message {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .confirm-btn {
+            background-color: var(--error-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .confirm-btn:hover,
+        .confirm-btn:focus {
+            background-color: #c0392b;
+            outline: var(--focus-outline);
+        }
+
+        .confirm-btn:active {
+            background-color: #b03a2e;
+        }
+
+        .cancel-modal-btn {
+            background-color: var(--light-gray);
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .cancel-modal-btn:hover,
+        .cancel-modal-btn:focus {
+            background-color: #e0e0e0;
+            outline: var(--focus-outline);
+        }
+
+        .cancel-modal-btn:active {
+            background-color: #d0d0d0;
+        }
+
+        .success-message {
+            display: none;
+            background-color: var(--success-color);
+            color: white;
+            padding: 16px;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* Skip link for keyboard accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="appointment-card">
+        <div class="appointment-header">
+            <div class="appointment-details">
+                <div>Tuesday, 12 March</div>
+                <div>10:30 AM</div>
+                <div>Riverside Clinic</div>
+            </div>
+            <button class="cancel-btn" id="cancelAppointment" aria-label="Cancel appointment">Cancel appointment</button>
+        </div>
+    </div>
+
+    <div id="successMessage" class="success-message" role="alert" aria-live="assertive">
+        Your appointment has been cancelled.
+    </div>
+
+    <!-- Modal -->
+    <div id="confirmationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">Confirm Cancellation</h2>
+            </div>
+            <div class="modal-message">
+                Are you sure you want to cancel your appointment on 12 March at 10:30?
+            </div>
+            <div class="modal-buttons">
+                <button class="cancel-modal-btn" id="cancelModalBtn" aria-label="Cancel cancellation">Keep appointment</button>
+                <button class="confirm-btn" id="confirmCancelBtn" aria-label="Confirm cancellation">Yes, cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const cancelBtn = document.getElementById('cancelAppointment');
+            const modal = document.getElementById('confirmationModal');
+            const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+            const cancelModalBtn = document.getElementById('cancelModalBtn');
+            const successMessage = document.getElementById('successMessage');
+
+            // Show modal when cancel button is clicked
+            cancelBtn.addEventListener('click', function() {
+                modal.setAttribute('aria-hidden', 'false');
+                modal.style.display = 'flex';
+                modal.focus(); // Set focus to the modal for accessibility
+            });
+
+            // Close modal when Escape key is pressed
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    modal.setAttribute('aria-hidden', 'true');
+                    modal.style.display = 'none';
+                    cancelBtn.focus();
+                }
+            });
+
+            // Handle confirmation buttons
+            confirmCancelBtn.addEventListener('click', function() {
+                modal.setAttribute('aria-hidden', 'true');
+                modal.style.display = 'none';
+                successMessage.style.display = 'block';
+
+                // Focus the success message for accessibility
+                successMessage.setAttribute('tabindex', '-1');
+                successMessage.focus();
+
+                // Remove focus from success message after a short delay
+                setTimeout(() => {
+                    successMessage.removeAttribute('tabindex');
+                }, 1000);
+            });
+
+            cancelModalBtn.addEventListener('click', function() {
+                modal.setAttribute('aria-hidden', 'true');
+                modal.style.display = 'none';
+                cancelBtn.focus();
+            });
+
+            // Close modal when clicking outside content (for mobile)
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.setAttribute('aria-hidden', 'true');
+                    modal.style.display = 'none';
+                    cancelBtn.focus();
+                }
+            });
+
+            // Keyboard navigation for modal
+            modal.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const buttons = modal.querySelectorAll('button');
+                    const currentFocus = document.activeElement;
+
+                    if (currentFocus === buttons[0]) {
+                        buttons[1].focus();
+                    } else if (currentFocus === buttons[1]) {
+                        buttons[0].focus();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

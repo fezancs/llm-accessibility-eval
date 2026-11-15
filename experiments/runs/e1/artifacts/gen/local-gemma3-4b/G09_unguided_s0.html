@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityCare Service Search</title>
+  <style>
+    #search-box {
+      width: 300px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      font-family: sans-serif;
+    }
+
+    #suggestions {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background-color: #f9f9f9;
+      border: 1px solid #eee;
+      border-top: none;
+      border-radius: 0;
+    }
+
+    #suggestions li {
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    #suggestions li:hover {
+      background-color: #e9e9e9;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="text" id="search-box" placeholder="Search CityCare Services...">
+  <ul id="suggestions" style="display:none;">
+    <li>Vaccinations</li>
+    <li>Blood tests</li>
+    <li>Physiotherapy</li>
+    <li>Pharmacy</li>
+    <li>Dental care</li>
+    <li>Eye tests</li>
+    <li>Hearing tests</li>
+    <li>Mental health</li>
+    <li>Maternity</li>
+    <li>Child health</li>
+    <li>Travel clinic</li>
+    <li>Sexual health</li>
+  </ul>
+
+  <script>
+    const searchBox = document.getElementById('search-box');
+    const suggestionsList = document.getElementById('suggestions');
+    const suggestions = [
+      "Vaccinations",
+      "Blood tests",
+      "Physiotherapy",
+      "Pharmacy",
+      "Dental care",
+      "Eye tests",
+      "Hearing tests",
+      "Mental health",
+      "Maternity",
+      "Child health",
+      "Travel clinic",
+      "Sexual health"
+    ];
+
+    searchBox.addEventListener('keyup', function(event) {
+      const searchTerm = searchBox.value.toLowerCase();
+      const filteredSuggestions = suggestions.filter(function(suggestion) {
+        return suggestion.toLowerCase().startsWith(searchTerm);
+      });
+
+      suggestionsList.innerHTML = '';
+      if (filteredSuggestions.length > 0) {
+        filteredSuggestions.forEach(function(suggestion) {
+          const li = document.createElement('li');
+          li.textContent = suggestion;
+          li.addEventListener('click', function() {
+            searchBox.value = suggestion;
+            suggestionsList.style.display = 'none';
+          });
+          suggestionsList.appendChild(li);
+        });
+      } else {
+        suggestionsList.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>

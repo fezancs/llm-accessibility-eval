@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Settings</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+
+    .settings-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .toggle {
+      margin-bottom: 10px;
+    }
+
+    .toggle input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    .toggle label {
+      cursor: pointer;
+    }
+
+    .toggle input[type="checkbox"]:checked + label {
+      font-weight: bold;
+    }
+
+    .large-text-mode {
+      margin-top: 20px;
+    }
+
+    .large-text-mode input[type="checkbox"] {
+      /* No specific styling needed, default checkbox styles apply. */
+    }
+
+    .large-text-mode label {
+      cursor: pointer;
+    }
+
+    .large-text-mode input[type="checkbox"]:checked + label {
+      font-weight: bold;
+    }
+
+    /* Accessibility Enhancements - Color Contrast */
+    .toggle label {
+      color: #333;
+    }
+
+    .toggle input[type="checkbox"]:checked + label {
+      color: #007bff; /* Highlighted color for checked state - good contrast */
+    }
+
+    .large-text-mode label {
+      color: #333;
+    }
+
+    .large-text-mode input[type="checkbox"]:checked + label {
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="settings-panel">
+    <h2>Notification Settings</h2>
+
+    <div class="toggle">
+      <input type="checkbox" id="smsReminders" name="smsReminders">
+      <label for="smsReminders">SMS Reminders</label>
+    </div>
+
+    <div class="toggle">
+      <input type="checkbox" id="emailReminders" name="emailReminders">
+      <label for="emailReminders">Email Reminders</label>
+    </div>
+
+    <div class="large-text-mode">
+      <input type="checkbox" id="largeTextMode" name="largeTextMode">
+      <label for="largeTextMode">Large Text Mode</label>
+    </div>
+  </div>
+
+  <script>
+    // No JavaScript needed for this example, as the toggles work directly with HTML input types.
+    // However, this demonstrates that JavaScript could be used for more complex functionality.
+    // For example, updating the page's font size when "Large Text Mode" is checked.
+
+    // Example (would need to be implemented with a library like jQuery for more robust handling):
+    // document.getElementById('largeTextMode').addEventListener('change', function() {
+    //   if (this.checked) {
+    //     document.body.style.fontSize = '20px';
+    //   } else {
+    //     document.body.style.fontSize = '16px';
+    //   }
+    // });
+  </script>
+
+</body>
+</html>

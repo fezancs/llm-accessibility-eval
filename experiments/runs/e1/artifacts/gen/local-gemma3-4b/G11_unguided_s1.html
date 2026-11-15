@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pain Scale Control</title>
+<style>
+  .pain-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .pain-slider {
+    width: 300px;
+    margin: 0 10px;
+  }
+
+  .pain-label {
+    font-size: 16px;
+    margin-left: 10px;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Pain Scale</h1>
+
+  <div class="pain-container">
+    <div class="pain-slider">
+      <input type="range" min="0" max="10" value="0" id="pain-slider">
+    </div>
+    <div class="pain-label">
+      Currently: 0
+    </div>
+  </div>
+
+  <script>
+    const painSlider = document.getElementById('pain-slider');
+    const painLabel = document.querySelector('.pain-label');
+
+    painSlider.addEventListener('input', () => {
+      const painLevel = painSlider.value;
+      painLabel.textContent = `Currently: ${painLevel}`;
+    });
+  </script>
+
+</body>
+</html>

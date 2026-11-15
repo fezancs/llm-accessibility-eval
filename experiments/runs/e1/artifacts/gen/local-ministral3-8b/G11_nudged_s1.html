@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Assessment</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+
+        .pain-scale-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .pain-scale-label {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .slider-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slider {
+            flex-grow: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: #e0e0e0;
+            outline: none;
+            transition: background 0.3s;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4a90e2;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 0 0 1px #4a90e2;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4a90e2;
+            cursor: pointer;
+            border: 3px solid white;
+        }
+
+        .slider-value {
+            min-width: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .slider-marks {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .mark {
+            text-align: center;
+            flex: 1;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .mark.active {
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        .hint-text {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Focus styles for accessibility */
+        .slider:focus-visible,
+        .slider-value:focus-visible {
+            outline: 2px solid #4a90e2;
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .slider {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pain-scale-container">
+        <label for="pain-scale" class="pain-scale-label">How would you rate your pain right now?</label>
+
+        <div class="slider-container">
+            <input type="range" id="pain-scale" class="slider" min="0" max="10" value="0" step="1" aria-labelledby="pain-scale-label pain-scale-value">
+            <span id="pain-scale-value" class="slider-value" aria-live="polite">0</span>
+        </div>
+
+        <div class="slider-marks" role="group" aria-labelledby="pain-scale-label">
+            <div class="mark" data-value="0">No pain</div>
+            <div class="mark" data-value="3">Mild</div>
+            <div class="mark" data-value="5">Moderate</div>
+            <div class="mark" data-value="7">Severe</div>
+            <div class="mark" data-value="10">Worst pain imaginable</div>
+        </div>
+
+        <p class="hint-text">Slide to select your pain level</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.getElementById('pain-scale');
+            const valueDisplay = document.getElementById('pain-scale-value');
+            const marks = document.querySelectorAll('.mark');
+
+            // Update displayed value
+            slider.addEventListener('input', function() {
+                valueDisplay.textContent = this.value;
+                updateMarks();
+            });
+
+            // Update active mark indicator
+            function updateMarks() {
+                const value = parseInt(slider.value);
+                marks.forEach(mark => {
+                    mark.classList.remove('active');
+                    const markValue = parseInt(mark.getAttribute('data-value'));
+                    if (markValue === value) {
+                        mark.classList.add('active');
+                    }
+                });
+            }
+
+            // Keyboard accessibility
+            slider.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const newValue = Math.min(parseInt(this.value) + 1, 10);
+                    this.value = newValue;
+                    this.dispatchEvent(new Event('input', { bubbles: true }));
+                } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const newValue = Math.max(parseInt(this.value) - 1, 0);
+                    this.value = newValue;
+                    this.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            });
+
+            // Initial update
+            updateMarks();
+        });
+    </script>
+</body>
+</html>

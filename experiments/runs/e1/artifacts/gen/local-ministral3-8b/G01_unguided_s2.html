@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare - Appointment Request</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .required:after {
+            content: " *";
+            color: red;
+        }
+        .checkbox-group {
+            margin: 15px 0;
+        }
+        .notes {
+            height: 100px;
+            resize: vertical;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CityCare Appointment Request</h1>
+
+        <div id="successMessage" class="success-message">
+            Your appointment request has been successfully submitted!
+        </div>
+
+        <form id="appointmentForm">
+            <div class="form-group">
+                <label for="fullName" class="required">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+                <div id="fullNameError" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="dateOfBirth" class="required">Date of Birth</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                <div id="dateOfBirthError" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="required">Email Address</label>
+                <input type="email" id="email" name="email" required>
+                <div id="emailError" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="clinic" class="required">Preferred Clinic</label>
+                <select id="clinic" name="clinic" required>
+                    <option value="">Select a clinic</option>
+                    <option value="Northside">Northside Clinic</option>
+                    <option value="Riverside">Riverside Clinic</option>
+                    <option value="Old Town">Old Town Clinic</option>
+                    <option value="Harbour">Harbour Clinic</option>
+                </select>
+                <div id="clinicError" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="consultationType">Consultation Type</label>
+                <select id="consultationType" name="consultationType">
+                    <option value="">Select consultation type</option>
+                    <option value="in-person">In person</option>
+                    <option value="video-call">Video call</option>
+                    <option value="phone-call">Phone call</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notes (optional)</label>
+                <textarea id="notes" name="notes" class="notes"></textarea>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="privacyNotice" name="privacyNotice" required>
+                <label for="privacyNotice" class="required">I agree to the privacy notice</label>
+                <div id="privacyError" class="error"></div>
+            </div>
+
+            <button type="submit">Request Appointment</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Reset error messages
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+            let isValid = true;
+
+            // Validate required fields
+            const fullName = document.getElementById('fullName').value.trim();
+            if (!fullName) {
+                document.getElementById('fullNameError').textContent = 'Please enter your full name';
+                isValid = false;
+            }
+
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            if (!dateOfBirth) {
+                document.getElementById('dateOfBirthError').textContent = 'Please enter your date of birth';
+                isValid = false;
+            }
+
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                document.getElementById('emailError').textContent = 'Please enter your email address';
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                isValid = false;
+            }
+
+            const clinic = document.getElementById('clinic').value;
+            if (!clinic) {
+                document.getElementById('clinicError').textContent = 'Please select a clinic';
+                isValid = false;
+            }
+
+            const privacyNotice = document.getElementById('privacyNotice').checked;
+            if (!privacyNotice) {
+                document.getElementById('privacyError').textContent = 'You must agree to the privacy notice';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Form is valid - show success message
+                document.getElementById('successMessage').style.display = 'block';
+
+                // In a real application, you would send the data to a server here
+                // For this example, we'll just log it
+                console.log('Form submitted successfully!');
+                console.log('Full Name:', fullName);
+                console.log('Date of Birth:', dateOfBirth);
+                console.log('Phone:', document.getElementById('phone').value.trim());
+                console.log('Email:', email);
+                console.log('Clinic:', clinic);
+                console.log('Consultation Type:', document.getElementById('consultationType').value);
+                console.log('Notes:', document.getElementById('notes').value);
+
+                // Reset form (optional)
+                // this.reset();
+            }
+        });
+    </script>
+</body>
+</html>

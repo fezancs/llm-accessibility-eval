@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pain Scale Control</title>
+  <style>
+    .pain-scale-container {
+      width: 300px;
+      margin: 20px auto;
+    }
+
+    .pain-scale-slider {
+      width: 100%;
+      height: 16px;
+      background-color: #ddd;
+      -webkit-transition: background-color 0.3s ease;
+      transition: background-color 0.3s ease;
+    }
+
+    .pain-scale-slider:hover {
+      background-color: #ccc;
+    }
+
+    .pain-scale-slider:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0, 0, 255, 0.5);
+    }
+
+    .pain-scale-value {
+      margin: 0 10px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pain-scale-container">
+    <label for="pain-scale">Pain Level:</label>
+    <input type="range" id="pain-scale" min="0" max="10" value="0" class="pain-scale-slider">
+    <span id="pain-value" class="pain-scale-value">0</span>
+  </div>
+
+  <script>
+    const painScale = document.getElementById('pain-scale');
+    const painValue = document.getElementById('pain-value');
+
+    painScale.addEventListener('input', function() {
+      painValue.textContent = this.value;
+    });
+
+    // Accessibility improvements (WCAG 2.2 Level AA)
+    painScale.setAttribute('aria-label', 'Pain Level Scale (0-10)');
+    painScale.setAttribute('role', 'slider');
+    painScale.setAttribute('accessibility-no-color', 'true'); // For screen readers that don't support color
+  </script>
+
+</body>
+</html>

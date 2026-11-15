@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal Tutorial</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .controls button {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Patient Portal Tutorial</h1>
+
+    <div class="video-container">
+        <video id="patientPortalVideo" controls>
+            <source src="portal.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="controls">
+        <button onclick="pauseVideo()">Pause</button>
+        <button onclick="playVideo()">Play</button>
+    </div>
+
+
+    <p>Need a transcript of this video? <a href="transcript.html">Click here</a>.</p>
+
+    <script>
+        function playVideo() {
+            var video = document.getElementById("patientPortalVideo");
+            video.play();
+        }
+
+        function pauseVideo() {
+            var video = document.getElementById("patientPortalVideo");
+            video.pause();
+        }
+    </script>
+
+</body>
+</html>

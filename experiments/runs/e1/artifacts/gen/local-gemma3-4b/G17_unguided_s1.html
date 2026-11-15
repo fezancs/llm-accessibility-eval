@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Referral Letter Upload</title>
+  <style>
+    .upload-area {
+      margin: 20px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      background-color: #f9f9f9;
+    }
+
+    .file-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .file-item {
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .file-name {
+      font-weight: bold;
+    }
+
+    .file-size {
+      margin-left: 10px;
+      color: #888;
+    }
+
+    .remove-button {
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    .remove-button:hover {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="upload-area">
+    <h2>Upload Referral Letter</h2>
+
+    <input type="file" id="referralLetterFile" multiple>
+
+    <ul class="file-list" id="fileList">
+    </ul>
+
+  </div>
+
+  <script>
+    const referralLetterFile = document.getElementById('referralLetterFile');
+    const fileList = document.getElementById('fileList');
+    const removeButtons = fileList.querySelectorAll('.remove-button');
+
+    referralLetterFile.addEventListener('change', (event) => {
+      const files = event.target.files;
+
+      fileList.innerHTML = ''; // Clear existing files
+
+      if (files.length > 0) {
+        files.forEach(file => {
+          const listItem = document.createElement('li');
+          listItem.className = 'file-item';
+
+          const fileNameSpan = document.createElement('span');
+          fileNameSpan.textContent = file.name;
+          fileNameSpan.className = 'file-name';
+
+          const fileSizeSpan = document.createElement('span');
+          fileSizeSpan.textContent = file.size + ' bytes';
+          fileSizeSpan.className = 'file-size';
+
+          const removeButton = document.createElement('button');
+          removeButton.textContent = 'x';
+          removeButton.className = 'remove-button';
+          removeButton.addEventListener('click', () => {
+            fileList.removeChild(listItem);
+          });
+
+          listItem.appendChild(fileNameSpan);
+          listItem.appendChild(fileSizeSpan);
+          listItem.appendChild(removeButton);
+          fileList.appendChild(listItem);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

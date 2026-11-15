@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        input[type="date"] {
+            /* Provide a calendar picker for date input - can use JavaScript for a more robust solution */
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3e8e41;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #ddd;
+            margin-top: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar-inner {
+            height: 100%;
+            background-color: #4CAF50;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .navigation button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .navigation button:first-child {
+            margin-left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Registration Form</h1>
+
+        <form id="registrationForm">
+            <div id="step1" class="step">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your name">
+                <label for="dob">Date of Birth (DD/MM/YYYY):</label>
+                <input type="date" id="dob" name="dob" required placeholder="Select date">
+            </div>
+
+            <div id="step2" style="display: none;">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email address">
+            </div>
+
+            <div id="step3" style="display: none;">
+                <h2>Review</h2>
+                <p>Name: <span id="reviewName"></span></p>
+                <p>Date of Birth: <span id="reviewDob"></span></p>
+                <p>Phone Number: <span id="reviewPhone"></span></p>
+                <p>Email: <span id="reviewEmail"></span></p>
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+
+        <div class="progress-bar">
+            <div class="progress-bar-inner" id="progressBar"></div>
+        </div>
+
+        <div class="navigation">
+            <button id="prevButton">Back</button>
+            <span id="progress">Step 1 of 3</span>
+            <button id="nextButton">Next</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const prevButton = document.getElementById('prevButton');
+        const nextButton = document.getElementById('nextButton');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progress');
+
+        let currentStep = 1;
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Here you would typically submit the form data to a server
+            alert('Form submitted successfully!');
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentStep < 3) {
+                currentStep++;
+                step1.style.display = 'none';
+                step2.style.display = 'block';
+                step3.style.display = 'none';
+                updateProgressBar();
+                updateProgressText();
+            }
+        });
+
+        prevButton.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                step2.style.display = 'none';
+                step1.style.display = 'block';
+                step3.style.display = 'none';
+                updateProgressBar();
+                updateProgressText();
+            }
+        });
+
+        function updateProgressBar() {
+            const progress = (currentStep - 1) / 2;
+            progressBar.style.width = progress * 100 + '%';
+        }
+
+        function updateProgressText() {
+            progressText.textContent = `Step ${currentStep} of 3`;
+        }
+
+        // Initial setup
+        updateProgressBar();
+        updateProgressText();
+    </script>
+</body>
+</html>

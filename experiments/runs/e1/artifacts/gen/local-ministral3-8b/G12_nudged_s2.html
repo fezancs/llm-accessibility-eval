@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flu Vaccine Eligibility Checker</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --error-color: #d32f2f;
+            --success-color: #388e3c;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 3px solid var(--primary-color);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-container {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            outline: var(--focus-outline);
+            border-color: var(--primary-color);
+        }
+
+        input[type="number"]:invalid,
+        input[type="text"]:invalid {
+            border-color: var(--error-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #004595;
+        }
+
+        button:focus {
+            outline: var(--focus-outline);
+        }
+
+        .result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .success {
+            background-color: rgba(56, 142, 60, 0.1);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .error {
+            background-color: rgba(211, 47, 47, 0.1);
+            border-left: 4px solid var(--error-color);
+        }
+
+        .neutral {
+            background-color: rgba(156, 163, 175, 0.1);
+            border-left: 4px solid var(--border-color);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main role="main">
+        <h1>Flu Vaccine Eligibility Checker</h1>
+
+        <div class="form-container" role="region" aria-labelledby="eligibility-heading">
+            <form id="eligibilityForm" aria-labelledby="form-heading">
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="0" max="120" required aria-required="true" aria-describedby="age-help">
+                    <span id="age-help" class="sr-only">Enter your age in years</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="postcode">Postcode</label>
+                    <input type="text" id="postcode" name="postcode" pattern="^[A-Za-z]{1,2}[0-9][A-Za-z0-9]? [0-9][A-Za-z]{2}$|^[A-Za-z]{1,2}[0-9][A-Za-z0-9]? [0-9][A-Za-z]{2}$" aria-describedby="postcode-help">
+                    <span id="postcode-help" class="sr-only">Enter your full postcode (e.g., SW1A 1AA)</span>
+                </div>
+
+                <button type="submit" id="checkEligibility">Check Eligibility</button>
+            </form>
+
+            <div id="resultMessage" class="result" role="alert" aria-live="polite">
+                <!-- Result will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('eligibilityForm');
+            const resultMessage = document.getElementById('resultMessage');
+            const ageInput = document.getElementById('age');
+            const postcodeInput = document.getElementById('postcode');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Validate age
+                let isAgeValid = true;
+                const age = parseInt(ageInput.value);
+                if (isNaN(age) || age < 0 || age > 120) {
+                    isAgeValid = false;
+                    ageInput.setCustomValidity('Please enter a valid age between 0 and 120');
+                } else {
+                    ageInput.setCustomValidity('');
+                }
+
+                // Validate postcode (basic format validation)
+                const postcode = postcodeInput.value.trim();
+                if (postcode && !/^[A-Za-z]{1,2}[0-9][A-Za-z0-9]? [0-9][A-Za-z]{2}$|^[A-Za-z]{1,2}[0-9][A-Za-z0-9]? [0-9][A-Za-z]{2}$/.test(postcode)) {
+                    postcodeInput.setCustomValidity('Please enter a valid UK postcode');
+                } else {
+                    postcodeInput.setCustomValidity('');
+                }
+
+                if (!isAgeValid || postcodeInput.checkValidity()) {
+                    // Show validation errors
+                    if (!isAgeValid) {
+                        ageInput.focus();
+                    } else {
+                        postcodeInput.focus();
+                    }
+                    return;
+                }
+
+                // Check eligibility
+                checkEligibility(age);
+            });
+
+            function checkEligibility(age) {
+                let eligibilityMessage;
+                let resultClass;
+
+                if (age >= 65) {
+                    eligibilityMessage = 'You are eligible for a free flu vaccination as you are 65 years or older.';
+                    resultClass = 'success';
+                } else {
+                    eligibilityMessage = 'You are not eligible for a free flu vaccination based on age alone. Please check with your healthcare provider for other eligibility criteria.';
+                    resultClass = 'neutral';
+                }
+
+                // Update UI
+                resultMessage.textContent = eligibilityMessage;
+                resultMessage.className = 'result ' + resultClass;
+                resultMessage.style.display = 'block';
+
+                // Set ARIA attributes for screen readers
+                resultMessage.setAttribute('aria-live', 'polite');
+                resultMessage.setAttribute('role', 'alert');
+
+                // Scroll to result
+                resultMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // Add real-time validation for age
+            ageInput.addEventListener('input', function() {
+                if (this.value === '') {
+                    this.setCustomValidity('');
+                } else if (isNaN(this.value) || this.value < 0 || this.value > 120) {
+                    this.setCustomValidity('Please enter a valid age between 0 and 120');
+                } else {
+                    this.setCustomValidity('');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

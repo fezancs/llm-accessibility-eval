@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Assessment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+
+        .pain-scale-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .pain-label {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slider {
+            flex-grow: 1;
+            height: 8px;
+            -webkit-appearance: none;
+            background: #e0e0e0;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4a90e2;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #4a90e2;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .slider-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .scale-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .scale-endpoint {
+            text-align: center;
+        }
+
+        /* Focus styles for accessibility */
+        .slider:focus-visible {
+            outline: 2px solid #4a90e2;
+            outline-offset: 2px;
+        }
+
+        .slider-value:focus {
+            outline: 2px solid #4a90e2;
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: more) {
+            .slider {
+                background: #000;
+            }
+
+            .slider::-webkit-slider-thumb {
+                background: #fff;
+            }
+
+            .slider::-moz-range-thumb {
+                background: #fff;
+            }
+
+            .slider-value {
+                color: #000;
+            }
+
+            .scale-text {
+                color: #fff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pain-scale-container">
+        <label for="pain-slider" class="pain-label">How would you rate your pain right now?</label>
+
+        <div class="slider-container">
+            <input type="range"
+                   id="pain-slider"
+                   name="pain-level"
+                   min="0"
+                   max="10"
+                   value="0"
+                   step="1"
+                   aria-labelledby="pain-slider-label pain-slider-value"
+                   aria-valuemin="0"
+                   aria-valuemax="10"
+                   aria-valuenow="0"
+                   role="slider">
+
+            <span id="pain-slider-value" class="slider-value" aria-live="polite">0</span>
+        </div>
+
+        <div class="scale-text">
+            <span class="scale-endpoint">0</span>
+            <span>No pain</span>
+            <span>10</span>
+            <span>Worst pain imaginable</span>
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('pain-slider');
+        const valueDisplay = document.getElementById('pain-slider-value');
+
+        // Update the displayed value when slider changes
+        slider.addEventListener('input', function() {
+            valueDisplay.textContent = this.value;
+
+            // Update ARIA attributes for accessibility
+            this.setAttribute('aria-valuenow', this.value);
+        });
+
+        // Initialize ARIA attributes
+        slider.setAttribute('aria-valuenow', slider.value);
+
+        // Keyboard accessibility
+        slider.addEventListener('keydown', function(e) {
+            // Prevent default for arrow keys
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient ID Form</title>
+    <style>
+        .patient-id-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .patient-id-input {
+            margin-right: 10px;
+        }
+
+        .question-mark-icon {
+            cursor: pointer;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .question-mark-icon:hover {
+            color: darkblue;
+        }
+
+        .tooltip {
+            position: absolute;
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            padding: 5px;
+            z-index: 10;
+            display: none;
+            font-size: 0.8em;
+            white-space: nowrap;
+        }
+
+        .patient-id-container:hover .tooltip {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <form>
+        <div class="patient-id-container">
+            <label for="patientId">Patient ID number:</label>
+            <input type="text" id="patientId" class="patient-id-input" required placeholder="Enter Patient ID">
+            <span class="question-mark-icon" title="Your 10-digit patient ID is printed on your clinic card." data-tooltip="Your 10-digit patient ID is printed on your clinic card." aria-label="Patient ID help text">?</span>
+            <div class="tooltip">Your 10-digit patient ID is printed on your clinic card.</div>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        const questionMarkIcon = document.querySelector('.question-mark-icon');
+        const tooltip = document.querySelector('.tooltip');
+
+        questionMarkIcon.addEventListener('click', () => {
+            tooltip.style.display = 'block';
+        });
+
+        questionMarkIcon.addEventListener('mouseover', () => {
+            tooltip.style.display = 'block';
+        });
+
+        questionMarkIcon.addEventListener('mouseout', () => {
+            tooltip.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

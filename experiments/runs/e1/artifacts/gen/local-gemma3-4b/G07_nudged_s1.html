@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            width: 200px;
+            margin: 10px;
+            text-align: center;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 24px;
+            color: #888;
+        }
+
+        /* ARIA attributes for accessibility */
+        .gallery-item:focus {
+            outline: 2px solid blue;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gallery" id="gallery">
+        <div class="gallery-item" onclick="openModal('images/reception.jpg', 'Reception Area')">
+            <img src="images/reception.jpg" alt="Reception Area">
+        </div>
+        <div class="gallery-item" onclick="openModal('images/play-area.jpg', 'Play Area')">
+            <img src="images/play-area.jpg" alt="Play Area">
+        </div>
+        <div class="gallery-item" onclick="openModal('images/step-free-entrance.jpg', 'Step-Free Entrance')">
+            <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance">
+        </div>
+        <div class="gallery-item" onclick="openModal('images/pharmacy-counter.jpg', 'Pharmacy Counter')">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+        </div>
+        <div class="gallery-item" onclick="openModal('images/waiting-room.jpg', 'Waiting Room')">
+            <img src="images/waiting-room.jpg" alt="Waiting Room">
+        </div>
+        <div class="gallery-item" onclick="openModal('images/garden.jpg', 'Garden')">
+            <img src="images/garden.jpg" alt="Garden">
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div id="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modal-image" src="" alt="">
+            <div id="modal-title"></div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(imageSrc, title) {
+            var modal = document.getElementById("modal");
+            var modalContent = document.getElementById("modal-content");
+            var modalImage = document.getElementById("modal-image");
+            var modalTitle = document.getElementById("modal-title");
+
+            modalImage.src = imageSrc;
+            modalTitle.textContent = title;
+
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            var modal = document.getElementById("modal");
+            modal.style.display = "none";
+        }
+    </script>
+</body>
+</html>

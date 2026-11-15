@@ -151,3 +151,31 @@
 2026-11-15T02:03:52+05:00 start e2ext_q3.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --models local-qwen3-8b --runs 3 --first-run 1
 2026-11-15T06:32:02+05:00 end   e2ext_q3.pass1 rc=0 (268 min); step_errors since 2026-11-14T21:03:52: 332 requests, 0 failed
 2026-11-15T06:32:02+05:00 milestone: E2 runs 2-3 for Qwen3 8B
+2026-11-15T06:32:52+05:00 committed: E2 runs 2-3 for Qwen3 8B
+2026-11-15T06:33:01+05:00 pushed to origin/se4all-2027
+2026-11-15T06:33:01+05:00 server: start local-ministral3-8b-text
+2026-11-15T06:33:43+05:00 start e2pilot_mi.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --pilot --models local-ministral3-8b
+2026-11-15T06:56:43+05:00 end   e2pilot_mi.pass1 rc=0 (23 min); step_errors since 2026-11-15T01:33:43: 77 requests, 0 failed
+2026-11-15T06:56:43+05:00 E2 pilot malformed tool-call rate for local-ministral3-8b: 0.0 (SPEC 12 exclusion above 0.20)
+2026-11-15T06:56:43+05:00 start e2full_mi.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --models local-ministral3-8b --runs 1
+2026-11-15T07:05:15+05:00 end   e2full_mi.pass1 rc=0 (8 min); step_errors since 2026-11-15T01:56:43: 17 requests, 0 failed
+2026-11-15T07:05:15+05:00 start e1gen_mi.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_gen --models local-ministral3-8b --no-eval
+2026-11-15T09:09:36+05:00 end   e1gen_mi.pass1 rc=0 (124 min); step_errors since 2026-11-15T02:05:15: 275 requests, 0 failed
+2026-11-15T09:09:36+05:00 start e1rep_mi.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-ministral3-8b --no-eval
+2026-11-15T11:32:11+05:00 end   e1rep_mi.pass1 rc=0 (142 min); step_errors since 2026-11-15T04:09:36: 46 requests, 0 failed
+2026-11-15T11:32:11+05:00 start e1aud_mi.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-ministral3-8b --no-eval
+2026-11-15T12:02:48+05:00 end   e1aud_mi.pass1 rc=0 (30 min); step_errors since 2026-11-15T06:32:11: 53 requests, 0 failed
+2026-11-15T12:02:48+05:00 server: start local-gemma3-4b-text
+2026-11-15T12:03:12+05:00 start e1gen_g3.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_gen --models local-gemma3-4b --no-eval
+2026-11-15T12:49:06+05:00 end   e1gen_g3.pass1 rc=0 (45 min); step_errors since 2026-11-15T07:03:12: 243 requests, 0 failed
+2026-11-15T12:49:06+05:00 start e1rep_g3.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-gemma3-4b --no-eval
+2026-11-15T13:53:18+05:00 end   e1rep_g3.pass1 rc=0 (64 min); step_errors since 2026-11-15T07:49:06: 46 requests, 0 failed
+2026-11-15T13:53:18+05:00 start e1aud_g3.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-gemma3-4b --no-eval
+2026-11-15T14:05:08+05:00 end   e1aud_g3.pass1 rc=0 (11 min); step_errors since 2026-11-15T08:53:18: 50 requests, 0 failed
+2026-11-15T14:05:08+05:00 start e1score_gen_all4: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_gen --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b
+2026-11-15T14:20:39+05:00 end   e1score_gen_all4 rc=0 (15 min); step_errors since 2026-11-15T09:05:08: 0 requests, 0 failed
+2026-11-15T14:20:39+05:00 start e1score_rep_all4: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b
+2026-11-15T14:31:19+05:00 end   e1score_rep_all4 rc=0 (10 min); step_errors since 2026-11-15T09:20:39: 0 requests, 0 failed
+2026-11-15T14:31:19+05:00 start e1score_aud_all4: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b
+2026-11-15T14:32:04+05:00 end   e1score_aud_all4 rc=0 (0 min); step_errors since 2026-11-15T09:31:19: 0 requests, 0 failed
+2026-11-15T14:32:04+05:00 milestone: E1 for Ministral 3 8B and Gemma 3 4B; E2 run 1 for Ministral 3 8B

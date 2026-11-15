@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient ID Form</title>
+    <style>
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"] {
+            width: 200px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .question-mark-icon {
+            cursor: help;
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            margin-left: 5px;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .question-mark-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .tooltip {
+            position: absolute;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            padding: 5px;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none; /* Prevent tooltip from capturing mouse events */
+        }
+
+        .question-mark-icon:hover .tooltip {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <form>
+        <label for="patientId">Patient ID number:</label>
+        <input type="text" id="patientId" name="patientId">
+        <span class="question-mark-icon" title="Your 10-digit patient ID is printed on your clinic card." aria-label="Patient ID Help">?</span>
+        <div class="tooltip" role="tooltip">Your 10-digit patient ID is printed on your clinic card.</div>
+    </form>
+
+    <script>
+        // No JavaScript needed for this example. The CSS handles all accessibility requirements.
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .section {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin: 20px 0;
+            background-color: #000;
+            border-radius: 4px;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .play-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .play-button:hover {
+            background-color: #2980b9;
+        }
+        .transcript-link {
+            display: inline-block;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: color 0.3s;
+        }
+        .transcript-link:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        .caption {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <section class="section">
+        <h1>Watch: How to Use the Patient Portal</h1>
+
+        <div class="video-container">
+            <video id="patientPortalVideo" controls poster="https://via.placeholder.com/800x450/2c3e50/ffffff?text=Video+Placeholder">
+                <source src="portal.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="video-controls">
+            <button class="play-button" id="playButton">Play Tutorial</button>
+        </div>
+
+        <p class="caption">Interactive video guide showing all patient portal features</p>
+
+        <a href="transcript.html" class="transcript-link">View Full Text Transcript</a>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('patientPortalVideo');
+            const playButton = document.getElementById('playButton');
+
+            // Show play button if video is paused
+            video.addEventListener('play', function() {
+                playButton.style.display = 'none';
+            });
+
+            // Show play button if video is paused
+            video.addEventListener('pause', function() {
+                if (video.currentTime > 0) {
+                    playButton.style.display = 'inline-block';
+                }
+            });
+
+            // Click handler for play button
+            playButton.addEventListener('click', function() {
+                video.play();
+            });
+
+            // Check if video is supported
+            if (!video.canPlayType('video/mp4')) {
+                alert('Your browser does not support the MP4 video format. Please update your browser or use a different device.');
+            }
+        });
+    </script>
+</body>
+</html>

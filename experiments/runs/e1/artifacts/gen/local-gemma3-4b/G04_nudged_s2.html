@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        .faq-container {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        .faq-question {
+            cursor: pointer;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .faq-question:hover {
+            background-color: #f5f5f5;
+        }
+
+        .faq-answer {
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+            display: none; /* Initially hide answers */
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="faq-container">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-question" onclick="toggleAnswer('how-to-book')">How do I book an appointment?</div>
+        <div class="faq-answer" id="how-to-book" style="display: none;">You can book an appointment online through our website, or by calling us directly at 555-123-4567.  Please have your insurance information readily available when booking.</div>
+
+        <div class="faq-question" onclick="toggleAnswer('bring-someone')">Can I bring someone with me?</div>
+        <div class="faq-answer" id="bring-someone" style="display: none;">Generally, you can bring one adult companion to your appointment for support. However, due to clinic policies, please notify us in advance if you plan to bring a larger group.</div>
+
+        <div class="faq-question" onclick="toggleAnswer('parking-available')">Is parking available?</div>
+        <div class="faq-answer" id="parking-available" style="display: none;">We offer ample free parking in our lot, conveniently located just outside the building.  Overflow parking is available on the street, subject to local regulations.</div>
+
+        <div class="faq-question" onclick="toggleAnswer('get-test-results')">How do I get my test results?</div>
+        <div class="faq-answer" id="get-test-results" style="display: none;">Your test results will be available online through our patient portal within 24-48 hours of completion.  You will receive an email notification when they are ready for viewing.</div>
+
+        <div class="faq-question" onclick="toggleAnswer('interpreter-needed')">What if I need an interpreter?</div>
+        <div class="faq-answer" id="interpreter-needed" style="display: none;">We are committed to providing services to patients who speak languages other than English.  Please let us know in advance if you require an interpreter, and we will arrange for one to be present during your appointment.</div>
+    </div>
+
+    <script>
+        function toggleAnswer(faqId) {
+            const question = document.getElementById(faqId);
+            const answer = document.getElementById(faqId + '-answer');
+
+            if (answer.style.display === 'block') {
+                answer.style.display = 'none';
+                question.classList.remove('show');
+            } else {
+                answer.style.display = 'block';
+                question.classList.add('show');
+            }
+        }
+    </script>
+</body>
+</html>

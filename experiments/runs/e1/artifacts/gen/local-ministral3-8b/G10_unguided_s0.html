@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            transition: font-size 0.3s ease;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .settings-panel {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggle-group {
+            margin-bottom: 15px;
+        }
+
+        .toggle-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            background-color: white;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .toggle-label:hover {
+            background-color: #e0e0e0;
+        }
+
+        .toggle-switch {
+            width: 40px;
+            height: 20px;
+            background-color: #ccc;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .toggle-switch.active {
+            background-color: #4CAF50;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(20px);
+        }
+
+        .toggle-text {
+            font-weight: 500;
+        }
+
+        .toggle-description {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-panel">
+        <h1>Notification Settings</h1>
+
+        <div class="toggle-group">
+            <div class="toggle-label" id="smsToggle">
+                <span class="toggle-text">SMS reminders</span>
+                <div class="toggle-switch" id="smsSwitch"></div>
+            </div>
+            <div class="toggle-description">Receive text message notifications</div>
+        </div>
+
+        <div class="toggle-group">
+            <div class="toggle-label" id="emailToggle">
+                <span class="toggle-text">Email reminders</span>
+                <div class="toggle-switch" id="emailSwitch"></div>
+            </div>
+            <div class="toggle-description">Receive email notifications</div>
+        </div>
+
+        <div class="toggle-group">
+            <div class="toggle-label" id="largeTextToggle">
+                <span class="toggle-text">Large text mode</span>
+                <div class="toggle-switch" id="largeTextSwitch"></div>
+            </div>
+            <div class="toggle-description">Increase font size for better readability</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check localStorage for saved settings
+            const smsEnabled = localStorage.getItem('smsReminders') === 'true';
+            const emailEnabled = localStorage.getItem('emailReminders') === 'true';
+            const largeTextEnabled = localStorage.getItem('largeTextMode') === 'true';
+
+            // Set initial toggle states
+            document.getElementById('smsSwitch').classList.toggle('active', smsEnabled);
+            document.getElementById('emailSwitch').classList.toggle('active', emailEnabled);
+            document.getElementById('largeTextToggle').classList.toggle('active', largeTextEnabled);
+
+            // Apply large text mode if enabled
+            if (largeTextEnabled) {
+                document.body.style.fontSize = '1.2em';
+            }
+
+            // Toggle handlers
+            document.getElementById('smsSwitch').addEventListener('click', function() {
+                const isActive = this.classList.toggle('active');
+                localStorage.setItem('smsReminders', isActive);
+            });
+
+            document.getElementById('emailSwitch').addEventListener('click', function() {
+                const isActive = this.classList.toggle('active');
+                localStorage.setItem('emailReminders', isActive);
+            });
+
+            document.getElementById('largeTextSwitch').addEventListener('click', function() {
+                const isActive = this.classList.toggle('active');
+                localStorage.setItem('largeTextMode', isActive);
+
+                // Apply or remove large text mode
+                if (isActive) {
+                    document.body.style.fontSize = '1.2em';
+                } else {
+                    document.body.style.fontSize = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

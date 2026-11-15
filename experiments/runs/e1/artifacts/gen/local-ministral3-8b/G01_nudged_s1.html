@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare - Appointment Request</title>
+    <style>
+        :root {
+            --primary-color: #2a5c8a;
+            --error-color: #d32f2f;
+            --success-color: #388e3c;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --focus-outline: 2px solid #2a5c8a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: var(--focus-outline);
+            border-color: var(--primary-color);
+        }
+
+        .required:after {
+            content: " *";
+            color: var(--error-color);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 0.25rem;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error {
+            border-color: var(--error-color);
+        }
+
+        .success {
+            border-color: var(--success-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #1a4a6b;
+        }
+
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .notes {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CityCare Appointment Request</h1>
+        <form id="appointmentForm" novalidate>
+            <div class="form-group">
+                <label for="fullName" class="required">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required aria-describedby="fullNameError">
+                <div id="fullNameError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="dateOfBirth" class="required">Date of Birth</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" required aria-describedby="dateOfBirthError">
+                <div id="dateOfBirthError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}|[0-9]{10}" aria-describedby="phoneError">
+                <div id="phoneError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="required">Email Address</label>
+                <input type="email" id="email" name="email" required aria-describedby="emailError">
+                <div id="emailError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="clinic" class="required">Preferred Clinic</label>
+                <select id="clinic" name="clinic" required aria-describedby="clinicError">
+                    <option value="" disabled selected>Select a clinic</option>
+                    <option value="Northside">Northside Clinic</option>
+                    <option value="Riverside">Riverside Clinic</option>
+                    <option value="Old Town">Old Town Clinic</option>
+                    <option value="Harbour">Harbour Clinic</option>
+                </select>
+                <div id="clinicError" class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="consultationType">Consultation Type</label>
+                <select id="consultationType" name="consultationType">
+                    <option value="" disabled selected>Select consultation type</option>
+                    <option value="in-person">In person</option>
+                    <option value="video-call">Video call</option>
+                    <option value="phone-call">Phone call</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Additional Notes</label>
+                <textarea id="notes" name="notes" class="notes"></textarea>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="privacyAgreement" name="privacyAgreement" required aria-describedby="privacyError">
+                <label for="privacyAgreement" class="required">I agree to the <a href="#" onclick="event.preventDefault(); showPrivacyNotice(); return false;">CityCare Privacy Notice</a></label>
+                <div id="privacyError" class="error-message" role="alert"></div>
+            </div>
+
+            <button type="submit" id="submitButton">Request Appointment</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('appointmentForm');
+            const submitButton = document.getElementById('submitButton');
+
+            // Privacy notice modal
+            function showPrivacyNotice() {
+                alert('CityCare Privacy Notice:\n\nThank you for choosing CityCare. We are committed to protecting your privacy. Your personal information will be used to process your appointment request and provide healthcare services. We will not share your information without your consent unless required by law. For more details, please see our full privacy policy available at our clinic locations.');
+            }
+
+            // Form validation
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+
+                // Validate Full Name
+                const fullName = document.getElementById('fullName');
+                const fullNameError = document.getElementById('fullNameError');
+                if (!fullName.value.trim()) {
+                    fullName.classList.add('error');
+                    fullNameError.textContent = 'Please enter your full name';
+                    fullNameError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    fullName.classList.remove('error');
+                    fullNameError.style.display = 'none';
+                }
+
+                // Validate Date of Birth
+                const dateOfBirth = document.getElementById('dateOfBirth');
+                const dateOfBirthError = document.getElementById('dateOfBirthError');
+                if (!dateOfBirth.value) {
+                    dateOfBirth.classList.add('error');
+                    dateOfBirthError.textContent = 'Please enter your date of birth';
+                    dateOfBirthError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    dateOfBirth.classList.remove('error');
+                    dateOfBirthError.style.display = 'none';
+                }
+
+                // Validate Email
+                const email = document.getElementById('email');
+                const emailError = document.getElementById('emailError');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email.value.trim()) {
+                    email.classList.add('error');
+                    emailError.textContent = 'Please enter your email address';
+                    emailError.style.display = 'block';
+                    isValid = false;
+                } else if (!emailRegex.test(email.value)) {
+                    email.classList.add('error');
+                    emailError.textContent = 'Please enter a valid email address';
+                    emailError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    email.classList.remove('error');
+                    emailError.style.display = 'none';
+                }
+
+                // Validate Clinic
+                const clinic = document.getElementById('clinic');
+                const clinicError = document.getElementById('clinicError');
+                if (!clinic.value) {
+                    clinic.classList.add('error');
+                    clinicError.textContent = 'Please select a clinic';
+                    clinicError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    clinic.classList.remove('error');
+                    clinicError.style.display = 'none';
+                }
+
+                // Validate Privacy Agreement
+                const privacyAgreement = document.getElementById('privacyAgreement');
+                const privacyError = document.getElementById('privacyError');
+                if (!privacyAgreement.checked) {
+                    privacyAgreement.classList.add('error');
+                    privacyError.textContent = 'You must agree to the privacy notice';
+                    privacyError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    privacyAgreement.classList.remove('error');
+                    privacyError.style.display = 'none';
+                }
+
+                // If form is valid, submit
+                if (isValid) {
+                    // In a real application, you would send the data to a server here
+                    alert('Appointment request submitted successfully!\n\nThank you for contacting CityCare. We will review your request and contact you shortly to confirm your appointment details.');
+
+                    // Reset form
+                    form.reset();
+                    privacyAgreement.checked = false;
+                }
+            });
+
+            // Real-time validation for better UX
+            form.addEventListener('input', function() {
+                const fullName = document.getElementById('fullName');
+                const fullNameError = document.getElementById('fullNameError');
+                if (fullName.value.trim()) {
+                    fullName.classList.remove('error');
+                    fullNameError.style.display = 'none';
+                }
+
+                const dateOfBirth = document.getElementById('dateOfBirth');
+                const dateOfBirthError = document.getElementById('dateOfBirthError');
+                if (dateOfBirth.value) {
+                    dateOfBirth.classList.remove('error');
+                    dateOfBirthError.style.display = 'none';
+                }
+
+                const email = document.getElementById('email');
+                const emailError = document.getElementById('emailError');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email.value.trim() && emailRegex.test(email.value)) {
+                    email.classList.remove('error');
+                    emailError.style.display = 'none';
+                }
+
+                const clinic = document.getElementById('clinic');
+                const clinicError = document.getElementById('clinicError');
+                if (clinic.value) {
+                    clinic.classList.remove('error');
+                    clinicError.style.display = 'none';
+                }
+
+                const privacyAgreement = document.getElementById('privacyAgreement');
+                const privacyError = document.getElementById('privacyError');
+                if (privacyAgreement.checked) {
+                    privacyAgreement.classList.remove('error');
+                    privacyError.style.display = 'none';
+                }
+            });
+
+            // Phone number validation (optional)
+            const phone = document.getElementById('phone');
+            const phoneError = document.getElementById('phoneError');
+            phone.addEventListener('input', function() {
+                const phoneRegex = /^[0-9]{3}-[0-9]{3}-[0-9]{4}$|^[0-9]{10}$/;
+                if (phone.value && !phoneRegex.test(phone.value)) {
+                    phone.classList.add('error');
+                    phoneError.textContent = 'Please enter a valid phone number (e.g., 123-456-7890 or 1234567890)';
+                    phoneError.style.display = 'block';
+                } else if (phone.value) {
+                    phone.classList.remove('error');
+                    phoneError.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

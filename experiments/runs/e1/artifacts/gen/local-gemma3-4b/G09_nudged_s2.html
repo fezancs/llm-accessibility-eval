@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Service Search</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .search-container {
+            margin: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: width 0.2s;
+        }
+
+        .suggestions {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .suggestion {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .suggestion:hover {
+            background-color: #e9e9e9;
+        }
+
+        /* Accessibility Enhancements */
+        .search-box:focus {
+            outline: none;
+            border-color: #007bff; /* Blue focus outline */
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.5);
+        }
+
+        .suggestions:focus {
+            display: block;
+        }
+
+        /* ARIA attributes for accessibility */
+        .search-container[role="search"] {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .suggestions[role="list"] {
+            display: block;
+        }
+
+        .suggestion[role="option"] {
+            display: block;
+        }
+
+        .search-box[role="textbox"] {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container" role="search">
+        <input type="text" id="serviceSearch" class="search-box search-box[role='textbox']" placeholder="Search services...">
+        <ul id="serviceSuggestions" class="suggestions suggestions[role='list']" aria-label="Suggested Services">
+        </ul>
+    </div>
+
+    <script>
+        const serviceSearch = document.getElementById('serviceSearch');
+        const serviceSuggestions = document.getElementById('serviceSuggestions');
+        const services = ["Vaccinations", "Blood tests", "Physiotherapy", "Pharmacy", "Dental care", "Eye tests", "Hearing tests", "Mental health", "Maternity", "Child health", "Travel clinic", "Sexual health"];
+
+        serviceSearch.addEventListener('input', function() {
+            const searchTerm = this.value.trim();
+            serviceSuggestions.innerHTML = "";
+
+            if (searchTerm === "") {
+                serviceSuggestions.style.display = "none";
+                return;
+            }
+
+            const suggestions = services.filter(service => service.toLowerCase().startsWith(searchTerm.toLowerCase()));
+
+            if (suggestions.length > 0) {
+                serviceSuggestions.style.display = "block";
+                suggestions.forEach(service => {
+                    const li = document.createElement('li');
+                    li.classList.add('suggestion');
+                    li.setAttribute('role', 'option');
+                    li.textContent = service;
+                    li.addEventListener('click', function() {
+                        serviceSearch.value = service;
+                        serviceSuggestions.style.display = "none";
+                    });
+                    serviceSuggestions.appendChild(li);
+                });
+            } else {
+                serviceSuggestions.style.display = "none";
+            }
+        });
+
+        // Close suggestions when clicking outside the search box
+        document.addEventListener('click', function(event) {
+            if (!serviceSearch.contains(event.target) && !serviceSuggestions.contains(event.target)) {
+                serviceSuggestions.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

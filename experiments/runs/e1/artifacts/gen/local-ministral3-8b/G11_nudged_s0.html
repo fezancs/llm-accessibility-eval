@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Assessment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+
+        .pain-scale-container {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .pain-scale-title {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .slider-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+            margin: 0;
+            touch-action: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4CAF50;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 0 0 1px #4CAF50;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4CAF50;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 0 0 1px #4CAF50;
+        }
+
+        .slider-value {
+            display: inline-block;
+            width: 40px;
+            text-align: center;
+            font-weight: bold;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .slider-label {
+            text-align: center;
+            flex: 1;
+        }
+
+        .slider-label:first-child {
+            text-align: left;
+        }
+
+        .slider-label:last-child {
+            text-align: right;
+        }
+
+        /* Focus styles for accessibility */
+        .slider:focus {
+            outline: 2px solid #4CAF50;
+            outline-offset: 2px;
+        }
+
+        .slider::-webkit-slider-thumb:focus {
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.5);
+        }
+
+        .slider::-moz-range-thumb:focus {
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.5);
+        }
+
+        /* Screen reader only text */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="pain-scale-container">
+        <h2 class="pain-scale-title">How would you rate your pain?</h2>
+
+        <div class="slider-container">
+            <input type="range" class="slider" min="0" max="10" value="0" step="1" aria-labelledby="pain-label slider-value-label" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+            <span class="slider-value" id="slider-value-label" aria-live="polite">0</span>
+        </div>
+
+        <div class="slider-labels" role="group" aria-labelledby="pain-label">
+            <div class="slider-label" id="pain-label-0">No pain</div>
+            <div class="slider-label" id="pain-label-5">Moderate pain</div>
+            <div class="slider-label" id="pain-label-10">Worst pain imaginable</div>
+        </div>
+
+        <div class="sr-only">
+            <label for="pain-slider">Pain level</label>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.querySelector('.slider');
+            const valueDisplay = document.getElementById('slider-value-label');
+
+            // Update the displayed value when the slider changes
+            slider.addEventListener('input', function() {
+                valueDisplay.textContent = this.value;
+                this.setAttribute('aria-valuenow', this.value);
+            });
+
+            // Initialize ARIA attributes
+            slider.setAttribute('aria-valuenow', slider.value);
+
+            // Keyboard accessibility
+            slider.addEventListener('keydown', function(e) {
+                // Allow arrow keys to navigate
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const newValue = Math.max(0, parseInt(this.value) - 1);
+                    this.value = newValue;
+                    this.dispatchEvent(new Event('input', { bubbles: true }));
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const newValue = Math.min(10, parseInt(this.value) + 1);
+                    this.value = newValue;
+                    this.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        :root {
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --toggle-bg: #e9ecef;
+            --toggle-on: #007bff;
+            --toggle-thumb: #fff;
+            --focus-outline: 2px solid #0056b3;
+            --label-color: #495057;
+            --large-text-size: 1.5rem;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-color);
+        }
+
+        .settings-panel {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggle-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .toggle-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--label-color);
+        }
+
+        .toggle-container {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle-switch {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--toggle-bg);
+            transition: .4s;
+            border-radius: 34px;
+            outline: none;
+        }
+
+        .toggle-switch:focus {
+            outline: var(--focus-outline);
+        }
+
+        .toggle-switch:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--toggle-thumb);
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-switch {
+            background-color: var(--toggle-on);
+        }
+
+        input:checked + .toggle-switch:before {
+            transform: translateX(26px);
+        }
+
+        .large-text-mode {
+            font-size: var(--large-text-size);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toggle-switch:before {
+                transition: none;
+            }
+            .toggle-switch {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-panel" role="region" aria-labelledby="settings-heading">
+        <h1 id="settings-heading">Notification Settings</h1>
+
+        <div class="toggle-group">
+            <label for="sms-toggle">SMS reminders</label>
+            <input type="checkbox" id="sms-toggle" class="toggle-switch" aria-checked="false">
+        </div>
+
+        <div class="toggle-group">
+            <label for="email-toggle">Email reminders</label>
+            <input type="checkbox" id="email-toggle" class="toggle-switch" aria-checked="false">
+        </div>
+
+        <div class="toggle-group">
+            <label for="large-text-toggle">Large text mode</label>
+            <input type="checkbox" id="large-text-toggle" class="toggle-switch" aria-checked="false">
+            <span class="sr-only">Large text mode toggle</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all toggle elements
+            const smsToggle = document.getElementById('sms-toggle');
+            const emailToggle = document.getElementById('email-toggle');
+            const largeTextToggle = document.getElementById('large-text-toggle');
+
+            // Store current state in localStorage
+            function saveToggleState(toggleId, isChecked) {
+                localStorage.setItem(toggleId, isChecked);
+            }
+
+            // Load saved state from localStorage
+            function loadToggleState(toggleId) {
+                return localStorage.getItem(toggleId) === 'true';
+            }
+
+            // Initialize toggles with saved state
+            smsToggle.checked = loadToggleState('sms-toggle') || false;
+            emailToggle.checked = loadToggleState('email-toggle') || false;
+            largeTextToggle.checked = loadToggleState('large-text-toggle') || false;
+
+            // Update ARIA attributes when toggles change
+            function updateARIA(toggle) {
+                toggle.setAttribute('aria-checked', toggle.checked);
+            }
+
+            // Event listeners for toggle changes
+            smsToggle.addEventListener('change', function() {
+                saveToggleState('sms-toggle', this.checked);
+                updateARIA(this);
+            });
+
+            emailToggle.addEventListener('change', function() {
+                saveToggleState('email-toggle', this.checked);
+                updateARIA(this);
+            });
+
+            largeTextToggle.addEventListener('change', function() {
+                saveToggleState('large-text-toggle', this.checked);
+                updateARIA(this);
+
+                // Toggle large text mode
+                document.body.classList.toggle('large-text-mode', this.checked);
+            });
+
+            // Initialize ARIA attributes
+            updateARIA(smsToggle);
+            updateARIA(emailToggle);
+            updateARIA(largeTextToggle);
+
+            // Keyboard accessibility
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    // Focus management for better keyboard navigation
+                    const toggles = document.querySelectorAll('.toggle-switch');
+                    const currentFocus = document.activeElement;
+
+                    if (e.shiftKey && currentFocus === toggles[toggles.length - 1]) {
+                        // Shift+Tab when last toggle is focused
+                        document.getElementById('settings-heading').focus();
+                    } else if (!e.shiftKey && currentFocus === document.getElementById('settings-heading')) {
+                        // Tab when heading is focused
+                        smsToggle.focus();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

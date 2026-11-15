@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityCare</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+    }
+
+    header {
+      background-color: #3498db;
+      color: #fff;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 2em;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    nav li {
+      margin-left: 20px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      display: block;
+    }
+
+    nav a:hover {
+      background-color: #2980b9;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .logo {
+        margin-bottom: 10px;
+      }
+
+      nav ul {
+        margin-top: 10px;
+        flex-direction: column;
+      }
+
+      nav li {
+        margin: 5px 0;
+      }
+
+      .menu-button {
+        background-color: #3498db;
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
+        cursor: pointer;
+        display: block;
+      }
+
+      .menu-button:hover {
+        background-color: #2980b9;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CityCare</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a>
+          <ul style="display: none;">
+            <li><a href="#">Vaccinations</a></li>
+            <li><a href="#">Check-ups</a></li>
+            <li><a href="#">Pharmacy</a></li>
+            <li><a href="#">Mental health</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Appointments</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-button" id="menuButton">Menu</button>
+  </header>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navList = document.querySelector('nav ul');
+
+    menuButton.addEventListener('click', () => {
+      navList.style.display = (navList.style.display === 'none') ? 'block' : 'none';
+    });
+  </script>
+
+</body>
+</html>

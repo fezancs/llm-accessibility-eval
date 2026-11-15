@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .clinic-name {
+            width: 200px;
+            text-align: left;
+        }
+
+        .sortable-header {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Clinic Opening Hours</h1>
+
+    <input type="checkbox" id="sortMonday" onclick="sortTable(0)">
+    <label for="sortMonday">Sort by Monday</label><br><br>
+
+    <input type="checkbox" id="sortTuesday" onclick="sortTable(0)">
+    <label for="sortTuesday">Sort by Tuesday</label><br><br>
+
+    <input type="checkbox" id="sortWednesday" onclick="sortTable(0)">
+    <label for="sortWednesday">Sort by Wednesday</label><br><br>
+
+    <input type="checkbox" id="sortThursday" onclick="sortTable(0)">
+    <label for="sortThursday">Sort by Thursday</label><br><br>
+
+    <input type="checkbox" id="sortFriday" onclick="sortTable(0)">
+    <label for="sortFriday">Sort by Friday</label><br><br>
+
+    <input type="checkbox" id="sortSaturday" onclick="sortTable(0)">
+    <label for="sortSaturday">Sort by Saturday</label><br><br>
+
+    <input type="checkbox" id="sortSunday" onclick="sortTable(0)">
+    <label for="sortSunday">Sort by Sunday</label><br><br>
+
+    <table id="clinicTable">
+        <thead>
+            <tr>
+                <th class="clinic-name sortable-header">Clinic Name</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="clinic-name">Northside</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 2:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Riverside</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>10:00 AM - 4:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Old Town</td>
+                <td>7:30 AM - 4:30 PM</td>
+                <td>7:30 AM - 4:30 PM</td>
+                <td>7:30 AM - 4:30 PM</td>
+                <td>7:30 AM - 4:30 PM</td>
+                <td>7:30 AM - 4:30 PM</td>
+                <td>9:00 AM - 1:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Harbour</td>
+                <td>9:30 AM - 7:00 PM</td>
+                <td>9:30 AM - 7:00 PM</td>
+                <td>9:30 AM - 7:00 PM</td>
+                <td>9:30 AM - 7:00 PM</td>
+                <td>9:30 AM - 7:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name">Hilltop</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>Closed</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function sortTable(colIndex) {
+            var table = document.getElementById("clinicTable");
+            var tbody = table.querySelector("tbody");
+            var rows = Array.from(tbody.querySelectorAll("tr"));
+
+            rows.sort(function(a, b) {
+                var valueA = a.querySelector(".clinic-name").textContent;
+                var valueB = b.querySelector(".clinic-name").textContent;
+
+                if (valueA < valueB) {
+                    return -1;
+                }
+                if (valueA > valueB) {
+                    return 1;
+                }
+                return 0;
+            });
+
+            tbody.innerHTML = "";
+            rows.forEach(row => tbody.appendChild(row));
+        }
+    </script>
+
+</body>
+</html>
