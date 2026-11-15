@@ -146,3 +146,8 @@
 2026-11-14T17:29:23+05:00 committed: E1 complete; all experiments done
 2026-11-14T17:29:27+05:00 pushed to origin/local-run-2026-11
 2026-11-14T17:29:27+05:00 pipeline end
+2026-11-15T02:03:40+05:00 pipeline start (pid 444901) on branch se4all-2027 at 087f8fc
+2026-11-15T02:03:40+05:00 server: start local-qwen3-8b
+2026-11-15T02:03:52+05:00 start e2ext_q3.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --models local-qwen3-8b --runs 3 --first-run 1
+2026-11-15T06:32:02+05:00 end   e2ext_q3.pass1 rc=0 (268 min); step_errors since 2026-11-14T21:03:52: 332 requests, 0 failed
+2026-11-15T06:32:02+05:00 milestone: E2 runs 2-3 for Qwen3 8B

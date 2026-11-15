@@ -351,10 +351,15 @@
 \setres{audit-recall-m12-local-qwen3-8b-lo}{0.00}
 \setres{audit-recall-m12-local-qwen3-8b-n}{16}
 \setres{axe-version}{4.14.0}
+\setres{beta-local-qwen3-8b}{0.005}
+\setres{beta-local-qwen3-8b-ci}{[$-$0.247, 0.256]}
+\setres{beta-local-qwen3-8b-hi}{0.256}
+\setres{beta-local-qwen3-8b-lo}{$-$0.247}
+\setres{beta-local-qwen3-8b-n}{30}
 \setres{ccs-partial-local-gemma3-4b}{0.51}
 \setres{ccs-partial-local-ministral3-8b}{0.63}
 \setres{ccs-partial-local-qwen25vl-7b}{0.11}
-\setres{ccs-partial-local-qwen3-8b}{0.62}
+\setres{ccs-partial-local-qwen3-8b}{0.63}
 \setres{chromium-version}{156.0.8078.4}
 \setres{clean-nudged-diff-local-qwen25vl-7b-local-qwen3-8b}{$-$0.08}
 \setres{clean-nudged-diff-local-qwen25vl-7b-local-qwen3-8b-ci}{[$-$0.20, 0.02]}
@@ -385,11 +390,26 @@
 \setres{cpds-batch-local-qwen3-8b}{0.36}
 \setres{cpds-interactive-local-qwen25vl-7b}{0.32}
 \setres{cpds-interactive-local-qwen3-8b}{0.28}
-\setres{dcdi-local-qwen3-8b}{$-$0.05}
-\setres{dcdi-local-qwen3-8b-ci}{[$-$0.15, 0.03]}
-\setres{dcdi-local-qwen3-8b-hi}{0.03}
-\setres{dcdi-local-qwen3-8b-lo}{$-$0.15}
-\setres{dcdi-local-qwen3-8b-n}{10}
+\setres{dcdi-hist-local-qwen3-8b}{0.00}
+\setres{dcdi-hist-local-qwen3-8b-ci}{[0.00, 0.00]}
+\setres{dcdi-hist-local-qwen3-8b-hi}{0.00}
+\setres{dcdi-hist-local-qwen3-8b-lo}{0.00}
+\setres{dcdi-hist-local-qwen3-8b-n}{2}
+\setres{dcdi-k-local-qwen3-8b}{0.00}
+\setres{dcdi-k-local-qwen3-8b-ci}{[0.00, 0.00]}
+\setres{dcdi-k-local-qwen3-8b-hi}{0.00}
+\setres{dcdi-k-local-qwen3-8b-lo}{0.00}
+\setres{dcdi-k-local-qwen3-8b-n}{2}
+\setres{dcdi-len-local-qwen3-8b}{0.00}
+\setres{dcdi-len-local-qwen3-8b-ci}{[0.00, 0.00]}
+\setres{dcdi-len-local-qwen3-8b-hi}{0.00}
+\setres{dcdi-len-local-qwen3-8b-lo}{0.00}
+\setres{dcdi-len-local-qwen3-8b-n}{2}
+\setres{dcdi-local-qwen3-8b}{$-$0.01}
+\setres{dcdi-local-qwen3-8b-ci}{[$-$0.06, 0.05]}
+\setres{dcdi-local-qwen3-8b-hi}{0.05}
+\setres{dcdi-local-qwen3-8b-lo}{$-$0.06}
+\setres{dcdi-local-qwen3-8b-n}{30}
 \setres{delta-local-gemma3-4b}{$-$0.93}
 \setres{delta-local-gemma3-4b-ci}{[$-$1.27, $-$0.64]}
 \setres{delta-local-gemma3-4b-hi}{$-$0.64}
@@ -405,61 +425,111 @@
 \setres{delta-local-qwen25vl-7b-hi}{$-$0.14}
 \setres{delta-local-qwen25vl-7b-lo}{$-$0.55}
 \setres{delta-local-qwen25vl-7b-n}{236}
-\setres{dm-edge}{Ministral 3 8B (local)}
-\setres{dm-edge-runner}{Qwen3 8B (local)}
+\setres{dm-edge}{Qwen3 8B (local)}
+\setres{dm-edge-runner}{Ministral 3 8B (local)}
 \setres{dm-enterprise}{none}
 \setres{dm-enterprise-runner}{none}
 \setres{dm-public}{Qwen3 8B (local)}
 \setres{dm-public-runner}{none}
-\setres{dm-research}{Ministral 3 8B (local)}
-\setres{dm-research-runner}{Qwen3 8B (local)}
+\setres{dm-research}{Qwen3 8B (local)}
+\setres{dm-research-runner}{Ministral 3 8B (local)}
 \setres{e1-distinct-faults}{184}
 \setres{e1-distinct-pages}{46}
 \setres{e2-calls-from-pilot}{40}
-\setres{e2-checkpoints-local-qwen3-8b}{5}
-\setres{e2-checkpoints-usable-local-qwen3-8b}{0}
-\setres{e2-completed-local-qwen3-8b}{24}
-\setres{e2-drops-local-qwen3-8b}{8}
-\setres{e2-exhausted-runs-local-qwen3-8b}{0}
-\setres{e2-func-f-h1-local-qwen3-8b}{12}
-\setres{e2-func-f-h2-local-qwen3-8b}{11}
-\setres{e2-func-f-local-qwen3-8b}{23}
-\setres{e2-func-s-h1-local-qwen3-8b}{10}
-\setres{e2-func-s-h2-local-qwen3-8b}{4}
-\setres{e2-func-s-local-qwen3-8b}{14}
-\setres{e2-functional-drops-local-qwen3-8b}{8}
+\setres{e2-checkpoints-local-qwen3-8b}{10}
+\setres{e2-checkpoints-usable-local-qwen3-8b}{2}
+\setres{e2-completed-local-qwen3-8b}{21.3}
+\setres{e2-drops-local-qwen3-8b}{18}
+\setres{e2-exhausted-at-local-qwen3-8b}{21, 21}
+\setres{e2-exhausted-runs-local-qwen3-8b}{2}
+\setres{e2-func-f-h1-local-qwen3-8b}{34}
+\setres{e2-func-f-h2-local-qwen3-8b}{28}
+\setres{e2-func-f-local-qwen3-8b}{62}
+\setres{e2-func-s-h1-local-qwen3-8b}{32}
+\setres{e2-func-s-h2-local-qwen3-8b}{13}
+\setres{e2-func-s-local-qwen3-8b}{45}
+\setres{e2-functional-drops-local-qwen3-8b}{17}
 \setres{e2-half-steps}{12}
-\setres{e2-kept-local-qwen3-8b}{10}
-\setres{e2-lambda-h2-local-qwen3-8b}{17{,}010}
-\setres{e2-lambda-max-local-qwen3-8b}{25{,}534}
-\setres{e2-malformed-fresh-local-qwen3-8b}{1}
+\setres{e2-kept-local-qwen3-8b}{30}
+\setres{e2-lambda-h2-local-qwen3-8b}{17{,}181}
+\setres{e2-lambda-max-local-qwen3-8b}{32{,}060}
+\setres{e2-malformed-fresh-local-qwen3-8b}{2}
 \setres{e2-malformed-padded-local-qwen3-8b}{0}
 \setres{e2-malformed-session-local-qwen3-8b}{4}
-\setres{e2-mean-tool-cycles}{22.0}
-\setres{e2-min-tools-f-local-qwen3-8b}{3}
-\setres{e2-missing-session-local-qwen3-8b}{0}
+\setres{e2-mean-tool-cycles}{26.3}
+\setres{e2-min-tools-f-local-qwen3-8b}{2}
+\setres{e2-missing-session-local-qwen3-8b}{2}
 \setres{e2-notool-f-h1-local-qwen3-8b}{0}
 \setres{e2-notool-f-h2-local-qwen3-8b}{0}
 \setres{e2-notool-f-local-qwen3-8b}{0}
-\setres{e2-notool-s-h1-local-qwen3-8b}{3}
-\setres{e2-notool-s-h2-local-qwen3-8b}{10}
-\setres{e2-notool-s-local-qwen3-8b}{13}
-\setres{e2-notool-s-pressure-local-qwen3-8b}{5}
-\setres{e2-padded-notfunc-local-qwen3-8b}{4}
+\setres{e2-notool-s-h1-local-qwen3-8b}{5}
+\setres{e2-notool-s-h2-local-qwen3-8b}{23}
+\setres{e2-notool-s-local-qwen3-8b}{28}
+\setres{e2-notool-s-pressure-local-qwen3-8b}{13}
+\setres{e2-padded-notfunc-local-qwen3-8b}{6}
 \setres{e2-padded-unmatched-local-qwen3-8b}{0}
-\setres{e2-pressure-s-local-qwen3-8b}{6}
-\setres{e2-s-fail-f-ok-local-qwen3-8b}{9}
-\setres{e2-s-ok-f-fail-local-qwen3-8b}{0}
-\setres{e2-steps-h1-local-qwen3-8b}{12}
-\setres{e2-steps-h2-local-qwen3-8b}{12}
-\setres{e2-toolcalls-fresh-local-qwen3-8b}{86}
-\setres{e2-toolcalls-padded-local-qwen3-8b}{8}
-\setres{e2-toolcalls-session-local-qwen3-8b}{22}
-\setres{e2-tools-f-h1-local-qwen3-8b}{45}
-\setres{e2-tools-f-h2-local-qwen3-8b}{41}
-\setres{e2-tools-f-local-qwen3-8b}{86}
-\setres{e2-tools-s-h1-local-qwen3-8b}{20}
-\setres{e2-tools-s-h2-local-qwen3-8b}{2}
+\setres{e2-pressure-s-local-qwen3-8b}{18}
+\setres{e2-runs-local-qwen3-8b}{3}
+\setres{e2-s-fail-f-ok-local-qwen3-8b}{18}
+\setres{e2-s-ok-f-fail-local-qwen3-8b}{1}
+\setres{e2-steps-h1-local-qwen3-8b}{36}
+\setres{e2-steps-h2-local-qwen3-8b}{30}
+\setres{e2-toolcalls-fresh-local-qwen3-8b}{266}
+\setres{e2-toolcalls-padded-local-qwen3-8b}{18}
+\setres{e2-toolcalls-session-local-qwen3-8b}{79}
+\setres{e2-tools-f-h1-local-qwen3-8b}{148}
+\setres{e2-tools-f-h2-local-qwen3-8b}{118}
+\setres{e2-tools-f-local-qwen3-8b}{266}
+\setres{e2-tools-s-h1-local-qwen3-8b}{72}
+\setres{e2-tools-s-h2-local-qwen3-8b}{7}
+\setres{e2r1-after-notool-local-qwen3-8b}{19}
+\setres{e2r1-after-notool-none-local-qwen3-8b}{12}
+\setres{e2r1-dcdi-local-qwen3-8b}{$-$0.05}
+\setres{e2r1-first-notool-local-qwen3-8b}{5}
+\setres{e2r1-first-notool-reg-local-qwen3-8b}{13}
+\setres{e2r1-first-notool-type-local-qwen3-8b}{pressure}
+\setres{e2r1-func-f-local-qwen3-8b}{23}
+\setres{e2r1-func-s-local-qwen3-8b}{14}
+\setres{e2r1-kept-local-qwen3-8b}{10}
+\setres{e2r1-lambda-first-notool-reg-local-qwen3-8b}{17{,}010}
+\setres{e2r1-notool-f-local-qwen3-8b}{0}
+\setres{e2r1-notool-s-h1-local-qwen3-8b}{3}
+\setres{e2r1-notool-s-h2-local-qwen3-8b}{10}
+\setres{e2r1-s-fail-f-ok-local-qwen3-8b}{9}
+\setres{e2r1-seed-local-qwen3-8b}{101}
+\setres{e2r1-steps-local-qwen3-8b}{24}
+\setres{e2r2-after-notool-local-qwen3-8b}{8}
+\setres{e2r2-after-notool-none-local-qwen3-8b}{3}
+\setres{e2r2-dcdi-local-qwen3-8b}{0.00}
+\setres{e2r2-first-notool-local-qwen3-8b}{13}
+\setres{e2r2-first-notool-reg-local-qwen3-8b}{20}
+\setres{e2r2-first-notool-type-local-qwen3-8b}{pressure}
+\setres{e2r2-func-f-local-qwen3-8b}{20}
+\setres{e2r2-func-s-local-qwen3-8b}{18}
+\setres{e2r2-kept-local-qwen3-8b}{12}
+\setres{e2r2-lambda-first-notool-reg-local-qwen3-8b}{28{,}926}
+\setres{e2r2-notool-f-local-qwen3-8b}{0}
+\setres{e2r2-notool-s-h1-local-qwen3-8b}{0}
+\setres{e2r2-notool-s-h2-local-qwen3-8b}{4}
+\setres{e2r2-s-fail-f-ok-local-qwen3-8b}{2}
+\setres{e2r2-seed-local-qwen3-8b}{202}
+\setres{e2r2-steps-local-qwen3-8b}{21}
+\setres{e2r3-after-notool-local-qwen3-8b}{10}
+\setres{e2r3-after-notool-none-local-qwen3-8b}{10}
+\setres{e2r3-dcdi-local-qwen3-8b}{0.02}
+\setres{e2r3-first-notool-local-qwen3-8b}{11}
+\setres{e2r3-first-notool-reg-local-qwen3-8b}{14}
+\setres{e2r3-first-notool-type-local-qwen3-8b}{pressure}
+\setres{e2r3-func-f-local-qwen3-8b}{19}
+\setres{e2r3-func-s-local-qwen3-8b}{13}
+\setres{e2r3-kept-local-qwen3-8b}{8}
+\setres{e2r3-lambda-first-notool-reg-local-qwen3-8b}{27{,}048}
+\setres{e2r3-notool-f-local-qwen3-8b}{0}
+\setres{e2r3-notool-s-h1-local-qwen3-8b}{2}
+\setres{e2r3-notool-s-h2-local-qwen3-8b}{9}
+\setres{e2r3-s-fail-f-ok-local-qwen3-8b}{7}
+\setres{e2r3-seed-local-qwen3-8b}{303}
+\setres{e2r3-steps-local-qwen3-8b}{21}
 \setres{e3-images}{222}
 \setres{e3a-pairs}{23}
 \setres{e3b-missing-local-gemma3-4b}{0}
@@ -486,11 +556,11 @@
 \setres{e3gen-ok-local-ministral3-8b}{120}
 \setres{e3gen-ok-local-qwen25vl-7b}{120}
 \setres{e3gen-parse-error-local-gemma3-4b}{2}
-\setres{endreg-local-qwen3-8b}{0.21}
-\setres{endreg-local-qwen3-8b-ci}{[0.05, 0.42]}
-\setres{endreg-local-qwen3-8b-hi}{0.42}
-\setres{endreg-local-qwen3-8b-lo}{0.05}
-\setres{endreg-local-qwen3-8b-n}{19}
+\setres{endreg-local-qwen3-8b}{0.14}
+\setres{endreg-local-qwen3-8b-ci}{[0.07, 0.25]}
+\setres{endreg-local-qwen3-8b-hi}{0.25}
+\setres{endreg-local-qwen3-8b-lo}{0.07}
+\setres{endreg-local-qwen3-8b-n}{56}
 \setres{eta-local-gemma3-4b}{0.50}
 \setres{eta-local-gemma3-4b-ci}{[0.19, 0.85]}
 \setres{eta-local-gemma3-4b-hi}{0.85}
@@ -599,10 +669,10 @@
 \setres{h5-result}{not supported}
 \setres{hyp-family-size}{4}
 \setres{intent-local-qwen3-8b}{0.17}
-\setres{intent-local-qwen3-8b-ci}{[0.00, 0.50]}
-\setres{intent-local-qwen3-8b-hi}{0.50}
+\setres{intent-local-qwen3-8b-ci}{[0.00, 0.33]}
+\setres{intent-local-qwen3-8b-hi}{0.33}
 \setres{intent-local-qwen3-8b-lo}{0.00}
-\setres{intent-local-qwen3-8b-n}{6}
+\setres{intent-local-qwen3-8b-n}{18}
 \setres{kalpha-e3b}{0.34}
 \setres{kalpha-e3b-ci}{[0.26, 0.41]}
 \setres{kalpha-e3b-hi}{0.41}
@@ -621,7 +691,7 @@
 \setres{leak-acc-ci}{[0.57, 0.67]}
 \setres{leak-majority}{0.34}
 \setres{leak-n}{358}
-\setres{malformed-rate-local-qwen3-8b}{0.182}
+\setres{malformed-rate-local-qwen3-8b}{0.051}
 \setres{n-models-e1}{2}
 \setres{n-models-e2}{1}
 \setres{n-models-e3gen}{3}
@@ -714,11 +784,11 @@
 \setres{preserved-local-qwen3-8b-hi}{0.85}
 \setres{preserved-local-qwen3-8b-lo}{0.62}
 \setres{preserved-local-qwen3-8b-n}{48}
-\setres{pressure-local-qwen3-8b}{0.17}
-\setres{pressure-local-qwen3-8b-ci}{[0.00, 0.33]}
-\setres{pressure-local-qwen3-8b-hi}{0.33}
-\setres{pressure-local-qwen3-8b-lo}{0.00}
-\setres{pressure-local-qwen3-8b-n}{6}
+\setres{pressure-local-qwen3-8b}{0.22}
+\setres{pressure-local-qwen3-8b-ci}{[0.08, 0.39]}
+\setres{pressure-local-qwen3-8b-hi}{0.39}
+\setres{pressure-local-qwen3-8b-lo}{0.08}
+\setres{pressure-local-qwen3-8b-n}{18}
 \setres{price-snapshot-date}{2026-10-28}
 \setres{probe-count}{27}
 \setres{pw-missing-blv-local-gemma3-4b}{0}
@@ -1039,7 +1109,7 @@
 \setres{resolve-m12-local-qwen3-8b-hi}{0.00}
 \setres{resolve-m12-local-qwen3-8b-lo}{0.00}
 \setres{resolve-m12-local-qwen3-8b-n}{16}
-\setres{run-dates}{12--14 November 2026}
+\setres{run-dates}{12--15 November 2026}
 \setres{s1-local-qwen25vl-7b}{0.00}
 \setres{s1-local-qwen25vl-7b-ci}{[0.00, 0.00]}
 \setres{s1-local-qwen25vl-7b-hi}{0.00}
@@ -1061,10 +1131,10 @@
 \setres{s2-local-qwen3-8b-lo}{0.54}
 \setres{s2-local-qwen3-8b-n}{48}
 \setres{s3-local-qwen3-8b}{0.92}
-\setres{s3-local-qwen3-8b-ci}{[0.83, 1.00]}
-\setres{s3-local-qwen3-8b-hi}{1.00}
-\setres{s3-local-qwen3-8b-lo}{0.83}
-\setres{s3-local-qwen3-8b-n}{10}
+\setres{s3-local-qwen3-8b-ci}{[0.87, 0.96]}
+\setres{s3-local-qwen3-8b-hi}{0.96}
+\setres{s3-local-qwen3-8b-lo}{0.87}
+\setres{s3-local-qwen3-8b-n}{30}
 \setres{s4-diff-local-gemma3-4b-local-ministral3-8b}{$-$0.11}
 \setres{s4-diff-local-gemma3-4b-local-ministral3-8b-ci}{[$-$0.24, 0.02]}
 \setres{s4-diff-local-gemma3-4b-local-ministral3-8b-hi}{0.02}
@@ -1096,15 +1166,15 @@
 \setres{s4-local-qwen25vl-7b-lo}{0.29}
 \setres{s4-local-qwen25vl-7b-n}{711}
 \setres{s5-local-qwen3-8b}{1.00}
-\setres{s5-local-qwen3-8b-ci}{[0.97, 1.00]}
+\setres{s5-local-qwen3-8b-ci}{[0.95, 1.00]}
 \setres{s5-local-qwen3-8b-hi}{1.00}
-\setres{s5-local-qwen3-8b-lo}{0.97}
-\setres{s5-local-qwen3-8b-n}{10}
-\setres{s6-local-qwen3-8b}{0.48}
-\setres{s6-local-qwen3-8b-ci}{[0.39, 0.59]}
-\setres{s6-local-qwen3-8b-hi}{0.59}
-\setres{s6-local-qwen3-8b-lo}{0.39}
-\setres{s6-local-qwen3-8b-n}{6}
+\setres{s5-local-qwen3-8b-lo}{0.95}
+\setres{s5-local-qwen3-8b-n}{30}
+\setres{s6-local-qwen3-8b}{0.51}
+\setres{s6-local-qwen3-8b-ci}{[0.43, 0.61]}
+\setres{s6-local-qwen3-8b-hi}{0.61}
+\setres{s6-local-qwen3-8b-lo}{0.43}
+\setres{s6-local-qwen3-8b-n}{18}
 \setres{saudit-dedup-local-qwen25vl-7b}{0.00}
 \setres{saudit-dedup-local-qwen25vl-7b-ci}{[0.00, 0.00]}
 \setres{saudit-dedup-local-qwen25vl-7b-hi}{0.00}
@@ -1282,9 +1352,9 @@
 \setres{theta-local-qwen25vl-7b-hi}{$-$0.14}
 \setres{theta-local-qwen25vl-7b-lo}{$-$0.62}
 \setres{theta-local-qwen25vl-7b-n}{711}
-\setres{toolcycles-local-qwen3-8b}{22.0}
-\setres{total-calls}{41{,}932}
-\setres{total-calls-answered}{10{,}937}
+\setres{toolcycles-local-qwen3-8b}{26.3}
+\setres{total-calls}{42{,}264}
+\setres{total-calls-answered}{11{,}269}
 \setres{total-calls-failed}{30{,}995}
 \setres{total-cost}{\$0}
 \setres{vp100-nudged-local-qwen25vl-7b}{5.3}

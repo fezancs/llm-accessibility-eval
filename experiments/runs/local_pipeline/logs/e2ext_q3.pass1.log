@@ -1,0 +1,20 @@
+E2: models=['local-qwen3-8b'] runs=3 positions=24 padded=[8, 12, 16, 20, 24] -> runs/e2
+scoring 130 workspace evaluations
+  evaluated 10/130
+  evaluated 20/130
+  evaluated 30/130
+  evaluated 40/130
+  evaluated 50/130
+  evaluated 60/130
+  evaluated 70/130
+  evaluated 80/130
+  evaluated 90/130
+  evaluated 100/130
+  evaluated 110/130
+  evaluated 120/130
+  evaluated 130/130
+  local-qwen3-8b run1 (seed 202): 20/24 steps, 24 tool calls, $0.0000, context exhausted at 21, stopped: context_exhausted
+  local-qwen3-8b run2 (seed 303): 20/24 steps, 33 tool calls, $0.0000, context exhausted at 21, stopped: context_exhausted
+malformed tool-call rate per model (SPEC 12: > 20 % in the pilot -> exclude; decision is the author's):
+  local-qwen3-8b: 6/363 = 1.7% (sandbox rejections 0)
+wrote 92 step rows and 2 session rows to runs/e2/scores
