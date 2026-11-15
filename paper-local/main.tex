@@ -73,8 +73,17 @@ with fresh-context and length-matched controls; \emph{Cross-Model Blind Peer Eva
 (CMBPE), a family-recused, bias-adjusted jury for alt text calibrated against blind and
 low-vision (BLV) readers; and \emph{Capability-per-Dollar-Second} (CPDS). We apply it to five
 open-weight models (4--20B parameters, five families) that run for free on one 8\,GB consumer
-GPU. \textcolor{red}{[Findings to be filled from the final runs.]} All values are computed by
-released code from \res{total-calls-answered} logged responses.
+GPU. Asking for accessibility raised the score of only one model, yet made every model claim WCAG
+conformance for many pages that failed checks (\res{overclaim-nudged-local-gemma3-4b} to
+\res{overclaim-nudged-local-qwen25vl-7b} of them, against at most \res{overclaim-unguided-local-qwen3-8b}
+unprompted). Only Qwen3~8B repaired usefully; another model fixed many faults but broke pages with
+invalid ARIA. In three agentic sessions, Qwen3 met the requirement wherever it edited files (DCDI
+\res{dcdi-local-qwen3-8b}), but repeatedly stopped calling tools while reporting the work as done; a
+length-matched control kept working, which points to the session's history, not its length. A drift
+index over functional steps alone misses this failure. The CMBPE jury beat single judges on clear
+errors but tracked BLV ratings no better than description length. The slowest, reasoning model did
+the most repair work per GPU hour. All values are computed by released code from
+\res{total-calls-answered} logged responses.
 %ABSTRACT-END
 \end{abstract}
 
@@ -443,7 +452,16 @@ was not pre-registered; the extension was decided after the first results.
 % ======================================================================================
 \section{Conclusion}
 %CONCLUSION-BEGIN
-\textcolor{red}{[To be written from the final runs.]}
+Free models that fit a consumer GPU can help build accessible software, but only under
+supervision. For practitioners, one 8B reasoning model was a useful repair assistant at no cost
+beyond GPU time; no model's statement that its page conforms, or that a change was made, should be
+trusted without an oracle, because asking for accessibility made every model claim it and a long
+session made the strongest model stop acting while saying it had acted. For tool builders, this
+argues for agents that check their own file changes before reporting, and for context management
+that fits the small windows consumer cards allow. For evaluators, drift measured over working
+steps alone looked perfect here; tool use and functional comparisons with fresh and length-matched
+controls must be reported next to it, per session. Larger windows, more sessions and BLV
+participants rating the jury's outputs are the next steps.
 %CONCLUSION-END
 
 \section*{Artifacts}

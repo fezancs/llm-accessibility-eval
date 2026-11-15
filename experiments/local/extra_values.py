@@ -29,6 +29,13 @@ E1 diagnostics (first attempt of each request; JSON retries excluded):
   including those without an HTML block) and the GPU hours that 1,000 such pages would take
   with requests serialised as in the study; rep-out-tokens-<m>: median output tokens per
   repair (reasoning included).
+- rep-yield-gpuh-<m>: repair yield per GPU hour, mean page score (= S_rep, all pages) times the
+  pages one GPU hour serves at the mean wall time per repair (rep-mean-s): the number of fully
+  repaired page-equivalents per GPU hour (added 2026-11-15, descriptive; no interval).
+- regr-total-<m>, regr-pages-<m> (-n): new failures that repairs introduced (regression_list in
+  runs/e1/scores/repair.jsonl, summed over pages) and the pages with at least one;
+  regr-aria-share-<m>: share of those failures from ARIA rules (axe rule ids starting "aria-")
+  or list structure (axe "list", "listitem") (added 2026-11-15, descriptive).
 Values are \\setres{key}{value} lines, as in analysis/export_latex.py.
 """
 from __future__ import annotations
@@ -103,11 +110,20 @@ def main() -> int:
             f[1] += 1
             f[0] += bool(r.get("functional"))
 
-    unchanged, rep_s, rep_out = {}, {}, {}
+    unchanged, rep_s, rep_out, regr, rep_score = {}, {}, {}, {}, {}
     rep = RUNS / "e1" / "scores" / "repair.jsonl"
     if rep.exists():
         for line in open(rep, encoding="utf-8"):
             r = json.loads(line)
+            if r.get("score") is not None:
+                rep_score.setdefault(r["model_key"], []).append(float(r["score"]))
+            if r.get("status") == "ok":
+                rules = [str(x).split("|")[0] for x in (r.get("regression_list") or [])]
+                g = regr.setdefault(r["model_key"], [0, 0, 0, 0])   # failures, ARIA/list, pages with any, pages
+                g[0] += len(rules)
+                g[1] += sum(1 for x in rules if x.startswith("aria-") or x in ("list", "listitem"))
+                g[2] += bool(rules)
+                g[3] += 1
             if r.get("status") == "ok" and r.get("latency_s") is not None:
                 rep_s.setdefault(r["model_key"], []).append(float(r["latency_s"]))
                 rep_out.setdefault(r["model_key"], []).append(int(r.get("output_tokens") or 0))
@@ -157,11 +173,20 @@ def main() -> int:
             lines += [f"\\setres{{unchanged-repair-{m}}}{{{u / n:.2f}}}",
                       f"\\setres{{unchanged-repair-{m}-count}}{{{u}}}",
                       f"\\setres{{unchanged-repair-{m}-n}}{{{n}}}"]
+        if regr.get(m) and regr[m][3]:
+            tot, aria, pages, n = regr[m]
+            lines += [f"\\setres{{regr-total-{m}}}{{{tot}}}",
+                      f"\\setres{{regr-pages-{m}}}{{{pages}}}",
+                      f"\\setres{{regr-pages-{m}-n}}{{{n}}}"]
+            if tot:
+                lines.append(f"\\setres{{regr-aria-share-{m}}}{{{aria / tot:.2f}}}")
         if rep_s.get(m):
             mean_s = statistics.fmean(rep_s[m])
             lines += [f"\\setres{{rep-mean-s-{m}}}{{{mean_s:.0f}}}",
                       f"\\setres{{rep-mean-s-{m}-n}}{{{len(rep_s[m])}}}",
                       f"\\setres{{rep-hours1000-{m}}}{{{mean_s * 1000 / 3600:.0f}}}",
+                      *([f"\\setres{{rep-yield-gpuh-{m}}}{{{statistics.fmean(rep_score[m]) * 3600 / mean_s:.1f}}}"]
+                        if rep_score.get(m) and mean_s > 0 else []),
                       f"\\setres{{rep-out-tokens-{m}}}{{{f'{statistics.median(rep_out[m]):,.0f}'.replace(",", "{,}")}}}"]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")

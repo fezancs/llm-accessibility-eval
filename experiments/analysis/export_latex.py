@@ -498,6 +498,7 @@ def values(res: dict, inputs) -> Values:
         for k in ("steps_h1", "steps_h2", "notool_s_h1", "notool_s_h2", "notool_f_h1", "notool_f_h2",
                   "tools_s_h1", "tools_s_h2", "tools_f_h1", "tools_f_h2", "func_s_h1", "func_s_h2",
                   "func_f_h1", "func_f_h2", "min_tools_f", "s_fail_f_ok", "s_ok_f_fail",
+                  "pad_checkpoints", "pad_s_none", "pad_tools_when_s_none", "pad_none_when_s_tools",
                   "pressure_s", "notool_s_pressure"):
             V.add(f"e2-{k.replace('_', '-')}-{m}", integer(c[k]))
         V.add(f"e2-notool-s-{m}", integer(c["notool_s_h1"] + c["notool_s_h2"]))

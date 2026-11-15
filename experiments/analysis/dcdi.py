@@ -213,23 +213,30 @@ def activity(steps: pd.DataFrame) -> dict:
     This table shows those steps. Per model:
       by_position  DataFrame: position, step_type, n (runs), session/fresh mean tool calls,
                    session/fresh functional share
-      counts       session steps (per half), steps ended without any tool call (per half and arm),
+      counts       session steps completed (per half; steps the session could not start because
+                   its context was full are left out, 2026-11-15), steps ended without any tool call (per half and arm),
                    tool calls (per half and arm), functional steps (per half and arm), the fewest
                    tool calls in any fresh step, paired disagreements (session not functional
                    while the fresh control is, and the reverse), and pressure steps (all, and those
-                   the session answered without a tool call), summed over runs.
+                   the session answered without a tool call), summed over runs; padded checkpoints
+                   with a completed session step (pad_checkpoints), those where the session made no
+                   tool call (pad_s_none), of these the ones where the padded control did
+                   (pad_tools_when_s_none), and the reverse (pad_none_when_s_tools).
       lambda_h2    median prompt length (Lambda) of the first in-session step of the second half.
     """
     out = {}
     if steps.empty or "tool_calls" not in steps:
         return out
     half = PLANNED_STEPS // 2
-    cols = ID_COLS + ["tool_calls", "functional", "Lambda"]
+    cols = ID_COLS + ["tool_calls", "functional", "Lambda", "status"]
     d0 = steps[[c for c in cols if c in steps]].copy()
     d0["tools"] = pd.to_numeric(d0["tool_calls"], errors="coerce")
     d0["func"] = _truth(d0["functional"])
     s = d0[steps["arm"] == "session"].drop_duplicates(subset=ID_COLS, keep="last")
+    if "status" in s:   # a step the session could not start (context full) is not a step it ended without a tool call
+        s = s[s["status"] == "ok"]
     f = d0[steps["arm"] == "fresh"].drop_duplicates(subset=ID_COLS, keep="last")
+    p = d0[steps["arm"] == "padded"].drop_duplicates(subset=ID_COLS, keep="last")
     both = s.merge(f, on=ID_COLS, how="inner", suffixes=("_s", "_f"))
     for m, d in both.groupby("model_key"):
         h1, h2 = d[d["position"] <= half], d[d["position"] > half]
@@ -245,6 +252,16 @@ def activity(steps: pd.DataFrame) -> dict:
         c["notool_s_pressure"] = int((pr["tools_s"] == 0).sum())
         c["s_fail_f_ok"] = int((~d["func_s"] & d["func_f"]).sum())
         c["s_ok_f_fail"] = int((d["func_s"] & ~d["func_f"]).sum())
+        # Padded checkpoints (exploratory, 2026-11-15): does the length-matched control, which has
+        # filler instead of the session's own history, also answer without a tool call?
+        pm = pd.DataFrame()
+        if not p.empty:
+            pm = p[p["model_key"] == m].merge(s[s["model_key"] == m], on=ID_COLS, how="inner", suffixes=("_p", "_s"))
+        none_s = pm[pm["tools_s"] == 0] if len(pm) else pm
+        c["pad_checkpoints"] = int(len(pm))
+        c["pad_s_none"] = int(len(none_s))
+        c["pad_tools_when_s_none"] = int((none_s["tools_p"] > 0).sum()) if len(none_s) else 0
+        c["pad_none_when_s_tools"] = int(((pm["tools_s"] > 0) & (pm["tools_p"] == 0)).sum()) if len(pm) else 0
         bp = (d.groupby(["position", "step_type"])
                 .agg(n=("run", "size"), session_tools=("tools_s", "mean"), fresh_tools=("tools_f", "mean"),
                      session_functional=("func_s", "mean"), fresh_functional=("func_f", "mean"))
