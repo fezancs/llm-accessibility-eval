@@ -1,0 +1,5 @@
+# Model check
+
+| Model | Result | Returned model | Notes |
+|---|---|---|---|
+| local-gptoss-20b | OK | gpt-oss-20b-MXFP4 |  |

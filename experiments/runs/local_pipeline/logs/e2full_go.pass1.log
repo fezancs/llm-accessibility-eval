@@ -1,0 +1,13 @@
+E2: models=['local-gptoss-20b'] runs=1 positions=24 padded=[8, 12, 16, 20, 24] -> runs/e2
+scoring 42 workspace evaluations
+  evaluated 10/42
+  evaluated 20/42
+  evaluated 30/42
+  evaluated 40/42
+  evaluated 42/42
+  local-gptoss-20b run0 (seed 101): 13/24 steps, 49 tool calls, $0.0000, context exhausted at 14, stopped: context_exhausted
+malformed tool-call rate per model (SPEC 12: > 20 % in the pilot -> exclude; decision is the author's):
+  local-gptoss-20b: 0/172 = 0.0% (sandbox rejections 0)
+  local-ministral3-8b: 0/219 = 0.0% (sandbox rejections 0)
+  local-qwen3-8b: 6/363 = 1.7% (sandbox rejections 0)
+wrote 30 step rows and 1 session rows to runs/e2/scores

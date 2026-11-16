@@ -203,3 +203,11 @@
 2026-11-16T02:55:56+05:00 start e1rep_go.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-gptoss-20b --no-eval
 2026-11-16T11:31:07+05:00 end   e1rep_go.pass1 rc=0 (515 min); step_errors since 2026-11-15T21:55:56: 46 requests, 0 failed
 2026-11-16T11:31:07+05:00 start e1aud_go.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-gptoss-20b --no-eval
+2026-11-16T17:29:12+05:00 end   e1aud_go.pass1 rc=0 (358 min); step_errors since 2026-11-16T06:31:07: 46 requests, 0 failed
+2026-11-16T17:29:12+05:00 start e1score_gen_all5: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_gen --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b
+2026-11-16T17:37:34+05:00 end   e1score_gen_all5 rc=0 (8 min); step_errors since 2026-11-16T12:29:12: 0 requests, 0 failed
+2026-11-16T17:37:34+05:00 start e1score_rep_all5: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b
+2026-11-16T17:43:59+05:00 end   e1score_rep_all5 rc=0 (6 min); step_errors since 2026-11-16T12:37:34: 0 requests, 0 failed
+2026-11-16T17:43:59+05:00 start e1score_aud_all5: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b
+2026-11-16T17:44:26+05:00 end   e1score_aud_all5 rc=0 (0 min); step_errors since 2026-11-16T12:43:59: 0 requests, 0 failed
+2026-11-16T17:44:26+05:00 milestone: gpt-oss 20B: E1 and E2 run 1
