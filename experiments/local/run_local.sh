@@ -32,6 +32,13 @@ declare -A ALIAS=([local-qwen3-8b]=Qwen3-8B-Q4_K_M [local-qwen25vl-7b-text]=Qwen
                   [local-ministral3-8b-text]=Ministral-3-8B-Instruct-2512-Q4_K_M [local-gemma3-4b-text]=gemma-3-4b-it-Q4_K_M)
 MI_T=local-ministral3-8b-text; G3_T=local-gemma3-4b-text     # text-only 32K profiles (E1, E2; 2026-11-15)
 GO=local-gptoss-20b; ALIAS[$GO]=gpt-oss-20b-MXFP4              # MoE, partly in system RAM (2026-11-15)
+# 2026-11-16 (DEVIATIONS.md): three more models after gpt-oss, in this order (section 7).
+LL=local-llama31-8b; ALIAS[$LL]=Meta-Llama-3.1-8B-Instruct-Q4_K_M
+QC=local-qwen25coder-7b; ALIAS[$QC]=Qwen2.5-Coder-7B-Instruct-Q4_K_M
+GR=local-granite4-tiny; ALIAS[$GR]=granite-4.0-h-tiny-Q4_K_M
+NEW7=("$LL" "$QC" "$GR")
+declare -A TAG=([$LL]=ll [$QC]=qc [$GR]=gr)
+declare -A NAME=([$LL]="Llama 3.1 8B" [$QC]="Qwen2.5-Coder 7B" [$GR]="Granite 4.0 H-Tiny")
 FAILED=()
 
 log() { echo "$(date -Is) $*" | tee -a "$STATE/pipeline.log"; }
@@ -202,6 +209,10 @@ api_step() {  # name cmd... : up to 4 passes; a later pass replays successes fro
 needed() {    # step names... -> 0 if any is not done
   for s in "$@"; do [ -e "$STATE/$s.done" ] || return 0; done
   return 1
+}
+
+have() {      # step names... -> 0 if every one is done (quiet; section 7)
+  for s in "$@"; do [ -e "$STATE/$s.done" ] || return 1; done
 }
 
 all_done() {  # step names... -> 0 if every one is done (steps that replay the cache need this)
@@ -436,6 +447,58 @@ if [ -e "$STATE/m4.done" ]; then
   fi
   if all_done e2ext_go 2>/dev/null && [ ! -e "$STATE/m9.done" ]; then
     milestone "gpt-oss 20B: E2 runs 2-3; extension done"; touch "$STATE/m9.done"
+  fi
+
+  # --- 7. Llama 3.1 8B, Qwen2.5-Coder 7B, Granite 4.0 H-Tiny (2026-11-16, DEVIATIONS.md), one at a
+  # time after gpt-oss's E1 (m8): model check, E2 pilot gate and E2 run 0, then E1, then E1 scoring
+  # for every model whose E1 is complete, and a milestone. E2 runs 1-2 of all three come last, so
+  # that a late finish costs only those runs. A model whose server does not start is skipped.
+  if all_done m8 2>/dev/null; then
+    for X in "${NEW7[@]}"; do
+      t=${TAG[$X]}
+      if needed "check_$t" "e2full_$t" "e1gen_$t" "e1rep_$t" "e1aud_$t"; then
+        serve "$X" && {
+          step "check_$t" "$PY" -m harness.check_keys --models "$X"
+          if [ ! -e "$STATE/e2full_$t.done" ]; then
+            if api_step "e2pilot_$t" "$PY" -m harness.e2_run --pilot --models "$X"; then
+              rate=$("$PY" -c "import json; a=json.load(open('runs/pilot/scores/e2_tool_calls.json'))['$X']['all']; print(a['rate'] if a['tool_calls'] else 'none')" 2>/dev/null || echo missing)
+            else
+              rate=missing
+            fi
+            log "E2 pilot malformed tool-call rate for $X: $rate (SPEC 12 exclusion above 0.20)"
+            if [ "$rate" = missing ] || [ "$rate" = none ]; then
+              log "E2 pilot for $X incomplete or without tool calls ($rate): its E2 waits for a re-run"
+              FAILED+=("e2pilot_$t")
+            elif "$PY" -c "import sys; sys.exit(0 if float('$rate') <= 0.20 else 1)"; then
+              api_step "e2full_$t" "$PY" -m harness.e2_run --models "$X" --runs 1
+            else
+              log "SPEC 12: $X excluded from E2 (malformed tool calls above 20 % in the pilot)"
+              touch "$STATE/e2full_$t.done" "$STATE/e2ext_$t.done"
+            fi
+          fi
+          api_step "e1gen_$t" "$PY" -m harness.e1_gen --models "$X" --no-eval
+          api_step "e1rep_$t" "$PY" -m harness.e1_repair --models "$X" --no-eval
+          api_step "e1aud_$t" "$PY" -m harness.e1_audit --models "$X" --no-eval
+        }
+      fi
+      if have "e1gen_$t" "e1rep_$t" "e1aud_$t" && [ ! -e "$STATE/s7m_$t.done" ]; then
+        models="$Q3,$QV,$MI,$G3,$GO"; suffix=all5
+        for Y in "${NEW7[@]}"; do
+          have "e1gen_${TAG[$Y]}" "e1rep_${TAG[$Y]}" "e1aud_${TAG[$Y]}" && { models="$models,$Y"; suffix="${suffix}_${TAG[$Y]}"; }
+        done
+        e1_score "$models" "$suffix"
+        if have "e1score_gen_$suffix" "e1score_rep_$suffix" "e1score_aud_$suffix"; then
+          milestone "${NAME[$X]}: E1 and E2 run 1"; touch "$STATE/s7m_$t.done"
+        fi
+      fi
+    done
+    for X in "${NEW7[@]}"; do
+      t=${TAG[$X]}
+      if have "e2full_$t" "s7m_$t" && needed "e2ext_$t"; then
+        serve "$X" && api_step "e2ext_$t" "$PY" -m harness.e2_run --models "$X" --runs 3 --first-run 1
+        have "e2ext_$t" && milestone "${NAME[$X]}: E2 runs 2-3"
+      fi
+    done
   fi
 fi
 unserve

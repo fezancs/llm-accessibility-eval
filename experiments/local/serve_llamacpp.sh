@@ -14,6 +14,9 @@
 #   local-ministral3-8b-text E1 + E2  ctx 32768, KV q8_0, no vision projector (2026-11-15; 7.4 GB)
 #   local-gemma3-4b-text    E1        ctx 32768, KV f16, no vision projector (2026-11-15; 3.6 GB)
 #   local-gptoss-20b        E1 + E2   ctx 32768, KV f16, experts of 13 of 24 layers in system RAM (2026-11-15)
+#   local-llama31-8b        E1 + E2   ctx 32768, KV q8_0 (2026-11-16)
+#   local-qwen25coder-7b    E1 + E2   ctx 32768, KV f16 (2026-11-16)
+#   local-granite4-tiny     E1 + E2   ctx 32768, KV f16, hybrid Mamba-2/attention MoE (2026-11-16)
 #
 # The image cap (Qwen2.5-VL's documented max_pixels example, 1280*28*28): uncapped, the Ministral
 # server crashed (bus error) on large images and Qwen2.5-VL took ~57 s per large image on NVK.
@@ -60,6 +63,17 @@ case "$PROFILE" in
     ARGS=(-m "$M/Ministral-3-8B-Instruct-2512-Q4_K_M.gguf" --alias Ministral-3-8B-Instruct-2512-Q4_K_M -c 8192
           -ctk q8_0 -ctv q8_0 --mmproj "$M/mmproj-Ministral-3-8B-Instruct-2512-BF16.gguf" --image-max-tokens 1280
           --temp 0.15 --top-k 40 --top-p 0.9 --min-p 0) ;;
+  # 2026-11-16: no params blob in the Ollama library for llama3.1:8b, qwen2.5-coder:7b or
+  # granite4:tiny-h, so all three use Ollama's defaults (temperature 0.8, top_k 40, top_p 0.9).
+  local-llama31-8b)
+    ARGS=(-m "$M/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf" --alias Meta-Llama-3.1-8B-Instruct-Q4_K_M -c 32768
+          -ctk q8_0 -ctv q8_0 --temp 0.8 --top-k 40 --top-p 0.9 --min-p 0) ;;
+  local-qwen25coder-7b)
+    ARGS=(-m "$M/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf" --alias Qwen2.5-Coder-7B-Instruct-Q4_K_M -c 32768
+          --temp 0.8 --top-k 40 --top-p 0.9 --min-p 0) ;;
+  local-granite4-tiny)
+    ARGS=(-m "$M/granite-4.0-h-tiny-Q4_K_M.gguf" --alias granite-4.0-h-tiny-Q4_K_M -c 32768
+          --temp 0.8 --top-k 40 --top-p 0.9 --min-p 0) ;;
   *) echo "unknown profile $PROFILE" >&2; exit 1 ;;
 esac
 
