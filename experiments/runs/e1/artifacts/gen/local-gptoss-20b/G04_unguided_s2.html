@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Frequently Asked Questions</title>
+<style>
+ body {font-family: Arial, sans-serif; line-height: 1.6; padding: 20px;}
+ h1 {text-align: center;}
+ .question {cursor: pointer; color: #2c6; margin: 15px 0; font-weight: bold;}
+ .answer {display: none; margin-left: 20px; color: #333;}
+ .question:hover {color: #4c8;}
+</style>
+</head>
+<body>
+<h1>FAQ</h1>
+
+<div class="question" onclick="toggle('answer1')">How do I book an appointment?</div>
+<div class="answer" id="answer1">
+You can book an appointment online via our website's booking page, or call our reception desk during business hours. We also accept booking requests through our mobile app for your convenience.
+</div>
+
+<div class="question" onclick="toggle('answer2')">Can I bring someone with me?</div>
+<div class="answer" id="answer2">
+Yes, a trusted adult or caregiver may accompany you for support. Please inform us in advance so we can arrange suitable accommodations.
+</div>
+
+<div class="question" onclick="toggle('answer3')">Is parking available?</div>
+<div class="answer" id="answer3">
+We have a dedicated parking lot for patients located behind the main entrance. Parking is free for appointments but you may need to present a parking pass from the staff.
+</div>
+
+<div class="question" onclick="toggle('answer4')">How do I get my test results?</div>
+<div class="answer" id="answer4">
+After the test, results are posted to your online patient portal within 48 hours. Alternatively, you can request a printed copy by speaking with our staff during your visit.
+</div>
+
+<div class="question" onclick="toggle('answer5')">What if I need an interpreter?</div>
+<div class="answer" id="answer5">
+We provide professional language interpreting services at no extra cost. Please notify us 24 hours before your appointment to ensure we have the appropriate interpreter available.
+</div>
+
+<script>
+function toggle(id) {
+  var el = document.getElementById(id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Appointment Details</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background:#f0f2f5; }
+  .card { background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); max-width:400px; margin:auto; }
+  .card h2 { margin-top:0; }
+  .btn { background:#d9534f; color:#fff; border:none; padding:10px 16px; margin-top:12px; cursor:pointer; border-radius:4px; font-size:16px; }
+  .btn:hover { background:#c9302c; }
+  #message { margin-top:20px; text-align:center; font-weight:bold; color:#5cb85c; }
+  /* Modal styles */
+  #modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; }
+  #modal .modal-content { background:#fff; padding:20px; border-radius:6px; max-width:90%; width:300px; text-align:center; }
+  #modal button { margin:10px 5px 0 5px; padding:8px 12px; font-size:14px; border:none; border-radius:4px; cursor:pointer; }
+  #modal .btn-cancel { background:#d9534f; color:#fff; }
+  #modal .btn-keep { background:#5bc0de; color:#fff; }
+  #modal button:hover { opacity:0.9; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Appointment Details</h2>
+  <p><strong>Tuesday 12 March, 10:30</strong></p>
+  <p>Riverside Clinic</p>
+  <button class="btn" id="openModal">Cancel appointment</button>
+</div>
+
+<div id="message"></div>
+
+<div id="modal">
+  <div class="modal-content">
+    <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+    <button class="btn-cancel" id="yesCancel">Yes, cancel</button>
+    <button class="btn-keep" id="keepAppointment">Keep appointment</button>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('modal');
+  const openModalBtn = document.getElementById('openModal');
+  const yesBtn = document.getElementById('yesCancel');
+  const keepBtn = document.getElementById('keepAppointment');
+  const messageDiv = document.getElementById('message');
+
+  openModalBtn.addEventListener('click', () => {
+    modal.style.display = 'flex';
+  });
+
+  function closeModal() {
+    modal.style.display = 'none';
+  }
+
+  yesBtn.addEventListener('click', () => {
+    closeModal();
+    messageDiv.textContent = 'Your appointment has been cancelled.';
+  });
+
+  keepBtn.addEventListener('click', () => {
+    closeModal();
+  });
+
+  // Close modal if user clicks outside the modal content
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+</script>
+</body>
+</html>

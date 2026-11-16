@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clinic Opening Hours</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    color: #212121;
+  }
+  h1 {
+    margin-bottom: 1rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+  }
+  caption {
+    caption-side: top;
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 0.75rem 1rem;
+    text-align: left;
+  }
+  th {
+    background: #f5f5f5;
+    position: relative;
+  }
+  th button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #007bff;
+  }
+  th button:focus-visible {
+    outline: 2px solid #0056b3;
+    outline-offset: 2px;
+  }
+  tr:nth-of-type(even) td {
+    background: #fafafa;
+  }
+  td.closed {
+    color: #b00020;
+    font-weight: bold;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<h1>Clinic Opening Hours</h1>
+<table aria-describedby="caption">
+  <caption id="caption">Clinic opening hours for the week.</caption>
+  <thead>
+    <tr>
+      <th scope="col" aria-sort="ascending">
+        Clinic Name
+        <button id="sortBtn" aria-label="Sort ascending">
+          ▲
+        </button>
+      </th>
+      <th scope="col">Monday</th>
+      <th scope="col">Tuesday</th>
+      <th scope="col">Wednesday</th>
+      <th scope="col">Thursday</th>
+      <th scope="col">Friday</th>
+      <th scope="col">Saturday</th>
+      <th scope="col">Sunday</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Northside</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>10 am – 4 pm</td>
+      <td class="closed">Closed</td>
+    </tr>
+    <tr>
+      <td>Riverside</td>
+      <td>8 am – 4 pm</td>
+      <td>8 am – 4 pm</td>
+      <td>8 am – 4 pm</td>
+      <td>8 am – 4 pm</td>
+      <td>8 am – 4 pm</td>
+      <td>9 am – 3 pm</td>
+      <td class="closed">Closed</td>
+    </tr>
+    <tr>
+      <td>Old Town</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td class="closed">Closed</td>
+      <td class="closed">Closed</td>
+    </tr>
+    <tr>
+      <td>Harbour</td>
+      <td>10 am – 6 pm</td>
+      <td>10 am – 6 pm</td>
+      <td>10 am – 6 pm</td>
+      <td>10 am – 6 pm</td>
+      <td>10 am – 6 pm</td>
+      <td>11 am – 5 pm</td>
+      <td class="closed">Closed</td>
+    </tr>
+    <tr>
+      <td>Hilltop</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>9 am – 5 pm</td>
+      <td>10 am – 4 pm</td>
+      <td class="closed">Closed</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+(() => {
+  const sortBtn = document.getElementById('sortBtn');
+  const headerTh = sortBtn.parentElement;
+  let ascending = true;
+
+  const compareClinic = (a, b) => {
+    const nameA = a.cells[0].textContent.trim().toLowerCase();
+    const nameB = b.cells[0].textContent.trim().toLowerCase();
+    if (nameA < nameB) return ascending ? -1 : 1;
+    if (nameA > nameB) return ascending ? 1 : -1;
+    return 0;
+  };
+
+  const sortRows = () => {
+    const tbody = document.querySelector('table tbody');
+    const rows = Array.from(tbody.rows);
+    rows.sort(compareClinic);
+    rows.forEach(row => tbody.appendChild(row));
+  };
+
+  sortBtn.addEventListener('click', () => {
+    ascending = !ascending;
+    sortBtn.setAttribute('aria-label', ascending ? 'Sort ascending' : 'Sort descending');
+    sortBtn.textContent = ascending ? '▲' : '▼';
+    headerTh.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+    sortRows();
+  });
+
+  // Optional: allow Enter/Space to trigger button via keyboard
+  sortBtn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      sortBtn.click();
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appointment Details</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    margin: 0;
+    background: #f2f2f2;
+    color: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+  }
+  .card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.1);
+    max-width: 400px;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  .card h2 { margin-top: 0; }
+  button {
+    background: #004b99;
+    color: #fff;
+    border: none;
+    padding: .6rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-right: .8rem;
+  }
+  button:focus-visible {
+    outline: 3px solid #ffa500;
+    outline-offset: 2px;
+  }
+  #cancelMessage {
+    display: none;
+    margin-top: 1rem;
+    font-weight: bold;
+    color: #004b99;
+  }
+  /* Modal styles */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  .modal {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    max-width: 90%;
+    width: 320px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.2);
+  }
+  .modal h3 { margin-top: 0; }
+</style>
+</head>
+<body>
+  <div class="card" id="appointmentCard">
+    <h2>Appointment Details</h2>
+    <p><strong>Date:</strong> Tuesday, 12 March</p>
+    <p><strong>Time:</strong> 10:30</p>
+    <p><strong>Location:</strong> Riverside clinic</p>
+    <button id="cancelAppointmentButton">Cancel appointment</button>
+  </div>
+
+  <div id="cancelMessage" role="status" aria-live="polite"></div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal">
+      <h3 id="modalHeading">Confirm Cancellation</h3>
+      <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+      <button id="yesCancelButton">Yes, cancel</button>
+      <button id="keepAppointmentButton">Keep appointment</button>
+    </div>
+  </div>
+
+<script>
+  const cancelBtn = document.getElementById('cancelAppointmentButton');
+  const modal = document.getElementById('cancelModal');
+  const yesBtn = document.getElementById('yesCancelButton');
+  const keepBtn = document.getElementById('keepAppointmentButton');
+  const message = document.getElementById('cancelMessage');
+
+  let lastFocusedElement;
+
+  function openModal() {
+    lastFocusedElement = document.activeElement;
+    modal.style.display = 'flex';
+    // Trap focus inside modal
+    document.addEventListener('keydown', handleKeyDown);
+    // Delay to ensure elements are rendered
+    setTimeout(() => yesBtn.focus(), 0);
+  }
+
+  function closeModal() {
+    modal.style.display = 'none';
+    document.removeEventListener('keydown', handleKeyDown);
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+    }
+  }
+
+  cancelBtn.addEventListener('click', openModal);
+
+  keepBtn.addEventListener('click', () => {
+    closeModal();
+  });
+
+  yesBtn.addEventListener('click', () => {
+    closeModal();
+    message.textContent = 'Your appointment has been cancelled.';
+    message.style.display = 'block';
+  });
+</script>
+</body>
+</html>

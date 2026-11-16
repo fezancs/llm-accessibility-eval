@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient ID form field</title>
+<style>
+  body {font-family: Arial, sans-serif; line-height: 1.5; padding: 2rem;}
+  .form-group {display: flex; align-items: center; margin-bottom: 1rem; position: relative;}
+  label {margin-right: .5rem; font-weight: bold;}
+  input {padding: .4rem; font-size: 1rem; width: 14rem;}
+  .tooltip-icon {
+    display: inline-block; width: 1rem; height: 1rem; margin-left: .3rem;
+    background: #0066cc; color: #fff; text-align: center; line-height: 1rem;
+    font-weight: bold; border-radius: 50%; cursor: pointer;
+  }
+  .tooltip-icon:focus {outline: 2px solid #ffbf47;}
+  .tooltip-text {
+    position: absolute; top: 2.4rem; left: 0;
+    background: #333; color: #fff; padding: .4rem .6rem;
+    border-radius: 4px; font-size: .85rem; white-space: nowrap;
+    visibility: hidden; opacity: 0; transition: opacity .15s ease-in-out;
+    z-index: 10;
+  }
+  .tooltip-icon:hover + .tooltip-text,
+  .tooltip-icon:focus + .tooltip-text {visibility: visible; opacity: 1;}
+</style>
+</head>
+<body>
+
+<form>
+  <div class="form-group">
+    <label for="patient-id">Patient ID number</label>
+    <input type="text" id="patient-id" name="patient-id" aria-describedby="patient-id-tooltip">
+    <span class="tooltip-icon" role="img" aria-label="Help"
+          aria-describedby="patient-id-tooltip" tabindex="0">?</span>
+    <div id="patient-id-tooltip" role="tooltip"
+         class="tooltip-text">Your 10-digit patient ID is printed on your clinic card.</div>
+  </div>
+</form>
+
+</body>
+</html>

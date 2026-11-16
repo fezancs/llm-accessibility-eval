@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Appointment Card</title>
+<style>
+    body {font-family: Arial, sans-serif; margin:0; padding:20px; background:#f4f4f4;}
+    .card {background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,.1); max-width:400px; margin:auto;}
+    .card h2 {margin-top:0;}
+    .card button {background:#007BFF; color:#fff; border:none; padding:10px 15px; border-radius:4px; cursor:pointer;}
+    .card button:hover {background:#0056b3;}
+    #cancelMessage {margin-top:20px; color:#d9534f; font-weight:bold; text-align:center;}
+    .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);align-items:center;justify-content:center;z-index:1000;}
+    .modal-content{background:#fff;border-radius:8px;padding:20px;width:90%;max-width:400px;text-align:center;}
+    .modal-buttons button{margin:10px 5px;background:#6c757d;color:#fff;border:none;padding:8px 12px;border-radius:4px;cursor:pointer;}
+    .modal-buttons button:hover{background:#5a6268;}
+</style>
+</head>
+<body>
+
+<div class="card" id="appointmentCard">
+    <h2>Appointment Details</h2>
+    <p>Tuesday 12 March, 10:30, Riverside clinic</p>
+    <button id="cancelBtn">Cancel appointment</button>
+</div>
+
+<p id="cancelMessage" style="display:none;">Your appointment has been cancelled.</p>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+        <div class="modal-buttons">
+            <button id="yesCancelBtn">Yes, cancel</button>
+            <button id="keepBtn">Keep appointment</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const cancelBtn = document.getElementById('cancelBtn');
+    const modal = document.getElementById('modal');
+    const yesBtn = document.getElementById('yesCancelBtn');
+    const keepBtn = document.getElementById('keepBtn');
+    const cancelMessage = document.getElementById('cancelMessage');
+
+    function showModal() {
+        modal.style.display = 'flex';
+    }
+
+    function hideModal() {
+        modal.style.display = 'none';
+    }
+
+    cancelBtn.addEventListener('click', showModal);
+    keepBtn.addEventListener('click', hideModal);
+    yesBtn.addEventListener('click', () => {
+        hideModal();
+        cancelMessage.style.display = 'block';
+        // Optionally remove the card after cancellation
+        document.getElementById('appointmentCard').remove();
+    });
+</script>
+
+</body>
+</html>

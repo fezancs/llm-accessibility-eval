@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Patient ID Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+  }
+  .form-field {
+    margin-bottom: 1rem;
+  }
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .question-mark {
+    display:inline-block;
+    width:1rem;
+    height:1rem;
+    line-height:1rem;
+    text-align:center;
+    border-radius:50%;
+    background:#f0f0f0;
+    color:#333;
+    font-size:0.9rem;
+    cursor:help;
+    margin-left:0.3rem;
+  }
+  input[type="text"] {
+    width:100%;
+    padding:0.4rem;
+    font-size:1rem;
+    box-sizing:border-box;
+  }
+</style>
+</head>
+<body>
+<form>
+  <div class="form-field">
+    <label for="patient-id">
+      Patient ID number
+      <span class="question-mark" title="Your 10-digit patient ID is printed on your clinic card.">?</span>
+    </label>
+    <input type="text" id="patient-id" name="patient-id" maxlength="10" autocomplete="off">
+  </div>
+</form>
+</body>
+</html>

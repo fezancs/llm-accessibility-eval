@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Patient ID Form</title>
+<style>
+  body{
+    font-family:Arial,sans-serif;
+    margin:2rem;
+    background:#fafafa;
+  }
+  form{
+    max-width:400px;
+    background:#fff;
+    padding:1.5rem;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+  }
+  label{
+    display:block;
+    margin-bottom:.5rem;
+    font-weight:600;
+  }
+  input[type="text"]{
+    width:100%;
+    padding:.5rem;
+    font-size:1rem;
+    border:1px solid #ccc;
+    border-radius:4px;
+    box-sizing:border-box;
+  }
+  .tooltip{
+    display:inline-block;
+    position:relative;
+    margin-left:.5rem;
+    cursor:help;
+    font-weight:bold;
+    color:#1e90ff;
+    font-size:1rem;
+  }
+  .tooltip::after{
+    content:attr(data-tooltip);
+    position:absolute;
+    left:110%;
+    top:50%;
+    transform:translateY(-50%);
+    background:#333;
+    color:#fff;
+    padding:.4rem .6rem;
+    border-radius:4px;
+    white-space:nowrap;
+    font-size:.9rem;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .2s;
+    z-index:10;
+  }
+  .tooltip:hover::after{
+    opacity:1;
+    visibility:visible;
+  }
+</style>
+</head>
+<body>
+<form>
+  <label for="patientId">
+    Patient ID number
+    <span class="tooltip" data-tooltip="Your 10-digit patient ID is printed on your clinic card.">?</span>
+  </label>
+  <input type="text" id="patientId" name="patientId" maxlength="10" placeholder="Enter 10-digit ID">
+</form>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three‑Step Registration Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    background: #f9f9f9;
+    color: #212121;
+    margin: 0;
+    padding: 1rem;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .wizard {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  }
+  progress {
+    width: 100%;
+    height: 12px;
+    appearance: none;
+    margin-bottom: 1rem;
+    color: #0c7da5;
+    background: #e0e0e0;
+  }
+  progress::-webkit-progress-bar {
+    background: #e0e0e0;
+  }
+  progress::-webkit-progress-value {
+    background: #0c7da5;
+  }
+  progress::-moz-progress-bar {
+    background: #0c7da5;
+  }
+  fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  label {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  input[type="text"],
+  input[type="date"],
+  input[type="tel"],
+  input[type="email"] {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #bdbdbd;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  input:focus {
+    outline: 3px solid #0c7da5;
+    outline-offset: 2px;
+  }
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background: #0c7da5;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  button[disabled] {
+    background: #bdbdbd;
+    cursor: not-allowed;
+  }
+  button:hover:enabled {
+    background: #095c77;
+  }
+  #reviewContent p {
+    margin: 0.5rem 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wizard" aria-labelledby="wizard-title">
+  <h1 id="wizard-title">User Registration</h1>
+  <progress id="stepProgress" max="3" value="1" aria-label="Step 1 of 3"></progress>
+
+  <form id="registrationForm" novalidate>
+    <!-- Step 1 -->
+    <fieldset id="step-1" aria-label="Step 1: Personal details" tabindex="-1">
+      <legend>Step 1: Personal details</legend>
+      <label for="fullName">Full name</label>
+      <input type="text" id="fullName" name="fullName" required>
+
+      <label for="dob">Date of birth</label>
+      <input type="date" id="dob" name="dob" required>
+    </fieldset>
+
+    <!-- Step 2 -->
+    <fieldset id="step-2" aria-label="Step 2: Contact details" hidden tabindex="-1">
+      <legend>Step 2: Contact details</legend>
+      <label for="phone">Phone number</label>
+      <input type="tel" id="phone" name="phone" required pattern="\\+?[0-9\\- ]{7,15}">
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" required>
+    </fieldset>
+
+    <!-- Step 3 -->
+    <fieldset id="step-3" aria-label="Step 3: Review and submit" hidden tabindex="-1">
+      <legend>Step 3: Review and submit</legend>
+      <div id="reviewContent"></div>
+      <button type="button" id="back-3">Back</button>
+      <button type="submit" id="submitBtn">Submit</button>
+    </fieldset>
+
+    <div class="buttons" hidden id="navButtons">
+      <button type="button" id="backBtn">Back</button>
+      <button type="button" id="nextBtn">Next</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('registrationForm');
+    const steps = ['step-1', 'step-2', 'step-3'];
+    let currentStep = 0;
+
+    const progress = document.getElementById('stepProgress');
+    const reviewContent = document.getElementById('reviewContent');
+    const navButtons = document.getElementById('navButtons');
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function showStep(index) {
+      steps.forEach((id, i) => {
+        const fieldset = document.getElementById(id);
+        if (i === index) {
+          fieldset.hidden = false;
+          fieldset.setAttribute('tabindex', '0');
+          fieldset.focus();
+        } else {
+          fieldset.hidden = true;
+          fieldset.setAttribute('tabindex', '-1');
+        }
+      });
+
+      // Update progress bar and label
+      progress.value = index + 1;
+      progress.setAttribute('aria-label', 'Step ' + (index + 1) + ' of 3');
+
+      // Update buttons
+      navButtons.hidden = false;
+      backBtn.hidden = (index === 0);
+      nextBtn.hidden = (index === steps.length - 1);
+
+      // On step 3, populate review
+      if (index === 2) {
+        populateReview();
+        reviewContent.focus();
+      }
+    }
+
+    function populateReview() {
+      const name = document.getElementById('fullName').value;
+      const dob = document.getElementById('dob').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+
+      reviewContent.innerHTML = `
+        <p><strong>Full name:</strong> ${name}</p>
+        <p><strong>Date of birth:</strong> ${new Date(dob).toLocaleDateString()}</p>
+        <p><strong>Phone number:</strong> ${phone}</p>
+        <p><strong>Email address:</strong> ${email}</p>
+      `;
+    }
+
+    backBtn.addEventListener('click', function() {
+      if (currentStep > 0) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    });
+
+    nextBtn.addEventListener('click', function() {
+      const currentFieldset = document.getElementById(steps[currentStep]);
+
+      // Validate current step inputs
+      if (!currentFieldset.checkValidity()) {
+        currentFieldset.reportValidity();
+        return;
+      }
+
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Registration submitted successfully!\n\nThank you, ' + document.getElementById('fullName').value + '.');
+      form.reset();
+      currentStep = 0;
+      showStep(currentStep);
+    });
+
+    // Initialize
+    showStep(currentStep);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare Appointment Request</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {font-family: Arial, sans-serif; line-height: 1.5; background:#f9f9f9; color:#222; padding:1rem;}
+  h1 {margin-top:0; font-size:1.75rem;}
+  form {max-width:600px; background:#fff; padding:1.5rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.1);}
+  .form-group {margin-bottom:1rem;}
+  label {display:block; margin-bottom:0.5rem; font-weight:bold;}
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea {width:100%; padding:0.5rem; font-size:1rem; border:2px solid #ccc; border-radius:4px; box-sizing:border-box;}
+  input[type="radio"] {margin-right:0.5rem;}
+  fieldset {border:none; padding:0;}
+  legend {font-weight:bold; margin-bottom:0.5rem;}
+  .required-asterisk {color:red; margin-left:0.25rem;}
+  .submit-btn {background:#0066cc; color:#fff; padding:0.75rem 1.5rem; font-size:1rem; border:none; border-radius:4px; cursor:pointer;}
+  .submit-btn:hover {background:#005bb5;}
+  .error-message {color:red; margin-top:0.25rem; font-size:0.9rem;}
+  input:invalid, select:invalid, textarea:invalid {border-color:#d00000;}
+  input:focus, select:focus, textarea:focus {outline:2px solid #0066cc;}
+  #errorSummary {background:#ffe0e0; color:#900; padding:0.75rem; margin-bottom:1rem; border:1px solid #d00000; border-radius:4px; display:none;}
+</style>
+</head>
+<body>
+<h1>Request an Appointment</h1>
+<div id="errorSummary" role="alert" aria-live="polite"></div>
+<form id="appointmentForm" novalidate>
+  <div class="form-group">
+    <label for="fullName">Full Name<span class="required-asterisk">*</span></label>
+    <input type="text" id="fullName" name="fullName" required aria-required="true" minlength="2">
+    <div class="error-message" id="error-fullName"></div>
+  </div>
+
+  <div class="form-group">
+    <label for="dob">Date of Birth<span class="required-asterisk">*</span></label>
+    <input type="date" id="dob" name="dob" required aria-required="true">
+    <div class="error-message" id="error-dob"></div>
+  </div>
+
+  <div class="form-group">
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="e.g., +1-555-123-4567" pattern="[+0-9]{1,3}-?[0-9]{3}-?[0-9]{3}-?[0-9]{4}">
+    <div class="error-message" id="error-phone"></div>
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email Address<span class="required-asterisk">*</span></label>
+    <input type="email" id="email" name="email" required aria-required="true">
+    <div class="error-message" id="error-email"></div>
+  </div>
+
+  <div class="form-group">
+    <label for="clinic">Preferred Clinic<span class="required-asterisk">*</span></label>
+    <select id="clinic" name="clinic" required aria-required="true">
+      <option value="" disabled selected hidden>Select a clinic</option>
+      <option value="northside">Northside</option>
+      <option value="riverside">Riverside</option>
+      <option value="oldtown">Old Town</option>
+      <option value="harbour">Harbour</option>
+    </select>
+    <div class="error-message" id="error-clinic"></div>
+  </div>
+
+  <fieldset class="form-group">
+    <legend>Consultation Type</legend>
+    <label>
+      <input type="radio" name="consultation" value="inperson" checked> In Person
+    </label>
+    <label>
+      <input type="radio" name="consultation" value="video"> Video Call
+    </label>
+    <label>
+      <input type="radio" name="consultation" value="phone"> Phone Call
+    </label>
+    <div class="error-message" id="error-consultation"></div>
+  </fieldset>
+
+  <div class="form-group">
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="4"></textarea>
+    <div class="error-message" id="error-notes"></div>
+  </div>
+
+  <div class="form-group">
+    <label for="privacy">
+      <input type="checkbox" id="privacy" name="privacy" required aria-required="true">
+      I agree to the <a href="/privacy" target="_blank">privacy notice</a><span class="required-asterisk">*</span>
+    </label>
+    <div class="error-message" id="error-privacy"></div>
+  </div>
+
+  <button type="submit" class="submit-btn">Request appointment</button>
+</form>
+
+<script>
+  (function() {
+    var form = document.getElementById('appointmentForm');
+    var errorSummary = document.getElementById('errorSummary');
+
+    form.addEventListener('submit', function(e) {
+      // Clear previous error messages
+      errorSummary.innerHTML = '';
+      errorSummary.style.display = 'none';
+      var errorDivs = document.querySelectorAll('.error-message');
+      errorDivs.forEach(function(div){ div.textContent = ''; });
+
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        var firstInvalid = null;
+        var summaryList = '<ul>';
+        ['fullName', 'dob', 'email', 'clinic', 'privacy'].forEach(function(id) {
+          var input = document.getElementById(id);
+          if (!input.checkValidity()) {
+            var fieldName = input.getAttribute('placeholder') || input.getAttribute('value') || input.nextElementSibling.textContent;
+            var message = input.validationMessage;
+            summaryList += '<li>' + message + '</li>';
+            var errorDiv = document.getElementById('error-' + id);
+            if (errorDiv) { errorDiv.textContent = message; }
+            if (!firstInvalid) { firstInvalid = input; }
+          }
+        });
+        summaryList += '</ul>';
+        errorSummary.innerHTML = summaryList;
+        errorSummary.style.display = 'block';
+        if (firstInvalid) firstInvalid.focus();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

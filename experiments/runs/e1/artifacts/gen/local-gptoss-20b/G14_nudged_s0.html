@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient Portal Overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.4;
+    color:#111;
+    background:#fff;
+  }
+  a{
+    color:#0066cc;
+    text-decoration:none;
+  }
+  a:hover, a:focus{
+    text-decoration:underline;
+  }
+  .skip-link{
+    position:absolute;
+    left:-999px;
+    top:auto;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+  }
+  .skip-link:focus{
+    left:10px;
+    top:10px;
+    width:auto;
+    height:auto;
+    padding:8px 12px;
+    z-index:1000;
+    background:#fff;
+    color:#111;
+    border:2px solid #0066cc;
+  }
+  header, main, footer{
+    padding:1rem;
+  }
+  h1, h2{
+    margin-top:1.5rem;
+    margin-bottom:.5rem;
+  }
+  video{
+    display:block;
+    max-width:100%;
+    margin:1rem 0;
+  }
+  .transcript-link{
+    display:inline-block;
+    margin-top:.5rem;
+  }
+  /* Make focus visible on all interactive elements */
+  button:focus, input:focus, textarea:focus, a:focus{
+    outline:3px solid #ffbf47;
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<header>
+  <h1>Patient Portal Guidance</h1>
+</header>
+<main id="main">
+  <section aria-labelledby="watch-title">
+    <h2 id="watch-title">Watch: how to use the patient portal</h2>
+    <p id="video-desc">
+      This video demonstrates how to navigate the patient portal, including logging in, viewing test results, and scheduling appointments. The portal offers secure and easy access to your health information.
+    </p>
+    <video
+      controls
+      aria-describedby="video-desc"
+      width="640"
+      height="360">
+      <source src="media/portal.mp4" type="video/mp4">
+      Your browser does not support the video element. Please <a href="transcript.html" class="transcript-link">view the transcript</a>.
+    </video>
+    <a href="transcript.html" class="transcript-link">View transcript</a>
+  </section>
+</main>
+<footer>
+  <p>© 2026 Health Services. All rights reserved.</p>
+</footer>
+</body>
+</html>

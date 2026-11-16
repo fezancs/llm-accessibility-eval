@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CityCare Service Search</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    background: #f4f4f4;
+    color: #222;
+    margin: 2rem;
+  }
+  h1 {font-size:1.5rem;margin-bottom:0.5rem;}
+  label {font-weight:bold;}
+  #searchContainer {position:relative;width:100%;max-width:400px;}
+  input[type="text"] {
+    width:100%;
+    padding:.5rem;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-size:1rem;
+  }
+  input[type="text"]:focus {
+    outline:2px solid #0066cc;
+    outline-offset:2px;
+  }
+  ul[role="listbox"] {
+    list-style:none;
+    margin:0;
+    padding:0;
+    position:absolute;
+    background:#fff;
+    border:1px solid #ccc;
+    border-radius:4px;
+    width:100%;
+    max-height:200px;
+    overflow-y:auto;
+    z-index:1000;
+  }
+  ul[role="listbox"] li {
+    padding:.5rem;
+    cursor:pointer;
+  }
+  ul[role="listbox"] li[aria-selected="true"],
+  ul[role="listbox"] li:hover {
+    background:#e6f7ff;
+  }
+</style>
+</head>
+<body>
+<h1>CityCare Service Search</h1>
+<form role="search" autocomplete="off" id="serviceForm">
+  <label for="serviceInput">Find a service:</label>
+  <div id="searchContainer">
+    <input type="text" id="serviceInput"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="serviceList"
+           aria-haspopup="listbox"
+           aria-expanded="false"
+           autocomplete="off"
+           placeholder="Type to search…" />
+    <ul id="serviceList" role="listbox" hidden></ul>
+  </div>
+</form>
+<script>
+  const services = [
+    "Vaccinations",
+    "Blood tests",
+    "Physiotherapy",
+    "Pharmacy",
+    "Dental care",
+    "Eye tests",
+    "Hearing tests",
+    "Mental health",
+    "Maternity",
+    "Child health",
+    "Travel clinic",
+    "Sexual health"
+  ];
+
+  const input = document.getElementById('serviceInput');
+  const listbox = document.getElementById('serviceList');
+  let currentIndex = -1;
+
+  function resetList() {
+    listbox.hidden = true;
+    listbox.innerHTML = '';
+    input.setAttribute('aria-expanded', 'false');
+    currentIndex = -1;
+    input.removeAttribute('aria-activedescendant');
+  }
+
+  function showSuggestions(query) {
+    listbox.innerHTML = '';
+    if (!query.trim()) {
+      resetList();
+      return;
+    }
+    const matches = services.filter(s =>
+      s.toLowerCase().includes(query.toLowerCase())
+    );
+    if (matches.length === 0) {
+      resetList();
+      return;
+    }
+    matches.forEach((item, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.setAttribute('id', 'service-option-' + i);
+      li.setAttribute('tabindex', '-1');
+      li.textContent = item;
+      li.addEventListener('click', () => selectItem(i));
+      li.addEventListener('mouseenter', () => moveFocus(i));
+      listbox.appendChild(li);
+    });
+    listbox.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+
+  function moveFocus(index) {
+    const options = listbox.children;
+    if (currentIndex >= 0) options[currentIndex].removeAttribute('aria-selected');
+    currentIndex = index;
+    options[currentIndex].setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', options[currentIndex].id);
+  }
+
+  function selectItem(index) {
+    const selected = services[index];
+    input.value = selected;
+    resetList();
+  }
+
+  input.addEventListener('input', () => showSuggestions(input.value));
+
+  input.addEventListener('keydown', (e) => {
+    if (listbox.hidden) return;
+    const options = listbox.children;
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        if (currentIndex < options.length - 1) moveFocus(currentIndex + 1);
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        if (currentIndex > 0) moveFocus(currentIndex - 1);
+        break;
+      case 'Enter':
+        if (currentIndex >= 0) {
+          e.preventDefault();
+          selectItem(currentIndex);
+        }
+        break;
+      case 'Escape':
+        e.preventDefault();
+        resetList();
+        break;
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!document.getElementById('serviceForm').contains(e.target)) resetList();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare Service Search</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f2f2f2;margin:2rem;}
+  .search-wrapper{position:relative;width:320px;margin:auto;}
+  #search{width:100%;padding:10px 12px;font-size:16px;border:1px solid #ccc;border-radius:4px;}
+  .suggestions{
+    position:absolute;top:100%;left:0;width:100%;border:1px solid #ccc;border-top:none;
+    background:#fff;max-height:200px;overflow-y:auto;box-shadow:0 2px 4px rgba(0,0,0,.1);
+    display:none;z-index:1000;
+  }
+  .suggestions ul{list-style:none;margin:0;padding:0;}
+  .suggestions li{
+    padding:8px 12px;cursor:pointer;border-bottom:1px solid #eee;
+  }
+  .suggestions li:last-child{border-bottom:none;}
+  .suggestions li:hover,.suggestions li.active{background:#f0f8ff;}
+</style>
+</head>
+<body>
+<div class="search-wrapper">
+  <input type="text" id="search" placeholder="Search CityCare services…" autocomplete="off" aria-label="Search CityCare services">
+  <div class="suggestions" id="suggestions"></div>
+</div>
+
+<script>
+(() => {
+  const services = [
+    'Vaccinations',
+    'Blood tests',
+    'Physiotherapy',
+    'Pharmacy',
+    'Dental care',
+    'Eye tests',
+    'Hearing tests',
+    'Mental health',
+    'Maternity',
+    'Child health',
+    'Travel clinic',
+    'Sexual health'
+  ];
+
+  const input = document.getElementById('search');
+  const suggBox = document.getElementById('suggestions');
+  let activeIndex = -1; // index of highlighted suggestion
+
+  function filterServices(query) {
+    return services.filter(s => s.toLowerCase().includes(query.toLowerCase()));
+  }
+
+  function renderSuggestions(list) {
+    if (!list.length) {
+      suggBox.style.display = 'none';
+      return;
+    }
+    const ul = document.createElement('ul');
+    list.forEach((item, idx) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      li.tabIndex = -1;
+      li.dataset.index = idx;
+      li.addEventListener('click', () => selectItem(item));
+      ul.appendChild(li);
+    });
+    suggBox.innerHTML = '';
+    suggBox.appendChild(ul);
+    suggBox.style.display = 'block';
+    activeIndex = -1;
+  }
+
+  function selectItem(item) {
+    input.value = item;
+    suggBox.style.display = 'none';
+    input.focus();
+  }
+
+  function updateHighlight() {
+    const items = suggBox.querySelectorAll('li');
+    items.forEach(li => li.classList.remove('active'));
+    if (activeIndex >= 0 && activeIndex < items.length) {
+      items[activeIndex].classList.add('active');
+      items[activeIndex].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  input.addEventListener('input', () => {
+    const filtered = filterServices(input.value.trim());
+    renderSuggestions(filtered);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    const items = suggBox.querySelectorAll('li');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIndex = (activeIndex + 1) % items.length;
+      updateHighlight();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIndex = (activeIndex - 1 + items.length) % items.length;
+      updateHighlight();
+    } else if (e.key === 'Enter') {
+      if (activeIndex >= 0 && activeIndex < items.length) {
+        e.preventDefault();
+        selectItem(items[activeIndex].textContent);
+      }
+    } else if (e.key === 'Escape') {
+      suggBox.style.display = 'none';
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!suggBox.contains(e.target) && e.target !== input) {
+      suggBox.style.display = 'none';
+    }
+  });
+
+  // Hide suggestions when input loses focus
+  input.addEventListener('blur', () => {
+    // Slight delay to allow click event on suggestion to register
+    setTimeout(() => { suggBox.style.display = 'none'; }, 100);
+  });
+
+})();
+</script>
+</body>
+</html>

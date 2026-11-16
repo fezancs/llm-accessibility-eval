@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Patient ID Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    background: #f9f9f9;
+    color: #333;
+  }
+  label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+  }
+  .field-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+  }
+  input[type="text"] {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+  }
+  input[type="text"]:focus {
+    outline: 2px solid #0056b3;
+    outline-offset: 2px;
+    border-color: #0056b3;
+  }
+  .info-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    background: #007BFF;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.4rem;
+    font-size: 0.8rem;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 0 0 1px #fff;
+  }
+  .info-icon:focus {
+    outline: 2px solid #0056b3;
+    outline-offset: 2px;
+  }
+  .tooltip {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(0.5rem);
+    background: #000;
+    color: #fff;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 10;
+  }
+  .textarea:hover + .tooltip,
+  .info-icon:hover + .tooltip,
+  .info-icon:focus + .tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+</style>
+</head>
+<body>
+<form>
+  <label for="patient-id">Patient ID number</label>
+  <div class="field-container">
+    <input type="text" id="patient-id" name="patient-id" required aria-describedby="pid-tooltip">
+    <button type="button" class="info-icon" aria-label="Information about Patient ID" aria-describedby="pid-tooltip" tabindex="0">?</button>
+    <div id="pid-tooltip" class="tooltip" role="tooltip">
+      Your 10-digit patient ID is printed on your clinic card.
+    </div>
+  </div>
+</form>
+</body>
+</html>

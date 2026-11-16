@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Announcements Banner</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f4f4f4;}
+  .carousel{position:relative;width:100%;max-width:940px;margin:40px auto;background:#fff;border:1px solid #ddd;border-radius:8px;overflow:hidden;}
+  .slides{display:flex;transition:transform .5s ease;}
+  .slide{min-width:100%;box-sizing:border-box;padding:20px;flex-shrink:0;text-align:center;font-size:1.25em;}
+  .controls{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 10px;}
+  .controls button{background:rgba(0,0,0,.5);border:none;color:#fff;font-size:1.5em;padding:10px;border-radius:50%;cursor:pointer;}
+  .controls button:hover{background:rgba(0,0,0,.7);}
+</style>
+</head>
+<body>
+<div class="carousel">
+  <div class="slides" id="slides">
+    <div class="slide">Flu vaccinations are now available</div>
+    <div class="slide">New evening hours at Riverside</div>
+    <div class="slide">Download the CityCare app</div>
+  </div>
+  <div class="controls">
+    <button id="prev" aria-label="Previous slide">&#10094;</button>
+    <button id="next" aria-label="Next slide">&#10095;</button>
+  </div>
+</div>
+<script>
+  const slides = document.getElementById('slides');
+  const slideCount = slides.children.length;
+  let current = 0;
+  const intervalTime = 5000;
+  let timer;
+
+  const showSlide = index => {
+    current = ( index + slideCount ) % slideCount;
+    slides.style.transform = `translateX(-${current * 100}%)`;
+  };
+
+  document.getElementById('next').addEventListener('click', () => {
+    showSlide(current + 1);
+    resetTimer();
+  });
+
+  document.getElementById('prev').addEventListener('click', () => {
+    showSlide(current - 1);
+    resetTimer();
+  });
+
+  const startTimer = () => {
+    timer = setInterval(() => showSlide(current + 1), intervalTime);
+  };
+
+  const resetTimer = () => {
+    clearInterval(timer);
+    startTimer();
+  };
+
+  showSlide(0);
+  startTimer();
+</script>
+</body>
+</html>

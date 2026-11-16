@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Notification Settings Panel</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    line-height: 1.5;
+    transition: font-size 0.2s ease;
+  }
+  .panel {
+    max-width: 400px;
+    padding: 1.5rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #f9f9f9;
+  }
+  .panel h2 {
+    margin-top: 0;
+  }
+  .setting {
+    margin: 0.75rem 0;
+    display: flex;
+    align-items: center;
+  }
+  .setting input {
+    margin-right: 0.5rem;
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+  <h2>Notification Settings</h2>
+  <div class="setting">
+    <input type="checkbox" id="smsToggle">
+    <label for="smsToggle">SMS reminders</label>
+  </div>
+  <div class="setting">
+    <input type="checkbox" id="emailToggle">
+    <label for="emailToggle">Email reminders</label>
+  </div>
+  <div class="setting">
+    <input type="checkbox" id="largeTextToggle">
+    <label for="largeTextToggle">Large text mode</label>
+  </div>
+</div>
+
+<script>
+  // Reference to the toggle
+  const largeTextToggle = document.getElementById('largeTextToggle');
+
+  // Toggle large text mode
+  largeTextToggle.addEventListener('change', () => {
+    if (largeTextToggle.checked) {
+      document.body.style.fontSize = '1.25rem'; // enlarge
+    } else {
+      document.body.style.fontSize = ''; // default
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare Header</title>
+<style>
+:root{
+  --header-bg:#004d80;
+  --header-fg:#fff;
+  --nav-bg:#0073aa;
+  --nav-fg:#fff;
+  --dropdown-bg:#005c9a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,sans-serif;}
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--header-bg);
+  color:var(--header-fg);
+  padding:0.5rem 1rem;
+  position:relative;
+}
+.logo a{
+  color:var(--header-fg);
+  text-decoration:none;
+  font-size:1.5rem;
+}
+nav{
+  flex-grow:1;
+  text-align:right;
+}
+.nav-list{
+  list-style:none;
+  display:flex;
+  gap:1rem;
+}
+.nav-list li a{
+  color:var(--header-fg);
+  text-decoration:none;
+  padding:0.5rem 0;
+  display:block;
+}
+.nav-list li a:hover{
+  text-decoration:underline;
+}
+.nav-list .dropdown{
+  position:relative;
+}
+.dropdown-menu{
+  position:absolute;
+  top:100%;
+  left:0;
+  background:var(--dropdown-bg);
+  list-style:none;
+  display:none;
+  min-width:12rem;
+  border-radius:0.25rem;
+  overflow:hidden;
+}
+.dropdown-menu li a{
+  padding:0.5rem 1rem;
+  color:var(--header-fg);
+}
+.dropdown-menu li a:hover{
+  background:rgba(0,0,0,0.1);
+}
+.dropdown:hover .dropdown-menu{
+  display:block;
+}
+.nav-toggle{
+  display:none;
+  background:none;
+  border:none;
+  color:var(--header-fg);
+  font-size:1.5rem;
+  cursor:pointer;
+}
+@media (max-width:600px){
+  .nav-toggle{display:block;}
+  .nav-list{
+    flex-direction:column;
+    background:var(--nav-bg);
+    position:absolute;
+    top:100%;
+    inset-inline:0;
+    display:none;
+  }
+  .nav-list li{border-top:1px solid rgba(255,255,255,0.1);}
+  .nav-list li a{padding:1rem;}
+  .nav-list.open{display:flex;}
+  .dropdown-menu{position:static;}
+  .dropdown:hover .dropdown-menu{display:none;}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo"><a href="#">CityCare</a></div>
+  <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+  <nav>
+    <ul class="nav-list" id="navList">
+      <li><a href="#">Home</a></li>
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">Services</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Vaccinations</a></li>
+          <li><a href="#">Check‑ups</a></li>
+          <li><a href="#">Pharmacy</a></li>
+          <li><a href="#">Mental health</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Appointments</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+const navToggle=document.querySelector('.nav-toggle');
+const navList=document.getElementById('navList');
+navToggle.addEventListener('click',()=>navList.classList.toggle('open'));
+
+document.querySelectorAll('.dropdown-toggle').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    if(window.innerWidth<=600){
+      e.preventDefault();
+      btn.parentElement.classList.toggle('open');
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare Footer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body{margin:0; font-family:Arial,Helvetica,sans-serif;background:#f0f4f7;}
+  footer{background:#333;color:#fff;padding:2rem 1rem;}
+  .footer-content{display:flex;flex-wrap:wrap;gap:2rem;max-width:1200px;margin:auto;}
+  .footer-section{flex:1 1 200px;}
+  .footer-section h2{font-size:1.2rem;margin-bottom:.5rem;}
+  .contact a{color:#fff;text-decoration:none;}
+  .contact a:hover{text-decoration:underline;}
+  .social{display:flex;gap:.8rem;}
+  .social a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;transition:transform .2s;}
+  .social a:hover{transform:scale(1.1);}
+  .social svg{width:20px;height:20px;fill:#fff;}
+  .newsletter{display:flex;align-items:center;gap:.5rem;}
+  .newsletter input{flex:1;padding:.5rem;border:none;border-radius:4px;}
+  .newsletter button{padding:.5rem 1rem;border:none;border-radius:4px;background:#ff5c5c;color:#fff;cursor:pointer;}
+  .newsletter button:hover{background:#e04b4b;}
+  @media(max-width:600px){
+    .footer-content{flex-direction:column;}
+    .newsletter{flex-direction:column;align-items:flex-start;}
+    .newsletter button{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div style="min-height:100vh;"></div>
+<footer>
+  <div class="footer-content">
+    <div class="footer-section contact">
+      <h2>Contact</h2>
+      <p>1 Market Street, Old Town</p>
+      <p>Phone: <a href="tel:+15551234567">(555) 123-4567</a></p>
+      <p>Email: <a href="mailto:contact@citycare.org">contact@citycare.org</a></p>
+    </div>
+    <div class="footer-section">
+      <h2>Follow Us</h2>
+      <div class="social">
+        <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+          <svg viewBox="0 0 24 24">
+            <path d="M22.675 0h-21.35C0.597 0 0 .597 0 1.325v21.351c0 .728.597 1.324 1.325 1.324h11.546V14.668h-3.16v-3.923h3.16V6.764c0-3.124 1.893-4.816 4.665-4.816 1.332 0 2.476.099 2.818.144v3.298h-1.934c-1.516 0-1.81.722-1.81 1.78v2.357h3.27l-.474 3.923h-2.795v10.329h6.597c.728 0 1.325-.596 1.325-1.324V1.325C24 .597 23.403 0 22.675 0z"/>
+          </svg>
+        </a>
+        <a href="https://twitter.com" target="_blank" aria-label="Twitter">
+          <svg viewBox="0 0 24 24">
+            <path d="M23.954 4.569c-.885.389-1.83.654-2.825.775 1.014-.607 1.794-1.574 2.163-2.723-.951.562-2.005.97-3.127 1.194-.897-.957-2.178-1.555-3.594-1.555-2.717 0-4.92 2.205-4.95 4.917C7.691 8.094 4.066 6.13 1.64 3.161 0 5.303 0 7.845 0 9.122c0 1.659 1.725 3.364 3.549 3.264c1.259-.063 1.6-.275 1.6-.275 0 0-1.477 0-2.141 1.354-.379.746-.741 2.533.188 4.217H0v0.303c0 0 1.69.269 2.622.269 1.731 0 2.622-.286 3.217-.697 1.211-.891 1.06-1.968 1.06-1.968 0 0 2.396-1.102 1.089-3.154 0 0 .659-.684 1.298-.537 1.462.202 1.41-.104 2.745 3.372.61 2-1.687 3.24-1.544 3.25 1.4-.08 2.533-.022 3.588-.938l0-.001c2.858-2.088 4.944-5.436 4.944-6.444 0-2.71-1.842-4.6-2.647-6.276 1.4 0 3.181-0.279 4.555-0.88 0.188-0.107-4 .746-4 4.5z"/>
+          </svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.849.07 1.206.057 1.796.24 2.225.399a4.5 4.5 0 0 1 1.601.957 4.5 4.5 0 0 1 .957 1.601c.159.429.342 1.019.399 2.225.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.057 1.206-.24 1.796-.399 2.225a4.5 4.5 0 0 1-.957 1.601 4.5 4.5 0 0 1-1.601.957c-.429.159-1.019.342-2.225.399-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.206-.057-1.796-.24-2.225-.399a4.5 4.5 0 0 1-1.601-.957 4.5 4.5 0 0 1-.957-1.601c-.159-.429-.342-1.019-.399-2.225C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.849c.057-1.206.24-1.796.399-2.225a4.5 4.5 0 0 1 .957-1.601 4.5 4.5 0 0 1 1.601-.957c.429-.159 1.019-.342 2.225-.399C8.416 2.175 8.796 2.163 12 2.163zm0-2.163c-3.259 0-3.667.012-4.947.071-1.371.062-2.311.267-3.092.571a6.732 6.732 0 0 0-2.369 1.545 6.732 6.732 0 0 0-1.545 2.369c-.304.781-.509 1.721-.571 3.092-.059 1.28-.071 1.688-.071 4.947s.012 3.667.071 4.947c .062 1.371.267 2.311.571 3.092a6.745 6.745 0 0 0 1.545 2.369 6.745 6.745 0 0 0 2.369 1.545c.781 .304 1.721 .509 3.092 .571 1.28 .059 1.688 .071 4.947 .071s3.667-.012 4.947-.071c1.371-.062 2.311-.267 3.092-.571a6.732 6.732 0 0 0 2.369-1.545 6.732 6.732 0 0 0 1.545-2.369c.304-.781 .509-1.721 .571-3.092.059-1.28 .071-1.688 .071-4.947s-.012-3.667-.071-4.947c-.062-1.371-.267-2.311-.571-3.092a6.732 6.732 0 0 0-1.545-2.369 6.732 6.732 0 0 0-2.369-1.545c-.781-.304-1.721-.509-3.092-.571C15.667 .012 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.164a4.002 4.002 0 1 1 0-8.004 4.002 4.002 0 0 1 0 8.004zm6.406-11.845a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/>
+          </svg>
+        </a>
+        <a href="https://youtube.com" target="_blank" aria-label="YouTube">
+          <svg viewBox="0 0 24 24">
+            <path d="M19.615 3.184c-1.843-.125-9.294-.125-9.294-.125s-7.451 0-9.294.125C1.745 3.309.12 5.672.12 5.672c-.26 1.038-.38 2.097-.38 2.097v5.275c0 0 .12 1.06 .38 2.097 0 0 1.624 2.363 1.843 2.417a7.721 7.721 0 0 0 9.294.125c0 0 7.451 0 9.294-.125 1.843-.125 3.468-2.488 3.468-2.488.26-1.038.38-2.097.38-2.097v-5.275s-.12-1.06-.38-2.097c0 0-1.625-2.363-1.843-2.417a7.721 7.721 0 0 0-3.469-.125zm-10.33 7.667v-7.666l6.592 3.833-6.592 3.833z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h2>Newsletter</h2>
+      <form id="newsletterForm" class="newsletter">
+        <input type="email" placeholder="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:1rem;">
+    © 2024 CityCare, All rights reserved.
+  </div>
+</footer>
+<script>
+document.getElementById('newsletterForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const email = this.querySelector('input').value;
+  alert('Thank you for subscribing, ' + email + '!');
+  this.reset();
+});
+</script>
+</body>
+</html>

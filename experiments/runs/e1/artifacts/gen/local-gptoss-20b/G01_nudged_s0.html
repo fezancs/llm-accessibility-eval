@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare Appointment Request</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    margin: 2rem;
+    background: #fff;
+    color: #000;
+  }
+  h1 { margin-bottom: 1rem; }
+  form { max-width: 600px; }
+  fieldset { border: none; margin: 1rem 0; padding: 0; }
+  label { display: block; margin: .5rem 0 .2rem; }
+  input[type="text"],
+  input[type="date"],
+  input[type="tel"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    padding: .4rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  .checkbox-container {
+    display: flex;
+    align-items: center;
+    margin: .5rem 0;
+  }
+  .checkbox-container input {
+    margin-right: .5rem;
+  }
+  .error {
+    color: #b00020;
+    font-size: .9rem;
+    margin-top: .2rem;
+    display: none;
+  }
+  .error.active {
+    display: block;
+  }
+  button[type="submit"] {
+    padding: .6rem 1.2rem;
+    font-size: 1rem;
+    background: #005fcc;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button[type="submit"]:focus, button[type="submit"]:hover {
+    outline: 2px solid #004aa5;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button[type="submit"]:hover {
+      animation: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <h1>Request an Appointment</h1>
+  <form id="appointmentForm" novalidate>
+    <label for="fullName">Full name<span aria-hidden="true" style="color:#b00020;">*</span></label>
+    <input type="text" id="fullName" name="fullName" required aria-describedby="fullNameErr"
+           aria-invalid="false">
+    <div id="fullNameErr" class="error" role="alert">Full name is required.</div>
+
+    <label for="dob">Date of birth</label>
+    <input type="date" id="dob" name="dob" aria-describedby="dobErr"
+           aria-invalid="false">
+    <div id="dobErr" class="error" role="alert">Please enter a valid date.</div>
+
+    <label for="phone">Phone number</label>
+    <input type="tel" id="phone" name="phone" aria-describedby="phoneErr"
+           aria-invalid="false" placeholder="e.g., 555-123-4567">
+    <div id="phoneErr" class="error" role="alert">Please enter a valid phone number.</div>
+
+    <label for="email">Email address<span aria-hidden="true" style="color:#b00020;">*</span></label>
+    <input type="email" id="email" name="email" required aria-describedby="emailErr"
+           aria-invalid="false">
+    <div id="emailErr" class="error" role="alert">Please enter a valid email address.</div>
+
+    <label for="clinic">Preferred clinic<span aria-hidden="true" style="color:#b00020;">*</span></label>
+    <select id="clinic" name="clinic" required aria-describedby="clinicErr"
+            aria-invalid="false">
+      <option value="" disabled selected hidden>-- Select a clinic --</option>
+      <option>Northside</option>
+      <option>Riverside</option>
+      <option>Old Town</option>
+      <option>Harbour</option>
+    </select>
+    <div id="clinicErr" class="error" role="alert">Please select a clinic.</div>
+
+    <fieldset>
+      <legend>Consultation type</legend>
+      <label><input type="radio" name="consultation" value="in person">In person</label>
+      <label><input type="radio" name="consultation" value="video call">Video call</label>
+      <label><input type="radio" name="consultation" value="phone call">Phone call</label>
+    </fieldset>
+
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" aria-describedby="notesErr" aria-invalid="false"></textarea>
+    <div id="notesErr" class="error" role="alert">Please enter your notes.</div>
+
+    <div class="checkbox-container">
+      <input type="checkbox" id="privacy" name="privacy" required aria-describedby="privacyErr" aria-invalid="false">
+      <label for="privacy">I agree to the 
+        <a href="#" tabindex="0">privacy notice</a>.<span aria-hidden="true" style="color:#b00020;">*</span></label>
+    </div>
+    <div id="privacyErr" class="error" role="alert">You must agree to the privacy notice.</div>
+
+    <button type="submit">Request appointment</button>
+  </form>
+
+<script>
+  (function() {
+    const form = document.getElementById('appointmentForm');
+    const fields = [
+      {id: 'fullName', required: true, msg: 'Full name is required.'},
+      {id: 'email', required: true, msg: 'Please enter a valid email address.'},
+      {id: 'clinic', required: true, msg: 'Please select a clinic.'},
+      {id: 'privacy', required: true, msg: 'You must agree to the privacy notice.'}
+    ];
+
+    function showError(field, message) {
+      const errorEl = document.getElementById(field.id + 'Err');
+      errorEl.textContent = message;
+      errorEl.classList.add('active');
+      field.setAttribute('aria-invalid', 'true');
+    }
+
+    function hideError(field) {
+      const errorEl = document.getElementById(field.id + 'Err');
+      errorEl.classList.remove('active');
+      field.setAttribute('aria-invalid', 'false');
+    }
+
+    form.addEventListener('submit', function(event) {
+      let valid = true;
+      // Reset errors
+      fields.forEach(f => hideError(document.getElementById(f.id)));
+
+      // Check required fields
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        if (f.required && !el.value) {
+          showError(el, f.msg);
+          if (valid) el.focus();
+          valid = false;
+        } else if (el.type === 'email' && el.value && !el.checkValidity()) {
+          showError(el, f.msg);
+          if (valid) el.focus();
+          valid = false;
+        }
+      });
+
+      // Ensure a clinic option is selected
+      const clinicSelect = document.getElementById('clinic');
+      if (!clinicSelect.value) {
+        showError(clinicSelect, 'Please select a clinic.');
+        if (valid) clinicSelect.focus();
+        valid = false;
+      }
+
+      if (!valid) {
+        event.preventDefault();
+        // Notify screen readers
+        const liveRegion = document.createElement('div');
+        liveRegion.setAttribute('role', 'alert');
+        liveRegion.style.position = 'absolute';
+        liveRegion.style.left = '-9999px';
+        liveRegion.textContent = 'Please correct the errors above.';
+        document.body.appendChild(liveRegion);
+        setTimeout(() => liveRegion.remove(), 1000);
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare | Accessible Header</title>
+<style>
+  :root {
+    --bg: #333333;
+    --text: #FFFFFF;
+    --accent: #FFD700;
+  }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { font-family: Arial, Helvetica, sans-serif; line-height:1.5; background: #f5f5f5; }
+  header {
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    position: relative;
+  }
+  .logo { font-size: 1.5rem; text-decoration: none; color: var(--text); }
+  .visually-hidden { 
+    border: 0; 
+    clip: rect(0 0 0 0); 
+    height: 1px; 
+    margin: -1px; 
+    overflow: hidden; 
+    padding: 0; 
+    position: absolute; 
+    width: 1px; 
+  }
+  nav { flex: 1; margin-left: 2rem; }
+  nav ul { list-style: none; display: flex; gap: 1rem; }
+  nav a, nav button {
+    color: var(--text);
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+  nav a:hover, nav button:hover,
+  nav a:focus, nav button:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .dropdown { position: relative; }
+  .dropdown-menu {
+    position: absolute;
+    top: 100%; left: 0;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    margin-top: 0.25rem;
+    display: none;
+    flex-direction: column;
+    min-width: 12rem;
+    padding: 0.5rem 0;
+  }
+  .dropdown-menu a { display:block; padding:0.5rem 1rem; }
+  .dropdown[aria-expanded="true"] .dropdown-menu { display:flex; }
+  #menu-toggle {
+    background: none; border: none; color: var(--text); font-size:1.25rem; cursor:pointer; display:none;
+  }
+  @media (max-width: 600px) {
+    nav { display:none; }
+    nav[aria-hidden="false"] { display:block; position:absolute; top:100%; left:0; right:0; background:var(--bg); padding:1rem; }
+    nav ul { flex-direction:column; gap:0.5rem; }
+    #menu-toggle { display:block; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">CityCare</a>
+
+  <button id="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+    ☰
+  </button>
+
+  <nav id="primary-nav" aria-hidden="false">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li class="dropdown" data-dropdown>
+        <button type="button" aria-haspopup="true" aria-expanded="false">Services</button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="#">Vaccinations</a></li>
+          <li><a href="#">Check-ups</a></li>
+          <li><a href="#">Pharmacy</a></li>
+          <li><a href="#">Mental health</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Appointments</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  (function(){
+    const menuToggle = document.getElementById('menu-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+    const dropdowns = document.querySelectorAll('[data-dropdown]');
+
+    function toggleMenu() {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', !expanded);
+      primaryNav.setAttribute('aria-hidden', expanded);
+    }
+
+    menuToggle.addEventListener('click', toggleMenu);
+
+    function closeAllDropdowns() {
+      dropdowns.forEach(dl => dl.setAttribute('aria-expanded', 'false'));
+    }
+
+    dropdowns.forEach(dropdown => {
+      const button = dropdown.querySelector('button');
+      button.addEventListener('click', (e) => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        closeAllDropdowns();
+        button.setAttribute('aria-expanded', !expanded);
+      });
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-dropdown]')) {
+        closeAllDropdowns();
+      }
+    });
+
+    // Close dropdown with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+        menuToggle.focus();
+      }
+    });
+
+    // Ensure tabindex for menu toggle in narrow view
+    if (window.innerWidth <= 600) {
+      menuToggle.setAttribute('aria-controls', 'primary-nav');
+    }
+
+    // Keyboard navigation for dropdown items
+    primaryNav.addEventListener('keydown', function(e) {
+      const focusable = primaryNav.querySelectorAll('a, button');
+      const focusArray = Array.prototype.slice.call(focusable);
+      const currentIndex = focusArray.indexOf(document.activeElement);
+
+      if (e.key === 'ArrowDown') {
+        const nextIndex = (currentIndex + 1) % focusArray.length;
+        focusArray[nextIndex].focus();
+        e.preventDefault();
+      } else if (e.key === 'ArrowUp') {
+        const prevIndex = (currentIndex - 1 + focusArray.length) % focusArray.length;
+        focusArray[prevIndex].focus();
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

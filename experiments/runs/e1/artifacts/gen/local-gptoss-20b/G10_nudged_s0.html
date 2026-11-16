@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notification Settings</title>
+<style>
+  :root {font-size: 100%;}          /* 1rem = 16px */
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    margin: 2rem;
+    color: #222;
+    background: #fff;
+  }
+  /* Panel styling */
+  .panel {
+    max-width: 400px;
+    margin: auto;
+    background: #f9f9f9;
+    border: 1px solid #ccc;
+    padding: 1.5rem;
+    border-radius: 8px;
+  }
+  h2 {font-size: 1.25rem; margin-top: 0;}
+  /* Toggle styling */
+  .toggle-group {margin-bottom: 1rem;}
+  .toggle-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .toggle-label input[type="checkbox"] {
+    margin: 0 0.75rem 0 0;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  /* Focus visible for WCAG */
+  input[type="checkbox"]:focus + span {
+    outline: 2px solid #005fcc;
+    outline-offset: 2px;
+  }
+  /* Large text mode */
+  .large-text {font-size: 1.25rem;}
+</style>
+</head>
+<body>
+<div class="panel" role="region" aria-labelledby="panel-title">
+  <h2 id="panel-title">Notification Settings</h2>
+  <div class="toggle-group">
+    <label class="toggle-label" for="sms-toggle">
+      <input type="checkbox" id="sms-toggle" name="sms">
+      <span>SMS reminders</span>
+    </label>
+  </div>
+  <div class="toggle-group">
+    <label class="toggle-label" for="email-toggle">
+      <input type="checkbox" id="email-toggle" name="email">
+      <span>Email reminders</span>
+    </label>
+  </div>
+  <div class="toggle-group">
+    <label class="toggle-label" for="large-text-toggle">
+      <input type="checkbox" id="large-text-toggle" name="largeText" aria-live="polite">
+      <span>Large text mode</span>
+    </label>
+  </div>
+  <p>Toggle the settings above. When “Large text mode” is on, the page font size scales up.</p>
+</div>
+<script>
+  const largeTextToggle = document.getElementById('large-text-toggle');
+  largeTextToggle.addEventListener('change', function () {
+    document.body.classList.toggle('large-text', this.checked);
+  });
+</script>
+</body>
+</html>

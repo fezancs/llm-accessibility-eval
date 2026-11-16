@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Three‑Step Registration Form</title>
+<style>
+  body {font-family: Arial, sans-serif; margin: 30px;}
+  .form-step {display:none;}
+  .form-step.active {display:block;}
+  .progress {display:flex; margin-bottom:20px; list-style:none; padding:0;}
+  .progress li {flex:1; text-align:center; position:relative;}
+  .progress li::before {
+    content: attr(data-step);
+    display:inline-block;
+    width:30px; height:30px;
+    line-height:30px;
+    border-radius:50%; background:#ddd; color:#fff;
+    margin-bottom:10px;
+  }
+  .progress li.active::before {background:#4caf50;}
+  .progress li::after {
+    content:"";
+    position:absolute; top:15px; right:-50%; width:100%; height:4px;
+    background:#ddd; z-index:-1;
+  }
+  .progress li:last-child::after {display:none;}
+  .progress li.active::after {background:#4caf50;}
+  button {margin:5px;}
+</style>
+</head>
+<body>
+
+<h2>Registration</h2>
+
+<ul class="progress" id="progress">
+  <li data-step="1" class="active">Step 1</li>
+  <li data-step="2">Step 2</li>
+  <li data-step="3">Step 3</li>
+</ul>
+
+<form id="regForm" onsubmit="return submitForm()">
+
+  <!-- Step 1 -->
+  <div class="form-step active" id="step-1">
+    <label>Name: <input type="text" id="name" required></label><br><br>
+    <label>Date of Birth: <input type="date" id="dob" required></label>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="form-step" id="step-2">
+    <label>Phone: <input type="tel" id="phone" required></label><br><br>
+    <label>Email: <input type="email" id="email" required></label>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="form-step" id="step-3">
+    <h3>Review Your Details</h3>
+    <p><strong>Name:</strong> <span id="reviewName"></span></p>
+    <p><strong>Date of Birth:</strong> <span id="reviewDob"></span></p>
+    <p><strong>Phone:</strong> <span id="reviewPhone"></span></p>
+    <p><strong>Email:</strong> <span id="reviewEmail"></span></p>
+  </div>
+
+  <div class="navigation">
+    <button type="button" id="backBtn" onclick="changeStep(-1)" style="display:none;">Back</button>
+    <button type="button" id="nextBtn" onclick="changeStep(1)">Next</button>
+    <button type="submit" id="submitBtn" style="display:none;">Submit</button>
+  </div>
+</form>
+
+<script>
+let currentStep = 1;
+const totalSteps = 3;
+
+function updateProgress() {
+  document.querySelectorAll('.progress li').forEach((li, idx) => {
+    li.classList.toggle('active', idx < currentStep);
+  });
+}
+
+function changeStep(delta) {
+  // Validate current step before moving forward
+  if (delta === 1) {
+    const currDiv = document.getElementById(`step-${currentStep}`);
+    if (!currDiv.checkValidity()) {
+      alert('Please fill all required fields.');
+      return;
+    }
+  }
+
+  currentStep += delta;
+  if (currentStep < 1) currentStep = 1;
+  if (currentStep > totalSteps) currentStep = totalSteps;
+
+  // Show/Hide steps
+  for (let i = 1; i <= totalSteps; i++) {
+    const div = document.getElementById(`step-${i}`);
+    div.classList.toggle('active', i === currentStep);
+  }
+
+  // Update buttons
+  document.getElementById('backBtn').style.display = currentStep > 1 ? 'inline-block' : 'none';
+  document.getElementById('nextBtn').style.display = currentStep < totalSteps ? 'inline-block' : 'none';
+  document.getElementById('submitBtn').style.display = currentStep === totalSteps ? 'inline-block' : 'none';
+
+  // Populate review info on step 3
+  if (currentStep === 3) {
+    document.getElementById('reviewName').textContent = document.getElementById('name').value;
+    document.getElementById('reviewDob').textContent = document.getElementById('dob').value;
+    document.getElementById('reviewPhone').textContent = document.getElementById('phone').value;
+    document.getElementById('reviewEmail').textContent = document.getElementById('email').value;
+  }
+
+  updateProgress();
+}
+
+function submitForm() {
+  alert('Registration submitted!\n\n' +
+        'Name: ' + document.getElementById('name').value + '\n' +
+        'DOB: ' + document.getElementById('dob').value + '\n' +
+        'Phone: ' + document.getElementById('phone').value + '\n' +
+        'Email: ' + document.getElementById('email').value);
+  return false; // Prevent actual form submission
+}
+
+// Initialize progress
+updateProgress();
+</script>
+
+</body>
+</html>

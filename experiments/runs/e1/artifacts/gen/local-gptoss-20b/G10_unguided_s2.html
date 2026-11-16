@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Notification Settings</title>
+<style>
+  html { font-size: 1rem; }
+  body { 
+    font-family: Arial, sans-serif; 
+    line-height: 1.5; 
+    background: #f9f9f9; 
+    margin: 0; 
+    padding: 0; 
+  }
+  body.large-text { font-size: 1.5rem; }
+  .settings-panel {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 400px;
+    margin: 40px auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .settings-panel h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+  }
+  .toggle {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 1rem;
+  }
+  .toggle input[type="checkbox"] {
+    margin-right: 12px;
+    transform: scale(1.3);
+  }
+</style>
+</head>
+<body>
+<div class="settings-panel">
+  <h2>Notification Settings</h2>
+  <label class="toggle">
+    <input type="checkbox" id="sms-toggle">
+    <span>SMS reminders</span>
+  </label>
+  <label class="toggle">
+    <input type="checkbox" id="email-toggle">
+    <span>Email reminders</span>
+  </label>
+  <label class="toggle">
+    <input type="checkbox" id="large-text-toggle">
+    <span>Large text mode</span>
+  </label>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const largeTextToggle = document.getElementById('large-text-toggle');
+    largeTextToggle.addEventListener('change', function() {
+      if (this.checked) {
+        document.body.classList.add('large-text');
+      } else {
+        document.body.classList.remove('large-text');
+      }
+    });
+  });
+</script>
+</body>
+</html>

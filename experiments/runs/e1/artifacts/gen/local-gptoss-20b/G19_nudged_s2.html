@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cookie Consent Example</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:0}
+#cookie-banner{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:#f8f8f8;
+  padding:1rem;
+  box-shadow:0 -2px 5px rgba(0,0,0,.1);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  z-index:1000;
+}
+#cookie-banner p{margin:0;font-size:1rem}
+#cookie-banner .buttons{display:flex;gap:.5rem;margin-top:.5rem}
+#cookie-banner button{
+  background:#0066cc;
+  color:#fff;
+  border:none;
+  padding:.5rem 1rem;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:1rem;
+}
+#cookie-banner button:focus{
+  outline:3px solid #ffbf47;
+  outline-offset:2px;
+}
+#cookie-settings-panel{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#fff;
+  border:1px solid #ccc;
+  border-radius:8px;
+  padding:1rem;
+  width:90%;
+  max-width:400px;
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
+  z-index:1100;
+}
+#cookie-settings-panel h2{margin-top:0;font-size:1.2rem}
+#cookie-settings-panel .checkboxes{margin:1rem 0}
+#cookie-settings-panel .checkboxes label{
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+}
+#cookie-settings-panel button{
+  background:#0066cc;
+  color:#fff;
+  border:none;
+  padding:.5rem 1rem;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:1rem;
+}
+#cookie-settings-panel button:focus{
+  outline:3px solid #ffbf47;
+  outline-offset:2px;
+}
+#cookie-settings-panel button.close{
+  background:#444;
+  margin-left:1rem;
+}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="cookie-banner" role="region" aria-label="Cookie consent">
+  <p>We use cookies to make this site work and to understand how it is used.</p>
+  <div class="buttons">
+    <button id="accept-all">Accept all</button>
+    <button id="reject-all">Reject all</button>
+    <button id="cookie-settings">Cookie settings</button>
+  </div>
+</div>
+
+<dialog id="cookie-settings-panel" role="dialog" aria-modal="true" aria-labelledby="cookie-settings-title" class="hidden">
+  <h2 id="cookie-settings-title">Cookie settings</h2>
+  <form id="cookie-form">
+    <div class="checkboxes">
+      <label><input type="checkbox" name="necessary" checked disabled> Necessary</label>
+      <label><input type="checkbox" name="analytics"> Analytics</label>
+      <label><input type="checkbox" name="marketing"> Marketing</label>
+    </div>
+    <button id="save-preferences">Save preferences</button>
+    <button type="button" class="close" id="close-panel">Close</button>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  const banner=document.getElementById('cookie-banner');
+  const acceptBtn=document.getElementById('accept-all');
+  const rejectBtn=document.getElementById('reject-all');
+  const settingsBtn=document.getElementById('cookie-settings');
+  const dialog=document.getElementById('cookie-settings-panel');
+  const saveBtn=document.getElementById('save-preferences');
+  const closeBtn=document.getElementById('close-panel');
+  const form=document.getElementById('cookie-form');
+  const CONSENT_KEY='cookieConsent';
+
+  function setConsent(cons){localStorage.setItem(CONSENT_KEY,JSON.stringify(cons));}
+  function getConsent(){try{return JSON.parse(localStorage.getItem(CONSENT_KEY));}catch{return null;}}
+  function hideBanner(){banner.classList.add('hidden');}
+  function showBanner(){banner.classList.remove('hidden');}
+  function showDialog(){dialog.showModal();dialog.classList.remove('hidden');form.elements.analytics.focus();}
+  function hideDialog(){dialog.close();dialog.classList.add('hidden');}
+
+  acceptBtn.addEventListener('click',()=>{setConsent({necessary:true,analytics:true,marketing:true});hideBanner();});
+  rejectBtn.addEventListener('click',()=>{setConsent({necessary:true,analytics:false,marketing:false});hideBanner();});
+  settingsBtn.addEventListener('click',showDialog);
+  saveBtn.addEventListener('click',()=>{const analytics=form.elements.analytics.checked;const marketing=form.elements.marketing.checked;setConsent({necessary:true,analytics,marketing});hideDialog();hideBanner();});
+  closeBtn.addEventListener('click',hideDialog);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();hideDialog();});
+  dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hideDialog();}});
+
+  if(getConsent()){hideBanner();}else{showBanner();}
+})();
+</script>
+
+<main style="padding:1rem">
+  <h1>Welcome to the site</h1>
+  <p>This is a sample page to demonstrate the cookie consent banner.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vel lacus id urna auctor condimentum.</p>
+</main>
+</body>
+</html>

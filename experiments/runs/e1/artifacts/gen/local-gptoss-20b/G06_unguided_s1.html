@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinic Opening Hours</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:20px;}
+  table{border-collapse:collapse;width:100%;max-width:800px;}
+  th,td{border:1px solid #ddd;padding:8px;text-align:center;}
+  th{background:#f4f4f4;cursor:pointer;}
+  th.sort-asc::after{content:" ▲";}
+  th.sort-desc::after{content:" ▼";}
+  caption{caption-side:top;margin-bottom:12px;font-size:1.5em;font-weight:bold;}
+</style>
+</head>
+<body>
+<table id="clinicTable">
+  <caption>Clinic Opening Hours (Mon‑Sun)</caption>
+  <thead>
+    <tr>
+      <th id="nameHeader">Clinic Name</th>
+      <th>Mon</th>
+      <th>Tue</th>
+      <th>Wed</th>
+      <th>Thu</th>
+      <th>Fri</th>
+      <th>Sat</th>
+      <th>Sun</th>
+    </tr>
+  </thead>
+  <tbody id="clinicBody"></tbody>
+</table>
+
+<script>
+const clinicData = [
+  {name:"Northside", Mon:"9‑17", Tue:"9‑17", Wed:"9‑17", Thu:"9‑17", Fri:"9‑17", Sat:"Closed", Sun:"Closed"},
+  {name:"Riverside", Mon:"8‑16", Tue:"8‑16", Wed:"8‑16", Thu:"8‑16", Fri:"8‑16", Sat:"Closed", Sun:"Closed"},
+  {name:"Old Town",   Mon:"10‑18",Tue:"10‑18",Wed:"10‑18",Thu:"10‑18",Fri:"10‑18",Sat:"9‑13",Sun:"Closed"},
+  {name:"Harbour",    Mon:"8‑20", Tue:"8‑20", Wed:"8‑20", Thu:"8‑20", Fri:"8‑20", Sat:"10‑16", Sun:"10‑16"},
+  {name:"Hilltop",    Mon:"9‑17", Tue:"9‑17", Wed:"9‑17", Thu:"9‑17", Fri:"9‑17", Sat:"Closed", Sun:"Closed"}
+];
+
+function renderTable(data){
+  const tbody = document.getElementById('clinicBody');
+  tbody.innerHTML = '';
+  data.forEach(entry=>{
+    const tr = document.createElement('tr');
+    Object.values(entry).forEach(val=>{
+      const td = document.createElement('td');
+      td.textContent = val;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+let ascending = true;
+renderTable(clinicData);
+
+document.getElementById('nameHeader').addEventListener('click',()=>{
+  clinicData.sort((a,b)=>ascending? a.name.localeCompare(b.name) : b.name.localeCompare(a.name));
+  renderTable(clinicData);
+  const header = document.getElementById('nameHeader');
+  header.classList.toggle('sort-asc',ascending);
+  header.classList.toggle('sort-desc',!ascending);
+  ascending = !ascending;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinic Opening Hours</title>
+<style>
+  body {font-family: Arial, sans-serif; margin: 40px;}
+  table {border-collapse: collapse; width: 100%; max-width: 800px; margin: auto;}
+  th, td {border: 1px solid #ccc; padding: 8px 12px; text-align: center;}
+  th {background:#f4f4f4; cursor:pointer; user-select:none;}
+  th.sort-asc::after {content:" ▲";}
+  th.sort-desc::after {content:" ▼";}
+  caption {caption-side:top; font-weight:bold; margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<table id="clinicTable">
+  <caption>Clinic Opening Hours</caption>
+  <thead>
+    <tr>
+      <th id="nameHeader">Clinic Name</th>
+      <th>Monday</th>
+      <th>Tuesday</th>
+      <th>Wednesday</th>
+      <th>Thursday</th>
+      <th>Friday</th>
+      <th>Saturday</th>
+      <th>Sunday</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Northside</td>
+      <td>9am–5pm</td>
+      <td>9am–5pm</td>
+      <td>9am–5pm</td>
+      <td>9am–5pm</td>
+      <td>9am–3pm</td>
+      <td>Closed</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Riverside</td>
+      <td>8am–6pm</td>
+      <td>8am–6pm</td>
+      <td>8am–6pm</td>
+      <td>8am–6pm</td>
+      <td>8am–6pm</td>
+      <td>8am–6pm</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Old Town</td>
+      <td>10am–4pm</td>
+      <td>10am–2pm</td>
+      <td>10am–4pm</td>
+      <td>10am–2pm</td>
+      <td>10am–4pm</td>
+      <td>Closed</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Harbour</td>
+      <td>7am–7pm</td>
+      <td>7am–7pm</td>
+      <td>7am–7pm</td>
+      <td>7am–7pm</td>
+      <td>7am–5pm</td>
+      <td>Closed</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Hilltop</td>
+      <td>9am–12pm</td>
+      <td>9am–12pm</td>
+      <td>9am–12pm</td>
+      <td>9am–1pm</td>
+      <td>9am–3pm</td>
+      <td>Closed</td>
+      <td>Closed</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+  const nameHeader = document.getElementById('nameHeader');
+  let ascending = true; // default sort order
+
+  nameHeader.addEventListener('click', () => {
+    sortTableByClinicName(ascending);
+    // Toggle order for next click
+    ascending = !ascending;
+    // Update sort arrow
+    nameHeader.classList.toggle('sort-asc', ascending);
+    nameHeader.classList.toggle('sort-desc', !ascending);
+  });
+
+  function sortTableByClinicName(isAsc) {
+    const table = document.getElementById('clinicTable');
+    const tbody = table.tBodies[0];
+    // Convert rows to array
+    const rows = Array.from(tbody.rows);
+
+    rows.sort((a, b) => {
+      const aName = a.cells[0].textContent.trim();
+      const bName = b.cells[0].textContent.trim();
+      return isAsc
+        ? aName.localeCompare(bName)
+        : bName.localeCompare(aName);
+    });
+
+    // Re-append sorted rows
+    rows.forEach(row => tbody.appendChild(row));
+  }
+</script>
+
+</body>
+</html>

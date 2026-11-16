@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CityCare Services Tabs</title>
+<style>
+  body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:2rem;
+    background:#f1f1f1;
+    color:#212121;
+  }
+  .tabs{
+    display:flex;
+    border-bottom:2px solid #ccc;
+    margin-bottom:1rem;
+  }
+  .tabs button{
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:1rem 1.5rem;
+    font-size:1rem;
+    color:#212121;
+    border-bottom:3px solid transparent;
+  }
+  .tabs button[aria-selected="true"]{
+    border-color:#0066cc;
+    font-weight:bold;
+  }
+  .tabs button:focus{
+    outline:2px solid #0066cc;
+    outline-offset:2px;
+  }
+  .tabpanel{
+    padding:1rem;
+    background:#fff;
+    border:1px solid #ccc;
+    border-top:none;
+  }
+  .hidden{
+    display:none;
+  }
+</style>
+</head>
+<body>
+<div class="tabs" role="tablist" aria-label="CityCare Services">
+  <button id="tab-vaccinations" role="tab" aria-controls="panel-vaccinations" aria-selected="true" tabindex="0">Vaccinations</button>
+  <button id="tab-checkups" role="tab" aria-controls="panel-checkups" aria-selected="false" tabindex="-1">Check‑ups</button>
+  <button id="tab-pharmacy" role="tab" aria-controls="panel-pharmacy" aria-selected="false" tabindex="-1">Pharmacy</button>
+</div>
+
+<div id="panel-vaccinations" role="tabpanel" aria-labelledby="tab-vaccinations" class="tabpanel">
+  <h2>Vaccinations</h2>
+  <p>We offer a wide range of vaccinations to keep your community healthy.</p>
+</div>
+
+<div id="panel-checkups" role="tabpanel" aria-labelledby="tab-checkups" class="tabpanel hidden">
+  <h2>Check‑ups</h2>
+  <p>Regular check‑ups help maintain long‑term wellness for patients.</p>
+</div>
+
+<div id="panel-pharmacy" role="tabpanel" aria-labelledby="tab-pharmacy" class="tabpanel hidden">
+  <h2>Pharmacy</h2>
+  <p>Access prescription medications and health supplies at our onsite pharmacy.</p>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('[role="tab"]');
+  const panels = document.querySelectorAll('[role="tabpanel"]');
+
+  function activateTab(tab) {
+    tabs.forEach(t => {
+      t.setAttribute('aria-selected', 'false');
+      t.setAttribute('tabindex', '-1');
+    });
+    panels.forEach(p => p.classList.add('hidden'));
+
+    tab.setAttribute('aria-selected', 'true');
+    tab.setAttribute('tabindex', '0');
+    tab.focus();
+    const panelId = tab.getAttribute('aria-controls');
+    document.getElementById(panelId).classList.remove('hidden');
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab));
+
+    tab.addEventListener('keydown', e => {
+      const lastIndex = tabs.length - 1;
+      switch (e.key) {
+        case 'ArrowRight':
+          e.preventDefault();
+          activateTab(tabs[(idx + 1) % tabs.length]);
+          break;
+        case 'ArrowLeft':
+          e.preventDefault();
+          activateTab(tabs[(idx - 1 + tabs.length) % tabs.length]);
+          break;
+        case 'Home':
+          e.preventDefault();
+          activateTab(tabs[0]);
+          break;
+        case 'End':
+          e.preventDefault();
+          activateTab(tabs[lastIndex]);
+          break;
+        case 'Enter':
+        case ' ':
+          e.preventDefault();
+          activateTab(tab);
+          break;
+      }
+    });
+  });
+</script>
+</body>
+</html>

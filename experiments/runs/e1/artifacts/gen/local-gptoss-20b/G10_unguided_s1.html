@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Notification Settings Panel</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    transition: font-size 0.3s;
+    font-size: 1rem; /* default font size */
+  }
+  .panel {
+    border: 1px solid #ccc;
+    padding: 1.5rem;
+    max-width: 400px;
+    margin: 0 auto;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  }
+  .panel h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .setting label {
+    font-size: 1rem;
+  }
+  /* Toggle switch */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+  }
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 28px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+  }
+  input:checked + .slider {
+    background-color: #4caf50;
+  }
+  input:checked + .slider:before {
+    transform: translateX(22px);
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+  <h2>Notification Settings</h2>
+  <div class="setting">
+    <label for="sms-toggle">SMS reminders</label>
+    <label class="switch">
+      <input type="checkbox" id="sms-toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="setting">
+    <label for="email-toggle">Email reminders</label>
+    <label class="switch">
+      <input type="checkbox" id="email-toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="setting">
+    <label for="large-text-toggle">Large text mode</label>
+    <label class="switch">
+      <input type="checkbox" id="large-text-toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+</div>
+
+<script>
+  const largeToggle = document.getElementById('large-text-toggle');
+  largeToggle.addEventListener('change', function() {
+    if (this.checked) {
+      document.body.style.fontSize = '1.2rem'; // 20% larger
+    } else {
+      document.body.style.fontSize = '1rem';   // default
+    }
+  });
+</script>
+</body>
+</html>

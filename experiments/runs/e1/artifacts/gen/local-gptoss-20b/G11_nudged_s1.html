@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pain Scale Control</title>
+<style>
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:1rem;
+    margin:2rem;
+    line-height:1.4;
+    color:#111;
+  }
+  fieldset{
+    border:1px solid #ccc;
+    padding:1rem;
+    max-width:400px;
+  }
+  legend{
+    font-weight:bold;
+  }
+  label{
+    display:block;
+    margin-bottom:.5rem;
+  }
+  .slider-container{
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+  }
+  .slider{
+    flex:auto;
+  }
+  #pain-scale-value{
+    font-weight:bold;
+    min-width:2ch;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+<form>
+  <fieldset>
+    <legend>Pain Severity</legend>
+    <label for="pain-scale">Select your pain level</label>
+    <div class="slider-container">
+      <input type="range" id="pain-scale" name="pain-scale"
+             min="0" max="10" step="1" value="5"
+             aria-valuemin="0" aria-valuemax="10" aria-valuenow="5"
+             aria-describedby="pain-scale-desc" class="slider">
+      <span id="pain-scale-value" role="status" aria-live="polite">5</span>
+    </div>
+    <p id="pain-scale-desc">
+      Pain level ranges from 0 (no pain) to 10 (worst pain imaginable).
+    </p>
+  </fieldset>
+</form>
+
+<script>
+  const slider = document.getElementById('pain-scale');
+  const valueDisplay = document.getElementById('pain-scale-value');
+  const updateValue = () => {
+    const val = slider.value;
+    valueDisplay.textContent = val;
+    slider.setAttribute('aria-valuenow', val);
+  };
+  slider.addEventListener('input', updateValue);
+</script>
+</body>
+</html>

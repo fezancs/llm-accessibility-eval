@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessible Three‑Step Registration Form</title>
+<style>
+ body{
+  font-family:Arial,Helvetica,sans-serif;
+  margin:2rem;
+  background:#fff;
+  color:#222;
+ }
+ h1{
+  margin-bottom:1rem;
+ }
+ .progress{
+  font-weight:bold;
+  margin-bottom:1rem;
+ }
+ .form-group{
+  margin-bottom:1rem;
+ }
+ label{
+  display:block;
+  margin-bottom:.25rem;
+ }
+ input{
+  width:100%;
+  padding:.5rem;
+  border:1px solid #ccc;
+  border-radius:.25rem;
+  box-sizing:border-box;
+ }
+ button{
+  padding:.5rem 1rem;
+  margin-right:.5rem;
+  background:#005fcc;
+  color:#fff;
+  border:none;
+  border-radius:.25rem;
+  cursor:pointer;
+ }
+ button:hover{
+  background:#004aaa;
+ }
+ button:focus{
+  outline:2px solid #ffbf47;
+  outline-offset:.5px;
+ }
+ fieldset{
+  display:none;
+  border:none;
+  margin:0;
+  padding:0;
+ }
+ fieldset.active{
+  display:block;
+ }
+ .buttons{
+  margin-top:1rem;
+ }
+</style>
+</head>
+<body>
+<h1>Registration</h1>
+<div id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" class="progress">Step 1 of 3: Name and Date of Birth</div>
+
+<form id="registrationForm" novalidate>
+  <!-- Step 1 -->
+  <fieldset id="step1" class="active">
+    <legend>Name and Date of Birth</legend>
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" name="firstName" required>
+    </div>
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName" name="lastName" required>
+    </div>
+    <div class="form-group">
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob" required>
+    </div>
+    <div class="buttons">
+      <button type="button" id="next1">Next</button>
+    </div>
+  </fieldset>
+
+  <!-- Step 2 -->
+  <fieldset id="step2">
+    <legend>Contact Information</legend>
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" pattern="\\+?[0-9]{10,15}" title="Phone number must be 10–15 digits, optionally prefixed with ‘+’" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    <div class="buttons">
+      <button type="button" id="back2">Back</button>
+      <button type="button" id="next2">Next</button>
+    </div>
+  </fieldset>
+
+  <!-- Step 3 -->
+  <fieldset id="step3">
+    <legend>Review Your Information</legend>
+    <div id="review" style="margin-bottom:1rem;"></div>
+    <div class="buttons">
+      <button type="button" id="back3">Back</button>
+      <button type="submit" id="submitBtn">Submit</button>
+    </div>
+  </fieldset>
+</form>
+
+<script>
+ (function(){
+  const steps = ['step1','step2','step3'];
+  const stepTitles = ['Name and Date of Birth','Contact Information','Review Information'];
+  let current = 0;
+
+  const progress = document.getElementById('progress');
+  const form = document.getElementById('registrationForm');
+
+  function updateProgress(){
+   progress.setAttribute('aria-valuenow', current+1);
+   const text = 'Step ' + (current+1) + ' of 3: ' + stepTitles[current];
+   progress.textContent = text;
+   progress.setAttribute('aria-label', text);
+  }
+
+  function showStep(index){
+   steps.forEach((id,i)=>{
+     const fs = document.getElementById(id);
+     if(i===index){
+       fs.classList.add('active');
+       // enable inputs
+       fs.querySelectorAll('input,button').forEach(el=>{
+         el.disabled = false;
+       });
+       // focus first input or submit button
+       const first = fs.querySelector('input,.buttons button');
+       if(first) first.focus();
+     }else{
+       fs.classList.remove('active');
+       // disable inputs
+       fs.querySelectorAll('input,button').forEach(el=>{
+         el.disabled = true;
+       });
+     }
+   });
+   current = index;
+   updateProgress();
+  }
+
+  function validateStep(index){
+   const fs = document.getElementById(steps[index]);
+   const inputs = fs.querySelectorAll('input');
+   let valid = true;
+   inputs.forEach(inp=>{ if(!inp.checkValidity()){ inp.reportValidity(); valid = false; }});
+   return valid;
+  }
+
+  // Button handlers
+  document.getElementById('next1').addEventListener('click',() =>{
+    if(validateStep(0)) showStep(1);
+  });
+
+  document.getElementById('back2').addEventListener('click',()=> showStep(0));
+
+  document.getElementById('next2').addEventListener('click',() =>{
+    if(validateStep(1)) showStep(2);
+  });
+
+  document.getElementById('back3').addEventListener('click',()=> showStep(1));
+
+  // Populate review text
+  function populateReview(){
+   const reviewDiv = document.getElementById('review');
+   const values = {
+     'First Name': document.getElementById('firstName').value,
+     'Last Name': document.getElementById('lastName').value,
+     'Date of Birth': document.getElementById('dob').value,
+     'Phone Number': document.getElementById('phone').value,
+     'Email Address': document.getElementById('email').value
+   };
+   const list = Object.entries(values).map(([k,v])=>`<div><strong>${k}:</strong> ${v}</div>`).join('');
+   reviewDiv.innerHTML = list;
+  }
+
+  // Submit handling
+  form.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    populateReview();
+    alert('Registration successful!');
+    console.log('Submitted data:', {
+      firstName: document.getElementById('firstName').value,
+      lastName: document.getElementById('lastName').value,
+      dob: document.getElementById('dob').value,
+      phone: document.getElementById('phone').value,
+      email: document.getElementById('email').value
+    });
+  });
+
+  // When moving to step 3, fill review
+  document.getElementById('next2').addEventListener('click',populateReview);
+ })();
+</script>
+</body>
+</html>

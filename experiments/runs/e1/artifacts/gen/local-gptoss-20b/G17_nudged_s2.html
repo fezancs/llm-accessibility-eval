@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Referral Letter Upload</title>
+<style>
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    margin:2rem;
+    color:#222;
+  }
+  .dropzone{
+    border:2px dashed #999;
+    padding:1.5rem;
+    border-radius:6px;
+    text-align:center;
+    color:#444;
+    cursor:pointer;
+    transition:border-color .2s,background-color .2s;
+  }
+  .dropzone.dragover{
+    border-color:#666;
+    background-color:#f5f5f5;
+  }
+  .dropzone:focus{
+    outline:2px solid #005fcc;
+    outline-offset:2px;
+  }
+  .file-list{
+    margin-top:1.5rem;
+  }
+  .file-list ul{
+    list-style:none;
+    padding-left:0;
+  }
+  .file-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:.5rem .5rem .5rem .75rem;
+    border-bottom:1px solid #ddd;
+  }
+  .file-name{
+    flex:1 1 auto;
+    margin-right:.5rem;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .file-size{
+    margin-right:.5rem;
+    color:#666;
+  }
+  .remove-file{
+    background:none;
+    border:none;
+    font-size:1.2rem;
+    color:#d00;
+    cursor:pointer;
+    padding:.2rem;
+    line-height:1;
+  }
+  .remove-file:focus{
+    outline:2px solid #005fcc;
+  }
+  .remove-file:hover{
+    color:red;
+  }
+</style>
+</head>
+<body>
+<h1>Upload Referral Letter</h1>
+<div id="uploadArea"
+     class="dropzone"
+     tabindex="0"
+     role="button"
+     aria-label="File upload area. Drag files into this area or press Enter to open the file dialog."
+>
+  <p>Drag files here or click to select</p>
+  <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt" multiple hidden>
+</div>
+
+<div class="file-list">
+  <h2 aria-live="polite" id="fileListHeading">Uploaded Files</h2>
+  <ul id="fileList" aria-labelledby="fileListHeading"></ul>
+</div>
+
+<script>
+  // Utility to format file sizes
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' bytes';
+    var kb = bytes / 1024;
+    if (kb < 1024) return kb.toFixed(1) + ' KB';
+    var mb = kb / 1024;
+    if (mb < 1024) return mb.toFixed(1) + ' MB';
+    var gb = mb / 1024;
+    return gb.toFixed(1) + ' GB';
+  }
+
+  const uploadArea = document.getElementById('uploadArea');
+  const fileInput = document.getElementById('fileInput');
+  const fileList = document.getElementById('fileList');
+
+  function addFile(item) {
+    const li = document.createElement('li');
+    li.className = 'file-item';
+    li.setAttribute('role', 'listitem');
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'file-name';
+    nameSpan.textContent = item.name;
+
+    const sizeSpan = document.createElement('span');
+    sizeSpan.className = 'file-size';
+    sizeSpan.textContent = formatBytes(item.size);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-file';
+    removeBtn.setAttribute('aria-label', `Remove file ${item.name}`);
+    removeBtn.innerHTML = '<span aria-hidden="true">&times;</span>';
+    removeBtn.addEventListener('click', () => li.remove());
+
+    li.append(nameSpan, sizeSpan, removeBtn);
+    fileList.appendChild(li);
+  }
+
+  function handleFiles(files) {
+    Array.from(files).forEach(addFile);
+  }
+
+  uploadArea.addEventListener('click', () => fileInput.click());
+
+  uploadArea.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  fileInput.addEventListener('change', e => {
+    handleFiles(e.target.files);
+    fileInput.value = ''; // reset for subsequent uploads
+  });
+
+  ['dragenter', 'dragover'].forEach(event => {
+    uploadArea.addEventListener(event, e => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+  });
+
+  ['dragleave', 'dragend'].forEach(event => {
+    uploadArea.addEventListener(event, () => {
+      uploadArea.classList.remove('dragover');
+    });
+  });
+
+  uploadArea.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    if (e.dataTransfer && e.dataTransfer.files) {
+      handleFiles(e.dataTransfer.files);
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare Services</title>
+<style>
+  body {font-family: Arial, sans-serif; margin: 20px;}
+  .tabs {display: flex; border-bottom: 2px solid #333;}
+  .tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid #333;
+    border-bottom: none;
+    background: #f4f4f4;
+    margin-right: 5px;
+  }
+  .tab.active {background: #fff; font-weight: bold;}
+  .panel {display: none; padding: 20px; border: 1px solid #333;}
+  .panel.active {display: block;}
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <div class="tab active" data-panel="vaccinations">Vaccinations</div>
+  <div class="tab" data-panel="checkups">Check-ups</div>
+  <div class="tab" data-panel="pharmacy">Pharmacy</div>
+</div>
+
+<div id="vaccinations" class="panel active">
+  <h2>Vaccinations</h2>
+  <p>Keep your child healthy with timely vaccinations. Our clinic offers a full range of vaccines for children of all ages.</p>
+</div>
+
+<div id="checkups" class="panel">
+  <h2>Check-ups</h2>
+  <p>Annual check-ups help catch potential health issues early. Schedule appointments with our experienced pediatricians.</p>
+</div>
+
+<div id="pharmacy" class="panel">
+  <h2>Pharmacy</h2>
+  <p>Need prescription medication or over-the-counter advice? Visit our on-site pharmacy for quick, reliable service.</p>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Remove active classes
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      // Add active to clicked tab and its panel
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.panel).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

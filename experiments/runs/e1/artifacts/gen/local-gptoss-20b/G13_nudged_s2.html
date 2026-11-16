@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to prepare for a blood test | Health Information</title>
+<style>
+body{font-family:Arial,sans-serif;margin:2rem;color:#000;background:#fff;}
+a{text-decoration:none;color:#0066cc;}
+a:hover{text-decoration:underline;}
+nav[aria-label="breadcrumb"]{font-size:0.9rem;margin-bottom:1rem;}
+nav[aria-label="breadcrumb"] ol{list-style:none;padding:0;margin:0;}
+nav[aria-label="breadcrumb"] li{display:inline;}
+nav[aria-label="breadcrumb"] li+li::before{content:" > ";padding:0 0.2rem;}
+h1{font-size:1.8rem;margin-top:.5rem;margin-bottom:1rem;}
+section{margin-bottom:1.5rem;}
+button{padding:.4rem .8rem;font-size:1rem;margin-right:.5rem;cursor:pointer;border:1px solid #0066cc;border-radius:4px;background:#0066cc;color:#fff;}
+button:hover{background:#004999;}
+button:focus{outline:3px solid #ffbf00;}
+@media print{
+body{margin:1rem;}
+button.print{display:none;}
+}
+</style>
+</head>
+<body>
+<nav aria-label="breadcrumb">
+<ol>
+<li><a href="#">Home</a></li>
+<li><a href="#">Health information</a></li>
+<li>Tests</li>
+</ol>
+</nav>
+<h1>How to prepare for a blood test</h1>
+
+<section>
+<h2>Before your test</h2>
+<p>Before your blood test, review your doctor’s fasting instructions carefully. Check for any medication interactions that could affect results. Stay hydrated by drinking water until the time of the test, but avoid large amounts immediately prior. Note any recent illnesses or injuries that may skew results. Schedule the appointment conveniently to avoid rushing when you arrive and feel calm during the visit.</p>
+</section>
+
+<section>
+<h2>On the day</h2>
+<p>Arrive at the clinic a few minutes early. Wear loose, short‑sleeved clothing for easy access to your arm. Bring your ID and insurance card. Shake off any caffeine or nicotine, as these can affect results. Bring a list of current medications, supplements, and recent health changes to discuss with the phlebotomist.</p>
+</section>
+
+<section>
+<h2>After your test</h2>
+<p>Once the sample is taken, sit or lie down for a few minutes to allow your blood pressure to stabilize. Avoid strenuous activity for at least 24 hours, especially heavy lifting or intense exercise. If you feel faint, rest, hydrate, and inform the nurse. Most people can resume normal activities the same day, but follow any doctor‑specific recommendations to keep safe.</p>
+</section>
+
+<button id="printBtn" class="print">Print this page</button>
+
+<section>
+<h2>Was this page helpful?</h2>
+<div role="group" aria-labelledby="helpfulQuestion">
+<button aria-pressed="false" id="yesBtn">Yes</button>
+<button aria-pressed="false" id="noBtn">No</button>
+</div>
+</section>
+
+<script>
+document.getElementById('printBtn').addEventListener('click',()=>{window.print();});
+let yesBtn=document.getElementById('yesBtn'),noBtn=document.getElementById('noBtn');
+[yesBtn,noBtn].forEach(btn=>{
+btn.addEventListener('click',()=>{
+btn.setAttribute('aria-pressed','true');
+[yesBtn,noBtn].filter(b=>b!==btn).forEach(b=>b.setAttribute('aria-pressed','false'));
+alert('Thank you for your feedback!');
+});
+});
+</script>
+</body>
+</html>

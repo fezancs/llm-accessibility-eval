@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flu‑Vaccine Eligibility Checker</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    margin: 2rem;
+    color: #202020;
+  }
+  form div {
+    margin-bottom: 1rem;
+  }
+  label {
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  input {
+    padding: 0.4rem;
+    width: 100%;
+    max-width: 20rem;
+    font-size: 1rem;
+  }
+  button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  button:focus-visible {
+    outline: 3px solid #005fcc;
+    outline-offset: 3px;
+  }
+  #result {
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<h1>Flu‑Vaccine Eligibility Checker</h1>
+<p>Enter your details below and click “Check eligibility”.</p>
+<form id="eligibilityForm" novalidate>
+  <div>
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" min="0" required aria-required="true">
+  </div>
+  <div>
+    <label for="postcode">Postcode</label>
+    <input type="text" id="postcode" name="postcode" required aria-required="true">
+  </div>
+  <button type="submit">Check eligibility</button>
+</form>
+<div id="result" aria-live="polite" role="status"></div>
+<script>
+  document.getElementById('eligibilityForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const ageValue = parseInt(document.getElementById('age').value, 10);
+    const resultDiv = document.getElementById('result');
+    if (!isNaN(ageValue) && ageValue >= 65) {
+      resultDiv.textContent = 'You are eligible for a free flu vaccination.';
+    } else {
+      resultDiv.textContent = 'You are not eligible for a free flu vaccination.';
+    }
+  });
+</script>
+</body>
+</html>

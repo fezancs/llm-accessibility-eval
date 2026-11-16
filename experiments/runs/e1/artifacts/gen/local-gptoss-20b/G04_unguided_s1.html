@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FAQ</title>
+<style>
+ body{font-family:Arial,Helvetica,sans-serif;margin:2rem;}
+ .faq-item{border-bottom:1px solid #ddd;}
+ .faq-question{
+     width:100%;text-align:left;background:#f4f4f4;border:none;cursor:pointer;
+     padding:0.75rem 1rem;font-weight:600;font-size:1.05rem;
+ }
+ .faq-answer{
+     padding:0.75rem 1.5rem;display:none;background:#fafafa;border-left:4px solid #4CAF50;
+ }
+ .faq-answer.visible{display:block;}
+</style>
+</head>
+<body>
+<h1>Frequently Asked Questions</h1>
+<div class="faq" role="region" aria-labelledby="faq-title">
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false" aria-controls="ans1" id="q1">
+      How do I book an appointment?
+    </button>
+    <div class="faq-answer" id="ans1" role="region" aria-labelledby="q1">
+        You can book an appointment online through our website by selecting the desired service and time slot. If you prefer, call our booking line and a staff member will assist you.
+    </div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false" aria-controls="ans2" id="q2">
+      Can I bring someone with me?
+    </button>
+    <div class="faq-answer" id="ans2" role="region" aria-labelledby="q2">
+        Yes, you are welcome to bring a companion for support during your appointment. However, we ask that non‑medical staff remain outside the examination room to maintain privacy.
+    </div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false" aria-controls="ans3" id="q3">
+      Is parking available?
+    </button>
+    <div class="faq-answer" id="ans3" role="region" aria-labelledby="q3">
+        We offer free parking in the building's lot with 200 spaces available. Be sure to display your parking permit in the vehicle’s dashboard within 10 minutes of arrival.
+    </div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false" aria-controls="ans4" id="q4">
+      How do I get my test results?
+    </button>
+    <div class="faq-answer" id="ans4" role="region" aria-labelledby="q4">
+        Your test results will be available on your patient portal within 48 hours of completion. Alternatively, a nurse will call you if you are unable to access the portal.
+    </div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false" aria-controls="ans5" id="q5">
+      What if I need an interpreter?
+    </button>
+    <div class="faq-answer" id="ans5" role="region" aria-labelledby="q5">
+        We provide free interpretation services in over 25 languages for scheduled appointments. Simply let your provider know in advance you require an interpreter, and we will arrange one for you.
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.faq-question').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var ans = document.getElementById(this.getAttribute('aria-controls'));
+    var expanded = this.getAttribute('aria-expanded') === 'true';
+    ans.classList.toggle('visible');
+    this.setAttribute('aria-expanded', !expanded);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pain Scale Control</title>
+<style>
+  body {font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9;}
+  .pain-scale {margin: 30px auto; width: 300px; text-align: center;}
+  .pain-scale label {display: block; margin-bottom: 10px; font-weight: bold;}
+  .pain-range {width: 100%; margin: 10px 0;}
+  .pain-output {font-size: 1.5em; font-weight: bold;}
+  .end-labels {display: flex; justify-content: space-between; font-size: .9em;}
+</style>
+</head>
+<body>
+<div class="pain-scale">
+  <label for="pain-slider">Pain Severity</label>
+  <input type="range" id="pain-slider" class="pain-range" min="0" max="10" step="1" value="0">
+  <div>
+    <span class="pain-output" id="pain-value">0</span>
+  </div>
+  <div class="end-labels">
+    <span>No pain</span>
+    <span>Worst pain imaginable</span>
+  </div>
+</div>
+
+<script>
+  const slider = document.getElementById('pain-slider');
+  const valueDisplay = document.getElementById('pain-value');
+  slider.addEventListener('input', () => {
+    valueDisplay.textContent = slider.value;
+  });
+</script>
+</body>
+</html>

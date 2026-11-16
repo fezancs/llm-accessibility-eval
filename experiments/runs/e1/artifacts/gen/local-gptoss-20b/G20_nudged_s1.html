@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare – Footer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --bg:#2c3e50;
+    --text:#ecf0f1;
+    --accent:#e67e22;
+    --focus:#f39c12;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:Arial,Helvetica,sans-serif;background:#f5f5f5;color:#333;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  footer{background:var(--bg);color:var(--text);padding:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;}
+  .footer-col{flex:1 1 200px;margin:1rem;}
+  .contact h3, .newsletter h3{margin-bottom:0.8rem;}
+  .contact address{font-style:normal;}
+  .social-icons{display:flex;gap:1rem;margin-top:0.5rem;}
+  .social-icons a{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;}
+  .social-icons svg{width:100%;height:100%;fill:currentColor;}
+  .social-icons a.facebook{color:#1877F2;}
+  .social-icons a.x{color:#1DA1F2;}
+  .social-icons a.instagram{color:#C13584;}
+  .social-icons a.youtube{color:#FF0000;}
+  .social-icons a:focus{outline:2px dashed var(--focus);outline-offset:2px;}
+  .newsletter form{display:flex;flex-direction:column;gap:0.5rem;}
+  .newsletter input{padding:0.6rem;border:1px solid #ccc;border-radius:4px;width:100%;max-width:300px;}
+  .newsletter button{padding:0.6rem 1rem;background:var(--accent);color:white;border:none;border-radius:4px;cursor:pointer;width:100%;max-width:300px;}
+  .newsletter button:hover{background:var(--focus);}
+  .newsletter button:focus{outline:2px dashed var(--focus);outline-offset:2px;}
+  .visually-hidden{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(100%);
+  }
+  @media (max-width:600px){
+    footer{flex-direction:column;}
+    .footer-col{margin:0.5rem 0;}
+  }
+</style>
+</head>
+<body>
+
+<footer>
+  <div class="footer-col contact">
+    <h3>Contact Us</h3>
+    <address>
+      CityCare<br>
+      1 Market Street, Old Town<br>
+      Phone: <a href="tel:+1234567890">+1 234 567 890</a><br>
+      Email: <a href="mailto:info@citycare.org">info@citycare.org</a>
+    </address>
+    <div class="social-icons">
+      <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="facebook" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+      </a>
+      <a href="https://www.x.com" target="_blank" rel="noopener noreferrer" class="x" aria-label="X">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+      </a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="instagram" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+      </a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="youtube" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-col newsletter">
+    <h3>Newsletter</h3>
+    <form id="newsletterForm" novalidate>
+      <label for="email" class="visually-hidden">Email address</label>
+      <input type="email" id="email" name="email" placeholder="Your email" required autocomplete="email">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div id="subscribeMessage" aria-live="polite" style="margin-top:0.5rem;"></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('newsletterForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const msg = document.getElementById('subscribeMessage');
+    if (email) {
+      msg.textContent = 'Thank you for subscribing!';
+      this.reset();
+    } else {
+      msg.textContent = 'Please enter a valid email address.';
+    }
+  });
+</script>
+
+</body>
+</html>

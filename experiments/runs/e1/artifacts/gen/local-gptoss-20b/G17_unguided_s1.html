@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upload Referral Letter</title>
+<style>
+  body{font-family:sans-serif;margin:2rem;background:#f0f2f5;}
+  .drop-area{
+    border:2px dashed #bbb; border-radius:8px;padding:2rem;text-align:center;
+    background:#fff;color:#333;cursor:pointer;transition:background .2s;
+  }
+  .drop-area.highlight{background:#e9f5ff;border-color:#1e90ff;}
+  .drop-area input{display:none;}
+  .file-list{margin-top:1.5rem;}
+  .file-item{display:flex;justify-content:space-between;align-items:center;padding:.5rem .75rem;
+    border-bottom:1px solid #eee;background:#fafafa;}
+  .file-info{display:flex;flex-direction:column;}
+  .file-name{font-weight:500;}
+  .file-size{color:#777;font-size:.85rem;}
+  .remove{
+    background:none;border:none;color:#c00;font-size:1rem;cursor:pointer;
+  }
+  .remove:hover{color:#900;}
+</style>
+</head>
+<body>
+<h2>Upload Referral Letter</h2>
+<div class="drop-area" id="drop-area">
+  <p>Drag & drop a referral letter here or <label for="fileElem" style="color:#1e90ff;cursor:pointer;">select file</label></p>
+  <input type="file" id="fileElem" />
+</div>
+<ul class="file-list" id="fileList"></ul>
+
+<script>
+const dropArea = document.getElementById('drop-area');
+const fileInput = document.getElementById('fileElem');
+const fileList = document.getElementById('fileList');
+let filesArray = [];
+
+// Utility to format bytes
+function formatBytes(bytes) {
+  if (bytes === 0) return '0 Bytes';
+  const k = 1024, sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+// Add files to list
+function addFiles(files) {
+  for (const file of files) {
+    filesArray.push(file);
+    const li = document.createElement('li');
+    li.className = 'file-item';
+    li.dataset.index = filesArray.length - 1;
+
+    const info = document.createElement('div');
+    info.className = 'file-info';
+    const name = document.createElement('span');
+    name.className = 'file-name';
+    name.textContent = file.name;
+    const size = document.createElement('span');
+    size.className = 'file-size';
+    size.textContent = formatBytes(file.size);
+    info.appendChild(name);
+    info.appendChild(size);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove';
+    removeBtn.innerHTML = '&times;';
+    removeBtn.onclick = () => removeFile(li.dataset.index);
+
+    li.appendChild(info);
+    li.appendChild(removeBtn);
+    fileList.appendChild(li);
+  }
+}
+
+function removeFile(index) {
+  // Sync with array
+  filesArray.splice(index, 1);
+  // Re-render list
+  fileList.innerHTML = '';
+  filesArray.forEach(addFiles);
+}
+
+// Drag & Drop handlers
+['dragenter', 'dragover'].forEach(evt => {
+  dropArea.addEventListener(evt, e => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropArea.classList.add('highlight');
+  });
+});
+
+['dragleave', 'drop'].forEach(evt => {
+  dropArea.addEventListener(evt, e => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropArea.classList.remove('highlight');
+  });
+});
+
+dropArea.addEventListener('drop', e => {
+  const dt = e.dataTransfer;
+  const files = dt.files;
+  addFiles(files);
+});
+
+// File input change
+fileInput.addEventListener('change', e => {
+  addFiles(e.target.files);
+});
+</script>
+</body>
+</html>

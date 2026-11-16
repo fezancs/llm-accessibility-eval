@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare</title>
+<style>
+  body{margin:0;font-family:Arial, sans-serif;}
+  header{display:flex;align-items:center;justify-content:space-between;background:#005b8a;color:white;padding:0.5rem 1rem;}
+  .logo{font-size:1.5rem;font-weight:bold;}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;}
+  nav li{position:relative;}
+  nav a{display:block;padding:0.75rem 1rem;color:white;text-decoration:none;}
+  nav a:hover{background:#004b73;}
+  nav li ul{display:none;position:absolute;top:100%;left:0;background:#005b8a;min-width:160px;}
+  nav li:hover > ul{display:block;}
+  nav li ul li a{padding:0.5rem 1rem;}
+  /* Mobile */
+  .menu-toggle{display:none;background:none;border:none;color:white;font-size:1.5rem;cursor:pointer;}
+  @media (max-width:600px){
+    nav{position:absolute;top:100%;left:0;width:100%;background:#005b8a;display:none;flex-direction:column;}
+    nav.show{display:flex;}
+    nav ul{flex-direction:column;}
+    nav li ul{position:static;}
+    nav li:hover > ul{display:none;}
+    .menu-toggle{display:block;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CityCare</div>
+  <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+  <nav id="mainNav">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li>
+        <a href="#">Services</a>
+        <ul>
+          <li><a href="#">Vaccinations</a></li>
+          <li><a href="#">Check‑ups</a></li>
+          <li><a href="#">Pharmacy</a></li>
+          <li><a href="#">Mental Health</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Appointments</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<script>
+  const toggleBtn=document.querySelector('.menu-toggle');
+  const nav=document.getElementById('mainNav');
+  toggleBtn.addEventListener('click',()=>{nav.classList.toggle('show');});
+</script>
+</body>
+</html>

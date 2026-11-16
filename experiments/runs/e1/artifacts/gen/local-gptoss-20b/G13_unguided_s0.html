@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How to prepare for a blood test</title>
+<style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6;}
+    .container {max-width: 800px; margin: 2rem auto; padding: 0 1rem;}
+    nav[aria-label="breadcrumb"] {font-size: 0.9rem; margin-bottom: 1rem;}
+    nav[aria-label="breadcrumb"] a {color: #0066cc; text-decoration: none;}
+    nav[aria-label="breadcrumb"] a:hover {text-decoration: underline;}
+    h1 {font-size: 2rem; margin-top: 0;}
+    section {margin-bottom: 2rem;}
+    button {background: #0066cc; color: #fff; border: none; padding: 0.5rem 1rem; cursor: pointer;}
+    button:hover {background: #004c99;}
+    #feedback {margin-top: 1.5rem;}
+    #feedback button {background: #4CAF50; margin-right: 0.5rem;}
+    #feedback button.no {background: #f44336;}
+</style>
+</head>
+<body>
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <a href="#">Home</a> &gt; 
+        <a href="#">Health information</a> &gt; 
+        <a href="#">Tests</a>
+    </nav>
+
+    <h1>How to prepare for a blood test</h1>
+
+    <section id="before">
+        <h2>Before your test</h2>
+        <p>Preparing for a blood test can feel intimidating, but a few simple steps can ease the process. First, read the instructions from your healthcare provider carefully. If fasting is required, remove any food or drink after midnight. Stay hydrated with water, but avoid caffeine and alcohol, as they may affect certain results. Arrange an area before going into the clinic.</p>
+    </section>
+
+    <section id="day">
+        <h2>On the day</h2>
+        <p>On the day of your appointment, keep the same routine you followed the previous evening. Avoid heavy meals and limit alcohol; it can interfere with blood sugar and clotting tests. Wear clothing with easy-to-access sleeves or tops to prevent delays. Bring a list of current medications, allergies, and any recent illnesses so the nurse can note them in the chart.</p>
+    </section>
+
+    <section id="after">
+        <h2>After your test</h2>
+        <p>After your blood draw, stay on your feet for a few minutes so blood flows back into the veins, preventing a fainting spell. Keep the bandage on for the recommended time, usually 15 to 20 minutes, and avoid activity. Hydrate with water and a light snack; the sample will be analyzed within 48 hours, and your results will arrive soon.</p>
+    </section>
+
+    <button onclick="window.print()">Print this page</button>
+
+    <div id="feedback">
+        <p>Was this page helpful?</p>
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn" class="no">No</button>
+    </div>
+</div>
+
+<script>
+document.getElementById('yesBtn').addEventListener('click', function() {
+    alert('Thank you for your feedback!');
+});
+document.getElementById('noBtn').addEventListener('click', function() {
+    alert('Thank you for your feedback! Let us know how we can improve.');
+});
+</script>
+</body>
+</html>

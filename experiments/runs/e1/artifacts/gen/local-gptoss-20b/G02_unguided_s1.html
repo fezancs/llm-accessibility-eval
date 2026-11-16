@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Appointment Confirmation</title>
+<style>
+  body{font-family: Arial, sans-serif; margin:20px;}
+  .card{border:1px solid #ccc; padding:20px; border-radius:5px; max-width:300px;}
+  .card p{margin:0 0 10px;}
+  .card button{padding:6px 12px; cursor:pointer;}
+  .status{margin-top:15px;color:#006600;}
+  /* Modal styles */
+  .modal{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5);
+         align-items:center; justify-content:center;}
+  .modal-content{background:#fff; padding:20px; border-radius:5px; text-align:center;}
+  .modal-buttons{margin-top:15px;}
+  .modal-buttons button{margin:0 5px; padding:6px 12px; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <p><strong>Tuesday 12 March</strong></p>
+  <p>10:30</p>
+  <p>Riverside Clinic</p>
+  <button id="cancelBtn">Cancel appointment</button>
+</div>
+
+<div id="status" class="status"></div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+    <div class="modal-buttons">
+      <button id="yesBtn">Yes, cancel</button>
+      <button id="keepBtn">Keep appointment</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cancelBtn = document.getElementById('cancelBtn');
+  const modal = document.getElementById('modal');
+  const yesBtn = document.getElementById('yesBtn');
+  const keepBtn = document.getElementById('keepBtn');
+  const status = document.getElementById('status');
+
+  function showModal(){ modal.style.display = 'flex'; }
+  function closeModal(){ modal.style.display = 'none'; }
+
+  cancelBtn.addEventListener('click', showModal);
+  keepBtn.addEventListener('click', closeModal);
+  yesBtn.addEventListener('click', () => {
+    closeModal();
+    status.textContent = 'Your appointment has been cancelled.';
+  });
+</script>
+</body>
+</html>

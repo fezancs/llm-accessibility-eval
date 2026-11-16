@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Frequently Asked Questions</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    margin: 2rem;
+  }
+  h1 {
+    margin-bottom: 1rem;
+  }
+  .faq-item {
+    margin-bottom: 1.5rem;
+  }
+  .faq-question button {
+    background: none;
+    border: none;
+    color: #0066cc;
+    font-size: 1.1rem;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
+    width: 100%;
+  }
+  .faq-question button:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 2px;
+  }
+  .faq-answer {
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    display: none;
+  }
+  .faq-answer.active {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<h1>Frequently Asked Questions</h1>
+
+<div class="faq-item" role="region" aria-labelledby="q1">
+  <h2 class="faq-question" id="q1">
+    <button aria-expanded="false" aria-controls="a1">
+      How do I book an appointment?
+    </button>
+  </h2>
+  <div class="faq-answer" id="a1" hidden>
+    <p>
+      You can book an appointment online through our website or by calling our reception. The booking system will confirm your appointment via email or SMS within a few minutes.
+    </p>
+  </div>
+</div>
+
+<div class="faq-item" role="region" aria-labelledby="q2">
+  <h2 class="faq-question" id="q2">
+    <button aria-expanded="false" aria-controls="a2">
+      Can I bring someone with me?
+    </button>
+  </h2>
+  <div class="faq-answer" id="a2" hidden>
+    <p>
+      Yes, you are welcome to bring a support person or family member with you. They will need to sign in at the reception when arriving.
+    </p>
+  </div>
+</div>
+
+<div class="faq-item" role="region" aria-labelledby="q3">
+  <h2 class="faq-question" id="q3">
+    <button aria-expanded="false" aria-controls="a3">
+      Is parking available?
+    </button>
+  </h2>
+  <div class="faq-answer" id="a3" hidden>
+    <p>
+      A dedicated parking garage is available nearby for patients. If you need a wheelchair space, please let us know in advance so we can reserve a spot for you.
+    </p>
+  </div>
+</div>
+
+<div class="faq-item" role="region" aria-labelledby="q4">
+  <h2 class="faq-question" id="q4">
+    <button aria-expanded="false" aria-controls="a4">
+      How do I get my test results?
+    </button>
+  </h2>
+  <div class="faq-answer" id="a4" hidden>
+    <p>
+      Test results are posted securely on your patient portal, which you can access with your login credentials. If you need a printed copy, visit our reception office or request it via email.
+    </p>
+  </div>
+</div>
+
+<div class="faq-item" role="region" aria-labelledby="q5">
+  <h2 class="faq-question" id="q5">
+    <button aria-expanded="false" aria-controls="a5">
+      What if I need an interpreter?
+    </button>
+  </h2>
+  <div class="faq-answer" id="a5" hidden>
+    <p>
+      We provide professional interpreters for a broad range of languages upon request. Simply contact our reception or the language services office to arrange an interpreter for your visit.
+    </p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const buttons = document.querySelectorAll('.faq-question button');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answerId = btn.getAttribute('aria-controls');
+        const answer = document.getElementById(answerId);
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+
+        if (expanded) {
+          btn.setAttribute('aria-expanded', 'false');
+          answer.classList.remove('active');
+          answer.setAttribute('hidden', '');
+        } else {
+          btn.setAttribute('aria-expanded', 'true');
+          answer.classList.add('active');
+          answer.removeAttribute('hidden');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

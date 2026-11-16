@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare Appointment Request</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  max-width:600px;
+  margin:2rem auto;
+  padding:1rem;
+  color:#333;
+}
+h1{font-size:1.5rem;margin-bottom:1rem;}
+label{display:block;margin-bottom:.25rem;font-weight:600;}
+input,select,textarea{
+  width:100%;
+  padding:.5rem;
+  margin-bottom:.5rem;
+  border:1px solid #ccc;
+  border-radius:4px;
+  font-size:1rem;
+  box-sizing:border-box;
+}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #0066cc;
+}
+.fieldset{
+  border:none;
+  margin:0 0 .5rem 0;
+  padding:0;
+}
+legend{margin-bottom:.25rem;font-weight:600;}
+.error{color:#b00020;font-size:.875rem;margin-top:-.25rem;margin-bottom:.5rem;}
+button{
+  background:#0066cc;
+  color:#fff;
+  border:none;
+  padding:.75rem 1.5rem;
+  font-size:1rem;
+  border-radius:4px;
+  cursor:pointer;
+}
+button:focus{outline:2px solid #004a99;}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none;}
+}
+</style>
+</head>
+<body>
+<h1>Request an Appointment</h1>
+<form id="appointmentForm" novalidate>
+  <div id="formError" role="alert" aria-live="assertive" class="error"></div>
+
+  <div>
+    <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
+    <input type="text" id="fullName" name="fullName" required aria-required="true">
+    <div class="error" id="fullNameError"></div>
+  </div>
+
+  <div>
+    <label for="dob">Date of Birth <span aria-hidden="true">*</span></label>
+    <input type="date" id="dob" name="dob" required aria-required="true">
+    <div class="error" id="dobError"></div>
+  </div>
+
+  <div>
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone">
+  </div>
+
+  <div>
+    <label for="email">Email Address <span aria-hidden="true">*</span></label>
+    <input type="email" id="email" name="email" required aria-required="true">
+    <div class="error" id="emailError"></div>
+  </div>
+
+  <div>
+    <label for="clinic">Preferred Clinic <span aria-hidden="true">*</span></label>
+    <select id="clinic" name="clinic" required aria-required="true">
+      <option value="">--Select a clinic--</option>
+      <option value="Northside">Northside</option>
+      <option value="Riverside">Riverside</option>
+      <option value="Old Town">Old Town</option>
+      <option value="Harbour">Harbour</option>
+    </select>
+    <div class="error" id="clinicError"></div>
+  </div>
+
+  <fieldset class="fieldset">
+    <legend>Consultation Type</legend>
+    <div>
+      <input type="radio" id="inPerson" name="consultation" value="inPerson">
+      <label for="inPerson">In Person</label>
+    </div>
+    <div>
+      <input type="radio" id="video" name="consultation" value="video">
+      <label for="video">Video Call</label>
+    </div>
+    <div>
+      <input type="radio" id="phoneCall" name="consultation" value="phoneCall">
+      <label for="phoneCall">Phone Call</label>
+    </div>
+  </fieldset>
+
+  <div>
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="4"></textarea>
+  </div>
+
+  <div>
+    <input type="checkbox" id="privacy" name="privacy" required aria-required="true">
+    <label for="privacy">I agree to the <a href="#" target="_blank" rel="noopener">Privacy Notice</a> <span aria-hidden="true">*</span></label>
+    <div class="error" id="privacyError"></div>
+  </div>
+
+  <button type="submit">Request appointment</button>
+</form>
+
+<script>
+(function(){
+  const form=document.getElementById('appointmentForm');
+  const required=[{id:'fullName',msg:'Full Name is required.'},
+                  {id:'dob',msg:'Date of Birth is required.'},
+                  {id:'email',msg:'Email Address is required.'},
+                  {id:'clinic',msg:'Preferred Clinic is required.'},
+                  {id:'privacy',msg:'You must agree to the Privacy Notice.'}];
+  function clearErrors(){required.forEach(f=>document.getElementById(f.id+'Error').textContent='');document.getElementById('formError').textContent='';}
+  function setError(id,msg){document.getElementById(id+'Error').textContent=msg;}
+  form.addEventListener('submit',e=>{
+    clearErrors();let valid=true;
+    required.forEach(f=>{
+      const el=document.getElementById(f.id);
+      if(el.type==='checkbox'){
+        if(!el.checked){setError(f.id,f.msg);valid=false;}
+      }else{
+        if(!el.value.trim()){setError(f.id,f.msg);valid=false;}
+        if(el.type==='email'){
+          const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if(!re.test(el.value)){setError(f.id,'Enter a valid email address.');valid=false;}
+        }
+      }
+    });
+    if(!valid){
+      e.preventDefault();
+      document.getElementById('formError').textContent='Please correct the errors above before submitting.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

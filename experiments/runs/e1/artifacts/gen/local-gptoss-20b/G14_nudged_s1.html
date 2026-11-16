@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient Portal Video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body{font-family:Arial,sans-serif;margin:2rem;background:#f9f9f9;color:#222}
+    section{background:#fff;padding:1rem;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.1);}
+    h2{margin-top:0}
+    .video-wrapper{position:relative;overflow:hidden;padding-top:56.25%; /* 16:9 ratio */}
+    .video-wrapper video{position:absolute;top:0;left:0;width:100%;height:100%;}
+    a{color:#0066cc;text-decoration:none;}
+    a:hover, a:focus{text-decoration:underline;}
+</style>
+</head>
+<body>
+<section id="portal-watch" aria-labelledby="portal-watch-heading">
+    <h2 id="portal-watch-heading">Watch: how to use the patient portal</h2>
+    <div class="video-wrapper">
+        <video controls preload="metadata" aria-label="Demo video explaining how to use the patient portal">
+            <source src="media/portal.mp4" type="video/mp4">
+            <p>Sorry, your browser doesn’t support embedded video. <a href="media/portal.mp4">Download the video</a> instead.</p>
+        </video>
+    </div>
+    <p><a href="transcript.html">Read the full transcript</a></p>
+</section>
+</body>
+</html>

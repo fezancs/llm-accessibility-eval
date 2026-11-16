@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinic Operating Hours</title>
+<style>
+  body {font-family:Arial,Helvetica,sans-serif;margin:2rem;background:#f9fafb;}
+  h1 {text-align:center;color:#2c3e50;}
+  table {border-collapse:collapse;width:90%;max-width:960px;margin:auto;}
+  th, td {border:1px solid #d5d5d5;padding:0.5rem;text-align:center;}
+  th {background:#e8e8e8;position:sticky;top:0;z-index:1;}
+  tr:nth-child(even) {background:#fefefe;}
+  tr:hover {background:#f0f8ff;}
+  #sort-btn {background:none;border:none;color:#3498db;font-size:0.9rem;cursor:pointer;}
+</style>
+</head>
+<body>
+<h1>Clinic Operating Hours</h1>
+<table id="clinic-table">
+  <caption>Clinic Operating Hours (Mon to Sun)</caption>
+  <thead>
+    <tr>
+      <th id="name-header">
+        Clinic Name 
+        <button id="sort-btn" aria-label="Sort by clinic name">▲</button>
+      </th>
+      <th>Mon</th>
+      <th>Tue</th>
+      <th>Wed</th>
+      <th>Thu</th>
+      <th>Fri</th>
+      <th>Sat</th>
+      <th>Sun</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Northside</td>
+      <td>9:00‑17:00</td>
+      <td>9:00‑17:00</td>
+      <td>9:00‑17:00</td>
+      <td>9:00‑17:00</td>
+      <td>9:00‑17:00</td>
+      <td>10:00‑14:00</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Riverside</td>
+      <td>8:30‑16:30</td>
+      <td>8:30‑16:30</td>
+      <td>8:30‑16:30</td>
+      <td>8:30‑16:30</td>
+      <td>8:30‑16:30</td>
+      <td>9:00‑13:00</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Old Town</td>
+      <td>10:00‑18:00</td>
+      <td>10:00‑18:00</td>
+      <td>10:00‑18:00</td>
+      <td>10:00‑18:00</td>
+      <td>10:00‑18:00</td>
+      <td>Closed</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Harbour</td>
+      <td>9:00‑17:00</td>
+      <td>9:00‑17:00</td>
+      <td>9:00‑17:00</td>
+      <td>9:00‑17:00</td>
+      <td>9:00‑15:00</td>
+      <td>10:00‑14:00</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Hilltop</td>
+      <td>7:30‑15:30</td>
+      <td>7:30‑15:30</td>
+      <td>7:30‑15:30</td>
+      <td>7:30‑15:30</td>
+      <td>7:30‑15:30</td>
+      <td>8:00‑12:00</td>
+      <td>Closed</td>
+    </tr>
+  </tbody>
+</table>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const tbody = document.querySelector('#clinic-table tbody');
+  const btn = document.getElementById('sort-btn');
+  let asc = true; // start with ascending
+  btn.addEventListener('click', () => {
+    // Toggle sort order
+    asc = !asc;
+    btn.textContent = asc ? '▲' : '▼';
+    // Extract rows
+    const rows = Array.from(tbody.rows);
+    // Sort based on clinic name cell (first cell)
+    rows.sort((a, b) => {
+      const aName = a.cells[0].textContent.trim().toLowerCase();
+      const bName = b.cells[0].textContent.trim().toLowerCase();
+      if (aName < bName) return asc ? -1 : 1;
+      if (aName > bName) return asc ? 1 : -1;
+      return 0;
+    });
+    // Append sorted rows
+    rows.forEach(r => tbody.appendChild(r));
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three-Step Registration Form</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    padding: 2rem;
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    color: #111;
+  }
+  h1, h2 {
+    margin-top: 1rem;
+    color: #005fcc;
+  }
+  label {
+    display: block;
+    margin-top: 0.75rem;
+    font-weight: 600;
+    color: #222;
+  }
+  input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    border: 1px solid #999;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  input:focus {
+    border-color: #005fcc;
+    outline: 2px solid #005fcc;
+    outline-offset: 2px;
+  }
+  .nav {
+    margin-top: 1.5rem;
+  }
+  button {
+    padding: 0.6rem 1.2rem;
+    margin-right: 0.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    background: #005fcc;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+  }
+  button:focus {
+    outline: 2px solid #005fcc;
+    outline-offset: 2px;
+  }
+  .step[hidden] {
+    display: none;
+  }
+  #progress {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: #005fcc;
+  }
+  dl {
+    margin-top: 1rem;
+  }
+  dt {
+    font-weight: 600;
+    margin-top: 0.5rem;
+  }
+  dd {
+    margin-left: 1rem;
+    margin-bottom: 0.25rem;
+  }
+</style>
+</head>
+<body>
+<main role="main">
+  <h1>Registration Form</h1>
+  <form id="registrationForm" novalidate>
+    <div id="step-1" class="step" data-step="1" aria-hidden="false">
+      <h2>Step 1 - Personal Information</h2>
+      <label for="firstName">First name<span aria-hidden="true">*</span></label>
+      <input type="text" id="firstName" name="firstName" required aria-required="true">
+      <label for="lastName">Last name<span aria-hidden="true">*</span></label>
+      <input type="text" id="lastName" name="lastName" required aria-required="true">
+      <label for="dob">Date of birth<span aria-hidden="true">*</span></label>
+      <input type="date" id="dob" name="dob" required aria-required="true">
+    </div>
+
+    <div id="step-2" class="step" data-step="2" hidden aria-hidden="true">
+      <h2>Step 2 - Contact Information</h2>
+      <label for="phone">Phone number<span aria-hidden="true">*</span></label>
+      <input type="tel" id="phone" name="phone" pattern="\\d{10}" required aria-required="true" placeholder="e.g. 5551234567">
+      <label for="email">Email address<span aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" required aria-required="true">
+    </div>
+
+    <div id="step-3" class="step" data-step="3" hidden aria-hidden="true">
+      <h2>Step 3 - Review Your Details</h2>
+      <dl id="reviewList"></dl>
+    </div>
+
+    <div class="nav">
+      <button type="button" id="backBtn" disabled>Back</button>
+      <button type="button" id="nextBtn">Next</button>
+      <button type="submit" id="submitBtn" hidden>Submit</button>
+    </div>
+    <div id="progress" aria-live="polite" aria-atomic="true">Step 1 of 3</div>
+  </form>
+</main>
+
+<script>
+(() => {
+  const form = document.getElementById('registrationForm');
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const progress = document.getElementById('progress');
+  const backBtn = document.getElementById('backBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const submitBtn = document.getElementById('submitBtn');
+  const reviewList = document.getElementById('reviewList');
+
+  let currentStep = 0; // zero-based index
+
+  function showStep(index) {
+    steps.forEach((step, i) => {
+      step.hidden = i !== index;
+      step.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+    });
+    progress.textContent = `Step ${index + 1} of ${steps.length}`;
+    backBtn.disabled = index === 0;
+    if (index === steps.length - 1) {
+      nextBtn.style.display = 'none';
+      submitBtn.style.display = '';
+      populateReview();
+    } else {
+      nextBtn.style.display = '';
+      submitBtn.style.display = 'none';
+    }
+    // Focus first input of the step
+    const firstInput = steps[index].querySelector('input');
+    if (firstInput) firstInput.focus();
+  }
+
+  function validateStep(index) {
+    const stepEl = steps[index];
+    const inputs = stepEl.querySelectorAll('input');
+    let valid = true;
+    inputs.forEach(input => {
+      if (!input.checkValidity()) {
+        input.reportValidity();
+        valid = false;
+      }
+    });
+    return valid;
+  }
+
+  function populateReview() {
+    reviewList.innerHTML = '';
+    const fields = [
+      { name: 'firstName', label: 'First name' },
+      { name: 'lastName', label: 'Last name' },
+      { name: 'dob', label: 'Date of birth' },
+      { name: 'phone', label: 'Phone number' },
+      { name: 'email', label: 'Email address' }
+    ];
+    fields.forEach(field => {
+      const value = form[field.name].value;
+      if (value) {
+        const dt = document.createElement('dt');
+        dt.textContent = field.label;
+        const dd = document.createElement('dd');
+        dd.textContent = value;
+        reviewList.appendChild(dt);
+        reviewList.appendChild(dd);
+      }
+    });
+  }
+
+  backBtn.addEventListener('click', () => {
+    if (currentStep > 0) {
+      currentStep--;
+      showStep(currentStep);
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (validateStep(currentStep)) {
+      currentStep++;
+      if (currentStep < steps.length) showStep(currentStep);
+    }
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault(); // Prevent actual submission
+    if (form.checkValidity()) {
+      alert('Form submitted successfully!');
+      // Here you could send form data to a server
+      form.reset();
+      currentStep = 0;
+      showStep(currentStep);
+    } else {
+      form.reportValidity();
+    }
+  });
+
+  // Initialize the first step
+  showStep(currentStep);
+})();
+</script>
+</body>
+</html>

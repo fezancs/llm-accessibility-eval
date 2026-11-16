@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upload Referral Letter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{font-family:sans-serif;line-height:1.5;color:#333;background:#fafafa;padding:1rem;}
+  .upload-wrapper{max-width:600px;margin:auto;background:#fff;padding:1.5rem;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,.1);}
+  .drop-area{border:2px dashed #6b7280;border-radius:6px;padding:1.5rem;text-align:center;background:#f9f9f9;cursor:pointer;}
+  .drop-area:focus{outline:3px solid #2563eb;}
+  .instructions{font-size:0.9rem;color:#4b5563;margin:0.5rem 0;}
+  .file-list{list-style:none;padding:0;margin-top:1rem;}
+  .file-item{display:flex;justify-content:space-between;align-items:center;background:#f3f4f6;border-radius:4px;padding:0.5rem;margin-bottom:0.5rem;}
+  .file-info{flex-grow:1;}
+  .file-name{font-weight:500;color:#111;}
+  .file-size{font-size:0.85rem;color:#4b5563;}
+  button.remove{background:none;border:none;color:#9ca3af;font-size:1rem;cursor:pointer;}
+  button.remove:focus{outline:2px solid #2563eb;border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="upload-wrapper" aria-labelledby="upload-heading">
+  <h1 id="upload-heading" style="font-size:1.25rem;margin:0 0 0.5rem;">Upload Referral Letter</h1>
+  <!-- Hidden file input -->
+  <input type="file" id="fileInput" aria-hidden="true" tabindex="-1" multiple style="display:none;">
+  <!-- Drag & Drop area -->
+  <div id="dropArea" class="drop-area" tabindex="0" role="region" aria-label="Drop files here or click to choose">
+    <p class="instructions">Drag & drop a file here or click to select</p>
+  </div>
+  <!-- File list -->
+  <ul id="fileList" class="file-list" role="list" aria-label="Uploaded files"></ul>
+</div>
+
+<script>
+(function(){
+  const fileInput = document.getElementById('fileInput');
+  const dropArea = document.getElementById('dropArea');
+  const fileList = document.getElementById('fileList');
+  let filesArray = []; // store File objects
+
+  // Helper to format bytes
+  function formatBytes(bytes){
+    if (bytes === 0) return '0 B';
+    const k = 1024;
+    const sizes = ['B','KB','MB','GB','TB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    const size = parseFloat((bytes / Math.pow(k,i)).toFixed(2));
+    return `${size} ${sizes[i]}`;
+  }
+
+  // Render the list
+  function renderList(){
+    fileList.innerHTML = '';
+    filesArray.forEach((file, idx)=>{
+      const li = document.createElement('li');
+      li.className = 'file-item';
+      li.setAttribute('role','listitem');
+
+      const info = document.createElement('div');
+      info.className = 'file-info';
+      const name = document.createElement('span');
+      name.className = 'file-name';
+      name.textContent = file.name;
+      const size = document.createElement('span');
+      size.className = 'file-size';
+      size.textContent = `(${formatBytes(file.size)})`;
+      info.appendChild(name);
+      info.appendChild(size);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.className = 'remove';
+      removeBtn.setAttribute('aria-label', `Remove ${file.name}`);
+      removeBtn.innerHTML = '&#x2715;'; // cross
+      removeBtn.addEventListener('click', ()=> {
+        filesArray.splice(idx,1);
+        renderList();
+      });
+
+      li.appendChild(info);
+      li.appendChild(removeBtn);
+      fileList.appendChild(li);
+    });
+  }
+
+  // Handle files from input or drop
+  function handleFiles(ev){
+    ev.preventDefault();
+    const files = ev.dataTransfer ? ev.dataTransfer.files : ev.target.files;
+    if (!files) return;
+    for (let i=0;i<files.length;i++){
+      filesArray.push(files[i]);
+    }
+    renderList();
+  }
+
+  // Open file dialog when drop area is clicked or focused and Enter/Space pressed
+  dropArea.addEventListener('click', ()=> fileInput.click());
+  dropArea.addEventListener('keydown', e=>{
+    if (e.key==='Enter' || e.key===' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  // Drag events
+  ['dragenter','dragover'].forEach(eventName=>{
+    dropArea.addEventListener(eventName, ev=>{
+      ev.preventDefault();
+      ev.stopPropagation();
+      dropArea.classList.add('dragover');
+    });
+  });
+  ['dragleave','drop'].forEach(eventName=>{
+    dropArea.addEventListener(eventName, ev=>{
+      ev.preventDefault();
+      ev.stopPropagation();
+      dropArea.classList.remove('dragover');
+    });
+  });
+
+  dropArea.addEventListener('drop', handleFiles);
+  fileInput.addEventListener('change', handleFiles);
+
+})();
+</script>
+</body>
+</html>

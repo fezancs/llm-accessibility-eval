@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frequently Asked Questions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    margin: 2rem;
+    color: #222;
+    background-color: #f9f9f9;
+  }
+  .faq {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  details {
+    background: #fff;
+    border: 1px solid #ddd;
+    margin-bottom: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+  }
+  summary {
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+  }
+  summary:focus-visible {
+    outline: 3px solid #0066cc;
+    outline-offset: 2px;
+  }
+  summary::-webkit-details-marker {
+    margin-right: 0.5em;
+  }
+  .answer {
+    margin-top: 0.8rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .answer {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<h1>Frequently Asked Questions</h1>
+<div class="faq">
+  <details>
+    <summary>How do I book an appointment?</summary>
+    <div class="answer">
+      You can book an appointment online by visiting our booking page and selecting a suitable date and time. If you prefer, call our reception at 555-1234 for assistance.
+    </div>
+  </details>
+  <details>
+    <summary>Can I bring someone with me?</summary>
+    <div class="answer">
+      Yes, you are welcome to bring a support person or family member with you for the duration of your visit. They will need to present valid photo identification when entering the facility.
+    </div>
+  </details>
+  <details>
+    <summary>Is parking available?</summary>
+    <div class="answer">
+      Parking is available in the on-site lot, which is free for appointments. It can accommodate a limited number of vehicles; we recommend arriving early to secure a space.
+    </div>
+  </details>
+  <details>
+    <summary>How do I get my test results?</summary>
+    <div class="answer">
+      After your test, results will be emailed securely to your registered address within 48 hours. Alternatively, you can log in to our patient portal to view the results at any time.
+    </div>
+  </details>
+  <details>
+    <summary>What if I need an interpreter?</summary>
+    <div class="answer">
+      We provide free professional interpreting services for eligible patients. To arrange one, contact our support line at 555-4321 or send an email to interpreter@health.org.
+    </div>
+  </details>
+</div>
+</body>
+</html>

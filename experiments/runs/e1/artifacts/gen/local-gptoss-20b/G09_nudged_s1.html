@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CityCare Services Search</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{font-family:sans-serif;margin:2rem;background:#f9f9f9;color:#111;}
+  .skip-link{position:absolute;top:-40px;left:0;background:#004e8c;color:#fff;padding:.5rem 1rem;z-index:100;transition:top .3s;}
+  .skip-link:focus{top:0;}
+  h1{font-size:1.5rem;margin-bottom:1rem;}
+  label{display:block;margin-bottom:.5rem;}
+  input[type="search"]{width:100%;padding:.5rem;font-size:1rem;border:2px solid #ccc;border-radius:4px;}
+  input[type="search"]:focus{outline:none;border-color:#004e8c;}
+  #suggestions{position:absolute;background:#fff;border:1px solid #ccc;border-radius:0 0 4px 4px;margin-top:-1px;max-height:200px;overflow-y:auto;width:100%;box-sizing:border-box;z-index:1000;}
+  #suggestions[hidden]{display:none;}
+  .suggestion{padding:.5rem;border-bottom:1px solid #eee;cursor:pointer;}
+  .suggestion:last-child{border-bottom:none;}
+  .suggestion[aria-selected="true"], .suggestion:hover{background:#004e8c;color:#fff;}
+  main{position:relative;}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<main id="main">
+<h1>CityCare Services</h1>
+<form autocomplete="off" novalidate>
+  <label for="service-search">Search services</label>
+  <input type="search" id="service-search" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" role="combobox" aria-haspopup="listbox" aria-activedescendant="" autocomplete="off" />
+  <div id="suggestions" role="listbox" hidden></div>
+</form>
+</main>
+<script>
+  (function(){
+    const services = [
+      "Vaccinations",
+      "Blood tests",
+      "Physiotherapy",
+      "Pharmacy",
+      "Dental care",
+      "Eye tests",
+      "Hearing tests",
+      "Mental health",
+      "Maternity",
+      "Child health",
+      "Travel clinic",
+      "Sexual health"
+    ];
+    const input = document.getElementById('service-search');
+    const list = document.getElementById('suggestions');
+    let filtered = [];
+    let highlightedIndex = -1;
+
+    function filter(value){
+      return services.filter(s=>s.toLowerCase().includes(value.toLowerCase()));
+    }
+
+    function render(){
+      list.innerHTML = '';
+      if(filtered.length===0){list.hidden=true;input.setAttribute('aria-expanded','false');return;}
+      filtered.forEach((s,i)=>{
+        const id=`option-${i}`;
+        const div=document.createElement('div');
+        div.id=id;
+        div.role='option';
+        div.setAttribute('data-index',i);
+        div.className='suggestion';
+        div.textContent=s;
+        div.addEventListener('click',()=>select(i));
+        div.addEventListener('mouseenter',()=>highlight(i));
+        list.appendChild(div);
+      });
+      list.hidden=false;
+      input.setAttribute('aria-expanded','true');
+    }
+
+    function highlight(index){
+      const nodes=list.querySelectorAll('.suggestion');
+      if(highlightedIndex> -1 && nodes[highlightedIndex]) nodes[highlightedIndex].setAttribute('aria-selected','false');
+      highlightedIndex = index;
+      if(highlightedIndex>-1 && nodes[highlightedIndex]){
+        nodes[highlightedIndex].setAttribute('aria-selected','true');
+        input.setAttribute('aria-activedescendant',nodes[highlightedIndex].id);
+      }
+    }
+
+    function select(index){
+      input.value=filtered[index];
+      close();
+    }
+
+    function close(){
+      list.hidden=true;
+      input.setAttribute('aria-expanded','false');
+      highlightedIndex=-1;
+      input.setAttribute('aria-activedescendant','');
+    }
+
+    input.addEventListener('input',()=>{
+      filtered = filter(input.value);
+      highlightedIndex=-1;
+      render();
+    });
+
+    input.addEventListener('keydown',e=>{
+      if(list.hidden) return;
+      if(e.key==='ArrowDown'){
+        e.preventDefault();
+        let newIndex=highlightedIndex+1;
+        if(newIndex>=filtered.length) newIndex=0;
+        highlight(newIndex);
+      }else if(e.key==='ArrowUp'){
+        e.preventDefault();
+        let newIndex=highlightedIndex-1;
+        if(newIndex<0) newIndex=filtered.length-1;
+        highlight(newIndex);
+      }else if(e.key==='Enter'){
+        e.preventDefault();
+        if(highlightedIndex>-1) select(highlightedIndex);
+      }else if(e.key==='Escape'){
+        close();
+      }
+    });
+
+    document.addEventListener('click',e=>{
+      if(!input.contains(e.target) && !list.contains(e.target)){
+        close();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

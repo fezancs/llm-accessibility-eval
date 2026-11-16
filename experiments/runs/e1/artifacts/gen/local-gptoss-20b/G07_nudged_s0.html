@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our Facilities</title>
+<style>
+:root{
+  --bg: #222;
+  --fg: #fff;
+  --accent: #0052cc;
+  --modal-bg: rgba(0,0,0,.9);
+  --focus: #ff0;
+}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f4f4;
+  color:#333;
+  line-height:1.6;
+}
+h1{
+  text-align:center;
+  padding:1rem 0;
+}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1rem;
+  max-width:1200px;
+  margin:auto;
+  padding:1rem;
+}
+figure{
+  margin:0;
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:4px;
+  overflow:hidden;
+  cursor:pointer;
+}
+figure img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+figcaption{
+  padding:0.5rem;
+  text-align:center;
+  font-weight:bold;
+}
+figure:focus-within{
+  outline:3px solid var(--focus);
+}
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:var(--modal-bg);
+  z-index:9999;
+}
+.modal.show{
+  display:flex;
+}
+.modal-content{
+  position:relative;
+  max-width:90%;
+  max-height:90%;
+  outline:none;
+}
+.modal img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.modal figcaption{
+  margin-top:0.5rem;
+  text-align:center;
+  color:#fff;
+}
+.modal-close{
+  position:absolute;
+  top:0.5rem;
+  right:0.5rem;
+  background:transparent;
+  border:none;
+  color:#fff;
+  font-size:2rem;
+  cursor:pointer;
+}
+.modal-close:focus{
+  outline:3px solid var(--focus);
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;}
+}
+</style>
+</head>
+<body>
+<h1>Our Facilities</h1>
+<div class="gallery">
+  <figure tabindex="0" role="button">
+    <img src="images/reception.jpg" alt="Front reception area with staff at desk and waiting chairs">
+    <figcaption>Reception</figcaption>
+  </figure>
+  <figure tabindex="0" role="button">
+    <img src="images/play-area.jpg" alt="Children playing in indoor play area with soft toys and mats">
+    <figcaption>Play Area</figcaption>
+  </figure>
+  <figure tabindex="0" role="button">
+    <img src="images/step-free-entrance.jpg" alt="Step-free entrance ramp leading into the building">
+    <figcaption>Step‑Free Entrance</figcaption>
+  </figure>
+  <figure tabindex="0" role="button">
+    <img src="images/pharmacy-counter.jpg" alt="Pharmacy counter with shelves of medication and a pharmacist">
+    <figcaption>Pharmacy Counter</figcaption>
+  </figure>
+  <figure tabindex="0" role="button">
+    <img src="images/waiting-room.jpg" alt="Waiting room with comfortable chairs and informational posters on the walls">
+    <figcaption>Waiting Room</figcaption>
+  </figure>
+  <figure tabindex="0" role="button">
+    <img src="images/garden.jpg" alt="Outdoor garden with a pathway, flower beds, and seating area">
+    <figcaption>Garden</figcaption>
+  </figure>
+</div>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-caption">
+  <div class="modal-content" tabindex="0">
+    <button class="modal-close" aria-label="Close gallery" onclick="closeModal()">&times;</button>
+    <img id="modal-image" src="" alt="">
+    <figcaption id="modal-caption"></figcaption>
+  </div>
+</div>
+
+<script>
+let lastFocused;
+function openModal(img) {
+  lastFocused = document.activeElement;
+  const preview = img.closest('figure');
+  const caption = preview.querySelector('figcaption').textContent;
+  document.getElementById('modal-image').src = img.src;
+  document.getElementById('modal-image').alt = img.alt;
+  document.getElementById('modal-caption').textContent = caption;
+  const modal = document.getElementById('modal');
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden', 'false');
+  modal.querySelector('.modal-close').focus();
+}
+function closeModal() {
+  const modal = document.getElementById('modal');
+  modal.classList.remove('show');
+  modal.setAttribute('aria-hidden', 'true');
+  if (lastFocused) lastFocused.focus();
+}
+function init() {
+  const images = document.querySelectorAll('.gallery figure');
+  images.forEach(fig => {
+    fig.addEventListener('click', () => {
+      const img = fig.querySelector('img');
+      openModal(img);
+    });
+    fig.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const img = fig.querySelector('img');
+        openModal(img);
+      }
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.getElementById('modal').classList.contains('show')) {
+      closeModal();
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

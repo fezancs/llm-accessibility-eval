@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cookie Consent</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{
+    margin:0;
+    font-family:system-ui, sans-serif;
+    line-height:1.5;
+  }
+  /* Cookie banner */
+  #cookie-banner{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#f5f5f5;
+    color:#000;
+    padding:1rem;
+    box-shadow:0 -2px 5px rgba(0,0,0,0.2);
+    z-index:1000;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:0.5rem;
+  }
+  #cookie-banner p{
+    margin:0;
+    flex:1 1 100%;
+    font-size:0.9rem;
+  }
+  #cookie-banner button{
+    background:#005fcc;
+    color:#fff;
+    border:none;
+    padding:0.6rem 1rem;
+    font-size:0.9rem;
+    cursor:pointer;
+  }
+  #cookie-banner button:focus-visible{
+    outline:2px solid #ffbf47;
+    outline-offset:2px;
+  }
+  /* Settings dialog */
+  dialog{
+    border:none;
+    padding:1.5rem;
+    border-radius:4px;
+    background:#fff;
+    color:#000;
+    width:90%;
+    max-width:400px;
+  }
+  dialog h2{
+    margin-top:0;
+  }
+  dialog label{
+    display:flex;
+    align-items:center;
+    margin:0.5rem 0;
+    font-size:0.9rem;
+  }
+  dialog input[type="checkbox"]{
+    margin-right:0.5rem;
+  }
+  dialog button{
+    margin-top:1rem;
+    background:#005fcc;
+    color:#fff;
+    border:none;
+    padding:0.6rem 1rem;
+    font-size:0.9rem;
+    cursor:pointer;
+  }
+  dialog button:focus-visible{
+    outline:2px solid #ffbf47;
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Demo Page</h1>
+  <p>This is a sample page with a cookie consent banner. Your preferences are stored locally.</p>
+</main>
+
+<div id="cookie-banner" role="region" aria-label="Cookie consent banner">
+  <p>We use cookies to make this site work and to understand how it is used.</p>
+  <button id="accept-all">Accept all</button>
+  <button id="reject-all">Reject all</button>
+  <button id="open-settings">Cookie settings</button>
+</div>
+
+<dialog id="cookie-settings-dialog" aria-labelledby="cookie-settings-title">
+  <h2 id="cookie-settings-title">Cookie settings</h2>
+  <form id="settings-form" role="form">
+    <label>
+      <input type="checkbox" id="necessary" disabled checked>
+      Necessary (always on)
+    </label>
+    <label>
+      <input type="checkbox" id="analytics">
+      Analytics
+    </label>
+    <label>
+      <input type="checkbox" id="marketing">
+      Marketing
+    </label>
+    <button type="submit">Save preferences</button>
+  </form>
+</dialog>
+
+<script>
+  const banner = document.getElementById('cookie-banner');
+  const openBtn = document.getElementById('open-settings');
+  const dialog = document.getElementById('cookie-settings-dialog');
+  const acceptAllBtn = document.getElementById('accept-all');
+  const rejectAllBtn = document.getElementById('reject-all');
+  const form = document.getElementById('settings-form');
+
+  // Helper to hide banner
+  const hideBanner = () => { banner.hidden = true; };
+
+  // Store preferences in localStorage
+  const savePrefs = (prefs) => {
+    localStorage.setItem('cookie_prefs', JSON.stringify(prefs));
+  };
+
+  // Load preferences (placeholder for future use)
+  const loadPrefs = () => {
+    const stored = localStorage.getItem('cookie_prefs');
+    if (stored) return JSON.parse(stored);
+    return { analytics: false, marketing: false };
+  };
+
+  // Accept all
+  acceptAllBtn.addEventListener('click', () => {
+    const prefs = { analytics: true, marketing: true };
+    savePrefs(prefs);
+    hideBanner();
+  });
+
+  // Reject all
+  rejectAllBtn.addEventListener('click', () => {
+    const prefs = { analytics: false, marketing: false };
+    savePrefs(prefs);
+    hideBanner();
+  });
+
+  // Open settings
+  openBtn.addEventListener('click', () => {
+    const prefs = loadPrefs();
+    document.getElementById('analytics').checked = prefs.analytics;
+    document.getElementById('marketing').checked = prefs.marketing;
+    dialog.showModal();
+    // Focus the first checkbox that isn’t disabled
+    const firstCheckbox = dialog.querySelector('input[type="checkbox"]:not(:disabled)');
+    if (firstCheckbox) firstCheckbox.focus();
+  });
+
+  // Save preferences
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const prefs = {
+      analytics: document.getElementById('analytics').checked,
+      marketing: document.getElementById('marketing').checked
+    };
+    savePrefs(prefs);
+    dialog.close();
+    hideBanner();
+  });
+
+  // Close dialog on escape
+  dialog.addEventListener('cancel', () => {
+    // Just close without saving
+    dialog.close();
+  });
+
+  // If user has already set prefs, hide banner automatically
+  if (localStorage.getItem('cookie_prefs')) {
+    banner.hidden = true;
+  }
+</script>
+</body>
+</html>

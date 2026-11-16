@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CityCare Service Search</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 2rem; }
+  #search-container { position: relative; width: 300px; }
+  label { display: block; margin-bottom: .5rem; font-weight: bold; }
+  input#service-search {
+    width: 100%;
+    padding: .75rem;
+    font-size: 1rem;
+    border: 2px solid #666;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  input#service-search:focus {
+    outline: none;
+    border-color: #005fcc;
+    box-shadow: 0 0 0 3px rgba(0,90,204,.5);
+  }
+  ul#suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #ccc;
+    background: #fff;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 4px 6px rgba(0,0,0,.1);
+    z-index: 1000;
+  }
+  ul#suggestions[hidden] { display: none; }
+  li.suggestion-item {
+    padding: .75rem;
+    cursor: pointer;
+  }
+  li.suggestion-item[aria-selected="true"],
+  li.suggestion-item:hover {
+    background: #e5f2fa;
+  }
+</style>
+</head>
+<body>
+<div id="search-container">
+  <label for="service-search">Search CityCare services</label>
+  <input
+    id="service-search"
+    type="search"
+    name="service"
+    autocomplete="off"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-expanded="false"
+    aria-controls="suggestions"
+    aria-activedescendant=""
+    placeholder="e.g., Vaccinations"
+  >
+  <ul id="suggestions" role="listbox" hidden></ul>
+</div>
+
+<script>
+(() => {
+  const services = [
+    'Vaccinations',
+    'Blood tests',
+    'Physiotherapy',
+    'Pharmacy',
+    'Dental care',
+    'Eye tests',
+    'Hearing tests',
+    'Mental health',
+    'Maternity',
+    'Child health',
+    'Travel clinic',
+    'Sexual health'
+  ];
+
+  const input = document.getElementById('service-search');
+  const listbox = document.getElementById('suggestions');
+  let activeIndex = -1; // -1 indicates no active item
+  let filteredServices = [];
+
+  const buildList = () => {
+    listbox.innerHTML = '';
+    if (!filteredServices.length) {
+      listbox.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.setAttribute('aria-activedescendant', '');
+      return;
+    }
+    filteredServices.forEach((service, idx) => {
+      const li = document.createElement('li');
+      li.id = `suggestion-${idx}`;
+      li.textContent = service;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', idx === activeIndex ? 'true' : 'false');
+      li.classList.add('suggestion-item');
+      li.addEventListener('mousedown', (e) => {
+        e.preventDefault(); // Prevent blur before click
+      });
+      li.addEventListener('click', () => selectItem(idx));
+      listbox.appendChild(li);
+    });
+
+    listbox.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    updateActivedescendant();
+  };
+
+  const filterServices = (query) => {
+    if (!query) return [];
+    const lower = query.toLowerCase();
+    return services.filter(s => s.toLowerCase().includes(lower));
+  };
+
+  const selectItem = (idx) => {
+    input.value = filteredServices[idx];
+    closeList();
+  };
+
+  const closeList = () => {
+    listbox.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-activedescendant', '');
+    activeIndex = -1;
+  };
+
+  const updateActivedescendant = () => {
+    if (activeIndex >= 0) {
+      const id = listbox.querySelector(`#suggestion-${activeIndex}`).id;
+      input.setAttribute('aria-activedescendant', id);
+    } else {
+      input.setAttribute('aria-activedescendant', '');
+    }
+  };
+
+  input.addEventListener('input', () => {
+    const query = input.value.trim();
+    filteredServices = filterServices(query);
+    activeIndex = -1;
+    buildList();
+  });
+
+  input.addEventListener('keydown', (e) => {
+    const isClosed = listbox.hidden;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (isClosed) {
+        activeIndex = 0;
+        buildList();
+      } else {
+        if (activeIndex < filteredServices.length - 1)
+          activeIndex++;
+      }
+      updateActivedescendant();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (isClosed) return;
+      if (activeIndex > 0) {
+        activeIndex--;
+        updateActivedescendant();
+      }
+    } else if (e.key === 'Enter') {
+      if (!isClosed && activeIndex >= 0) {
+        e.preventDefault();
+        selectItem(activeIndex);
+      }
+    } else if (e.key === 'Escape') {
+      if (!isClosed) {
+        e.preventDefault();
+        closeList();
+      }
+    }
+  });
+
+  input.addEventListener('blur', () => {
+    // delay closing to allow click event to register
+    setTimeout(() => {
+      if (!input.matches(':focus-within')) {
+        closeList();
+      }
+    }, 200);
+  });
+
+  // Ensure the combobox is accessible via screen readers
+  input.setAttribute('aria-label', 'Search CityCare services');
+
+  // Prevent form submission if the input is inside a form.
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !listbox.hidden) {
+      e.preventDefault();
+    }
+  });
+})();
+</script>
+</body>
+</html>

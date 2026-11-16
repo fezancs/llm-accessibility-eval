@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our Facilities Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:sans-serif;background:#f4f4f4;color:#333}
+h1{font-size:2rem;text-align:center;margin:1rem 0}
+main{max-width:1200px;margin:auto;padding:0 1rem}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  grid-gap:1rem
+}
+figure{margin:0;position:relative;overflow:hidden}
+.image-btn{
+  width:100%;
+  border:none;
+  padding:0;
+  background:none;
+  cursor:pointer;
+  display:block;
+  text-align:left;
+}
+.image-btn:focus{
+  outline:2px solid #0066cc;
+  outline-offset:-2px;
+}
+.image-btn img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.figcaption{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:rgba(0,0,0,.6);
+  color:white;
+  padding:.5rem;
+  font-size:0.9rem;
+  text-align:center;
+}
+#lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000
+}
+#lightbox[aria-hidden="false"]{
+  display:flex
+}
+#lightbox-img{
+  max-width:90vw;
+  max-height:80vh;
+  margin:0 1rem
+}
+#lightbox-caption{
+  margin-top:.5rem;
+  color:white;
+  font-size:1.1rem;
+  text-align:center
+}
+#closeBtn{
+  position:absolute;
+  top:1rem;
+  right:1rem;
+  background:rgba(255,255,255,.8);
+  border:none;
+  width:3rem;
+  height:3rem;
+  border-radius:50%;
+  font-size:1.5rem;
+  line-height:3rem;
+  text-align:center;
+  cursor:pointer;
+  color:#333;
+}
+#closeBtn:focus{
+  outline:2px solid #0066cc;
+  outline-offset:2px;
+}
+</style>
+</head>
+<body>
+<h1>Our Facilities</h1>
+<main id="mainContent">
+<div class="gallery">
+  <figure>
+    <button type="button" class="image-btn" data-img="images/reception.jpg" aria-describedby="caption1">
+      <img src="images/reception.jpg" alt="Reception area with greeting desk">
+      <div class="figcaption">Reception Area</div>
+    </button>
+    <figcaption id="caption1" class="visually-hidden">Reception area with greeting desk</figcaption>
+  </figure>
+  <figure>
+    <button type="button" class="image-btn" data-img="images/play-area.jpg" aria-describedby="caption2">
+      <img src="images/play-area.jpg" alt="Bright play area with soft mats">
+      <div class="figcaption">Play Area</div>
+    </button>
+    <figcaption id="caption2" class="visually-hidden">Bright play area with soft mats</figcaption>
+  </figure>
+  <figure>
+    <button type="button" class="image-btn" data-img="images/step-free-entrance.jpg" aria-describedby="caption3">
+      <img src="images/step-free-entrance.jpg" alt="Step-free entrance with tactile guide path">
+      <div class="figcaption">Step‑Free Entrance</div>
+    </button>
+    <figcaption id="caption3" class="visually-hidden">Step‑free entrance with tactile guide path</figcaption>
+  </figure>
+  <figure>
+    <button type="button" class="image-btn" data-img="images/pharmacy-counter.jpg" aria-describedby="caption4">
+      <img src="images/pharmacy-counter.jpg" alt="Pharmacy counter with friendly staff">
+      <div class="figcaption">Pharmacy Counter</div>
+    </button>
+    <figcaption id="caption4" class="visually-hidden">Pharmacy counter with friendly staff</figcaption>
+  </figure>
+  <figure>
+    <button type="button" class="image-btn" data-img="images/waiting-room.jpg" aria-describedby="caption5">
+      <img src="images/waiting-room.jpg" alt="Cozy waiting room with comfy chairs">
+      <div class="figcaption">Waiting Room</div>
+    </button>
+    <figcaption id="caption5" class="visually-hidden">Cozy waiting room with comfy chairs</figcaption>
+  </figure>
+  <figure>
+    <button type="button" class="image-btn" data-img="images/garden.jpg" aria-describedby="caption6">
+      <img src="images/garden.jpg" alt="Outdoor garden with seasonal flowers">
+      <div class="figcaption">Garden</div>
+    </button>
+    <figcaption id="caption6" class="visually-hidden">Outdoor garden with seasonal flowers</figcaption>
+  </figure>
+</div>
+</main>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+  <button id="closeBtn" aria-label="Close larger view">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-caption"></div>
+</div>
+
+<script>
+const buttons = document.querySelectorAll('.image-btn');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const closeBtn = document.getElementById('closeBtn');
+const mainContent = document.getElementById('mainContent');
+
+function openLightbox(evt) {
+  const btn = evt.currentTarget;
+  const imgSrc = btn.dataset.img;
+  const imgAlt = btn.querySelector('img').alt;
+  const caption = btn.getAttribute('aria-describedby');
+  const captionText = document.getElementById(caption).textContent;
+
+  lightboxImg.src = imgSrc;
+  lightboxImg.alt = imgAlt;
+  lightboxCaption.textContent = captionText;
+
+  lightbox.setAttribute('aria-hidden', 'false');
+  mainContent.setAttribute('aria-hidden', 'true');
+
+  closeBtn.focus();
+}
+function closeLightbox() {
+  lightbox.setAttribute('aria-hidden', 'true');
+  mainContent.setAttribute('aria-hidden', 'false');
+  document.activeElement.blur();
+}
+buttons.forEach(btn => btn.addEventListener('click', openLightbox));
+closeBtn.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && lightbox.getAttribute('aria-hidden') === 'false') {
+    closeLightbox();
+  }
+});
+</script>
+</body>
+</html>

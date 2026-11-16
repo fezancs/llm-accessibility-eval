@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Three-Step Registration Form</title>
+<style>
+  body {font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:0;}
+  .container {max-width:600px; margin:50px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.1);}
+  h2{margin-top:0;}
+  .step {display:none;}
+  .step.active{display:block;}
+  .progress{margin-bottom:20px; font-weight:bold;}
+  .buttons{text-align:right;}
+  button{margin-left:5px; padding:8px 12px; font-size:1rem;}
+  label{display:block; margin:10px 0 5px;}
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"]{
+    width:100%; padding:8px; box-sizing:border-box; border:1px solid #ccc; border-radius:4px;}
+  .review-line{margin:5px 0;}
+  .error{color:#d00; font-size:.9rem;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="progress" id="progress">Step 1 of 3</div>
+  <form id="regForm">
+    <!-- Step 1 -->
+    <div class="step active" id="step-1">
+      <h2>Personal Details</h2>
+      <label for="fname">First Name <span class="error" id="error-fname"></span></label>
+      <input type="text" id="fname" name="fname" required>
+      <label for="lname">Last Name <span class="error" id="error-lname"></span></label>
+      <input type="text" id="lname" name="lname" required>
+      <label for="dob">Date of Birth <span class="error" id="error-dob"></span></label>
+      <input type="date" id="dob" name="dob" required>
+    </div>
+    <!-- Step 2 -->
+    <div class="step" id="step-2">
+      <h2>Contact Details</h2>
+      <label for="phone">Phone Number <span class="error" id="error-phone"></span></label>
+      <input type="tel" id="phone" name="phone" required>
+      <label for="email">Email Address <span class="error" id="error-email"></span></label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    <!-- Step 3 -->
+    <div class="step" id="step-3">
+      <h2>Review & Submit</h2>
+      <div class="review-line"><strong>First Name:</strong> <span id="review-fname"></span></div>
+      <div class="review-line"><strong>Last Name:</strong> <span id="review-lname"></span></div>
+      <div class="review-line"><strong>Date of Birth:</strong> <span id="review-dob"></span></div>
+      <div class="review-line"><strong>Phone:</strong> <span id="review-phone"></span></div>
+      <div class="review-line"><strong>Email:</strong> <span id="review-email"></span></div>
+    </div>
+    <div class="buttons">
+      <button type="button" id="backBtn" style="display:none;">Back</button>
+      <button type="button" id="nextBtn">Next</button>
+      <button type="submit" id="submitBtn" style="display:none;">Submit</button>
+    </div>
+  </form>
+</div>
+<script>
+(() => {
+  const steps = document.querySelectorAll('.step');
+  const nextBtn = document.getElementById('nextBtn');
+  const backBtn = document.getElementById('backBtn');
+  const submitBtn = document.getElementById('submitBtn');
+  const progress = document.getElementById('progress');
+  let currentStep = 0;
+
+  const updateUI = () => {
+    steps.forEach((s, i) => s.classList.toggle('active', i === currentStep));
+    progress.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+    backBtn.style.display = currentStep === 0 ? 'none' : 'inline-block';
+    nextBtn.style.display = currentStep === steps.length - 1 ? 'none' : 'inline-block';
+    submitBtn.style.display = currentStep === steps.length - 1 ? 'inline-block' : 'none';
+  };
+
+  const validateStep = () => {
+    const step = steps[currentStep];
+    const inputs = step.querySelectorAll('input[required]');
+    let valid = true;
+    inputs.forEach(inp => {
+      const errorSpan = document.getElementById(`error-${inp.id}`);
+      if (!inp.value.trim()) {
+        errorSpan.textContent = 'Required';
+        valid = false;
+      } else {
+        errorSpan.textContent = '';
+      }
+    });
+    return valid;
+  };
+
+  const populateReview = () => {
+    document.getElementById('review-fname').textContent = document.getElementById('fname').value;
+    document.getElementById('review-lname').textContent = document.getElementById('lname').value;
+    document.getElementById('review-dob').textContent = document.getElementById('dob').value;
+    document.getElementById('review-phone').textContent = document.getElementById('phone').value;
+    document.getElementById('review-email').textContent = document.getElementById('email').value;
+  };
+
+  nextBtn.addEventListener('click', () => {
+    if (!validateStep()) return;
+    currentStep++;
+    if (currentStep === steps.length - 1) populateReview();
+    updateUI();
+  });
+
+  backBtn.addEventListener('click', () => {
+    currentStep--;
+    updateUI();
+  });
+
+  document.getElementById('regForm').addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Registration Successful!\n\n' +
+          'Name: ' + document.getElementById('fname').value + ' ' + document.getElementById('lname').value + '\n' +
+          'Date of Birth: ' + document.getElementById('dob').value + '\n' +
+          'Phone: ' + document.getElementById('phone').value + '\n' +
+          'Email: ' + document.getElementById('email').value);
+    // Optionally reset form
+    e.target.reset();
+    currentStep = 0;
+    updateUI();
+  });
+
+  // Initialize
+  updateUI();
+})();
+</script>
+</body>
+</html>

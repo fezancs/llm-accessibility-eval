@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CityCare Footer Example</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg-dark: #222;
+    --text-light: #fff;
+    --accent: #0053ba;
+    --accent-light: #0074d9;
+  }
+  body {
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.5;
+    background:#f5f5f5;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  .content { flex:1; padding:20px; }
+  footer {
+    background:var(--bg-dark);
+    color:var(--text-light);
+    padding:20px;
+  }
+  .footer-grid {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    max-width:1000px;
+    margin:auto;
+  }
+  .footer-section {
+    flex:1 1 200px;
+    margin:10px;
+  }
+  .footer-section h2 {
+    font-size:1.1rem;
+    margin-bottom:0.5rem;
+  }
+  address, .contact-info, .social-links, .newsletter {
+    margin-bottom:1rem;
+  }
+  contact-info a,
+  social-links a {
+    display:inline-flex;
+    align-items:center;
+    color:var(--text-light);
+    text-decoration:none;
+    margin-right:0.5rem;
+    font-size:0.9rem;
+  }
+  .social-links a:hover,
+  contact-info a:hover {
+    color:var(--accent-light);
+  }
+  .social-links a svg {
+    width:24px; height:24px;
+    fill:currentColor;
+  }
+  .newsletter form {
+    display:flex;
+    flex-wrap:wrap;
+  }
+  .newsletter label {
+    width:100%;
+    margin-bottom:0.5rem;
+    font-size:0.9rem;
+  }
+  .newsletter input[type="email"],
+  .newsletter button {
+    padding:0.5rem;
+    font-size:1rem;
+    border:none;
+  }
+  .newsletter input[type="email"] {
+    flex:1 1 200px;
+    background:#fff;
+    color:var(--bg-dark);
+  }
+  .newsletter button {
+    background:var(--accent);
+    color:var(--text-light);
+    cursor:pointer;
+    margin-left:0.5rem;
+  }
+  .newsletter button:hover { background:var(--accent-light); }
+  .newsletter input:focus,
+  .newsletter button:focus,
+  footer a:focus {
+    outline:2px dashed var(--text-light);
+    outline-offset:2px;
+  }
+  .visually-hidden {
+    position:absolute;
+    width:1px;height:1px;
+    padding:0;margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    border:0;
+  }
+  @media(max-width:600px){
+    .footer-grid{ flex-direction:column; }
+    .newsletter form{ flex-direction:column; }
+    .newsletter button{ margin-left:0; margin-top:0.5rem; }
+  }
+</style>
+</head>
+<body>
+  <main class="content">
+    <h1>Welcome to CityCare</h1>
+    <p>Placeholder content for the page.</p>
+  </main>
+  <footer>
+    <div class="footer-grid">
+      <section class="footer-section">
+        <h2 class="visually-hidden">Contact Information</h2>
+        <address class="contact-info">
+          CityCare<br>
+          1 Market Street, Old Town<br>
+          Phone: <a href="tel:+15551234567">+1 (555) 123‑4567</a><br>
+          Email: <a href="mailto:info@citycare.org">info@citycare.org</a>
+        </address>
+      </section>
+
+      <section class="footer-section">
+        <h2 class="visually-hidden">Social Media Links</h2>
+        <div class="social-links" aria-label="Connect with us on social media">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" fill="currentColor"/>
+              <text x="12" y="16" font-size="12" font-family="Arial" text-anchor="middle" fill="#fff">f</text>
+            </svg>
+          </a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="X (formerly Twitter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" fill="currentColor"/>
+              <text x="12" y="16" font-size="12" font-family="Arial" text-anchor="middle" fill="#fff">X</text>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" fill="currentColor"/>
+              <circle cx="12" cy="12" r="5" stroke="#fff" stroke-width="2" fill="none"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" fill="currentColor"/>
+              <polygon points="10 7 16 12 10 17" fill="#fff"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="footer-section">
+        <h2 class="visually-hidden">Newsletter Sign‑Up</h2>
+        <div class="newsletter" aria-labelledby="subscribe-heading">
+          <h3 id="subscribe-heading" class="visually-hidden">Subscribe to our newsletter</h3>
+          <form id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="visually-hidden">Email address</label>
+            <input type="email" id="newsletter-email" name="email" required placeholder="you@example.com">
+            <button type="submit">Subscribe</button>
+          </form>
+          <p id="newsletter-feedback" aria-live="polite" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </footer>
+
+<script>
+document.getElementById('newsletter-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const emailInput = document.getElementById('newsletter-email');
+  const feedback = document.getElementById('newsletter-feedback');
+  if(emailInput.checkValidity()){
+    feedback.textContent = 'Thank you for subscribing!';
+    emailInput.value = '';
+  } else {
+    feedback.textContent = 'Please enter a valid email address.';
+  }
+});
+</script>
+</body>
+</html>

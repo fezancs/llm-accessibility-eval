@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Facilities Gallery</title>
+<style>
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    margin:0;
+    padding:0;
+    background:#f4f4f4;
+  }
+  h1{
+    text-align:center;
+    padding:20px 0;
+    margin:0;
+    background:#2c3e50;
+    color:#fff;
+  }
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:15px;
+    padding:15px;
+    max-width:1200px;
+    margin:auto;
+  }
+  figure{
+    margin:0;
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:5px;
+    overflow:hidden;
+    box-shadow:0 2px 5px rgba(0,0,0,.1);
+  }
+  figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    cursor:pointer;
+  }
+  figcaption{
+    padding:8px;
+    font-size:0.9rem;
+    text-align:center;
+    color:#333;
+  }
+  /* Modal */
+  .modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+  }
+  .modal.active{
+    display:flex;
+  }
+  .modal-content{
+    position:relative;
+    max-width:90%;
+    max-height:90%;
+  }
+  .modal-content img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:5px;
+  }
+  .close{
+    position:absolute;
+    top:10px;
+    right:10px;
+    color:#fff;
+    font-size:2rem;
+    cursor:pointer;
+    user-select:none;
+  }
+</style>
+</head>
+<body>
+<h1>Our Facilities</h1>
+<div class="gallery">
+  <figure>
+    <img src="images/reception.jpg" alt="Reception">
+    <figcaption>Reception</figcaption>
+  </figure>
+  <figure>
+    <img src="images/play-area.jpg" alt="Play Area">
+    <figcaption>Play Area</figcaption>
+  </figure>
+  <figure>
+    <img src="images/step-free-entrance.jpg" alt="Step Free Entrance">
+    <figcaption>Step‑Free Entrance</figcaption>
+  </figure>
+  <figure>
+    <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+    <figcaption>Pharmacy Counter</figcaption>
+  </figure>
+  <figure>
+    <img src="images/waiting-room.jpg" alt="Waiting Room">
+    <figcaption>Waiting Room</figcaption>
+  </figure>
+  <figure>
+    <img src="images/garden.jpg" alt="Garden">
+    <figcaption>Garden</figcaption>
+  </figure>
+</div>
+
+<div class="modal" id="imageModal">
+  <div class="modal-content">
+    <span class="close" id="closeBtn">&times;</span>
+    <img src="" alt="">
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('imageModal');
+  const modalImg = modal.querySelector('img');
+  const closeBtn = document.getElementById('closeBtn');
+
+  document.querySelectorAll('.gallery img').forEach(img => {
+    img.addEventListener('click', function(){
+      modalImg.src = this.src;
+      modalImg.alt = this.alt;
+      modal.classList.add('active');
+    });
+  });
+
+  closeBtn.addEventListener('click', function(){
+    modal.classList.remove('active');
+  });
+
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) modal.classList.remove('active');
+  });
+</script>
+</body>
+</html>

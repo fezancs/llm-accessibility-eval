@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Announcements Banner</title>
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Arial,sans-serif;
+    background:#f0f0f0;
+  }
+  #banner{
+    position:relative;
+    width:90%;
+    max-width:700px;
+    height:120px;
+    background:#fff;
+    border:1px solid #ccc;
+    border-radius:8px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .slide{
+    display:none;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    font-weight:bold;
+    text-align:center;
+    padding:10px;
+  }
+  .slide.active{display:flex;}
+  button{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:36px;
+    height:36px;
+    background:#007bff;
+    color:#fff;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:1.5rem;
+    line-height:1;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  button:focus{outline:none;}
+  .prev{left:10px;}
+  .next{right:10px;}
+</style>
+</head>
+<body>
+<div id="banner">
+  <div class="slide active">Flu vaccinations are now available</div>
+  <div class="slide">New evening hours at Riverside</div>
+  <div class="slide">Download the CityCare app</div>
+  <button class="prev" aria-label="Previous">&#9664;</button>
+  <button class="next" aria-label="Next">&#9654;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('#banner .slide');
+  let current = 0;
+  const total = slides.length;
+
+  const showSlide = idx => {
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    current = idx;
+  };
+
+  const nextSlide = () => showSlide((current + 1) % total);
+  const prevSlide = () => showSlide((current - 1 + total) % total);
+
+  document.querySelector('.next').addEventListener('click', () => {
+    nextSlide();
+    resetTimer();
+  });
+  document.querySelector('.prev').addEventListener('click', () => {
+    prevSlide();
+    resetTimer();
+  });
+
+  let timer = setInterval(nextSlide, 5000);
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(nextSlide, 5000);
+  }
+</script>
+</body>
+</html>

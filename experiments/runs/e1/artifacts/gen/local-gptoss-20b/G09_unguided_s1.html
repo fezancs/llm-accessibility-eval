@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare Service Search</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 40px;
+}
+.autocomplete {
+  position: relative;
+  width: 300px;
+}
+input[type="text"] {
+  width: 100%;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border: 1px solid #ccc;
+  border-top: none;
+  max-height: 200px;
+  overflow-y: auto;
+  background: white;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: none;
+  z-index: 1000;
+}
+.suggestions li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.suggestions li:hover {
+  background: #f0f0f0;
+}
+</style>
+</head>
+<body>
+<h2>CityCare Service Search</h2>
+<div class="autocomplete">
+  <input type="text" id="service-input" placeholder="Type a service...">
+  <ul id="suggestions" class="suggestions"></ul>
+</div>
+
+<script>
+const services = [
+  'Vaccinations',
+  'Blood tests',
+  'Physiotherapy',
+  'Pharmacy',
+  'Dental care',
+  'Eye tests',
+  'Hearing tests',
+  'Mental health',
+  'Maternity',
+  'Child health',
+  'Travel clinic',
+  'Sexual health'
+];
+
+const input = document.getElementById('service-input');
+const suggestions = document.getElementById('suggestions');
+
+function filterServices(query) {
+  return services.filter(s => s.toLowerCase().includes(query.toLowerCase()));
+}
+
+function clearSuggestions() {
+  suggestions.innerHTML = '';
+  suggestions.style.display = 'none';
+}
+
+function showSuggestions(list) {
+  suggestions.innerHTML = '';
+  list.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    li.addEventListener('click', () => {
+      input.value = item;
+      clearSuggestions();
+    });
+    suggestions.appendChild(li);
+  });
+  suggestions.style.display = list.length ? 'block' : 'none';
+}
+
+input.addEventListener('input', () => {
+  const query = input.value.trim();
+  if (!query) {
+    clearSuggestions();
+    return;
+  }
+  const matches = filterServices(query);
+  showSuggestions(matches);
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.autocomplete')) {
+    clearSuggestions();
+  }
+});
+</script>
+</body>
+</html>

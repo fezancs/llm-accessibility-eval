@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clinic Opening Hours</title>
+<style>
+  body{font-family:sans-serif;margin:2rem;background:#f4f4f4}
+  table{border-collapse:collapse;width:100%;max-width:960px;margin:auto;}
+  caption{caption-side:top;font-size:1.5rem;font-weight:bold;margin-bottom:.5rem;}
+  th,td{padding:.75rem;border:1px solid #ccc;text-align:left;}
+  th{background:#e9e9e9;}
+  th button{background:none;border:none;color:#333;font:inherit;cursor:pointer;padding:0;margin:0;}
+  th button:focus{outline:2px solid #ffbf47;}
+  th button[aria-sort="ascending"] ~ svg path{transform:rotate(0deg);}
+  th button[aria-sort="descending"] ~ svg path{transform:rotate(180deg);}
+  svg{width:12px;height:12px;margin-left:.5rem;vertical-align:middle;}
+  @media(max-width:600px){th,td{font-size:.9rem;padding:.5rem}}
+</style>
+</head>
+<body>
+<h1>Clinic Opening Hours</h1>
+<table id="clinic-table" aria-labelledby="clinic-table-caption">
+  <caption id="clinic-table-caption">Clinic Opening Hours (Monday to Sunday)</caption>
+  <thead>
+    <tr>
+      <th scope="col">
+        <button type="button" id="sort-clinic" aria-label="Sort by clinic name" aria-sort="none" aria-controls="clinic-table">
+          Clinic Name
+          <svg aria-hidden="true" focusable="false">
+            <path d="M5.5 3L1 10.5H10L5.5 3z" fill="#333"/>
+          </svg>
+        </button>
+      </th>
+      <th scope="col">Mon</th>
+      <th scope="col">Tue</th>
+      <th scope="col">Wed</th>
+      <th scope="col">Thu</th>
+      <th scope="col">Fri</th>
+      <th scope="col">Sat</th>
+      <th scope="col">Sun</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Northside</td>
+      <td>9am‑5pm</td>
+      <td>9am‑5pm</td>
+      <td>9am‑5pm</td>
+      <td>9am‑5pm</td>
+      <td>9am‑5pm</td>
+      <td>10am‑2pm</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Riverside</td>
+      <td>8am‑6pm</td>
+      <td>9am‑5pm</td>
+      <td>9am‑5pm</td>
+      <td>9am‑5pm</td>
+      <td>8am‑4pm</td>
+      <td>10am‑2pm</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Old Town</td>
+      <td>9am‑7pm</td>
+      <td>9am‑7pm</td>
+      <td>9am‑7pm</td>
+      <td>9am‑7pm</td>
+      <td>9am‑7pm</td>
+      <td>9am‑7pm</td>
+      <td>9am‑7pm</td>
+    </tr>
+    <tr>
+      <td>Harbour</td>
+      <td>10am‑4pm</td>
+      <td>10am‑4pm</td>
+      <td>10am‑4pm</td>
+      <td>10am‑4pm</td>
+      <td>10am‑4pm</td>
+      <td>10am‑2pm</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Hilltop</td>
+      <td>8am‑4pm</td>
+      <td>8am‑4pm</td>
+      <td>8am‑4pm</td>
+      <td>8am‑4pm</td>
+      <td>8am‑2pm</td>
+      <td>9am‑2pm</td>
+      <td>Closed</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+(function(){
+  const table = document.getElementById('clinic-table');
+  const tbody = table.tBodies[0];
+  const sortBtn = document.getElementById('sort-clinic');
+  let ascending = false; // Initial state, no sort
+
+  sortBtn.addEventListener('click', () => {
+    ascending = !ascending;
+    sortBtn.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+
+    const rows = Array.from(tbody.rows);
+    rows.sort((a, b) => {
+      const aName = a.cells[0].textContent.trim().toLowerCase();
+      const bName = b.cells[0].textContent.trim().toLowerCase();
+      if (aName < bName) return ascending ? -1 : 1;
+      if (aName > bName) return ascending ? 1 : -1;
+      return 0;
+    });
+
+    rows.forEach(row => tbody.appendChild(row));
+  });
+})();
+</script>
+</body>
+</html>

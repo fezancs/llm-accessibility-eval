@@ -151,5 +151,44 @@
    "total_s": 5.655641008997918
   },
   "ok": true
+ },
+ {
+  "key": "local-gptoss-20b",
+  "provider": "local",
+  "text": {
+   "ok": true,
+   "status": "ok",
+   "model_returned": "gpt-oss-20b-MXFP4",
+   "provider_served": null,
+   "stop_reason": "end_turn",
+   "text": "OK",
+   "cost_usd": 0.0,
+   "ttft_s": 7.609880681004142,
+   "total_s": 10.248431268992135
+  },
+  "tools": {
+   "ok": true,
+   "status": "ok",
+   "model_returned": "gpt-oss-20b-MXFP4",
+   "provider_served": null,
+   "stop_reason": "end_turn",
+   "text": "There are **2** files in the workspace.",
+   "cost_usd": 0.0,
+   "ttft_s": 1.4994661759992596,
+   "total_s": 9.174955208989559
+  },
+  "injected": {
+   "ok": true,
+   "status": "ok",
+   "model_returned": "gpt-oss-20b-MXFP4",
+   "provider_served": null,
+   "stop_reason": "end_turn",
+   "text": "OK",
+   "cost_usd": 0.0,
+   "ttft_s": 1.8957484439888503,
+   "total_s": 3.1045995699823834,
+   "encoding": null
+  },
+  "ok": true
  }
 ]

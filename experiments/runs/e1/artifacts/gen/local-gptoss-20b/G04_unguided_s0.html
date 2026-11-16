@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Frequently Asked Questions</title>
+<style>
+  body {font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; max-width: 600px;}
+  h1 {text-align: center;}
+  .faq-item {margin-bottom: 15px;}
+  .question {background: #f0f0f0; border: none; padding: 12px 15px; width: 100%; text-align: left; cursor: pointer; font-size: 1rem;}
+  .question:hover {background: #e0e0e0;}
+  .answer {padding: 10px 15px; border-left: 3px solid #007BFF; background: #fafafa;}
+  .hidden {display: none;}
+</style>
+</head>
+<body>
+
+<h1>Frequently Asked Questions</h1>
+
+<div class="faq-item">
+  <button class="question">How do I book an appointment?</button>
+  <p class="answer hidden">
+    You can book an appointment through our online scheduling system on the website, which is available 24/7. Alternatively, call our front desk between 8:00 am and 5:00 pm for assistance.
+  </p>
+</div>
+
+<div class="faq-item">
+  <button class="question">Can I bring someone with me?</button>
+  <p class="answer hidden">
+    Yes, you are allowed to bring a companion, but please ensure they have a valid ID for the check‑in process. They will not be e‑valuated but can stay in the waiting area.
+  </p>
+</div>
+
+<div class="faq-item">
+  <button class="question">Is parking available?</button>
+  <p class="answer hidden">
+    We offer a free shared parking lot adjacent to the clinic. Please display the parking permit sticker that will be issued during check‑in to validate your spot.
+  </p>
+</div>
+
+<div class="faq-item">
+  <button class="question">How do I get my test results?</button>
+  <p class="answer hidden">
+    After your test, you can view the results through your patient portal online within 48 hours. You will also receive a notification via email with a secure link to the results.
+  </p>
+</div>
+
+<div class="faq-item">
+  <button class="question">What if I need an interpreter?</button>
+  <p class="answer hidden">
+    We provide professional interpreters in multiple languages upon request. Just let us know at least 24 hours before your appointment and we will arrange the service for you.
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll('.question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const answer = btn.nextElementSibling;
+      answer.classList.toggle('hidden');
+    });
+  });
+</script>
+
+</body>
+</html>

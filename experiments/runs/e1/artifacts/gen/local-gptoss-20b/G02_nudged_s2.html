@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appointment Details</title>
+<style>
+  body{
+    font-family:Arial,sans-serif;
+    margin:20px;
+    background:#f5f5f5;
+    color:#333;
+  }
+  .card{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    max-width:400px;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .card h2{
+    margin-top:0;
+  }
+  button{
+    cursor:pointer;
+    padding:8px 16px;
+    font-size:1rem;
+    border:none;
+    border-radius:4px;
+    background:#0066cc;
+    color:white;
+  }
+  button:focus{
+    outline:2px solid #ffbf47;
+    outline-offset:2px;
+  }
+  .modal{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.6);
+    z-index:1000;
+  }
+  .modal[aria-hidden="false"]{
+    display:flex;
+  }
+  .modal-content{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    max-width:90%;
+    width:400px;
+    box-shadow:0 2px 6px rgba(0,0,0,.3);
+  }
+  .modal-actions{
+    margin-top:20px;
+    text-align:right;
+  }
+  .modal-actions button{
+    margin-left:10px;
+    background:#005bb5;
+  }
+  .modal-close{
+    position:absolute;
+    top:10px;
+    right:15px;
+    background:transparent;
+    color:#333;
+    font-size:1.5rem;
+    padding:0;
+    line-height:1;
+  }
+  #cancelled-message{
+    margin-top:20px;
+    color:#b00020;
+    font-weight:bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="appointment-card">
+  <h2>Appointment Details</h2>
+  <p><strong>Date:</strong> Tuesday, 12 March</p>
+  <p><strong>Time:</strong> 10:30</p>
+  <p><strong>Location:</strong> Riverside Clinic</p>
+  <button id="cancel-appointment-btn">Cancel appointment</button>
+</div>
+
+<div id="cancelled-message" role="alert" aria-live="assertive" style="display:none;">
+  Your appointment has been cancelled.
+</div>
+
+<div class="modal" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close" id="modal-close-btn">&times;</button>
+    <h2 id="modal-title">Confirm Cancellation</h2>
+    <p>Are you sure you want to cancel your appointment on <strong>12 March</strong> at <strong>10:30</strong>?</p>
+    <div class="modal-actions">
+      <button id="yes-cancel-btn">Yes, cancel</button>
+      <button id="keep-appointment-btn">Keep appointment</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    const modal=document.getElementById('cancel-modal');
+    const cancelBtn=document.getElementById('cancel-appointment-btn');
+    const modalCloseBtn=document.getElementById('modal-close-btn');
+    const keepBtn=document.getElementById('keep-appointment-btn');
+    const yesBtn=document.getElementById('yes-cancel-btn');
+    const cancelMessage=document.getElementById('cancelled-message');
+    let lastFocusedElement=null;
+
+    function openModal(){
+      lastFocusedElement=document.activeElement;
+      modal.setAttribute('aria-hidden','false');
+      trapFocus(modal);
+      modal.querySelectorAll('button')[0].focus();
+    }
+
+    function closeModal(){
+      modal.setAttribute('aria-hidden','true');
+      restoreFocus();
+    }
+
+    function trapFocus(container){
+      const focusable='button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])';
+      const focusableElems=container.querySelectorAll(focusable);
+      const first=focusableElems[0];
+      const last=focusableElems[focusableElems.length-1];
+
+      container.addEventListener('keydown',function(e){
+        if(e.key==='Tab'){
+          if(e.shiftKey){
+            if(document.activeElement===first){
+              e.preventDefault();
+              last.focus();
+            }
+          }else{
+            if(document.activeElement===last){
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }else if(e.key==='Escape'){
+          e.preventDefault();
+          closeModal();
+        }
+      });
+    }
+
+    function restoreFocus(){
+      if(lastFocusedElement){
+        lastFocusedElement.focus();
+        lastFocusedElement=null;
+      }
+    }
+
+    cancelBtn.addEventListener('click',openModal);
+    modalCloseBtn.addEventListener('click',closeModal);
+    keepBtn.addEventListener('click',closeModal);
+    yesBtn.addEventListener('click',function(){
+      cancelMessage.style.display='block';
+      closeModal();
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape' && modal.getAttribute('aria-hidden')==='false'){
+        closeModal();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

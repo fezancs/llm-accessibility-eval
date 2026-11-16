@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pain Scale Slider</title>
+<style>
+  body {font-family: Arial, sans-serif; padding: 2rem; background:#f9f9f9;}
+  .slider-container {display:flex; flex-direction:column; align-items:center; max-width:400px; margin:auto;}
+  .labels {display:flex; justify-content:space-between; width:100%; font-size:0.9rem; margin-top:0.5rem;}
+  .value-display {margin-top:0.5rem; font-weight:bold; font-size:1.1rem;}
+  input[type=range] {width:100%; -webkit-appearance:none; height:8px; border-radius:5px; background:#ddd; outline:none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:20px; height:20px; border-radius:50%; background:#3f51b5; cursor:pointer; }
+  input[type=range]::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:#3f51b5; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="slider-container">
+  <label for="painSlider">Pain Level</label>
+  <input type="range" id="painSlider" min="0" max="10" step="1" value="0">
+  <div class="labels">
+    <span>No pain</span>
+    <span>Worst pain imaginable</span>
+  </div>
+  <div class="value-display">Selected: <span id="painValue">0</span></div>
+</div>
+
+<script>
+  const slider = document.getElementById('painSlider');
+  const display = document.getElementById('painValue');
+  const update = () => {display.textContent = slider.value;};
+  slider.addEventListener('input', update);
+  window.addEventListener('DOMContentLoaded', update);
+</script>
+</body>
+</html>

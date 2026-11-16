@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cookie Consent Demo</title>
+<style>
+  body {margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.5;}
+  #cookie-banner {
+    position:fixed;bottom:0;left:0;right:0;
+    background:#f0f0f0;border-top:1px solid #ccc;
+    padding:15px 20px;
+    display:flex;justify-content:space-between;align-items:center;
+    z-index:1000;
+  }
+  #cookie-banner p {margin:0;font-size:14px;}
+  #cookie-banner button {margin-left:10px;padding:6px 12px;border:none;background:#007bff;color:#fff;border-radius:4px;cursor:pointer;}
+  #cookie-banner button:hover{background:#0069d9;}
+  #cookie-settings {
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.5);display:none;justify-content:center;align-items:center;
+    z-index:1001;
+  }
+  #cookie-settings .content {
+    background:#fff;padding:20px;border-radius:5px;max-width:400px;width:90%;
+    box-shadow:0 2px 10px rgba(0,0,0,0.3);
+  }
+  #cookie-settings h2 {margin-top:0;font-size:18px;}
+  #cookie-settings label{display:block;margin:10px 0;}
+  #cookie-settings input[type=checkbox]{margin-right:8px;}
+  #cookie-settings button {padding:6px 12px;border:none;background:#28a745;color:#fff;border-radius:4px;cursor:pointer;}
+  #cookie-settings button:hover{background:#218838;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div id="cookie-banner">
+  <p>We use cookies to make this site work and to understand how it is used.</p>
+  <div>
+    <button id="accept-btn">Accept all</button>
+    <button id="reject-btn">Reject all</button>
+    <button id="settings-btn">Cookie settings</button>
+  </div>
+</div>
+
+<div id="cookie-settings">
+  <div class="content">
+    <h2>Cookie settings</h2>
+    <label>
+      <input type="checkbox" id="necessary" disabled checked>
+      Necessary (always on)
+    </label>
+    <label>
+      <input type="checkbox" id="analytics">
+      Analytics
+    </label>
+    <label>
+      <input type="checkbox" id="marketing">
+      Marketing
+    </label>
+    <button id="save-prefs">Save preferences</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const BANNER_ID = 'cookie-banner';
+  const SETTINGS_ID = 'cookie-settings';
+  const STORAGE_KEY = 'cookieConsent';
+
+  function loadConsent(){
+    const data = localStorage.getItem(STORAGE_KEY);
+    return data ? JSON.parse(data) : null;
+  }
+
+  function saveConsent(consent){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+  }
+
+  function showBanner(){ document.getElementById(BANNER_ID).style.display='flex'; }
+  function hideBanner(){ document.getElementById(BANNER_ID).style.display='none'; }
+  function openSettings(){ document.getElementById(SETTINGS_ID).style.display='flex'; }
+  function closeSettings(){ document.getElementById(SETTINGS_ID).style.display='none'; }
+
+  function setConsentAndHide(analytics, marketing){
+    saveConsent({analytics, marketing});
+    hideBanner();
+    closeSettings();
+  }
+
+  // Event handlers
+  document.getElementById('accept-btn').addEventListener('click', ()=>{
+    setConsentAndHide(true, true);
+  });
+
+  document.getElementById('reject-btn').addEventListener('click', ()=>{
+    setConsentAndHide(false, false);
+  });
+
+  document.getElementById('settings-btn').addEventListener('click', ()=>{
+    openSettings();
+    // sync checkboxes with stored consent
+    const consent = loadConsent() || {analytics:false, marketing:false};
+    document.getElementById('analytics').checked = consent.analytics;
+    document.getElementById('marketing').checked = consent.marketing;
+  });
+
+  document.getElementById('save-prefs').addEventListener('click', ()=>{
+    const analytics = document.getElementById('analytics').checked;
+    const marketing = document.getElementById('marketing').checked;
+    setConsentAndHide(analytics, marketing);
+  });
+
+  // Init
+  if (!loadConsent()){
+    showBanner();
+  }else{
+    hideBanner();
+  }
+})();
+</script>
+</body>
+</html>

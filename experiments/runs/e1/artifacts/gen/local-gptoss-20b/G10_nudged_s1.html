@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notification Settings</title>
+<style>
+/* Base variables */
+:root {
+    --spacing: 1rem;
+    --font-size: 16px;
+    --on-color: #006400;         /* dark green for ON */
+    --off-color: #8b0000;        /* dark red for OFF */
+    --bg-color: #ffffff;
+    --text-color: #000000;
+}
+
+/* Global styles */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: var(--font-size);
+}
+
+body[data-large="true"] {
+    --font-size: 1.25rem; /* 125% larger */
+}
+
+/* Container */
+.wrapper {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: var(--spacing);
+    border: 1px solid #ccc;
+    border-radius: .5rem;
+}
+
+/* Heading */
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing);
+}
+
+/* Switch styles */
+.switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.switch:last-of-type {
+    border-bottom: none;
+}
+
+.switch label {
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Hidden checkbox */
+.switch input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch .slider {
+    position: relative;
+    width: 3.5rem;
+    height: 1.8rem;
+    background-color: #c4c4c4;
+    border-radius: 1rem;
+    transition: background-color .4s;
+    cursor: pointer;
+}
+
+.switch .slider::before {
+    content: "";
+    position: absolute;
+    top: .15rem;
+    left: .15rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: transform .4s;
+}
+
+.switch input:checked + .slider {
+    background-color: var(--on-color);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(1.7rem);
+}
+
+/* Focus styling for accessibility */
+.switch input:focus + .slider,
+.switch input:focus-visible + .slider {
+    outline: 2px solid #005fcc;
+    outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+    <h1>Notification Settings</h1>
+    <form id="settingsForm">
+        <div class="switch">
+            <input type="checkbox" id="sms" name="sms" onchange="notifyChange('sms')">
+            <label for="sms">SMS reminders</label>
+            <span class="slider" role="switch" aria-checked="false"></span>
+        </div>
+        <div class="switch">
+            <input type="checkbox" id="email" name="email" onchange="notifyChange('email')">
+            <label for="email">Email reminders</label>
+            <span class="slider" role="switch" aria-checked="false"></span>
+        </div>
+        <div class="switch">
+            <input type="checkbox" id="largeText" name="largeText" onchange="toggleLargeText()">
+            <label for="largeText">Large text mode</label>
+            <span class="slider" role="switch" aria-checked="false"></span>
+        </div>
+    </form>
+</div>
+
+<script>
+/* Update aria-checked on the slider elements for better accessibility */
+function notifyChange(id) {
+    const input = document.getElementById(id);
+    const slider = input.nextElementSibling;
+    slider.setAttribute('aria-checked', input.checked);
+}
+
+/* Large text mode handler */
+function toggleLargeText() {
+    const checkbox = document.getElementById('largeText');
+    const slider = checkbox.nextElementSibling;
+    slider.setAttribute('aria-checked', checkbox.checked);
+    if (checkbox.checked) {
+        document.body.dataset.large = "true";
+    } else {
+        delete document.body.dataset.large;
+    }
+}
+</script>
+</body>
+</html>

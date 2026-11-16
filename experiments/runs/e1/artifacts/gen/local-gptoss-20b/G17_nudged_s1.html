@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Referral Letter Upload</title>
+<style>
+  body{
+    font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+    margin:0;padding:20px;background:#f9f9f9;color:#333;
+  }
+  /* Visually hidden helper */
+  .visually-hidden{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  #drop-area{
+    background:#fff;border:2px dashed #bbb;padding:20px;
+    text-align:center;border-radius:4px;cursor:pointer;
+    transition:background 0.3s;border-color:#999;
+  }
+  #drop-area:focus{
+    outline:2px solid #005fcc;outline-offset:2px;
+  }
+  #drop-area.highlight{
+    background:#e6f7ff;border-color:#666;
+  }
+  #file-list{
+    margin-top:20px;list-style:none;padding:0;
+  }
+  .file-item{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:4px 8px;border-bottom:1px solid #ddd;
+  }
+  .file-item:last-child{border-bottom:none;}
+  .file-name{font-weight:600;}
+  .file-size{margin-left:8px;color:#666;}
+  .remove-btn{
+    background:#d00;color:#fff;border:none;border-radius:2px;
+    width:32px;height:32px;font-size:1.2rem;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+  }
+  .remove-btn:hover{background:#a00;}
+  .remove-btn:focus{outline:2px solid #005fcc;outline-offset:2px;}
+  /* Improve touch target size for all interactive elements */
+  #drop-area, .remove-btn{touch-action:manipulation;}
+</style>
+</head>
+<body>
+<h1>Upload Referral Letter</h1>
+<div id="drop-area" tabindex="0" aria-label="Referral letter upload area. Drag files here or press Enter to open the upload dialog.">
+  <p>Drop files here or click to select.</p>
+</div>
+<input type="file" id="file-input" multiple accept=".pdf,.doc,.docx" hidden>
+<ul id="file-list" role="list"></ul>
+
+<script>
+  'use strict';
+  const dropArea = document.getElementById('drop-area');
+  const fileInput = document.getElementById('file-input');
+  const fileListEl = document.getElementById('file-list');
+  let files = [];
+
+  // Utility: format bytes to human readable string
+  function formatBytes(bytes){
+    const thresh = 1024;
+    if(Math.abs(bytes) < thresh) return bytes + ' B';
+    const units = ['kB','MB','GB','TB','PB','EB','ZB','YB'];
+    let u = -1;
+    do {
+      bytes /= thresh;
+      ++u;
+    } while(Math.abs(bytes) >= thresh && u < units.length-1);
+    return bytes.toFixed(1)+' '+units[u];
+  }
+
+  // Render the list of files
+  function renderFiles(){
+    fileListEl.innerHTML = '';
+    files.forEach((file, idx)=>{
+      const li = document.createElement('li');
+      li.setAttribute('role','listitem');
+      li.className = 'file-item';
+      li.innerHTML =
+        `<span class="file-name">${file.name}</span>`+
+        `<span class="file-size">${formatBytes(file.size)}</span>`+
+        `<button type="button" class="remove-btn" data-index="${idx}" aria-label="Remove ${file.name}">&times;</button>`;
+      fileListEl.appendChild(li);
+    });
+  }
+
+  // Add files from FileList
+  function addFiles(fileList){
+    for(const f of fileList){
+      files.push(f);
+    }
+    renderFiles();
+  }
+
+  // ----- Event handlers -----
+  // Drag & drop
+  dropArea.addEventListener('dragenter', e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    dropArea.classList.add('highlight');
+  });
+  dropArea.addEventListener('dragover', e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    dropArea.classList.add('highlight');
+  });
+  dropArea.addEventListener('dragleave', e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    dropArea.classList.remove('highlight');
+  });
+  dropArea.addEventListener('drop', e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    dropArea.classList.remove('highlight');
+    if(e.dataTransfer && e.dataTransfer.files.length){
+      addFiles(e.dataTransfer.files);
+    }
+  });
+
+  // Click or keyboard (Enter/Space) to open file dialog
+  dropArea.addEventListener('click', ()=>{
+    fileInput.click();
+  });
+  dropArea.addEventListener('keydown', e=>{
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  // File input change
+  fileInput.addEventListener('change', e=>{
+    if(e.target.files.length){
+      addFiles(e.target.files);
+      fileInput.value = ''; // reset
+    }
+  });
+
+  // Remove file
+  fileListEl.addEventListener('click', e=>{
+    if(e.target.matches('.remove-btn')){
+      const idx = Number(e.target.dataset.index);
+      files.splice(idx,1);
+      renderFiles();
+    }
+  });
+</script>
+</body>
+</html>

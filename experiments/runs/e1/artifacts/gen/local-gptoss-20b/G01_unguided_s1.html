@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CityCare Appointment Request</title>
+<style>
+  body {font-family: Arial, sans-serif; margin: 2rem; background:#f9f9f9;}
+  h1 {text-align:center; color:#333;}
+  form {max-width:600px; margin:auto; padding:1rem; background:#fff; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,.1);}
+  .form-field {margin-bottom:1rem;}
+  .form-field label {display:block; margin-bottom:0.4rem; font-weight:bold;}
+  .form-field input[type="text"],
+  .form-field input[type="date"],
+  .form-field input[type="tel"],
+  .form-field input[type="email"],
+  .form-field select,
+  .form-field textarea {
+      width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;
+  }
+  .form-field textarea {resize:vertical; height:80px;}
+  .error {color:#d8000c; font-size:0.9rem; margin-top:0.2rem;}
+  button {display:block; width:100%; padding:0.75rem; background:#0066cc; color:#fff; border:none; border-radius:4px; font-size:1rem; cursor:pointer;}
+  button:hover {background:#005bb5;}
+</style>
+</head>
+<body>
+<h1>Request an Appointment</h1>
+<form id="appointmentForm" novalidate>
+  <div class="form-field">
+    <label for="fullName">Full Name *</label>
+    <input type="text" id="fullName" name="fullName" required>
+    <span class="error" id="fullNameError"></span>
+  </div>
+
+  <div class="form-field">
+    <label for="dob">Date of Birth *</label>
+    <input type="date" id="dob" name="dob" required>
+    <span class="error" id="dobError"></span>
+  </div>
+
+  <div class="form-field">
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone">
+  </div>
+
+  <div class="form-field">
+    <label for="email">Email Address *</label>
+    <input type="email" id="email" name="email" required>
+    <span class="error" id="emailError"></span>
+  </div>
+
+  <div class="form-field">
+    <label for="clinic">Preferred Clinic *</label>
+    <select id="clinic" name="clinic" required>
+      <option value="">-- Select a clinic --</option>
+      <option value="Northside">Northside</option>
+      <option value="Riverside">Riverside</option>
+      <option value="Old Town">Old Town</option>
+      <option value="Harbour">Harbour</option>
+    </select>
+    <span class="error" id="clinicError"></span>
+  </div>
+
+  <div class="form-field">
+    <label>Consultation Type</label>
+    <label><input type="radio" name="consultation" value="inperson" checked> In Person</label>
+    <label><input type="radio" name="consultation" value="video"> Video Call</label>
+    <label><input type="radio" name="consultation" value="phone"> Phone Call</label>
+  </div>
+
+  <div class="form-field">
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes"></textarea>
+  </div>
+
+  <div class="form-field">
+    <label><input type="checkbox" id="privacy" name="privacy" required> I agree to the privacy notice *</label>
+    <span class="error" id="privacyError"></span>
+  </div>
+
+  <div class="form-field">
+    <button type="submit">Request appointment</button>
+  </div>
+</form>
+
+<script>
+document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+
+  // Clear previous error messages
+  document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+  // Full name validation
+  const fullName = document.getElementById('fullName');
+  if (!fullName.value.trim()) {
+    document.getElementById('fullNameError').textContent = 'Required';
+    valid = false;
+  }
+
+  // Date of birth validation
+  const dob = document.getElementById('dob');
+  if (!dob.value) {
+    document.getElementById('dobError').textContent = 'Required';
+    valid = false;
+  }
+
+  // Email validation
+  const email = document.getElementById('email');
+  if (!email.value.trim()) {
+    document.getElementById('emailError').textContent = 'Required';
+    valid = false;
+  } else if (!email.checkValidity()) {
+    document.getElementById('emailError').textContent = 'Invalid email';
+    valid = false;
+  }
+
+  // Clinic validation
+  const clinic = document.getElementById('clinic');
+  if (!clinic.value) {
+    document.getElementById('clinicError').textContent = 'Required';
+    valid = false;
+  }
+
+  // Privacy notice validation
+  const privacy = document.getElementById('privacy');
+  if (!privacy.checked) {
+    document.getElementById('privacyError').textContent = 'You must agree';
+    valid = false;
+  }
+
+  if (valid) {
+    alert('Appointment request submitted successfully!');
+    // Here you could submit the form data to a server if desired
+    // this.submit();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our Facilities</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {font-family: Arial, sans-serif; margin: 0; padding: 2rem; background:#f4f4f4;}
+h1 {text-align: center; margin-bottom: 2rem;}
+.gallery {display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;}
+figure {background:#fff; padding:0; border:1px solid #ddd; flex:1 1 calc(33.333% - 1rem); box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+figure button {background:none; border:none; padding:0; width:100%; cursor:pointer; }
+figure img {display:block; width:100%; height:auto;}
+figcaption {text-align:center; padding:0.5rem; font-size:0.9rem; color:#333;}
+.modal {display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; z-index:1000; }
+.modal[aria-hidden="false"]{display:flex;}
+.modal-content {position:relative; text-align:center;}
+.modal-content img {max-width:90vw; max-height:80vh; }
+.close {position:absolute; top:10px; right:10px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer; line-height:1; }
+.close:hover, .close:focus {color:#ccc;}
+@media (max-width: 700px){figure{flex:1 1 calc(50% - 1rem);} }
+@media (max-width: 500px){figure{flex:1 1 100%;} }
+</style>
+</head>
+<body>
+<h1>Our Facilities</h1>
+<div class="gallery">
+  <figure>
+    <button class="gallery-item" aria-label="Reception area" data-image="images/reception.jpg"><img src="images/reception.jpg" alt=""></button>
+    <figcaption>Reception area</figcaption>
+  </figure>
+  <figure>
+    <button class="gallery-item" aria-label="Play area for children" data-image="images/play-area.jpg"><img src="images/play-area.jpg" alt=""></button>
+    <figcaption>Play area for children</figcaption>
+  </figure>
+  <figure>
+    <button class="gallery-item" aria-label="Step‑free entrance" data-image="images/step-free-entrance.jpg"><img src="images/step-free-entrance.jpg" alt=""></button>
+    <figcaption>Step‑free entrance</figcaption>
+  </figure>
+  <figure>
+    <button class="gallery-item" aria-label="Pharmacy counter" data-image="images/pharmacy-counter.jpg"><img src="images/pharmacy-counter.jpg" alt=""></button>
+    <figcaption>Pharmacy counter</figcaption>
+  </figure>
+  <figure>
+    <button class="gallery-item" aria-label="Waiting room" data-image="images/waiting-room.jpg"><img src="images/waiting-room.jpg" alt=""></button>
+    <figcaption>Waiting room</figcaption>
+  </figure>
+  <figure>
+    <button class="gallery-item" aria-label="Garden" data-image="images/garden.jpg"><img src="images/garden.jpg" alt=""></button>
+    <figcaption>Garden</figcaption>
+  </figure>
+</div>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+  <div class="modal-content">
+    <button class="close" aria-label="Close large image">&times;</button>
+    <img id="modal-img" src="" alt="">
+  </div>
+</div>
+
+<script>
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modal-img');
+const closeBtn=document.querySelector('.close');
+const items=document.querySelectorAll('.gallery-item');
+
+function openModal(button){
+  modalImg.src=button.dataset.image;
+  modalImg.alt=button.getAttribute('aria-label');
+  modal.setAttribute('aria-hidden','false');
+  modal.style.display='flex';
+  modal.focus();
+}
+function closeModal(){
+  modal.style.display='none';
+  modal.setAttribute('aria-hidden','true');
+  modalImg.src='';
+  modalImg.alt='';
+}
+items.forEach(btn => btn.addEventListener('click',()=>openModal(btn)));
+closeBtn.addEventListener('click', closeModal);
+modal.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && modal.style.display==='flex') closeModal(); });
+</script>
+</body>
+</html>

@@ -1,4 +1,24 @@
 {
+ "local-gptoss-20b": {
+  "all": {
+   "tool_calls": 78,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "fresh": {
+   "tool_calls": 46,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "session": {
+   "tool_calls": 32,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  }
+ },
  "local-ministral3-8b": {
   "all": {
    "tool_calls": 66,

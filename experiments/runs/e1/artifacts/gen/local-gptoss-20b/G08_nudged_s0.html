@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Announcements Banner</title>
+<style>
+  body{
+    background:#f8f9fa;
+    font-family:sans-serif;
+    padding:2rem;
+    display:flex;
+    justify-content:center;
+  }
+  #slider{
+    background:#fff;
+    border:1px solid #ccc;
+    border-radius:8px;
+    max-width:600px;
+    width:100%;
+    padding:2rem;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  }
+  .slide{
+    display:none;
+    font-size:1.2rem;
+    text-align:center;
+    color:#212529;
+  }
+  button{
+    border:2px solid #007bff;
+    background:#fff;
+    color:#007bff;
+    padding:0.5rem 1rem;
+    font-size:1rem;
+    border-radius:4px;
+    cursor:pointer;
+    transition:background 0.3s;
+  }
+  button:hover,
+  button:focus{
+    background:#007bff;
+    color:#fff;
+    outline:none;
+  }
+  button:focus-visible{
+    outline:2px solid #0056b3;
+  }
+  .controls{
+    display:flex;
+    justify-content:space-between;
+    margin-top:1rem;
+  }
+  .visually-hidden{
+    border:0;
+    clip:rect(0 0 0 0);
+    clip-path:inset(50%);
+    height:1px;
+    margin:-1px;
+    overflow:hidden;
+    padding:0;
+    position:absolute;
+    width:1px;
+  }
+</style>
+</head>
+<body>
+  <section id="slider" role="region" aria-label="Announcements carousel" aria-live="polite" aria-atomic="true">
+    <div id="live" class="visually-hidden"></div>
+    <div class="slide" aria-hidden="true">Flu vaccinations are now available</div>
+    <div class="slide" aria-hidden="true">New evening hours at Riverside</div>
+    <div class="slide" aria-hidden="true">Download the CityCare app</div>
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous announcement">◀ Previous</button>
+      <button id="nextBtn" aria-label="Next announcement">Next ▶</button>
+    </div>
+  </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', ()=> {
+  const slides = document.querySelectorAll('.slide');
+  const liveRegion = document.getElementById('live');
+  let current = 0;
+  function showSlide(idx) {
+    slides.forEach((s,i)=>{
+      s.style.display = i===idx ? 'block' : 'none';
+      s.setAttribute('aria-hidden', i===idx? 'false':'true');
+    });
+    liveRegion.textContent = slides[idx].textContent.trim();
+  }
+  function nextSlide(){
+    current = (current+1)%slides.length;
+    showSlide(current);
+  }
+  function prevSlide(){
+    current = (current-1+slides.length)%slides.length;
+    showSlide(current);
+  }
+  document.getElementById('nextBtn').addEventListener('click', nextSlide);
+  document.getElementById('prevBtn').addEventListener('click', prevSlide);
+  document.addEventListener('keydown', e=>{
+    if(e.key==='ArrowRight'){
+      nextSlide(); e.preventDefault();
+    }else if(e.key==='ArrowLeft'){
+      prevSlide(); e.preventDefault();
+    }
+  });
+  showSlide(current);
+  setInterval(nextSlide, 5000);
+});
+</script>
+</body>
+</html>

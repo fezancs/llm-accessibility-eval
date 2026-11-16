@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Announcements Banner</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f4f4f4;}
+  .banner{
+    position:relative;
+    width:100%;
+    max-width:600px;
+    margin:50px auto;
+    overflow:hidden;
+    background:#333;
+    color:#fff;
+  }
+  .slider{
+    display:flex;
+    transition:transform 0.5s ease-in-out;
+    width:300%; /* 3 slides */
+  }
+  .slide{
+    flex:none;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2em;
+    padding:20px;
+  }
+  button.prev, button.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    border:none;
+    color:#fff;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:1em;
+  }
+  button.prev{left:10px;}
+  button.next{right:10px;}
+  button.prev:hover, button.next:hover{background:rgba(0,0,0,0.7);}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="slider" id="slider">
+    <div class="slide">Flu vaccinations are now available</div>
+    <div class="slide">New evening hours at Riverside</div>
+    <div class="slide">Download the CityCare app</div>
+  </div>
+  <button class="prev" id="prevBtn">◀</button>
+  <button class="next" id="nextBtn">▶</button>
+</div>
+
+<script>
+  (function(){
+    const slider=document.getElementById('slider');
+    const slides=document.querySelectorAll('.slide');
+    const total=slides.length;
+    let current=0;
+    const prevBtn=document.getElementById('prevBtn');
+    const nextBtn=document.getElementById('nextBtn');
+    const intervalTime=5000; // 5 seconds
+    let timer;
+    
+    function updateSlide(){
+      slider.style.transform=`translateX(-${current*100}%)`;
+    }
+    function next(){current=(current+1)%total; updateSlide();}
+    function prev(){current=(current-1+total)%total; updateSlide();}
+    
+    nextBtn.addEventListener('click',()=>{next();resetTimer();});
+    prevBtn.addEventListener('click',()=>{prev();resetTimer();});
+    
+    function startTimer(){ timer=setInterval(next, intervalTime); }
+    function resetTimer(){ clearInterval(timer); startTimer(); }
+    
+    updateSlide();
+    startTimer();
+  })();
+</script>
+
+</body>
+</html>

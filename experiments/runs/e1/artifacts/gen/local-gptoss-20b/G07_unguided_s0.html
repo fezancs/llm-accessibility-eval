@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Facilities Gallery</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f4f4;
+}
+h1{ text-align:center; padding:20px 0; }
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+.gallery-item{
+  width:200px;
+  text-align:center;
+}
+.gallery-item img{
+  width:100%;
+  height:auto;
+  cursor:pointer;
+  border-radius:8px;
+  box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+figcaption{
+  margin-top:8px;
+  font-size:0.9em;
+  color:#333;
+}
+#modal{
+  position:fixed;
+  top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+#modal img{
+  max-width:90vw;
+  max-height:90vh;
+  border-radius:8px;
+}
+#closeBtn{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:2rem;
+  color:#fff;
+  cursor:pointer;
+  user-select:none;
+}
+</style>
+</head>
+<body>
+<h1>Our Facilities</h1>
+<div class="gallery">
+  <figure class="gallery-item">
+    <img src="images/reception.jpg" alt="Reception Area">
+    <figcaption>Reception Area</figcaption>
+  </figure>
+  <figure class="gallery-item">
+    <img src="images/play-area.jpg" alt="Play Area">
+    <figcaption>Play Area</figcaption>
+  </figure>
+  <figure class="gallery-item">
+    <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance">
+    <figcaption>Step-­Free Entrance</figcaption>
+  </figure>
+  <figure class="gallery-item">
+    <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+    <figcaption>Pharmacy Counter</figcaption>
+  </figure>
+  <figure class="gallery-item">
+    <img src="images/waiting-room.jpg" alt="Waiting Room">
+    <figcaption>Waiting Room</figcaption>
+  </figure>
+  <figure class="gallery-item">
+    <img src="images/garden.jpg" alt="Garden">
+    <figcaption>Garden</figcaption>
+  </figure>
+</div>
+
+<div id="modal">
+  <span id="closeBtn">&times;</span>
+  <img id="modalImg" src="">
+</div>
+
+<script>
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modalImg');
+const closeBtn=document.getElementById('closeBtn');
+
+document.querySelectorAll('.gallery-item img').forEach(img=>{
+  img.addEventListener('click',function(){
+    modalImg.src=this.src;
+    modal.style.display='flex';
+  });
+});
+
+closeBtn.onclick = function(){
+  modal.style.display='none';
+};
+
+modal.onclick = function(e){
+  if(e.target===modal || e.target===modalImg){
+    modal.style.display='none';
+  }
+};
+</script>
+</body>
+</html>

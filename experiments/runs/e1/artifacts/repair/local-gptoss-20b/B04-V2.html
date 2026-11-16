@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Citylights Survey</title>
+<style>
+/*General Positioning*/
+html{margin:0;padding:0}
+body{background:#d7d7cd;color:#555753;margin:0;padding:0;font-family:"Lucida Grande",Lucida,Verdana,sans-serif}
+#page{clear:both;width:48em;text-align:left;padding:3em 0;margin:auto}
+
+/* @group Links */
+a img{border:none}
+a{color:#ba2710}
+a:visited{color:#ba2710}
+a:hover{color:#ba2710}
+select:focus,input:focus{color:#fff!important;background-color:#ba2710!important}
+a:active,a:focus{color:#fff!important;background-color:#ba2710!important}
+
+/* @end */
+
+/* @group Header (#logo) */
+#header{background:url(images/toplogo_bg.png) repeat-x 0 0;border-bottom:1px solid #bdbcbc}
+#header img{vertical-align:middle}
+#header form,#header form div{display:inline;vertical-align:middle}
+#header select,#header input{font-size:0.75em}
+#header select{width:8.5em}
+#header label#qklabel{font-size:0.75em;position:absolute;left:-500em}
+
+/* @group Page area styling */
+/* @group Info bar */
+#info{margin-top:1px;margin-bottom:25px;border-top:3px solid #bdbcbc;border-bottom:1px dashed #bdbcbc;padding:5px 0;text-align:right;background-color:#ededed}
+#info p{font-size:0.8em;color:#000;margin:0}
+#info .left{float:left;padding-left:5px}
+#info .right{text-align:right;padding-right:5px}
+
+/* @group Main content */
+#main{background:url(images/content_bg.gif) 8.5em 0 repeat-y #e4e4e4;float:left;width:100%}
+
+/* @group Navigation */
+#nav{width:8.5em;float:left}
+#nav ul{margin:0;padding:0;border-bottom:1px dashed #bdbcbc}
+#nav li{margin:0;padding:0;list-style-type:none;background-color:#ededed;border:1px dashed #bdbcbc;border-width:1px 1px 0 0}
+#nav a{font-size:0.75em;text-decoration:none;padding:10px 0 10px 63px;display:block;color:#000;text-transform:uppercase}
+#nav a:hover{color:#ba2710!important}
+#nav a:active{color:#fff!important}
+#nav .home a,#nav .home_set a{background:url(images/homeicon.png) no-repeat 10px 0}
+#nav .news a,#nav .news_set a{background:url(images/newsicon.png) no-repeat 10px 0}
+#nav .facts a,#nav .facts_set a{background:url(images/factsicon.png) no-repeat 10px 0}
+#nav .survey a,#nav .survey_set a{background:url(images/surveyicon.png) no-repeat 10px 0}
+#nav a:hover,#nav .home_set a,#nav .news_set a,#nav .facts_set a,#nav .survey_set a{background-color:#fff}
+#nav .home a:active,#nav .home a:focus,#nav .news a:active,#nav .news a:focus,#nav .facts a:active,#nav .facts a:focus,#nav .survey a:active,#nav .survey a:focus{background-color:#00c;color:#fff!important}
+#nav .home_set a:focus,#nav .home_set a:hover,#nav .home_set a:active,#nav .news_set a:focus,#nav .news_set a:hover,#nav .news_set a:active,#nav .facts_set a:focus,#nav .facts_set a:hover,#nav .facts_set a:active,#nav .survey_set a:focus,#nav .survey_set a:hover,#nav .survey_set a:active{color:#000!important;background-color:#fff!important}
+
+/* @group Content */
+#content{width:37.625em;float:right}
+#content.tickets{width:36em;padding-right:1em;float:right}
+#content h1{margin:0 0 0.75em;padding:0;color:#41545d;font-weight:normal;font-size:1.5em;font-family:impact,sans-serif}
+#content p{font-size:0.75em;padding:0 10px;margin:0 0 0.618em;line-height:130%;color:#000}
+#content a{text-decoration:underline}
+
+/* @group Content Left */
+#content #contentmain{width:28.5em;float:left;min-height:28.5em}
+#content #contentmain .news{width:8.625em;background:#ededed;margin-bottom:28px;margin-left:10px;float:left;padding-bottom:5px}
+#content #contentmain .news h2{margin:0;padding:0 5px 1px 30px;font-size:0.75em;color:#000;background:url(images/headline_middle.png) no-repeat top left;margin-bottom:5px}
+#content #contentmain .news h2 a{color:#000;text-decoration:none;display:block}
+#content #contentmain .news h2 a:hover{color:#ba2710;background-image:none}
+#content #contentmain .news h2 a:focus{color:#ba2710}
+#content #contentmain .news p{font-size:0.75em;margin:0;padding:0 5px;color:#000}
+#content #contentmain p.image{font-size:1em;width:7.675em;overflow:hidden;margin-bottom:.3em}
+#content a.more{background-image:url(images/morearrow2.png);background-position:right 3px;background-repeat:no-repeat;padding-right:13px;display:block;text-align:right;margin-top:5px}
+#content a.more:hover{background:url(images/morearrow2_a.gif) no-repeat right 3px}
+
+/* @group Content Right */
+#content #contentright{width:8.5em;float:right;border-left:1px dashed #bdbcbc}
+#content #contentright h2{display:block;color:#000;margin:0;background-color:#ededed;border-top:1px dashed #bdbcbc;font-size:0.75em;padding:5px}
+#content #contentright img{display:block;margin-bottom:5px}
+#content #contentright p{font-size:0.75em;color:#000;padding:0 5px;margin:0}
+
+/* @group Misc */
+ul.elsewhere{margin:0 10px 1em 10px;padding:0}
+ul.elsewhere li{list-style-type:none;padding:0;margin:0}
+ul.elsewhere li a{padding-left:30px;background:url(images/list_bullets.png) no-repeat top left;font-size:0.75em;min-height:20px;display:inline-block;line-height:20px}
+ul.elsewhere li a:focus,ul.elsewhere li a:hover,ul.elsewhere li a:active{color:#333}
+#content #contentright p.spacebelow{padding-bottom:2em}
+#footer p{clear:both;background:#ededed;font-size:0.6125em;margin:0;padding:0 0.25em 0.25em;text-align:right}
+q{quotes:'"''"'}
+q:before{content:open-quote}
+q:after{content:close-quote}
+
+/* @group Info Stylesheets */
+div.col-left{float:left;width:48%}
+div.col-right{float:right;width:48%;padding-right:.5em}
+#contentmain h1{padding:0 10px}
+#contentmain.wide h1{padding:0;margin:0 10px 0.75em}
+#contentmain.wide h2,#contentmain h2.header{padding:0 10px;color:#41545d;font-weight:normal;font-size:1.4em;font-family:impact,sans-serif}
+#contentmain.wide h3{padding:0 10px;margin-bottom:.5em;color:#41545d;font-weight:normal;font-size:1em}
+#contentmain.wide h2,#contentmain.wide h3{clear:both}
+#contentmain.wide h2.small{display:inline;padding:0}
+#contentmain h2.header{margin:1.5em 0 10px 0;clear:both}
+
+/* @group SFD Table */
+.sfdtable{clear:both;color:#000;margin-bottom:2em}
+.sfdtable,.sfdtable th,.sfdtable td{font-family:arial,sans-serif;border-collapse:collapse;padding:5px;font-size:0.9em}
+.sfdtable th,caption{text-align:left;color:#000000;font-weight:bold}
+#sffloat1{float:left;width:50%}
+#sffloat2{float:left;width:45%;padding:8px;padding-top:0}
+#sfdatetable{font-family:arial,sans-serif;font-size:0.9em;border:1px solid Silver;border-collapse:collapse;padding:5px;width:18em;margin-right:1em;text-align:left;vertical-align:top;color:#000}
+#sfdatetable caption{text-align:center}
+#sfdatetable th,#sfdatetable td{font-family:arial,sans-serif;font-size:0.9em;border:1px solid Silver;padding:5px;text-align:left}
+hr{background-color:silver;width:100%;clear:both}
+#content .sfbuy{clear:both;text-align:center;background:#ededed;font-family:arial,sans-serif;font-size:.8em;color:#000000;margin:0;padding:.5em}
+caption.head{padding:2em 0 0;margin:0;font-weight:normal;font-size:1.4em;padding-bottom:0px;color:#41545d;padding-top:10px;font-family:impact,sans-serif}
+tr.datahead{background-color:#c0c0c0}
+#content #contentmain.wide{width:37.5em;float:left}
+hr{background-color:silver;width:100%;clear:both;margin:20px 0}
+.box img{float:left;margin:0 10px 10px 0}
+.box{margin:1em 0;border:1px dashed Silver;width:100%;background:url(images/headline_middle.png) no-repeat top left}
+.box h2,.box h3{margin:0;padding-left:30px!important}
+#yourshout{background-color:#ededed;margin:30px 0 50px}
+.fullimage img{float:none;display:block;margin:0 auto}
+.tickets .box{margin-bottom:2em;background:none}
+.boxcontent{font-size:.75em;color:#333;margin:2em 0;line-height:1.5}
+.boxcontent h2{padding:0!important}
+.boxcontent li{margin:1em 0}
+div.image{font-size:.75em;color:#000;padding:5px 0 0 30px;height:1.8em;background:url(images/headline_middle.png) no-repeat top left;background-color:#ededed}
+img.inline{float:left;margin-right:5px}
+#contentmain.wide h2#surveyresults{padding:0}
+.qtable{font-size:.8em;color:#000000;width:90%;margin-bottom:50px;border-collapse:collapse;border:1px solid #888}
+.qtable th,.qtable td{padding:5px;border-collapse:collapse}
+.qtable td,.qtable thead th{border-left:1px solid #bbb}
+.qtable thead th:first-child{border:none}
+.qtable thead th,.qtable .alt{background-color:#ddd}
+.qtable caption{text-align:left}
+
+/* @group Survey */
+.wide form{padding-right:20px}
+h2.space{padding:0}
+.cap{color:#000;font-weight:bold;font-size:1em;background:#a9b8bf;padding:0.1em 0 0.1em 0.1em}
+.paddingh2{margin-bottom:1em}
+.input{margin-bottom:1em}
+.spaceplus{margin-top:2em}
+fieldset{border:2px solid #8c8c8c;color:#000;background:#f5f5f5;padding:0.5em}
+legend{font-size:1em;font-weight:bold;color:#000}
+.comment{margin-top:1em}
+label.foroption{text-align:right;float:left;margin-right:5px;width:5.5em}
+.note{font-size:.9em;font-style:italic}
+.italic{font-style:italic}
+.red{color:#cc0000}
+#main .headline{margin-top:0;color:#41545d;font:24px verdana;font-family:impact;text-decoration:none}
+.minus{font-size:.7em;color:#000000}
+.highlight{border-left:3px solid #cc0000;border-bottom:3px solid #cc0000}
+p#submissionsuccess{border-left:3px solid #86af36;border-bottom:3px solid #86af36;margin:2em 0 4em;padding-left:7px;padding-right:0;margin-right:10px;font-size:1em}
+#submissionerrors{border:3px solid #cc0000}
+#submissionerrors p strong{color:#fff;background-color:#cc0000;padding:1px 3px}
+#submissionerrors ol li{color:#333;font-size:.8em}
+form{padding:0;margin:0}
+fieldset{margin-bottom:1em;margin-top:.5em}
+#content .contentmain form h2{margin:1.5em 0 0}
+legend{font-size:.8em}
+input#submit{margin-right:.5em}
+select#qkmenu{margin-right:.1em}
+
+/* @group Empty Elements for Borders */
+#border_t{background:url(images/border_top.gif) repeat-x;margin:0 10px 0 10px;height:10px;line-height:10px;font-size:3px}
+#border_l{background:url(images/border_left.gif) left repeat-y;padding-left:10px}
+#border_b{background:url(images/border_bottom.gif) repeat-x;margin:0 10px 0 10px;height:10px;line-height:10px;font-size:3px}
+#border_r{background:#fff url(images/border_right.gif) right repeat-y;padding-right:10px}
+
+/* @group Meta Skip Styling */
+html>body ul.skip{position:absolute}
+ul.skip{margin:0;padding:0}
+.skip li{list-style-type:none;position:absolute;left:0}
+p.skip{position:absolute;top:-1000em;left:-1000em;height:1px;width:1px;overflow:hidden}
+h2.skip{position:absolute;top:-1000em;left:-1000em;height:1px;width:1px;overflow:hidden}
+.skip a{position:absolute;left:-1000em;top:0.25em;border:solid black 2px;background:#fff;padding:5px;width:20em;overflow:hidden}
+.skip a:focus,.skip a:active{left:0;color:#fff;background:#00c;overflow:auto}
+
+/* Visually hidden text for accessibility */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+</head>
+<body>
+<div id="page">
+<div id="border_t"></div>
+<div id="border_l">
+<div id="border_r">
+<ul class="skip">
+<li><a href="#content">Skip to content (within demo page)</a></li>
+<li><a href="#nav">Skip to navigation (within demo page)</a></li>
+</ul>
+<div id="header">
+<a href="home.html"><img alt="Citylights: your access to the city." id="site-logo" src="images/toplogo.png"/></a>
+<img alt="Sunny Spells" id="weather-icon" src="images/weather.png"/>
+<form action="../offsite.html" method="post" onsubmit="if(qkmenu.value=='0'){return false;}">
+<div>
+<label for="qkmenu" id="qklabel">Explore Site by Topic:</label>
+<select id="qkmenu" name="qkemnu" title="Quick Menu">
+<option value="0">Quick Menu</option>
+<option>Broadcasting</option>
+<option>Education</option>
+<option>Electricity</option>
+<option>Fire service</option>
+<option>Gas service</option>
+<option>Health care</option>
+<option>Police service</option>
+<option>Public Libraries</option>
+<option>Social services</option>
+<option>Social housing</option>
+<option>Telecommunications</option>
+<option>Town planning</option>
+<option>Transportation</option>
+<option>Waste management</option>
+<option>Water services</option>
+</select>
+<input type="submit" id="quickmenu-go" value="Go"/>
+</div>
+</form>
+</div>
+<div id="info">
+<p class="left"><strong>Traffic:</strong> Construction work on Main Road</p>
+<p class="right" id="weather"><strong>Today:</strong> Wednesday 25 January 2012, Sunny Spells, 23°C</p>
+</div>
+<div id="main">
+<h2 id="nav" class="skip">Navigation menu:</h2>
+<nav id="nav" aria-label="Main navigation">
+<ul>
+<li class="home"><a href="home.html">Home</a></li>
+<li class="news"><a href="news.html">News</a></li>
+<li class="facts"><a href="tickets.html">Tickets</a></li>
+<li class="survey_set"><a href="#">Survey</a></li>
+</ul>
+</nav>
+<div id="content" role="main">
+<div class="wide" id="contentmain">
+<h1>Citylights Survey</h1>
+<h2 class="header" id="survey-heading">This Week's Survey: More city parks - a pain or a gain?</h2>
+<form action="survey.php" method="post">
+<p>Fields are required if not otherwise noted.</p>
+<fieldset id="park">
+<legend>Favorite Park</legend>
+<p>Which is your favorite city park?</p>
+<div style="float:left; width:40%;">
+<p class="input"><input id="nn" name="res" type="radio" value="1"/> <label for="nn">None</label></p>
+<p class="input"><input id="cp" name="res" type="radio" value="2"/> <label for="cp">Central Park</label></p>
+<p class="input"><input id="gp" name="res" type="radio" value="3"/> <label for="gp">Grand Park</label></p>
+</div>
+<div style="float:left; width:40%;">
+<p class="input"><input id="jp" name="res" type="radio" value="4"/> <label for="jp">Jurassic Park</label></p>
+<p class="input"><input id="sp" name="res" type="radio" value="5"/> <label for="sp">South Park</label></p>
+<p class="input"><input id="ot" name="res" type="radio" value="6"/> <label for="ot">Other</label></p>
+</div>
+</fieldset>
+<fieldset id="city">
+<legend>Greenest City</legend>
+<p>Which city do you find is the greenest?</p>
+<p class="input"><select id="cc" name="cc" title="cities of the world">
+<option value="0">select a city from this list</option>
+<optgroup label="A">
+<option value="1">Abu Dhabi, United Arab Emirates</option>
+<option value="2">Abuja, Nigeria</option>
+<option value="3">Accra, Ghana</option>
+<option value="4">Addis Ababa, Ethiopia</option>
+<option value="5">Algiers, Algeria</option>
+<option value="6">Amman, Jordan</option>
+<option value="7">Amsterdam, The Netherlands</option>
+<option value="8">Andorra la Vella, Andorra</option>
+<option value="9">Ankara, Turkey</option>
+<option value="10">Antananarivo, Madagascar</option>
+<option value="11">Apia, Samoa</option>
+<option value="12">Ashgabat, Turkmenistan</option>
+<option value="13">Asmara, Eritrea</option>
+<option value="14">Astana, Kazakhstan</option>
+<option value="15">Asuncion, Paraguay</option>
+<option value="16">Athens, Greece</option>
+</optgroup>
+<!-- Remaining options omitted for brevity -->
+</select></p>
+</fieldset>
+<fieldset>
+<legend>Free Newsletter (optional)</legend>
+<p>To receive our free newsletter fill in the following details:</p>
+<div style="width:32em">
+<p class="input" id="namenewsletter"><label for="mr">Mr. <input id="mr" name="t" title="title" type="radio" value="mr"/></label> <label for="mrs">Mrs. <input id="mrs" name="t" title="title" type="radio" value="mrs"/></label> <label for="n">Name: <input id="n" name="n" size="30" style="margin-left:0.5em;" type="text"/></label></p>
+<p class="input" id="emailinput" style="width:16em;float:left;margin-top:0.5em;">
+<label for="em" class="sr-only">Email address</label>
+<input id="em" name="em" type="email" placeholder="eMail Address" size="20"/>
+</p>
+<p class="input" id="emailvalid" style="width:16em;float:left;margin-top:0.5em;"><label for="ev">Retype eMail: <br/><input id="ev" name="ev" size="20" type="text"/></label></p>
+</div>
+</fieldset>
+<p class="input"><input id="submit" name="submit" type="submit" value="submit"/></p>
+</form>
+<hr/>
+<h2 id="surveyresults">Last Weeks's Survey Results</h2>
+<table class="qtable" aria-label="Survey results table">
+<caption>What is your favorite and least favorite organ?</caption>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Lung</th>
+<th scope="col">Pancreas</th>
+<th scope="col">Spleen</th>
+<th scope="col">Liver</th>
+<th scope="col">Skin</th>
+<th scope="col">Brain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">hate it</th>
+<td>4</td>
+<td>10</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="alt">
+<th scope="row">love it</th>
+<td>5</td>
+<td>6</td>
+<td>0</td>
+<td>14</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="footer">
+<p><a href="https://www.w3.org/Consortium/Legal/ipr-notice#Copyright" id="footer-copyright" rel="copyright" tabindex="3">Copyright</a> © 2012 <a href="https://www.w3.org/"><abbr title="World Wide Web Consortium">W3C</abbr></a><sup>®</sup> (<a href="http://www.csail.mit.edu/"><abbr title="Massachusetts Institute of Technology">MIT</abbr></a>, <a href="http://www.ercim.org/"><abbr title="European Research Consortium for Informatics and Mathematics">ERCIM</abbr></a>, <a href="http://www.keio.ac.jp/"><abbr title="Keio University">Keio</abbr></a>)</p>
+</div>
+</div>
+</div>
+<div id="border_b"></div>
+</div>
+</body>
+</html>

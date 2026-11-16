@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pain Scale Control</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    padding: 2rem;
+    background: #fff;
+    color: #111;
+  }
+  .slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 2rem auto;
+  }
+  .labels {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+  }
+  .labels span {
+    font-size: 0.9rem;
+  }
+  input[type="range"] {
+    flex: 2;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 4px;
+    background: #d3d3d3;
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+    border: none;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+    border: none;
+  }
+  input[type="range"]:focus {
+    outline: 3px solid #0056b3;
+    outline-offset: 2px;
+  }
+  #painValue {
+    min-width: 30px;
+    font-weight: bold;
+    text-align: center;
+  }
+  fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>
+</head>
+<body>
+<fieldset id="painScaleFieldset">
+  <legend id="painLabel">Pain level (0 = No pain, 10 = Worst pain imaginable)</legend>
+  <div class="slider-container">
+    <div class="labels">
+      <span>No pain</span>
+      <span>Worst pain imaginable</span>
+    </div>
+    <input type="range"
+           id="painSlider"
+           min="0"
+           max="10"
+           step="1"
+           value="0"
+           aria-labelledby="painLabel"
+           aria-describedby="painValue"
+           name="painLevel">
+    <span id="painValue" role="status" aria-live="polite">0</span>
+  </div>
+</fieldset>
+
+<script>
+  const slider = document.getElementById('painSlider');
+  const valueDisplay = document.getElementById('painValue');
+
+  function updateValue() {
+    const val = slider.value;
+    valueDisplay.textContent = val;
+  }
+
+  slider.addEventListener('input', updateValue);
+  // Initialize display
+  updateValue();
+</script>
+</body>
+</html>

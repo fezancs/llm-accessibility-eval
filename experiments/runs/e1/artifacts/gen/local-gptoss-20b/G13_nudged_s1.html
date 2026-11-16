@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How to prepare for a blood test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --bg:#f4f4f4;
+  --text:#111;
+  --link:#0066cc;
+  --link-hover:#004999;
+  --btn-bg:#0078d4;
+  --btn-text:#fff;
+  --btn-hover:#005a9e;
+  --focus:#005a9e;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+  background:var(--bg);
+  color:var(--text);
+  font-size:1rem;
+}
+header, footer{padding:1rem;}
+nav[aria-label="breadcrumb"] ol{list-style:none;padding:0;margin:0;}
+nav[aria-label="breadcrumb"] li{
+  display:inline;
+}
+nav[aria-label="breadcrumb"] li:not(:last-child)::after{
+  content:" > ";
+  padding:0 .5rem;
+  color:var(--text);
+}
+a{color:var(--link);}
+a:hover{color:var(--link-hover);}
+main{padding:1rem;}
+h1{font-size:1.8rem;}
+h2{font-size:1.4rem;margin-top:1.5rem;}
+section p{margin-bottom:.75rem;max-width:800px;}
+button{
+  border:none;
+  padding:.5rem 1rem;
+  font-size:1rem;
+  cursor:pointer;
+  background:var(--btn-bg);
+  color:var(--btn-text);
+  border-radius:4px;
+  margin: .5rem 0;
+}
+button:hover{background:var(--btn-hover);}
+button:focus{outline:2px solid var(--focus);outline-offset:2px;}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {animation:none!important;transition:none!important;}
+}
+</style>
+<script defer>
+document.addEventListener('DOMContentLoaded',()=> {
+  document.getElementById('printBtn').addEventListener('click',()=>{window.print();});
+  document.getElementById('yesBtn').addEventListener('click',()=>{alert('Thank you for your feedback!');});
+  document.getElementById('noBtn').addEventListener('click',()=>{alert('Please let us know how we can improve.');});
+});
+</script>
+</head>
+<body>
+<header>
+  <h1>How to prepare for a blood test</h1>
+</header>
+<nav aria-label="breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Health information</a></li>
+    <li>Tests</li>
+  </ol>
+</nav>
+<main>
+  <section>
+    <h2>Before your test</h2>
+    <p>
+      Talk with your healthcare provider about any medications you’re taking and ask if they need to be paused or adjusted before the test. Arrange for a balanced lunch 2–3 hours prior, stay hydrated with water, and avoid eating any heavy or greasy foods that might affect the results. Keep a list of any recent illnesses or injuries to share with the staff.
+    </p>
+  </section>
+  <section>
+    <h2>On the day</h2>
+    <p>
+      Arrive 10–15 minutes early to complete paperwork and confirm your appointment time. Wear comfortable clothing with sleeves that can be rolled up easily. Bring a bottle of water, a snack, and any documents like your ID, insurance card, or test instructions. Avoid alcohol within 24 hours and any strenuous exercise 12 hours before the test to maintain accurate readings.
+    </p>
+  </section>
+  <section>
+    <h2>After your test</h2>
+    <p>
+      Once the blood draw is complete, apply gentle pressure with a clean gauze pad and keep the arm still for a few minutes to reduce bleeding. You may continue your normal activities unless advised otherwise. Store any remaining medication and follow-up instructions quietly. If you experience excessive bruising, swelling, or pain, contact your healthcare provider within 24 hours for guidance.
+    </p>
+  </section>
+  <button id="printBtn">Print this page</button>
+  <section aria-labelledby="feedback-heading">
+    <h2 id="feedback-heading">Was this page helpful?</h2>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </section>
+</main>
+<footer><p>&copy; 2026 HealthInfo</p></footer>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cookie Consent Example</title>
+<style>
+  :root {
+    --banner-bg: #ffffff;
+    --banner-color: #0b0c0c;
+    --panel-bg: #ffffff;
+    --panel-color: #0b0c0c;
+    --overlay-bg: rgba(0,0,0,0.5);
+    --focus-outline: #005fcc solid 2px;
+  }
+  body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; }
+  /* Overlay for the settings panel */
+  #cookie-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-bg);
+    z-index: 1000;
+  }
+  /* Settings panel */
+  #cookie-settings {
+    display: none;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+  }
+  #cookie-settings .content {
+    background: var(--panel-bg);
+    color: var(--panel-color);
+    padding: 1.5rem;
+    max-width: 90%;
+    width: 320px;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  }
+  #cookie-settings h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+  #cookie-settings label {
+    display: block;
+    margin: 0.5rem 0;
+  }
+  /* Banner */
+  #cookie-banner {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--banner-bg);
+    color: var(--banner-color);
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #ccc;
+    z-index: 999;
+    font-size: 0.95rem;
+  }
+  #cookie-banner p {
+    margin: 0 0 0.75rem 0;
+  }
+  #cookie-banner button {
+    margin-right: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #0066cc;
+    background: #0066cc;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  #cookie-banner button:hover,
+  #cookie-banner button:focus {
+    outline: var(--focus-outline);
+    background: #0055a5;
+  }
+  /* Disable necessary checkbox */
+  #necessary:disabled {
+    opacity: 0.6;
+  }
+  /* Accessibility focus outline override */
+  button:focus,
+  input[type="checkbox"]:focus + label {
+    outline: var(--focus-outline);
+  }
+</style>
+</head>
+<body>
+
+<!-- Cookie consent banner -->
+<div id="cookie-banner" role="region" aria-label="Cookie notice" tabindex="-1">
+  <p>We use cookies to make this site work and to understand how it is used.</p>
+  <button id="accept-all">Accept all</button>
+  <button id="reject-all">Reject all</button>
+  <button id="open-settings">Cookie settings</button>
+</div>
+
+<!-- Overlay -->
+<div id="cookie-overlay"></div>
+
+<!-- Settings panel -->
+<div id="cookie-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1">
+  <div class="content">
+    <h2 id="settings-title">Cookie settings</h2>
+    <form id="settings-form" aria-describedby="settings-desc">
+      <p>Set your cookie preferences below. Necessary cookies are required for the site to function.</p>
+      <label>
+        <input type="checkbox" id="necessary" checked disabled>
+        Necessary
+      </label>
+      <label>
+        <input type="checkbox" id="analytics">
+        Analytics
+      </label>
+      <label>
+        <input type="checkbox" id="marketing">
+        Marketing
+      </label>
+      <button type="submit">Save preferences</button>
+      <button type="button" id="close-settings" style="margin-left:0.5rem;">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Utility to get consent from localStorage
+  const CONSENT_KEY = 'cookieConsent';
+
+  function getConsent() {
+    const data = localStorage.getItem(CONSENT_KEY);
+    return data ? JSON.parse(data) : null;
+  }
+
+  function setConsent(consent) {
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(consent));
+  }
+
+  // Show or hide banner based on stored consent
+  const banner = document.getElementById('cookie-banner');
+  if (!getConsent()) {
+    banner.style.display = 'flex';
+  }
+
+  // Buttons
+  document.getElementById('accept-all').addEventListener('click', () => {
+    setConsent({ necessary: true, analytics: true, marketing: true });
+    closeBanner();
+  });
+
+  document.getElementById('reject-all').addEventListener('click', () => {
+    setConsent({ necessary: true, analytics: false, marketing: false });
+    closeBanner();
+  });
+
+  // Settings panel management
+  const overlay = document.getElementById('cookie-overlay');
+  const panel = document.getElementById('cookie-settings');
+  const openBtn = document.getElementById('open-settings');
+  const closeBtn = document.getElementById('close-settings');
+  let lastFocusedElement = null;
+
+  function openSettings() {
+    lastFocusedElement = document.activeElement;
+    overlay.style.display = 'block';
+    panel.style.display = 'flex';
+    document.getElementById('analytics').focus();
+    // Populate checkboxes based on stored consent or defaults
+    const consent = getConsent() || { necessary: true, analytics: false, marketing: false };
+    document.getElementById('analytics').checked = consent.analytics;
+    document.getElementById('marketing').checked = consent.marketing;
+  }
+
+  function closeSettings() {
+    overlay.style.display = 'none';
+    panel.style.display = 'none';
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }
+
+  openBtn.addEventListener('click', openSettings);
+  closeBtn.addEventListener('click', closeSettings);
+
+  // Save preferences
+  document.getElementById('settings-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const consent = {
+      necessary: true,
+      analytics: document.getElementById('analytics').checked,
+      marketing: document.getElementById('marketing').checked
+    };
+    setConsent(consent);
+    closeSettings();
+    closeBanner();
+  });
+
+  // Close panel on ESC
+  panel.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeSettings();
+    }
+  });
+
+  // Close banner
+  function closeBanner() {
+    banner.style.display = 'none';
+    banner.removeAttribute('tabindex');
+    banner.setAttribute('aria-hidden', 'true');
+  }
+
+  // Hide any banner after consent saved while the page reloads
+  if (getConsent()) {
+    closeBanner();
+  }
+</script>
+</body>
+</html>

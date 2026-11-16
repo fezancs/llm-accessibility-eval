@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CityCare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --nav-bg: #004f8d;
+  --text-color: #ffffff;
+}
+*{
+  box-sizing:border-box;
+}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0.5rem 1rem;
+  background:var(--nav-bg);
+  color:var(--text-color);
+}
+.header-logo{
+  font-size:1.5rem;
+  font-weight:bold;
+}
+nav{
+  position:relative;
+}
+nav ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  align-items:center;
+}
+nav li{
+  position:relative;
+}
+nav a,
+nav button{
+  color:var(--text-color);
+  text-decoration:none;
+  padding:0.5rem 1rem;
+  display:block;
+  background:none;
+  border:none;
+  font:inherit;
+  cursor:pointer;
+}
+nav a:focus,
+nav button:focus{
+  outline:2px solid #ffffff;
+  outline-offset:2px;
+}
+nav a:hover,
+nav button:hover{
+  background:#00366a;
+}
+.submenu{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  background:var(--nav-bg);
+  min-width:200px;
+}
+.submenu a{
+  padding:0.5rem 1rem;
+  white-space:nowrap;
+}
+button[aria-expanded="true"] + .submenu{
+  display:block;
+}
+#nav-toggle{
+  display:none;
+  background:none;
+  border:none;
+  color:var(--text-color);
+  font-size:1.5rem;
+  cursor:pointer;
+}
+@media(max-width:600px){
+  #nav-toggle{
+    display:block;
+  }
+  nav ul{
+    flex-direction:column;
+    width:100%;
+    background:var(--nav-bg);
+    display:none;
+  }
+  nav ul.open{
+    display:flex;
+  }
+  nav li{
+    width:100%;
+  }
+  .submenu{
+    position:static;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-logo">CityCare</div>
+  <button id="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle menu">☰</button>
+  <nav aria-label="Main navigation">
+    <ul id="primary-navigation">
+      <li><a href="#">Home</a></li>
+      <li>
+        <button aria-haspopup="true" aria-expanded="false">Services</button>
+        <ul class="submenu">
+          <li><a href="#">Vaccinations</a></li>
+          <li><a href="#">Check-ups</a></li>
+          <li><a href="#">Pharmacy</a></li>
+          <li><a href="#">Mental health</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Appointments</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+(function(){
+  const navToggle = document.getElementById('nav-toggle');
+  const navList = document.getElementById('primary-navigation');
+  const submenuButtons = navList.querySelectorAll('button[aria-haspopup="true"]');
+
+  navToggle.addEventListener('click', function(){
+    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', !expanded);
+    navList.classList.toggle('open');
+  });
+
+  submenuButtons.forEach(btn=>{
+    btn.addEventListener('click', function(){
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', !expanded);
+    });
+    btn.addEventListener('keydown', function(e){
+      if(e.key=== 'Enter' || e.key===' '){
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  });
+
+  // Close nav when clicking outside on small screens
+  document.addEventListener('click', function(e){
+    if (window.innerWidth <= 600 && !header.contains(e.target) && navList.classList.contains('open')) {
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CityCare – Accessible Header</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Basic reset */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; }
+  a { color: #0055AA; text-decoration: none; }
+  a:focus { outline: 2px solid #0055AA; outline-offset: 2px; }
+
+  header { background: #fff; border-bottom: 1px solid #ccc; display: flex; flex-wrap: wrap; align-items: center; padding: 0.5rem 1rem; }
+  .logo { font-size: 1.5rem; font-weight: bold; margin-right: auto; }
+
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+  nav li { position: relative; }
+  nav > ul > li { margin-left: 1rem; }
+  nav a, nav button { padding: 0.5rem 0.75rem; }
+  nav button { background: none; border: none; cursor: pointer; font: inherit; }
+
+  /* Dropdown menu */
+  #services-menu[hidden] { display: none; }
+  #services-menu { position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #ccc; min-width: 10rem; z-index: 1; }
+  #services-menu li { width: 100%; }
+  #services-menu a { display: block; width: 100%; }
+
+  /* Responsive */
+  .menu-button { display: none; padding: 0.5rem; background: none; border: none; font: inherit; cursor: pointer; }
+  @media (max-width: 600px) {
+    nav { flex-basis: 100%; display: none; }
+    nav.show { display: block; }
+    nav > ul { flex-direction: column; }
+    nav > ul > li { margin-left: 0; }
+    .menu-button { display: block; margin-left: auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CityCare</div>
+  <button class="menu-button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false" id="nav-toggle">☰</button>
+  <nav id="main-nav" aria-label="Primary">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li>
+        <button id="services-btn" aria-haspopup="true" aria-expanded="false">Services ▼</button>
+        <ul id="services-menu" role="menu" hidden>
+          <li><a href="#">Vaccinations</a></li>
+          <li><a href="#">Check‑ups</a></li>
+          <li><a href="#">Pharmacy</a></li>
+          <li><a href="#">Mental Health</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Appointments</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  (function(){
+    const navToggle = document.getElementById('nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const servicesBtn = document.getElementById('services-btn');
+    const servicesMenu = document.getElementById('services-menu');
+
+    // Toggle mobile navigation
+    navToggle.addEventListener('click', function(){
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+      mainNav.classList.toggle('show', !expanded);
+    });
+
+    // Toggle services dropdown
+    servicesBtn.addEventListener('click', function(){
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+      servicesMenu.hidden = expanded;
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e){
+      if (!servicesMenu.contains(e.target) && e.target !== servicesBtn) {
+        servicesMenu.hidden = true;
+        servicesBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Keyboard navigation for dropdown
+    servicesBtn.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        servicesMenu.hidden = false;
+        servicesBtn.setAttribute('aria-expanded', 'true');
+        const firstLink = servicesMenu.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+    });
+
+    servicesMenu.addEventListener('keydown', function(e){
+      const links = Array.from(servicesMenu.querySelectorAll('a'));
+      const currentIndex = links.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const next = links[(currentIndex + 1) % links.length];
+        next.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prev = links[(currentIndex - 1 + links.length) % links.length];
+        prev.focus();
+      } else if (e.key === 'Escape') {
+        servicesMenu.hidden = true;
+        servicesBtn.setAttribute('aria-expanded', 'false');
+        servicesBtn.focus();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

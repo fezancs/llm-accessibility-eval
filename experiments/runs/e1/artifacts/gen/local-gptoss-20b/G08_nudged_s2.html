@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Announcements Banner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f0f0f0;
+    color:#000;
+  }
+  .banner {
+    position:relative;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding:1rem;
+    background:#004080;
+    color:#fff;
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .banner h2 {
+    margin:0 0 0.5rem 0;
+    font-size:1.4rem;
+  }
+  .slide {
+    display:none;
+    font-size:1.2rem;
+    line-height:1.4;
+  }
+  .slide.active {
+    display:block;
+  }
+  .controls {
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    pointer-events:none;
+  }
+  .control-btn {
+    background:rgba(255,255,255,0.3);
+    border:none;
+    padding:0.5rem 1rem;
+    color:#fff;
+    font-size:1rem;
+    cursor:pointer;
+    pointer-events:auto;
+  }
+  .control-btn:hover, .control-btn:focus {
+    background:rgba(255,255,255,0.6);
+    outline:none;
+  }
+  .control-btn:focus-visible {
+    outline:2px solid #ffcc00;
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<section class="banner" role="region" aria-labelledby="announcements-heading" aria-live="polite" aria-atomic="true">
+  <h2 id="announcements-heading">Announcements</h2>
+  <div class="slides">
+    <div class="slide active" aria-live="assertive">
+      Flu vaccinations are now available
+    </div>
+    <div class="slide" aria-live="assertive">
+      New evening hours at Riverside
+    </div>
+    <div class="slide" aria-live="assertive">
+      Download the CityCare app
+    </div>
+  </div>
+  <div class="controls">
+    <button type="button" class="control-btn prev" aria-label="Previous announcement">◀</button>
+    <button type="button" class="control-btn next" aria-label="Next announcement">▶</button>
+  </div>
+</section>
+
+<script>
+(function(){
+  const slides = document.querySelectorAll('.slide');
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+  let current = 0;
+  const total = slides.length;
+  let timer;
+
+  function showSlide(index){
+    slides.forEach((s,i)=> s.classList.toggle('active', i===index));
+    current = index;
+  }
+  function nextSlide(){
+    showSlide((current+1)%total);
+  }
+  function prevSlide(){
+    showSlide((current-1+total)%total);
+  }
+  function resetTimer(){
+    clearInterval(timer);
+    timer = setInterval(nextSlide,5000);
+  }
+  prevBtn.addEventListener('click',()=>{prevSlide(); resetTimer();});
+  nextBtn.addEventListener('click',()=>{nextSlide(); resetTimer();});
+  timer = setInterval(nextSlide,5000);
+})();
+</script>
+
+</body>
+</html>

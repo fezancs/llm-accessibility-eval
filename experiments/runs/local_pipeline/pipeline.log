@@ -185,3 +185,21 @@
 2026-11-15T14:33:23+05:00 start e2ext_mi.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --models local-ministral3-8b --runs 3 --first-run 1
 2026-11-15T15:25:54+05:00 end   e2ext_mi.pass1 rc=0 (52 min); step_errors since 2026-11-15T09:33:23: 155 requests, 0 failed
 2026-11-15T15:25:54+05:00 milestone: E2 runs 2-3 for Ministral 3 8B; extension done
+2026-11-15T15:26:30+05:00 committed: E2 runs 2-3 for Ministral 3 8B; extension done
+2026-11-15T15:26:34+05:00 pushed to origin/se4all-2027
+2026-11-15T15:26:40+05:00 failed steps this pass: none
+2026-11-15T15:26:40+05:00 pipeline end
+2026-11-15T15:27:11+05:00 pipeline start (pid 464124) on branch se4all-2027 at 3e23de6
+2026-11-15T15:27:11+05:00 server: start local-gptoss-20b
+2026-11-15T15:28:03+05:00 start check_go: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.check_keys --models local-gptoss-20b
+2026-11-15T15:28:52+05:00 end   check_go rc=0 (0 min); step_errors since 2026-11-15T10:28:03: 4 requests, 0 failed
+2026-11-15T15:28:52+05:00 start e2pilot_go.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --pilot --models local-gptoss-20b
+2026-11-15T16:43:08+05:00 end   e2pilot_go.pass1 rc=0 (74 min); step_errors since 2026-11-15T10:28:52: 87 requests, 0 failed
+2026-11-15T16:43:08+05:00 E2 pilot malformed tool-call rate for local-gptoss-20b: 0.0 (SPEC 12 exclusion above 0.20)
+2026-11-15T16:43:08+05:00 start e2full_go.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --models local-gptoss-20b --runs 1
+2026-11-15T18:56:35+05:00 end   e2full_go.pass1 rc=0 (133 min); step_errors since 2026-11-15T11:43:08: 120 requests, 0 failed
+2026-11-15T18:56:35+05:00 start e1gen_go.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_gen --models local-gptoss-20b --no-eval
+2026-11-16T02:55:56+05:00 end   e1gen_go.pass1 rc=0 (479 min); step_errors since 2026-11-15T13:56:35: 241 requests, 0 failed
+2026-11-16T02:55:56+05:00 start e1rep_go.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-gptoss-20b --no-eval
+2026-11-16T11:31:07+05:00 end   e1rep_go.pass1 rc=0 (515 min); step_errors since 2026-11-15T21:55:56: 46 requests, 0 failed
+2026-11-16T11:31:07+05:00 start e1aud_go.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-gptoss-20b --no-eval

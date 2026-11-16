@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notification Settings Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --primary-color: #005a9c;
+    --focus-color: #ffbf47;
+    --text-color: #1d1d1d;
+    --background-color: #ffffff;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    background: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 1rem;
+  }
+  body.large-text {
+    font-size: 1.25rem; /* Increase overall font size */
+  }
+  .panel {
+    max-width: 480px;
+    margin: auto;
+    border: 1px solid #ccc;
+    border-radius: .5rem;
+    background: #f9f9f9;
+    padding: 1rem;
+  }
+  .panel h2 {
+    font-size: 1.5rem;
+    margin: 0 0 .5rem;
+  }
+  .setting {
+    display: flex;
+    align-items: center;
+    margin-bottom: .75rem;
+  }
+  .setting input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: .5rem;
+    cursor: pointer;
+  }
+  .setting label {
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .setting input[type="checkbox"]:focus + label,
+  .setting label:focus-within {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<main class="panel" aria-labelledby="panel-title">
+  <h2 id="panel-title">Notification Settings</h2>
+  <div class="setting">
+    <input type="checkbox" id="sms-reminders" name="smsReminders">
+    <label for="sms-reminders">SMS reminders</label>
+  </div>
+  <div class="setting">
+    <input type="checkbox" id="email-reminders" name="emailReminders">
+    <label for="email-reminders">Email reminders</label>
+  </div>
+  <div class="setting">
+    <input type="checkbox" id="large-text-toggle" name="largeTextToggle">
+    <label for="large-text-toggle">Large text mode</label>
+  </div>
+</main>
+<script>
+  (function() {
+    const largeTextCheckbox = document.getElementById('large-text-toggle');
+    function setLargeText(enabled) {
+      if (enabled) {
+        document.body.classList.add('large-text');
+      } else {
+        document.body.classList.remove('large-text');
+      }
+    }
+    // Load stored preference if available
+    if (localStorage.getItem('largeText')) {
+      const enabled = localStorage.getItem('largeText') === 'true';
+      largeTextCheckbox.checked = enabled;
+      setLargeText(enabled);
+    }
+    largeTextCheckbox.addEventListener('change', function() {
+      setLargeText(this.checked);
+      localStorage.setItem('largeText', this.checked);
+    });
+  })();
+</script>
+</body>
+</html>
