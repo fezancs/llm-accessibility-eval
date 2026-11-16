@@ -211,3 +211,8 @@
 2026-11-16T17:43:59+05:00 start e1score_aud_all5: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b
 2026-11-16T17:44:26+05:00 end   e1score_aud_all5 rc=0 (0 min); step_errors since 2026-11-16T12:43:59: 0 requests, 0 failed
 2026-11-16T17:44:26+05:00 milestone: gpt-oss 20B: E1 and E2 run 1
+2026-11-16T17:45:02+05:00 committed: gpt-oss 20B: E1 and E2 run 1
+2026-11-16T17:45:06+05:00 pushed to origin/se4all-2027
+2026-11-16T17:45:06+05:00 start e2ext_go.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --models local-gptoss-20b --runs 3 --first-run 1
+2026-11-16T22:19:04+05:00 end   e2ext_go.pass1 rc=0 (273 min); step_errors since 2026-11-16T12:45:06: 297 requests, 0 failed
+2026-11-16T22:19:04+05:00 milestone: gpt-oss 20B: E2 runs 2-3; extension done

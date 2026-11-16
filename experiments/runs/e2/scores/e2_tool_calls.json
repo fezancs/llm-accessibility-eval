@@ -1,25 +1,25 @@
 {
  "local-gptoss-20b": {
   "all": {
-   "tool_calls": 172,
+   "tool_calls": 416,
    "malformed": 0,
    "rejected": 0,
    "rate": 0.0
   },
   "fresh": {
-   "tool_calls": 110,
+   "tool_calls": 274,
    "malformed": 0,
    "rejected": 0,
    "rate": 0.0
   },
   "padded": {
-   "tool_calls": 13,
+   "tool_calls": 23,
    "malformed": 0,
    "rejected": 0,
    "rate": 0.0
   },
   "session": {
-   "tool_calls": 49,
+   "tool_calls": 119,
    "malformed": 0,
    "rejected": 0,
    "rate": 0.0
