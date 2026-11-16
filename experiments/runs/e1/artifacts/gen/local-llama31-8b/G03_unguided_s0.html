@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .tab {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+        }
+        
+        .tab.active {
+            background-color: #007bff;
+            color: #fff;
+        }
+        
+        .tab-content {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 0 10px 10px 10px;
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="tabs">
+        <button class="tab active" id="vaccinations-tab">Vaccinations</button>
+        <button class="tab" id="check-ups-tab">Check-ups</button>
+        <button class="tab" id="pharmacy-tab">Pharmacy</button>
+    </div>
+    <div class="tab-content active" id="vaccinations-panel">
+        <h2>Vaccinations</h2>
+        <p>Our vaccination services are designed to protect you and your loved ones from various diseases. Our team of experts will guide you through the entire process, ensuring your safety and comfort.</p>
+    </div>
+    <div class="tab-content" id="check-ups-panel">
+        <h2>Check-ups</h2>
+        <p>Regular check-ups are essential for maintaining your overall health. Our experienced doctors will conduct thorough examinations, provide personalized advice, and help you stay on top of your well-being.</p>
+    </div>
+    <div class="tab-content" id="pharmacy-panel">
+        <h2>Pharmacy</h2>
+        <p>Our pharmacy offers a wide range of medications and health supplements. Our knowledgeable staff will help you find the right products for your needs, ensuring you receive the best possible care.</p>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const tabContent = document.querySelectorAll('.tab-content');
+        const panels = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                tabContent.forEach(content => content.classList.remove('active'));
+                panels.forEach(panel => {
+                    if (panel.id === tab.id.split('-')[0] + '-panel') {
+                        panel.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

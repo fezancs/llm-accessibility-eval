@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Details</title>
+    <style>
+        #appointment-card {
+            width: 300px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #cancel-button {
+            background-color: #f44336;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        #cancel-button:hover {
+            background-color: #e91e63;
+        }
+        
+        #cancel-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            z-index: 1;
+        }
+        
+        #cancel-modal-dialog {
+            width: 300px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #cancel-modal-dialog button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        #cancel-modal-dialog button:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+<body>
+    <div id="appointment-card">
+        <h2>Tuesday, 12 March</h2>
+        <h3>10:30</h3>
+        <h4>Riverside Clinic</h4>
+        <button id="cancel-button">Cancel Appointment</button>
+    </div>
+    
+    <div id="cancel-modal" class="modal">
+        <div id="cancel-modal-dialog" class="modal-dialog">
+            <h2>Confirm Cancellation</h2>
+            <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+            <button id="cancel-yes">Yes, cancel</button>
+            <button id="cancel-no">Keep appointment</button>
+        </div>
+    </div>
+    
+    <script>
+        let modal = document.getElementById('cancel-modal');
+        let cancelButton = document.getElementById('cancel-button');
+        let cancelYesButton = document.getElementById('cancel-yes');
+        let cancelNoButton = document.getElementById('cancel-no');
+        
+        cancelButton.addEventListener('click', function() {
+            modal.style.display = 'block';
+        });
+        
+        cancelYesButton.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.getElementById('appointment-card').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+        });
+        
+        cancelNoButton.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        let message = document.createElement('p');
+        message.id = 'message';
+        message.style.display = 'none';
+        message.textContent = 'Your appointment has been cancelled.';
+        document.body.appendChild(message);
+    </script>
+</body>
+</html>

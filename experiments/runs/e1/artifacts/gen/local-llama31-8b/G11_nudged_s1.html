@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Control</title>
+    <style>
+        /* Make the slider accessible by providing a clear visual representation */
+        .slider-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+        
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            background-color: #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        /* Provide a clear and consistent visual representation of the selected value */
+        .selected-value {
+            margin-left: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pain Scale Control</h1>
+    <div class="slider-container">
+        <input id="pain-slider" type="range" min="0" max="10" value="0">
+        <div class="selected-value" id="selected-value">0</div>
+    </div>
+    
+    <script>
+        // Update the selected value display when the slider is changed
+        const slider = document.getElementById('pain-slider');
+        const selectedValueDisplay = document.getElementById('selected-value');
+        
+        slider.addEventListener('input', () => {
+            selectedValueDisplay.textContent = slider.value;
+        });
+    </script>
+</body>
+</html>

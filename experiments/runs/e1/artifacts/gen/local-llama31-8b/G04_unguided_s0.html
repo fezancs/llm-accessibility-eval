@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        .faq {
+            margin-bottom: 20px;
+        }
+        .faq .question {
+            display: inline-block;
+            width: 80%;
+            cursor: pointer;
+        }
+        .faq .answer {
+            display: none;
+            margin-top: 10px;
+        }
+        .faq .answer.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Frequently Asked Questions</h1>
+    <div class="faq">
+        <div class="question" onclick="toggleAnswer(this)">How do I book an appointment?</div>
+        <div class="answer show" id="answer1">
+            You can book an appointment by calling us or by using our online scheduling system on our website. Please provide your contact information and preferred date and time, and we will get back to you to confirm.
+        </div>
+    </div>
+    <div class="faq">
+        <div class="question" onclick="toggleAnswer(this)">Can I bring someone with me?</div>
+        <div class="answer show" id="answer2">
+            Yes, you are welcome to bring someone with you to your appointment. However, please note that only one additional person is allowed to accompany you.
+        </div>
+    </div>
+    <div class="faq">
+        <div class="question" onclick="toggleAnswer(this)">Is parking available?</div>
+        <div class="answer show" id="answer3">
+            Yes, parking is available in our designated parking lot. Please follow the signs to find the parking lot.
+        </div>
+    </div>
+    <div class="faq">
+        <div class="question" onclick="toggleAnswer(this)">How do I get my test results?</div>
+        <div class="answer show" id="answer4">
+            Your test results will be available on our website or you can contact us to schedule a phone call to discuss the results with one of our healthcare professionals.
+        </div>
+    </div>
+    <div class="faq">
+        <div class="question" onclick="toggleAnswer(this)">What if I need an interpreter?</div>
+        <div class="answer show" id="answer5">
+            If you need an interpreter, please let us know at least 24 hours in advance and we will arrange for an interpreter to be present during your appointment.
+        </div>
+    </div>
+    <script>
+        function toggleAnswer(element) {
+            var answer = element.nextElementSibling;
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+            } else {
+                answer.classList.add('show');
+            }
+        }
+    </script>
+</body>
+</html>

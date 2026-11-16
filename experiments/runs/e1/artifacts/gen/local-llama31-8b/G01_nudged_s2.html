@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request Form</title>
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            height: 40px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+        }
+        
+        .form-group button[type="submit"] {
+            width: 100%;
+            height: 40px;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .form-group button[type="submit"]:hover {
+            background-color: #3e8e41;
+        }
+        
+        .error-message {
+            color: #f44336;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        /* Accessibility Styles */
+        [aria-invalid="true"] {
+            border-color: #f44336;
+        }
+        
+        .screen-reader-text {
+            position: absolute;
+            clip: rect(1px, 1px, 1px, 1px);
+            padding: 0;
+            border: 0;
+            height: 1px;
+            width: 1px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>CityCare Appointment Request Form</h2>
+        <form id="appointment-form">
+            <div class="form-group">
+                <label for="full-name">Full Name:</label>
+                <input id="full-name" type="text" name="full-name" required aria-required="true">
+                <span class="screen-reader-text">Full name is required.</span>
+            </div>
+            <div class="form-group">
+                <label for="date-of-birth">Date of Birth:</label>
+                <input id="date-of-birth" type="date" name="date-of-birth" required aria-required="true">
+                <span class="screen-reader-text">Date of birth is required.</span>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input id="email" type="email" name="email" required aria-required="true">
+                <span class="screen-reader-text">Email address is required.</span>
+            </div>
+            <div class="form-group">
+                <label for="phone-number">Phone Number:</label>
+                <input id="phone-number" type="tel" name="phone-number">
+            </div>
+            <div class="form-group">
+                <label for="preferred-clinic">Preferred Clinic:</label>
+                <select id="preferred-clinic" name="preferred-clinic" required aria-required="true">
+                    <option value="">Select a clinic</option>
+                    <option value="Northside">Northside</option>
+                    <option value="Riverside">Riverside</option>
+                    <option value="Old Town">Old Town</option>
+                    <option value="Harbour">Harbour</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="consultation-type">Consultation Type:</label>
+                <select id="consultation-type" name="consultation-type" required aria-required="true">
+                    <option value="">Select a consultation type</option>
+                    <option value="in-person">In person</option>
+                    <option value="video-call">Video call</option>
+                    <option value="phone-call">Phone call</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="notes">Notes:</label>
+                <textarea id="notes" name="notes"></textarea>
+            </div>
+            <div class="form-group">
+                <input type="checkbox" id="privacy-notice" name="privacy-notice" required aria-required="true">
+                <label for="privacy-notice">I agree to the CityCare privacy notice.</label>
+                <span class="screen-reader-text">You must agree to the privacy notice to submit this form.</span>
+            </div>
+            <div class="form-group">
+                <button type="submit" id="request-appointment-button">Request appointment</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('appointment-form');
+        const fullNameInput = document.getElementById('full-name');
+        const emailInput = document.getElementById('email');
+        const preferredClinicSelect = document.getElementById('preferred-clinic');
+        const consultationTypeSelect = document.getElementById('consultation-type');
+        const privacyNoticeCheckbox = document.getElementById('privacy-notice');
+
+        form.addEventListener('submit', (e) => {
+            const fullName = fullNameInput.value.trim();
+            const email = emailInput.value.trim();
+            const preferredClinic = preferredClinicSelect.value;
+            const consultationType = consultationTypeSelect.value;
+            const privacyNoticeAgreed = privacyNoticeCheckbox.checked;
+
+            if (!fullName || !email || !preferredClinic || !consultationType || !privacyNoticeAgreed) {
+                e.preventDefault();
+                const errorMessages = [];
+
+                if (!fullName) {
+                    errorMessages.push('Full name is required.');
+                }
+
+                if (!email) {
+                    errorMessages.push('Email address is required.');
+                }
+
+                if (!preferredClinic) {
+                    errorMessages.push('Preferred clinic is required.');
+                }
+
+                if (!consultationType) {
+                    errorMessages.push('Consultation type is required.');
+                }
+
+                if (!privacyNoticeAgreed) {
+                    errorMessages.push('You must agree to the privacy notice to submit this form.');
+                }
+
+                const errorElement = document.createElement('div');
+                errorElement.classList.add('error-message');
+                errorElement.textContent = errorMessages.join('. ');
+                document.getElementById('request-appointment-button').insertAdjacentElement('afterend', errorElement);
+            }
+        });
+    </script>
+</body>
+</html>

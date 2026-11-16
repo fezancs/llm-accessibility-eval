@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Control</title>
+    <style>
+        /* Accessibility styles */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .pain-scale-container {
+            display: flex;
+            align-items: center;
+            margin: 20px;
+        }
+        
+        .pain-scale-container label {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .pain-scale-container input[type="range"] {
+            width: 200px;
+            height: 10px;
+            margin-right: 10px;
+            appearance: none;
+            background-color: #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .pain-scale-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .pain-scale-container input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .pain-scale-container input[type="range"]::-ms-thumb {
+            width: 20px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .pain-scale-container span {
+            font-size: 18px;
+            margin-left: 10px;
+        }
+        
+        /* ARIA attributes for accessibility */
+        .pain-scale-container input[type="range"] {
+            aria-label: "Select a pain level from 0 to 10";
+        }
+        
+        .pain-scale-container span {
+            aria-live: "polite";
+            aria-relevant: "additions";
+        }
+    </style>
+</head>
+<body>
+    <div class="pain-scale-container">
+        <label for="pain-level">Pain Level:</label>
+        <input type="range" id="pain-level" min="0" max="10" value="0" step="1" aria-labelledby="pain-scale-label">
+        <span id="pain-scale-label" aria-live="polite" aria-relevant="additions">0</span>
+    </div>
+
+    <script>
+        // Update the pain scale label when the range input value changes
+        const painLevelInput = document.getElementById('pain-level');
+        const painScaleLabel = document.getElementById('pain-scale-label');
+
+        painLevelInput.addEventListener('input', () => {
+            painScaleLabel.textContent = painLevelInput.value;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 10px;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        table tr:hover {
+            background-color: #ddd;
+        }
+        .sortable {
+            cursor: pointer;
+        }
+        .sorted-asc {
+            background-color: #ddd;
+            cursor: not-allowed;
+        }
+        .sorted-desc {
+            background-color: #ddd;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clinic Opening Hours</h1>
+    <table id="opening-hours-table">
+        <caption>Clinic Opening Hours (Monday to Sunday)</caption>
+        <thead>
+            <tr>
+                <th class="sortable" onclick="sortTable(0, 'clinicName')">Clinic Name <span class="arrow">&#9660;</span></th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Harbour</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+            </tr>
+            <tr>
+                <td>Hilltop</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>Closed</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+            </tr>
+            <tr>
+                <td>Northside</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>Closed</td>
+                <td>09:00 - 17:00</td>
+            </tr>
+            <tr>
+                <td>Old Town</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+            </tr>
+            <tr>
+                <td>Riverside</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        let table = document.getElementById('opening-hours-table');
+        let sortArrow = function(element) {
+            if (element.classList.contains('sorted-asc')) {
+                element.innerHTML = '&#9660;';
+                element.classList.remove('sorted-asc');
+                element.classList.add('sorted-desc');
+            } else if (element.classList.contains('sorted-desc')) {
+                element.innerHTML = '&#9650;';
+                element.classList.remove('sorted-desc');
+                element.classList.add('sorted-asc');
+            } else {
+                element.innerHTML = '&#9660;';
+                element.classList.add('sorted-asc');
+            }
+        };
+
+        let sortTable = function(columnIndex, sortBy) {
+            let rows = table.rows;
+            let switching = true;
+            let shouldSwitch = false;
+            let switchRows = 0;
+            let arr = [];
+            let i = 0;
+            while (i < rows.length) {
+                arr.push([rows[i].cells[columnIndex].innerHTML, i]);
+                i++;
+            }
+            arr.sort(function(a, b) {
+                if (sortBy === 'clinicName') {
+                    return a[0].localeCompare(b[0]);
+                }
+            });
+            let x, y, shouldSwitchS;
+            for (i = 0; i < arr.length - 1; i++) {
+                shouldSwitchS = false;
+                x = arr[i][0];
+                y = arr[i + 1][0];
+                if (x === y) continue;
+                shouldSwitch = shouldSwitchS = (x < y);
+            }
+            if (shouldSwitch) {
+                for (i = 0; i < arr.length; i++) {
+                    rows[arr[i][1]].cells[columnIndex].innerHTML = arr[i][0];
+                }
+                let arrow = document.querySelector(`.sortable`);
+                arrow.innerHTML = '&#9650;';
+                arrow.classList.remove('sorted-asc');
+                arrow.classList.remove('sorted-desc');
+                arrow.classList.add('sorted-asc');
+            }
+        };
+
+        let th = document.querySelector('.sortable');
+        th.addEventListener('click', function() {
+            let arrow = th.querySelector('span');
+            sortArrow(arrow);
+            sortTable(0, 'clinicName');
+        });
+    </script>
+</body>
+</html>

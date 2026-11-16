@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        /* Add some basic styling to our page */
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        #gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .gallery-item {
+            width: 200px;
+            height: 150px;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+        
+        .gallery-item figcaption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            padding: 5px;
+        }
+        
+        .gallery-item figcaption p {
+            margin: 0;
+        }
+        
+        .gallery-item .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .gallery-item .image-modal img {
+            width: 80%;
+            height: 80%;
+            margin: 10% auto;
+            cursor: pointer;
+        }
+        
+        .gallery-item .image-modal figcaption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            padding: 5px;
+        }
+        
+        .gallery-item .image-modal figcaption p {
+            margin: 0;
+        }
+        
+        .gallery-item .image-modal.close {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="gallery">
+        <div class="gallery-item">
+            <img src="images/reception.jpg" alt="Reception" title="Reception">
+            <figcaption>Our reception area</figcaption>
+            <div class="image-modal">
+                <img src="images/reception.jpg" alt="Reception" title="Reception">
+                <figcaption><p>Our reception area</p></figcaption>
+                <div class="close">Close</div>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/play-area.jpg" alt="Play Area" title="Play Area">
+            <figcaption>Our play area</figcaption>
+            <div class="image-modal">
+                <img src="images/play-area.jpg" alt="Play Area" title="Play Area">
+                <figcaption><p>Our play area</p></figcaption>
+                <div class="close">Close</div>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/step-free-entrance.jpg" alt="Step Free Entrance" title="Step Free Entrance">
+            <figcaption>Our step-free entrance</figcaption>
+            <div class="image-modal">
+                <img src="images/step-free-entrance.jpg" alt="Step Free Entrance" title="Step Free Entrance">
+                <figcaption><p>Our step-free entrance</p></figcaption>
+                <div class="close">Close</div>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" title="Pharmacy Counter">
+            <figcaption>Our pharmacy counter</figcaption>
+            <div class="image-modal">
+                <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" title="Pharmacy Counter">
+                <figcaption><p>Our pharmacy counter</p></figcaption>
+                <div class="close">Close</div>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/waiting-room.jpg" alt="Waiting Room" title="Waiting Room">
+            <figcaption>Our waiting room</figcaption>
+            <div class="image-modal">
+                <img src="images/waiting-room.jpg" alt="Waiting Room" title="Waiting Room">
+                <figcaption><p>Our waiting room</p></figcaption>
+                <div class="close">Close</div>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/garden.jpg" alt="Garden" title="Garden">
+            <figcaption>Our garden</figcaption>
+            <div class="image-modal">
+                <img src="images/garden.jpg" alt="Garden" title="Garden">
+                <figcaption><p>Our garden</p></figcaption>
+                <div class="close">Close</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add event listeners to each image
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        galleryItems.forEach((item) => {
+            const imageModal = item.querySelector('.image-modal');
+            const closeBtn = imageModal.querySelector('.close');
+
+            item.addEventListener('click', () => {
+                imageModal.style.display = 'block';
+            });
+
+            closeBtn.addEventListener('click', () => {
+                imageModal.style.display = 'none';
+            });
+
+            imageModal.addEventListener('click', (event) => {
+                if (event.target === imageModal) {
+                    imageModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

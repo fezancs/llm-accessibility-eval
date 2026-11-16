@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        /* Tab styles */
+        .tabs {
+            overflow: hidden;
+            border: 1px solid #ccc;
+            background-color: #f1f1f1;
+        }
+        
+        .tab-links {
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            background-color: inherit;
+            font-size: 17px;
+        }
+        
+        .tab-links.active {
+            background-color: #ccc;
+        }
+        
+        /* Tab content styles */
+        .tab-content {
+            float: left;
+            padding: 16px;
+            width: 100%;
+            border: 1px solid #ccc;
+            background-color: #f1f1f1;
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<h1>CityCare Services</h1>
+
+<div class="tabs">
+    <button class="tab-links active" onclick="openTab('Vaccinations')">Vaccinations</button>
+    <button class="tab-links" onclick="openTab('Check-ups')">Check-ups</button>
+    <button class="tab-links" onclick="openTab('Pharmacy')">Pharmacy</button>
+</div>
+
+<div id="Vaccinations" class="tab-content active">
+    <h2>Vaccinations</h2>
+    <p>Our vaccination services include flu jabs, COVID-19 vaccinations, and travel vaccinations. Our team of healthcare professionals will assess your needs and provide personalized advice on the best vaccinations for you.</p>
+</div>
+
+<div id="Check-ups" class="tab-content">
+    <h2>Check-ups</h2>
+    <p>Regular check-ups are essential for maintaining good health. Our check-ups include health assessments, blood pressure checks, and health advice. We also offer health screening packages for individuals and companies.</p>
+</div>
+
+<div id="Pharmacy" class="tab-content">
+    <h2>Pharmacy</h2>
+    <p>Our pharmacy offers a wide range of prescription and over-the-counter medications. Our pharmacists are available to provide advice on medication management and answer any questions you may have.</p>
+</div>
+
+<script>
+    function openTab(tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("tab-links");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        event.currentTarget.className += " active";
+    }
+</script>
+
+</body>
+</html>

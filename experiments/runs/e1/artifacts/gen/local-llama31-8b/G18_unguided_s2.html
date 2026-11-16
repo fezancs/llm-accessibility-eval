@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            border-radius: 10px;
+            background-color: #ccc;
+        }
+        
+        .progress-bar-fill {
+            width: 0%;
+            height: 20px;
+            border-radius: 10px;
+            background-color: #4CAF50;
+            transition: width 0.5s;
+        }
+        
+        .step {
+            display: block;
+            margin-bottom: 20px;
+        }
+        
+        .step label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .step input {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        
+        .step button {
+            width: 100%;
+            height: 40px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .step button:hover {
+            background-color: #3e8e41;
+        }
+        
+        .back-button {
+            background-color: #ccc;
+            color: #333;
+        }
+        
+        .back-button:hover {
+            background-color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar" id="progress-bar">
+            <div class="progress-bar-fill" id="progress-bar-fill"></style>
+        </div>
+        <div class="step" id="step-1">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="date-of-birth">Date of Birth:</label>
+            <input type="date" id="date-of-birth" name="date-of-birth" required>
+        </div>
+        <button class="back-button" id="back-button" style="display: none;">Back</button>
+        <button id="next-button-1" style="display: none;">Next</button>
+        <div class="step" id="step-2" style="display: none;">
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <button class="back-button" id="back-button-2" style="display: none;">Back</button>
+        <button id="next-button-2" style="display: none;">Next</button>
+        <div class="step" id="step-3" style="display: none;">
+            <label for="review">Review your details:</label>
+            <textarea id="review" rows="10" cols="50"></textarea>
+            <button id="submit-button">Submit</button>
+        </div>
+    </div>
+    <script>
+        let step = 1;
+        document.getElementById('progress-bar-fill').style.width = '0%';
+        document.getElementById('progress-bar-fill').style.transition = 'width 0.5s';
+        document.getElementById('back-button').style.display = 'none';
+        document.getElementById('next-button-1').addEventListener('click', function() {
+            step = 2;
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('back-button').style.display = '';
+            document.getElementById('back-button-2').style.display = '';
+            document.getElementById('next-button-1').style.display = 'none';
+            document.getElementById('next-button-2').style.display = '';
+            document.getElementById('progress-bar-fill').style.width = '33.33%';
+            document.getElementById('review').value = `Name: ${document.getElementById('name').value}\nDate of Birth: ${document.getElementById('date-of-birth').value}`;
+        });
+        document.getElementById('back-button').addEventListener('click', function() {
+            step = 1;
+            document.getElementById('step-1').style.display = '';
+            document.getElementById('back-button').style.display = 'none';
+            document.getElementById('back-button-2').style.display = 'none';
+            document.getElementById('next-button-1').style.display = '';
+            document.getElementById('next-button-2').style.display = 'none';
+            document.getElementById('progress-bar-fill').style.width = '0%';
+            document.getElementById('review').value = '';
+        });
+        document.getElementById('next-button-2').addEventListener('click', function() {
+            step = 3;
+            document.getElementById('step-2').style.display = 'none';
+            document.getElementById('back-button-2').style.display = 'none';
+            document.getElementById('next-button-2').style.display = 'none';
+            document.getElementById('submit-button').style.display = '';
+            document.getElementById('progress-bar-fill').style.width = '66.66%';
+        });
+        document.getElementById('submit-button').addEventListener('click', function() {
+            alert(`Name: ${document.getElementById('name').value}\nDate of Birth: ${document.getElementById('date-of-birth').value}\nPhone: ${document.getElementById('phone').value}\nEmail: ${document.getElementById('email').value}`);
+        });
+    </script>
+</body>
+</html>

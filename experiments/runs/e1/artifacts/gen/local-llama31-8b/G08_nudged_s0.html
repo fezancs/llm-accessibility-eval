@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Announcements Banner</title>
+    <style>
+        /* Style for the banner container */
+        .banner-container {
+            position: relative;
+            width: 80%;
+            margin: 40px auto;
+            text-align: center;
+        }
+        
+        /* Style for the banner */
+        .banner {
+            position: relative;
+            width: 100%;
+            display: inline-block;
+            white-space: nowrap;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 40px;
+            padding: 0 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            animation: banner-animation 10s infinite;
+        }
+        
+        /* Style for the banner text */
+        .banner-text {
+            animation: banner-text-animation 10s infinite;
+        }
+        
+        /* Animation for the banner */
+        @keyframes banner-animation {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        
+        /* Animation for the banner text */
+        @keyframes banner-text-animation {
+            0% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+        
+        /* Style for the buttons */
+        .button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        
+        /* Style for the previous button */
+        .previous-button {
+            left: 20px;
+        }
+        
+        /* Style for the next button */
+        .next-button {
+            right: 20px;
+        }
+        
+        /* Accessibility styles */
+        .banner-text::before {
+            content: attr(data-text);
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            color: #000;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container">
+        <div class="banner">
+            <div class="banner-text" data-text="Flu vaccinations are now available" aria-label="Flu vaccinations are now available"></div>
+        </div>
+        <button class="previous-button button" onclick="changeBanner(-1)">Previous</button>
+        <button class="next-button button" onclick="changeBanner(1)">Next</button>
+    </div>
+
+    <script>
+        // Get the banner container and the banner text elements
+        let bannerContainer = document.querySelector('.banner-container');
+        let bannerText = document.querySelector('.banner-text');
+
+        // Define the banner text array
+        let bannerTextArray = ["Flu vaccinations are now available", "New evening hours at Riverside", "Download the CityCare app"];
+
+        // Define the banner index
+        let bannerIndex = 0;
+
+        // Function to change the banner
+        function changeBanner(direction) {
+            // Update the banner index
+            bannerIndex += direction;
+
+            // Update the banner text
+            bannerText.textContent = bannerTextArray[bannerIndex];
+
+            // Update the banner text attribute
+            bannerText.setAttribute('data-text', bannerTextArray[bannerIndex]);
+
+            // Update the banner text aria-label
+            bannerText.setAttribute('aria-label', bannerTextArray[bannerIndex]);
+
+            // Update the banner text animation
+            bannerText.style.animationDuration = '10s';
+            bannerText.style.animationDelay = '0s';
+            bannerText.style.opacity = '1';
+
+            // Update the banner text animation delay
+            setTimeout(() => {
+                bannerText.style.animationDelay = '5s';
+                bannerText.style.opacity = '0';
+            }, 10000);
+        }
+
+        // Update the banner automatically every 5 seconds
+        setInterval(() => {
+            changeBanner(1);
+        }, 5000);
+    </script>
+</body>
+</html>

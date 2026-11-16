@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-size: 16px;
+        }
+        
+        .large-text-mode {
+            font-size: 24px;
+        }
+        
+        #notifications-panel {
+            max-width: 300px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #toggle-switches {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        #toggle-switches input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #ccc;
+        }
+        
+        #toggle-switches input[type="checkbox"]:checked {
+            background-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div id="notifications-panel">
+        <h2>Notification Settings</h2>
+        <div id="toggle-switches">
+            <label>
+                <input type="checkbox" id="sms-toggle" checked>
+                SMS reminders
+            </label>
+            <label>
+                <input type="checkbox" id="email-toggle" checked>
+                Email reminders
+            </label>
+            <label>
+                <input type="checkbox" id="large-text-toggle" checked>
+                Large text mode
+            </label>
+        </div>
+    </div>
+
+    <script>
+        const largeTextToggle = document.getElementById('large-text-toggle');
+        const body = document.body;
+
+        largeTextToggle.addEventListener('change', () => {
+            body.classList.toggle('large-text-mode');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Search Results for "flu"</title>
+	<style>
+		.container {
+			width: 80%;
+			margin: 0 auto;
+		}
+		
+		.result {
+			background-color: #f0f0f0;
+			padding: 10px;
+			border-bottom: 1px solid #ccc;
+		}
+		
+		.result a {
+			text-decoration: none;
+			color: #000;
+		}
+		
+		.result a:hover {
+			color: #666;
+		}
+		
+		.pagination {
+			margin-top: 20px;
+		}
+		
+		.pagination a {
+			margin: 0 5px;
+			text-decoration: none;
+			color: #000;
+		}
+		
+		.pagination a:hover {
+			color: #666;
+		}
+		
+		.pagination a.active {
+			color: #f00;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Search Results for "flu"</h1>
+		<div class="result">
+			<a href="#">Influenza (flu) - Wikipedia</a>
+			<p>Information on the causes, symptoms, and treatment of the flu.</p>
+		</div>
+		<div class="result">
+			<a href="#">What is the Flu (Influenza)?</a>
+			<p>Learn about the symptoms, causes, and types of the flu virus.</p>
+		</div>
+		<div class="result">
+			<a href="#">Flu Symptoms and Complications</a>
+			<p>Find out the common symptoms and potential complications of the flu.</p>
+		</div>
+		<div class="result">
+			<a href="#">How to Prevent the Flu</a>
+			<p>Discover ways to protect yourself and others from getting the flu.</p>
+		</div>
+		<div class="result">
+			<a href="#">Flu Vaccine</a>
+			<p>Learn about the flu vaccine and its effectiveness in preventing the flu.</p>
+		</div>
+		<div class="result">
+			<a href="#">Flu Treatment Options</a>
+			<p>Find out the available treatment options for the flu, including medication and home remedies.</p>
+		</div>
+		<div class="result">
+			<a href="#">Flu in Children</a>
+			<p>Information on the flu in children, including symptoms and treatment options.</p>
+		</div>
+		<div class="result">
+			<a href="#">Flu in Adults</a>
+			<p>Find out about the flu in adults, including symptoms and treatment options.</p>
+		</div>
+		<div class="result">
+			<a href="#">Flu Season</a>
+			<p>Learn about the flu season, including when it typically starts and ends.</p>
+		</div>
+		<div class="result">
+			<a href="#">Flu Myth-Busting</a>
+			<p>Separate fact from fiction with this guide to common flu myths.</p>
+		</div>
+		<div class="pagination">
+			<a href="#" class="active">1</a>
+			<a href="#">2</a>
+			<a href="#">3</a>
+			<a href="#">4</a>
+			<a href="#">5</a>
+			<a href="#">Previous</a>
+			<a href="#">Next</a>
+		</div>
+	</div>
+
+	<script>
+		const paginationLinks = document.querySelectorAll('.pagination a');
+
+		paginationLinks.forEach(link => {
+			link.addEventListener('click', () => {
+				paginationLinks.forEach(l => l.classList.remove('active'));
+				link.classList.add('active');
+			});
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient ID Form</title>
+    <style>
+        /* Styles for form field and tooltip */
+        .form-field {
+            display: inline-block;
+            margin: 10px;
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #555 transparent transparent transparent;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Styles for icon */
+        .icon {
+            position: absolute;
+            top: 50%;
+            left: 105%;
+            transform: translateY(-50%);
+            font-size: 12px;
+        }
+        
+        /* Accessibility styles */
+        .form-field label {
+            display: block;
+        }
+        
+        .form-field input[type="text"] {
+            width: 100%;
+            height: 30px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <div class="form-field">
+            <label for="patient-id">Patient ID number:</label>
+            <input type="text" id="patient-id" name="patient-id" placeholder="Enter patient ID">
+            <span class="tooltip">
+                <i class="icon" title="Your 10-digit patient ID is printed on your clinic card.">&#x3F;</i>
+                <span class="tooltiptext">Your 10-digit patient ID is printed on your clinic card.</span>
+            </span>
+        </div>
+    </form>
+
+    <script>
+        // Add ARIA attributes for accessibility
+        const tooltip = document.querySelector('.tooltip');
+        tooltip.setAttribute('role', 'tooltip');
+        tooltip.setAttribute('aria-hidden', 'true');
+        
+        const tooltipText = document.querySelector('.tooltiptext');
+        tooltipText.setAttribute('aria-hidden', 'true');
+        
+        const icon = document.querySelector('.icon');
+        icon.setAttribute('aria-label', 'Patient ID help icon');
+        
+        // Update ARIA attributes on hover
+        tooltip.addEventListener('mouseover', () => {
+            tooltip.setAttribute('aria-hidden', 'false');
+            tooltipText.setAttribute('aria-hidden', 'false');
+        });
+        
+        tooltip.addEventListener('mouseout', () => {
+            tooltip.setAttribute('aria-hidden', 'true');
+            tooltipText.setAttribute('aria-hidden', 'true');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        form {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        input[type="checkbox"] {
+            margin-bottom: 20px;
+        }
+        
+        button[type="submit"] {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button[type="submit"]:hover {
+            background-color: #3e8e41;
+        }
+        
+        .error {
+            color: #f00;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Appointment Request Form</h1>
+    <form id="appointment-form">
+        <label for="full-name">Full Name:</label>
+        <input type="text" id="full-name" name="full-name" required>
+        <label for="date-of-birth">Date of Birth:</label>
+        <input type="date" id="date-of-birth" name="date-of-birth" required>
+        <label for="phone-number">Phone Number:</label>
+        <input type="tel" id="phone-number" name="phone-number" required>
+        <label for="email-address">Email Address:</label>
+        <input type="email" id="email-address" name="email-address" required>
+        <label for="preferred-clinic">Preferred Clinic:</label>
+        <select id="preferred-clinic" name="preferred-clinic" required>
+            <option value="">Select a clinic</option>
+            <option value="Northside">Northside</option>
+            <option value="Riverside">Riverside</option>
+            <option value="Old Town">Old Town</option>
+            <option value="Harbour">Harbour</option>
+        </select>
+        <label for="consultation-type">Consultation Type:</label>
+        <select id="consultation-type" name="consultation-type" required>
+            <option value="">Select a consultation type</option>
+            <option value="in-person">In-person</option>
+            <option value="video-call">Video call</option>
+            <option value="phone-call">Phone call</option>
+        </select>
+        <label for="notes">Notes:</label>
+        <textarea id="notes" name="notes"></textarea>
+        <input type="checkbox" id="privacy-agreement" name="privacy-agreement" required>
+        <label for="privacy-agreement">I agree to the CityCare privacy notice.</label>
+        <div class="error" id="error-message"></div>
+        <button type="submit">Request appointment</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('appointment-form');
+        form.addEventListener('submit', (e) => {
+            const fullName = document.getElementById('full-name').value;
+            const dateOfBirth = document.getElementById('date-of-birth').value;
+            const emailAddress = document.getElementById('email-address').value;
+            const preferredClinic = document.getElementById('preferred-clinic').value;
+            const consultationType = document.getElementById('consultation-type').value;
+            const privacyAgreement = document.getElementById('privacy-agreement').checked;
+
+            if (!fullName || !dateOfBirth || !emailAddress || !preferredClinic || !consultationType || !privacyAgreement) {
+                e.preventDefault();
+                const errorMessage = document.getElementById('error-message');
+                if (!errorMessage) {
+                    const div = document.createElement('div');
+                    div.id = 'error-message';
+                    form.appendChild(div);
+                }
+                errorMessage.innerText = 'Please fill in all required fields.';
+            }
+        });
+    </script>
+</body>
+</html>

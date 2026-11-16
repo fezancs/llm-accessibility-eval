@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Announcements Banner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        .banner {
+            width: 80%;
+            margin: 40px auto;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .banner .slides {
+            position: relative;
+        }
+        
+        .banner .slides img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 1s;
+        }
+        
+        .banner .slides img.active {
+            opacity: 1;
+        }
+        
+        .banner .slides img.inactive {
+            opacity: 0;
+        }
+        
+        .banner .prev, .banner .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .banner .prev {
+            left: 10px;
+        }
+        
+        .banner .next {
+            right: 10px;
+        }
+        
+        .banner .prev:hover, .banner .next:hover {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <div class="slides">
+            <img src="" alt="Slide 1" class="active slide1" data-text="Flu vaccinations are now available">
+            <img src="" alt="Slide 2" class="inactive slide2" data-text="New evening hours at Riverside">
+            <img src="" alt="Slide 3" class="inactive slide3" data-text="Download the CityCare app">
+        </div>
+        <button class="prev">Prev</button>
+        <button class="next">Next</button>
+    </div>
+    <script>
+        let slides = document.querySelectorAll('.slides img');
+        let prevButton = document.querySelector('.prev');
+        let nextButton = document.querySelector('.next');
+        let banner = document.querySelector('.banner');
+        let currentIndex = 0;
+        let autoSlideInterval;
+        
+        slides[0].classList.add('active');
+        slides[0].style.display = 'block';
+        
+        function autoSlide() {
+            slides.forEach((slide, index) => {
+                if (index === currentIndex) {
+                    slide.classList.remove('active');
+                    slide.classList.add('inactive');
+                    slide.style.display = 'none';
+                } else {
+                    slide.classList.remove('inactive');
+                    slide.classList.add('active');
+                    slide.style.display = 'block';
+                }
+            });
+            currentIndex = (currentIndex + 1) % slides.length;
+            autoSlideInterval = setTimeout(autoSlide, 5000);
+        }
+        
+        autoSlide();
+        
+        prevButton.addEventListener('click', () => {
+            slides.forEach((slide, index) => {
+                if (index === currentIndex) {
+                    slide.classList.remove('active');
+                    slide.classList.add('inactive');
+                    slide.style.display = 'none';
+                } else {
+                    slide.classList.remove('inactive');
+                    slide.classList.add('active');
+                    slide.style.display = 'block';
+                }
+            });
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        });
+        
+        nextButton.addEventListener('click', () => {
+            slides.forEach((slide, index) => {
+                if (index === currentIndex) {
+                    slide.classList.remove('active');
+                    slide.classList.add('inactive');
+                    slide.style.display = 'none';
+                } else {
+                    slide.classList.remove('inactive');
+                    slide.classList.add('active');
+                    slide.style.display = 'block';
+                }
+            });
+            currentIndex = (currentIndex + 1) % slides.length;
+        });
+        
+        slides.forEach((slide) => {
+            slide.addEventListener('click', () => {
+                slides.forEach((s) => {
+                    s.classList.remove('active');
+                    s.classList.add('inactive');
+                    s.style.display = 'none';
+                });
+                slide.classList.remove('inactive');
+                slide.classList.add('active');
+                slide.style.display = 'block';
+                banner.style.background = slide.getAttribute('data-background-color');
+                clearTimeout(autoSlideInterval);
+                autoSlideInterval = setTimeout(autoSlide, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

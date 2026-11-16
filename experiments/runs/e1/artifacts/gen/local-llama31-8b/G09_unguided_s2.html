@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .search-container {
+            width: 50%;
+            margin: 50px auto;
+            text-align: center;
+        }
+        .search-box {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+        .services {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: none;
+        }
+        .service-selected {
+            background-color: #ccc;
+        }
+        .suggestions {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            position: absolute;
+            z-index: 1;
+            background-color: #f0f0f0;
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <input type="text" id="search-box" class="search-box" placeholder="Search CityCare services...">
+        <div class="suggestions" id="suggestions"></div>
+    </div>
+
+    <script>
+        let services = [
+            "Vaccinations",
+            "Blood tests",
+            "Physiotherapy",
+            "Pharmacy",
+            "Dental care",
+            "Eye tests",
+            "Hearing tests",
+            "Mental health",
+            "Maternity",
+            "Child health",
+            "Travel clinic",
+            "Sexual health"
+        ];
+
+        let searchBox = document.getElementById("search-box");
+        let suggestions = document.getElementById("suggestions");
+
+        searchBox.addEventListener("input", () => {
+            suggestions.style.display = "block";
+            let suggestionsHTML = "";
+            services.forEach((service) => {
+                if (service.toLowerCase().includes(searchBox.value.toLowerCase())) {
+                    suggestionsHTML += `<div class="services" data-service="${service}">${service}</div>`;
+                }
+            });
+            suggestions.innerHTML = suggestionsHTML;
+        });
+
+        document.addEventListener("click", (e) => {
+            if (e.target !== searchBox && e.target !== suggestions) {
+                suggestions.style.display = "none";
+            }
+        });
+
+        searchBox.addEventListener("focus", () => {
+            suggestions.style.display = "block";
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                searchBox.value = "";
+                suggestions.style.display = "none";
+            }
+        });
+
+        searchBox.addEventListener("change", (e) => {
+            let selectedService = suggestions.querySelector(".service-selected");
+            if (selectedService) {
+                searchBox.value = selectedService.getAttribute("data-service");
+                suggestions.style.display = "none";
+            }
+        });
+
+        searchBox.addEventListener("blur", () => {
+            suggestions.style.display = "none";
+        });
+
+        document.addEventListener("click", (e) => {
+            if (e.target.classList.contains("services")) {
+                let selectedService = e.target;
+                selectedService.classList.add("service-selected");
+                searchBox.value = selectedService.getAttribute("data-service");
+                selectedService.parentNode.innerHTML = "";
+            }
+        });
+    </script>
+</body>
+</html>

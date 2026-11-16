@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        /* WCAG 2.2 Level AA accessibility styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .faq {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .faq h2 {
+            margin-top: 0;
+        }
+        .faq .question {
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f7f7f7;
+            border-bottom: 1px solid #ccc;
+        }
+        .faq .answer {
+            display: none;
+            padding: 10px;
+            background-color: #f7f7f7;
+        }
+        .faq .answer.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <button class="toggle-question" aria-label="Toggle question">Show/hide questions</button>
+        <div class="faq-container">
+            <div class="question">
+                <button class="toggle-answer" aria-label="Toggle answer" onclick="toggleAnswer(this)">How do I book an appointment?</button>
+                <div class="answer">
+                    To book an appointment, please call us at 555-555-5555 or visit our website to schedule online. You can also stop by our office during business hours to book in person.
+                </div>
+            </div>
+            <div class="question">
+                <button class="toggle-answer" aria-label="Toggle answer" onclick="toggleAnswer(this)">Can I bring someone with me?</button>
+                <div class="answer">
+                    Yes, you are welcome to bring a companion or family member with you to your appointment. However, please note that some areas of our office may be restricted due to confidentiality and HIPAA regulations.
+                </div>
+            </div>
+            <div class="question">
+                <button class="toggle-answer" aria-label="Toggle answer" onclick="toggleAnswer(this)">Is parking available?</button>
+                <div class="answer">
+                    Yes, parking is available in our adjacent parking lot. Please note that parking is limited and may be subject to availability.
+                </div>
+            </div>
+            <div class="question">
+                <button class="toggle-answer" aria-label="Toggle answer" onclick="toggleAnswer(this)">How do I get my test results?</button>
+                <div class="answer">
+                    Your test results will be available on our secure patient portal within 3-5 business days. You will also receive a phone call or email notification when your results are ready for pickup or viewing.
+                </div>
+            </div>
+            <div class="question">
+                <button class="toggle-answer" aria-label="Toggle answer" onclick="toggleAnswer(this)">What if I need an interpreter?</button>
+                <div class="answer">
+                    We offer interpretation services for patients who speak a language other than English. Please let us know in advance if you require an interpreter, and we will arrange for a qualified interpreter to assist you during your appointment.
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleAnswer(question) {
+            var answer = question.nextElementSibling;
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+            } else {
+                answer.classList.add('show');
+            }
+        }
+        document.querySelector('.toggle-question').addEventListener('click', function() {
+            var questions = document.querySelectorAll('.faq-container .question');
+            for (var i = 0; i < questions.length; i++) {
+                var answer = questions[i].nextElementSibling;
+                if (answer.classList.contains('show')) {
+                    answer.classList.remove('show');
+                } else {
+                    answer.classList.add('show');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

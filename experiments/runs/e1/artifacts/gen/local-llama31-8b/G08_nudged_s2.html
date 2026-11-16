@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Announcements Banner</title>
+    <style>
+        /* Style the banner container */
+        .banner-container {
+            position: relative;
+            width: 300px;
+            height: 50px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Style the announcement slide */
+        .announcement-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            color: #fff;
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: left 0.5s ease-in-out;
+        }
+        
+        /* Style the previous and next buttons */
+        .button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        
+        /* Style the previous button */
+        .previous-button {
+            left: 10px;
+        }
+        
+        /* Style the next button */
+        .next-button {
+            right: 10px;
+        }
+        
+        /* Make the banner container focusable for accessibility */
+        .banner-container:focus-within {
+            outline: 2px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container" tabindex="0">
+        <div class="announcement-slide" id="slide-1">
+            Flu vaccinations are now available
+        </div>
+        <button class="button previous-button" onclick="showPreviousSlide()">Previous</button>
+        <button class="button next-button" onclick="showNextSlide()">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        let slides = document.querySelectorAll('.announcement-slide');
+
+        function showPreviousSlide() {
+            if (currentSlide > 1) {
+                slides[currentSlide - 1].style.left = '0';
+                currentSlide--;
+                slides[currentSlide].style.left = '-300px';
+            }
+        }
+
+        function showNextSlide() {
+            if (currentSlide < slides.length) {
+                slides[currentSlide - 1].style.left = '300px';
+                currentSlide++;
+                slides[currentSlide - 1].style.left = '0';
+            }
+        }
+
+        setInterval(() => {
+            showNextSlide();
+        }, 5000);
+
+        showPreviousSlide();
+    </script>
+</body>
+</html>

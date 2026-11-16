@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+        th {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clinic Opening Hours</h1>
+    <table id="clinics-table">
+        <caption>Clinic Opening Hours (Monday to Sunday)</caption>
+        <thead>
+            <tr>
+                <th>&#x25B8; Clinic Name &#x25B8;</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>Northside</th>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+            </tr>
+            <tr>
+                <th>Riverside</th>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>Closed</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+            </tr>
+            <tr>
+                <th>Old Town</th>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>Closed</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+            </tr>
+            <tr>
+                <th>Harbour</th>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <th>Hilltop</th>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+                <td>Closed</td>
+                <td>9am - 5pm</td>
+                <td>9am - 5pm</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        let table = document.getElementById('clinics-table');
+        let ths = table.tHead.rows[0].cells;
+        let sort = {
+            asc: 1,
+            desc: -1
+        };
+
+        ths[0].addEventListener('click', function() {
+            let direction = sort[sort.asc];
+            let rows = table.tBodies[0].rows;
+            for (let row of rows) {
+                let clinicNameCell = row.cells[0];
+                let name = clinicNameCell.textContent;
+                let compareCell = row.cells[direction > 0 ? 0 : rows.length - 1];
+                let compareName = compareCell.textContent;
+                if (direction > 0 ? name.localeCompare(compareName) : compareName.localeCompare(name) > 0) {
+                    let temp = clinicNameCell.textContent;
+                    clinicNameCell.textContent = compareCell.textContent;
+                    compareCell.textContent = temp;
+                }
+            }
+            sort.asc = sort.asc === 1 ? -1 : 1;
+        });
+    </script>
+</body>
+</html>

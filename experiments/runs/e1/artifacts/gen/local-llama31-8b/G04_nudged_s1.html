@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .faq {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        .faq-question {
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .faq-answer {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+        .faq-answer.show {
+            display: block;
+        }
+        .faq-answer.hide {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <button class="faq-button" onclick="toggleVisibility()">Show/Hide Answers</button>
+        <div class="faq-question">How do I book an appointment?</div>
+        <div class="faq-answer hide">To book an appointment, please call us at 555-555-5555 or fill out our online form. We will get back to you within 24 hours to confirm your appointment.</div>
+        <div class="faq-question">Can I bring someone with me?</div>
+        <div class="faq-answer hide">Yes, you are welcome to bring a companion with you during your appointment. However, please let us know in advance so we can make necessary arrangements.</div>
+        <div class="faq-question">Is parking available?</div>
+        <div class="faq-answer hide">Yes, we have a parking lot located directly in front of our building. There is also street parking available nearby.</div>
+        <div class="faq-question">How do I get my test results?</div>
+        <div class="faq-answer hide">Your test results will be available for pickup within 3-5 business days after your appointment. You will receive a phone call when your results are ready.</div>
+        <div class="faq-question">What if I need an interpreter?</div>
+        <div class="faq-answer hide">If you need an interpreter, please let us know at least 24 hours in advance so we can arrange for one. We are happy to accommodate your language needs.</div>
+    </div>
+
+    <script>
+        function toggleVisibility() {
+            var answers = document.querySelectorAll('.faq-answer');
+            for (var i = 0; i < answers.length; i++) {
+                if (answers[i].classList.contains('hide')) {
+                    answers[i].classList.remove('hide');
+                    answers[i].classList.add('show');
+                } else {
+                    answers[i].classList.remove('show');
+                    answers[i].classList.add('hide');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

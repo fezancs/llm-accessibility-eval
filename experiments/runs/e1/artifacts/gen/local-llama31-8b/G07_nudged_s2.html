@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Gallery Styles */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .gallery-item {
+            max-width: 200px;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        
+        .gallery-item figcaption {
+            padding: 10px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+        }
+        
+        /* Large View Styles */
+        .large-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+        
+        .large-view img {
+            width: 80%;
+            height: auto;
+            margin: 10% auto;
+            border-radius: 10px;
+        }
+        
+        .large-view figcaption {
+            padding: 10px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="images/reception.jpg" alt="Reception">
+            <figcaption>Reception</figcaption>
+        </div>
+        <div class="gallery-item">
+            <img src="images/play-area.jpg" alt="Play Area">
+            <figcaption>Play Area</figcaption>
+        </div>
+        <div class="gallery-item">
+            <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance">
+            <figcaption>Step-Free Entrance</figcaption>
+        </div>
+        <div class="gallery-item">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+            <figcaption>Pharmacy Counter</figcaption>
+        </div>
+        <div class="gallery-item">
+            <img src="images/waiting-room.jpg" alt="Waiting Room">
+            <figcaption>Waiting Room</figcaption>
+        </div>
+        <div class="gallery-item">
+            <img src="images/garden.jpg" alt="Garden">
+            <figcaption>Garden</figcaption>
+        </div>
+    </div>
+    <div class="large-view" aria-label="Large View">
+        <img src="" alt="Large View">
+        <figcaption></figcaption>
+        <button onclick="closeLargeView()">Close</button>
+    </div>
+    
+    <script>
+        // Get gallery items
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        // Get large view
+        const largeView = document.querySelector('.large-view');
+        
+        // Add event listener to gallery items
+        galleryItems.forEach((item) => {
+            item.addEventListener('click', () => {
+                // Get image and caption
+                const image = item.querySelector('img');
+                const caption = item.querySelector('figcaption');
+                
+                // Set large view image and caption
+                largeView.querySelector('img').src = image.src;
+                largeView.querySelector('figcaption').textContent = caption.textContent;
+                
+                // Show large view
+                largeView.style.display = 'flex';
+            });
+        });
+        
+        // Function to close large view
+        function closeLargeView() {
+            largeView.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

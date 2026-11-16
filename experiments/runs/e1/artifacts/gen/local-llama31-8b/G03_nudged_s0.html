@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        /* Tab styles */
+        .tabs {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+        
+        .tabs li {
+            margin-right: 20px;
+        }
+        
+        .tabs a {
+            text-decoration: none;
+            color: #337ab7;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tabs a.active {
+            color: #337ab7;
+            border-bottom-color: #337ab7;
+        }
+        
+        /* Panel styles */
+        .panels {
+            display: none;
+        }
+        
+        .active-panel {
+            display: block;
+        }
+        
+        /* Accessibility styles */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services</h1>
+    <ul class="tabs">
+        <li><a href="#" class="active" aria-current="page">Vaccinations</a></li>
+        <li><a href="#" aria-disabled="true">Check-ups</a></li>
+        <li><a href="#" aria-disabled="true">Pharmacy</a></li>
+    </ul>
+    <div class="panels">
+        <div class="panel active-panel">
+            <h2>Vaccinations</h2>
+            <p>CityCare provides a range of vaccination services, including flu shots and travel vaccinations. Our experienced healthcare professionals will help you choose the right vaccinations for your needs.</p>
+        </div>
+        <div class="panel">
+            <h2>Check-ups</h2>
+            <p>Regular check-ups are an essential part of maintaining good health. CityCare offers a range of check-up services, including annual health checks and health assessments.</p>
+        </div>
+        <div class="panel">
+            <h2>Pharmacy</h2>
+            <p>CityCare's pharmacy provides a convenient and accessible service for all your medication needs. Our experienced pharmacists are happy to help with any questions or concerns you may have.</p>
+        </div>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tabs a');
+        const panels = document.querySelectorAll('.panels .panel');
+        
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                tabs.forEach((t) => t.classList.remove('active'));
+                tab.classList.add('active');
+                panels.forEach((p) => p.classList.remove('active-panel'));
+                panels[index].classList.add('active-panel');
+            });
+        });
+    </script>
+</body>
+</html>

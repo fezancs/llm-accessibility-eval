@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer {
+            background-color: #333;
+            color: #fff;
+            padding: 1em;
+            text-align: center;
+            clear: both;
+        }
+        
+        .footer .social-links {
+            margin-top: 1em;
+        }
+        
+        .footer .social-links a {
+            margin: 0 0.5em;
+        }
+        
+        .footer .social-links svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+        }
+        
+        .footer .newsletter {
+            margin-top: 1em;
+        }
+        
+        .footer .newsletter input[type="email"] {
+            padding: 0.5em;
+            width: 80%;
+        }
+        
+        .footer .newsletter button[type="button"] {
+            padding: 0.5em;
+            width: 20%;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 0.2em;
+            cursor: pointer;
+        }
+        
+        .footer .newsletter button[type="button"]:hover {
+            background-color: #0069d9;
+        }
+        
+        @media only screen and (max-width: 768px) {
+            .footer {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="#" title="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1h-4c-.55 0-1-.45-1-1v-6c0-.55-.45-1-1-1h-4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1z" />
+                        <circle cx="12" cy="12" r="3" fill="currentColor" />
+                    </svg>
+                </a>
+                <a href="#" title="X">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2h-2M6 17H5a2 2 0 002-2v-4a2 2 0 00-2-2H3m4-1h12" />
+                    </svg>
+                </a>
+                <a href="#" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4 5a1 1 0 011-1 4 4 0 000 8 4 4 0 10 8-8 4 4 0 110 1a1 1 0 110 1v2a1 1 0 11-2 0V9a1 1 0 011-1z" />
+                        <circle cx="12" cy="12" r="3" fill="currentColor" />
+                    </svg>
+                </a>
+                <a href="#" title="YouTube">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18 6v-2m2 4h-18m4 4h18m-1.05 3.275a2.25 2.25 0 13-4.6 0l-1.3 1.027-1.5 1.207 1.5 1.207l1.3 1.027a2.25 2.25 0 114.6 0z" />
+                    </svg>
+                </a>
+            </div>
+            <div class="newsletter">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="button">Subscribe</button>
+            </div>
+            <p>&copy; 2023 CityCare. All rights reserved.</p>
+            <p>1 Market Street, Old Town</p>
+            <p>Phone: 555-555-5555 | Email: [info@citycare.com](mailto:info@citycare.com)</p>
+        </div>
+    </footer>
+</body>
+</html>

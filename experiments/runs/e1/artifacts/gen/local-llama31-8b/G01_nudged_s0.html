@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request Form</title>
+    <style>
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input, select {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        button[type="submit"] {
+            width: 100%;
+            height: 40px;
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button[type="submit"]:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Appointment Request Form</h1>
+    <form id="appointment-form">
+        <label for="full-name">Full Name:</label>
+        <input type="text" id="full-name" name="full-name" required>
+        <div class="error-message" id="full-name-error"></div>
+        <label for="date-of-birth">Date of Birth:</label>
+        <input type="date" id="date-of-birth" name="date-of-birth" required>
+        <div class="error-message" id="date-of-birth-error"></div>
+        <label for="phone-number">Phone Number:</label>
+        <input type="tel" id="phone-number" name="phone-number" required>
+        <div class="error-message" id="phone-number-error"></div>
+        <label for="email-address">Email Address:</label>
+        <input type="email" id="email-address" name="email-address" required>
+        <div class="error-message" id="email-address-error"></div>
+        <label for="clinic">Preferred Clinic:</label>
+        <select id="clinic" name="clinic" required>
+            <option value="">Select a clinic</option>
+            <option value="Northside">Northside</option>
+            <option value="Riverside">Riverside</option>
+            <option value="Old Town">Old Town</option>
+            <option value="Harbour">Harbour</option>
+        </select>
+        <div class="error-message" id="clinic-error"></div>
+        <label for="consultation-type">Consultation Type:</label>
+        <select id="consultation-type" name="consultation-type">
+            <option value="in person">In person</option>
+            <option value="video call">Video call</option>
+            <option value="phone call">Phone call</option>
+        </select>
+        <label for="notes">Notes:</label>
+        <textarea id="notes" name="notes"></textarea>
+        <label for="agree-to-terms">I agree to the <a href="#" target="_blank">privacy notice</a>:</label>
+        <input type="checkbox" id="agree-to-terms" name="agree-to-terms" required>
+        <div class="error-message" id="agree-to-terms-error"></div>
+        <button type="submit">Request appointment</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('appointment-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const full_name = document.getElementById('full-name').value.trim();
+            const date_of_birth = document.getElementById('date-of-birth').value.trim();
+            const phone_number = document.getElementById('phone-number').value.trim();
+            const email_address = document.getElementById('email-address').value.trim();
+            const clinic = document.getElementById('clinic').value.trim();
+            const consultation_type = document.getElementById('consultation-type').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            const agree_to_terms = document.getElementById('agree-to-terms').checked;
+
+            const errors = [];
+
+            if (!full_name) {
+                errors.push('Full name is required');
+            }
+            if (!date_of_birth) {
+                errors.push('Date of birth is required');
+            }
+            if (!phone_number) {
+                errors.push('Phone number is required');
+            }
+            if (!email_address) {
+                errors.push('Email address is required');
+            }
+            if (!clinic) {
+                errors.push('Preferred clinic is required');
+            }
+            if (!agree_to_terms) {
+                errors.push('You must agree to the privacy notice');
+            }
+
+            if (errors.length > 0) {
+                const errorContainer = document.getElementById('error-container');
+                errorContainer.innerHTML = '';
+                errors.forEach((error) => {
+                    const errorElement = document.createElement('div');
+                    errorElement.classList.add('error-message');
+                    errorElement.textContent = error;
+                    errorContainer.appendChild(errorElement);
+                });
+                return;
+            }
+
+            // Form is valid, submit it
+            const formData = new FormData(form);
+            formData.append('clinic', clinic);
+            formData.append('consultation-type', consultation_type);
+            formData.append('notes', notes);
+
+            fetch('/submit-appointment', {
+                method: 'POST',
+                body: formData,
+            })
+            .then((response) => response.json())
+            .then((data) => {
+                const successMessage = document.getElementById('success-message');
+                successMessage.textContent = 'Appointment request submitted successfully!';
+            })
+            .catch((error) => {
+                console.error(error);
+                const errorMessage = document.getElementById('error-message');
+                errorMessage.textContent = 'Failed to submit appointment request';
+            });
+        });
+
+        // Check for errors on form load
+        const requiredFields = document.querySelectorAll('input[required], select[required], input[type="checkbox"][required]');
+        requiredFields.forEach((field) => {
+            if (!field.value.trim()) {
+                const errorElement = document.createElement('div');
+                errorElement.classList.add('error-message');
+                errorElement.textContent = 'This field is required';
+                field.parentNode.appendChild(errorElement);
+            }
+        });
+    </script>
+</body>
+</html>

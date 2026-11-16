@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Gallery Styles */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+        }
+
+        .gallery .gallery-item {
+            display: block;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery .gallery-item img {
+            cursor: pointer;
+        }
+
+        .gallery .gallery-item .description {
+            padding: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+
+        .modal .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal .modal-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .modal .modal-content .close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="images/reception.jpg" alt="Reception Area">
+            <div class="description">Reception Area</div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/play-area.jpg" alt="Play Area">
+            <div class="description">Play Area</div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance">
+            <div class="description">Step-Free Entrance</div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+            <div class="description">Pharmacy Counter</div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/waiting-room.jpg" alt="Waiting Room">
+            <div class="description">Waiting Room</div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/garden.jpg" alt="Garden Area">
+            <div class="description">Garden Area</div>
+        </div>
+    </div>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <img src="" alt="Selected Image">
+            <span class="close">&times;</span>
+        </div>
+    </div>
+    <script>
+        const modal = document.getElementById('modal');
+        const images = document.querySelectorAll('.gallery img');
+        const modalContent = document.querySelector('.modal-content img');
+        const close = document.querySelector('.modal .close');
+        let selectedImage = null;
+
+        images.forEach((image) => {
+            image.addEventListener('click', () => {
+                selectedImage = image.src;
+                modalContent.src = selectedImage;
+                modal.style.display = 'flex';
+            });
+        });
+
+        close.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

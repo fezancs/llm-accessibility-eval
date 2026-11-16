@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Control</title>
+    <style>
+        #pain-scale {
+            position: relative;
+        }
+        
+        #pain-scale input {
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 10px;
+            background-color: #ccc;
+            padding: 0;
+            cursor: pointer;
+        }
+        
+        #pain-scale input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #f00;
+            cursor: pointer;
+        }
+        
+        #pain-scale .value {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            font-weight: bold;
+            left: 90%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pain Scale Control</h1>
+    <div id="pain-scale">
+        <input type="range" id="pain-slider" min="0" max="10" value="5">
+        <span class="value" id="pain-value">5</span>
+    </div>
+
+    <script>
+        const painSlider = document.getElementById('pain-slider');
+        const painValue = document.getElementById('pain-value');
+
+        painSlider.addEventListener('input', () => {
+            painValue.textContent = painSlider.value;
+        });
+    </script>
+</body>
+</html>

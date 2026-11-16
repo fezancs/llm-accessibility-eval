@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Watch: How to use the patient portal</title>
+    <style>
+        /* Add some basic styling to the video section */
+        #video-container {
+            width: 80%;
+            margin: 20px auto;
+        }
+        
+        #video-container video {
+            width: 100%;
+        }
+        
+        /* Add some basic styling to the transcript link */
+        #transcript-link {
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Watch: How to use the patient portal</h1>
+    <div id="video-container">
+        <video width="640" height="480" controls>
+            <source src="portal.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <div id="transcript-link">
+        <a href="transcript.html">View text transcript</a>
+    </div>
+
+    <script>
+        // Add some basic functionality to the video container
+        function toggleVideoControls() {
+            const video = document.querySelector('video');
+            if (video.requestPictureInPicture) {
+                video.requestPictureInPicture();
+            }
+        }
+        
+        document.querySelector('#video-container').addEventListener('click', toggleVideoControls);
+    </script>
+</body>
+</html>

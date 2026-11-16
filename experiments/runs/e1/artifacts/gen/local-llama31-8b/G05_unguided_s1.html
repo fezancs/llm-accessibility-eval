@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 1em;
+            text-align: center;
+        }
+        
+        #nav-btn {
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            #nav-btn {
+                display: block;
+                font-size: 24px;
+                cursor: pointer;
+                margin: 10px;
+            }
+            
+            #nav-links {
+                display: none;
+            }
+            
+            #nav-links ul {
+                display: block;
+                position: absolute;
+                background-color: #333;
+                padding: 10px;
+                border-radius: 10px;
+                box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+            }
+            
+            #nav-links ul li {
+                display: block;
+                padding: 10px;
+                border-bottom: 1px solid #444;
+            }
+            
+            #nav-links ul li a {
+                color: #fff;
+                text-decoration: none;
+            }
+            
+            #nav-links ul li a:hover {
+                background-color: #555;
+            }
+            
+            #nav-links ul li:last-child {
+                border-bottom: none;
+            }
+        }
+        
+        .services-dropdown {
+            display: none;
+        }
+        
+        .services-dropdown ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .services-dropdown li {
+            display: inline-block;
+            margin-right: 20px;
+        }
+        
+        .services-dropdown li a {
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .services-dropdown li a:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button id="nav-btn">&#9776;</button>
+        <h1 class="text-logo">CityCare</h1>
+        <nav id="nav-links">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a>
+                    <ul class="services-dropdown">
+                        <li><a href="#">Vaccinations</a></li>
+                        <li><a href="#">Check-ups</a></li>
+                        <li><a href="#">Pharmacy</a></li>
+                        <li><a href="#">Mental health</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Appointments</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <script>
+        const navBtn = document.getElementById('nav-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        navBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+    </script>
+</body>
+</html>

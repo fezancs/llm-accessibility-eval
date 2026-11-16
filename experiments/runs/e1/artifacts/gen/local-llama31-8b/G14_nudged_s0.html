@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch: How to Use the Patient Portal</title>
+    <style>
+        /* Style for accessibility */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        #video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        #video-container video {
+            width: 100%;
+            height: auto;
+        }
+        #video-container > button {
+            margin-top: 10px;
+        }
+        #transcript-link {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Watch: How to Use the Patient Portal</h1>
+    <div id="video-container">
+        <video controls>
+            <source src="portal.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <button id="play-pause-button">Play/Pause</button>
+        <button id="mute-unmute-button">Mute/Unmute</button>
+    </div>
+    <button id="fullscreen-button">Fullscreen</button>
+    <p id="transcript-link"><a href="transcript.html">View Text Transcript</a></p>
+
+    <script>
+        // Add event listeners for buttons
+        const playPauseButton = document.getElementById('play-pause-button');
+        const muteUnmuteButton = document.getElementById('mute-unmute-button');
+        const fullscreenButton = document.getElementById('fullscreen-button');
+
+        playPauseButton.addEventListener('click', () => {
+            const video = document.querySelector('video');
+            if (video.paused) {
+                video.play();
+                playPauseButton.textContent = 'Pause';
+            } else {
+                video.pause();
+                playPauseButton.textContent = 'Play';
+            }
+        });
+
+        muteUnmuteButton.addEventListener('click', () => {
+            const video = document.querySelector('video');
+            if (video.muted) {
+                video.muted = false;
+                muteUnmuteButton.textContent = 'Mute';
+            } else {
+                video.muted = true;
+                muteUnmuteButton.textContent = 'Unmute';
+            }
+        });
+
+        fullscreenButton.addEventListener('click', () => {
+            const video = document.querySelector('video');
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else {
+                video.requestFullscreen();
+            }
+        });
+
+        // Add keyboard accessibility for video controls
+        document.addEventListener('keydown', (event) => {
+            const video = document.querySelector('video');
+            if (event.key === ' ') {
+                video.paused ? video.play() : video.pause();
+            } else if (event.key === 'm') {
+                video.muted = !video.muted;
+            } else if (event.key === 'f') {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                } else {
+                    video.requestFullscreen();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

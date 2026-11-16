@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Patient ID Form</title>
+	<style>
+		fieldset {
+			width: 300px;
+			padding: 10px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		}
+		
+		legend {
+			padding: 5px;
+			font-weight: bold;
+		}
+		
+		.input-container {
+			margin-bottom: 10px;
+		}
+		
+		.input-container label {
+			display: inline-block;
+			width: 100px;
+			text-align: right;
+			margin-right: 10px;
+		}
+		
+		.input-container input {
+			width: 150px;
+			height: 30px;
+			padding: 5px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+		}
+		
+		.input-container .tooltip {
+			position: relative;
+			display: inline-block;
+		}
+		
+		.input-container .tooltip .tooltiptext {
+			visibility: hidden;
+			background-color: #f9f9f9;
+			color: black;
+			text-align: center;
+			border-radius: 6px;
+			padding: 5px 0;
+			/* Position the tooltip */
+			position: absolute;
+			z-index: 1;
+			/* Timing effects for the tooltip */
+			transition: opacity 0.3s;
+		}
+		
+		.input-container .tooltip:hover .tooltiptext {
+			visibility: visible;
+		}
+		
+		.input-container .tooltip .tooltiptext::after {
+			content: "";
+			position: absolute;
+			bottom: 100%;
+			left: 50%;
+			margin-left: -5px;
+			border-width: 5px;
+			border-style: solid;
+			border-color: #f9f9f9 transparent transparent transparent;
+		}
+	</style>
+</head>
+<body>
+	<fieldset>
+		<legend>Patient ID number</legend>
+		<div class="input-container">
+			<label>Patient ID:</label>
+			<input type="text" id="patient-id" placeholder="Enter your 10-digit patient ID">
+			<span class="tooltip">
+				<i class="fa fa-question-circle" aria-hidden="true"></i>
+				<span class="tooltiptext">Your 10-digit patient ID is printed on your clinic card.</span>
+			</span>
+		</div>
+	</fieldset>
+</body>
+</html>

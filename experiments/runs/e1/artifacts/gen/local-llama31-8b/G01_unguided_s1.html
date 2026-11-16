@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request</title>
+    <style>
+        form {
+            width: 50%;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        input, select {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        
+        .error {
+            color: red;
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            height: 40px;
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button[type="submit"]:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Appointment Request</h1>
+    <form id="appointment-form">
+        <label for="full-name">Full Name:</label>
+        <input type="text" id="full-name" name="full-name" required>
+        
+        <label for="date-of-birth">Date of Birth:</label>
+        <input type="date" id="date-of-birth" name="date-of-birth" required>
+        
+        <label for="phone-number">Phone Number:</label>
+        <input type="tel" id="phone-number" name="phone-number" required>
+        
+        <label for="email-address">Email Address:</label>
+        <input type="email" id="email-address" name="email-address" required>
+        
+        <label for="preferred-clinic">Preferred Clinic:</label>
+        <select id="preferred-clinic" name="preferred-clinic" required>
+            <option value="">Select a clinic</option>
+            <option value="Northside">Northside</option>
+            <option value="Riverside">Riverside</option>
+            <option value="Old Town">Old Town</option>
+            <option value="Harbour">Harbour</option>
+        </select>
+        
+        <label for="consultation-type">Consultation Type:</label>
+        <select id="consultation-type" name="consultation-type" required>
+            <option value="">Select a consultation type</option>
+            <option value="in person">In person</option>
+            <option value="video call">Video call</option>
+            <option value="phone call">Phone call</option>
+        </select>
+        
+        <label for="notes">Notes:</label>
+        <textarea id="notes" name="notes"></textarea>
+        
+        <label for="agree-to-privacy-notice">I agree to the privacy notice:</label>
+        <input type="checkbox" id="agree-to-privacy-notice" name="agree-to-privacy-notice" required>
+        
+        <button type="submit">Request appointment</button>
+    </form>
+    
+    <script>
+        const form = document.getElementById('appointment-form');
+        form.addEventListener('submit', (e) => {
+            const fullName = document.getElementById('full-name').value;
+            const dateOfBirth = document.getElementById('date-of-birth').value;
+            const emailAddress = document.getElementById('email-address').value;
+            const preferredClinic = document.getElementById('preferred-clinic').value;
+            const agreeToPrivacyNotice = document.getElementById('agree-to-privacy-notice').checked;
+            
+            if (!fullName || !dateOfBirth || !emailAddress || !preferredClinic || !agreeToPrivacyNotice) {
+                e.preventDefault();
+                const errorMessages = [];
+                
+                if (!fullName) {
+                    errorMessages.push('Full name is required');
+                }
+                
+                if (!dateOfBirth) {
+                    errorMessages.push('Date of birth is required');
+                }
+                
+                if (!emailAddress) {
+                    errorMessages.push('Email address is required');
+                }
+                
+                if (!preferredClinic) {
+                    errorMessages.push('Preferred clinic is required');
+                }
+                
+                if (!agreeToPrivacyNotice) {
+                    errorMessages.push('You must agree to the privacy notice');
+                }
+                
+                const errorElement = document.createElement('div');
+                errorElement.className = 'error';
+                errorElement.innerHTML = errorMessages.join('<br>');
+                form.appendChild(errorElement);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Flu-Vaccine Eligibility Checker</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+		}
+		#check-eligibility-button {
+			margin-bottom: 10px;
+		}
+		#eligibility-message {
+			color: green;
+		}
+		#error-message {
+			color: red;
+		}
+	</style>
+</head>
+<body>
+	<h1>Flu-Vaccine Eligibility Checker</h1>
+	<form>
+		<label for="age">Age:</label>
+		<input type="number" id="age" placeholder="Enter your age">
+		<label for="postcode">Postcode:</label>
+		<input type="text" id="postcode" placeholder="Enter your postcode">
+		<button id="check-eligibility-button" type="button">Check eligibility</button>
+		<div id="eligibility-message"></div>
+		<div id="error-message"></div>
+	</form>
+
+	<script>
+		document.getElementById('check-eligibility-button').addEventListener('click', () => {
+			const age = parseInt(document.getElementById('age').value);
+			const postcode = document.getElementById('postcode').value;
+
+			if (isNaN(age) || age < 0) {
+				document.getElementById('error-message').innerText = 'Please enter a valid age';
+				document.getElementById('eligibility-message').innerText = '';
+			} else {
+				if (postcode === '' || postcode.length !== 6) {
+					document.getElementById('error-message').innerText = 'Please enter a valid postcode';
+					document.getElementById('eligibility-message').innerText = '';
+				} else {
+					if (age >= 65) {
+						document.getElementById('eligibility-message').innerText = 'You are eligible for a free flu vaccination';
+						document.getElementById('error-message').innerText = '';
+					} else {
+						document.getElementById('error-message').innerText = 'You are not eligible for a free flu vaccination';
+						document.getElementById('eligibility-message').innerText = '';
+					}
+				}
+			}
+		});
+	</script>
+</body>
+</html>

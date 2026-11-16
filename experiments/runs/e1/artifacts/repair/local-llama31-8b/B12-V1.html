@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <style>
+        /* Styles remain the same */
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="logo" href="index.html">CityCare</a>
+            <nav aria-label="Main" class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="appointments.html">Appointments</a></li>
+                    <li><a href="locations.html">Locations</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <div class="wrap">
+            <h1>Community health fair: register</h1>
+            <p id="event-intro">
+                Join us at Old Town clinic for a free health fair with blood pressure checks, healthy cooking 
+                demonstrations and advice from our pharmacists. Places are limited, so please register.
+            </p>
+            <img alt="Families visiting stalls at last year's health fair in the Old Town clinic garden" height="360" id="event-poster" src="images/cc-event.png" width="640"/>
+            <p>
+                <button class="icon-btn" id="share-event" type="button">
+                    <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
+                        <circle cx="18" cy="5" fill="currentColor" r="3"></circle>
+                        <circle cx="6" cy="12" fill="currentColor" r="3"></circle>
+                        <circle cx="18" cy="19" fill="currentColor" r="3"></circle>
+                        <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="2"></path>
+                    </svg>
+                </button>
+                <button aria-label="Add to calendar" class="icon-btn" id="calendar-event" type="button">
+                    <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
+                        <rect fill="none" height="16" rx="2" stroke="currentColor" stroke-width="2" width="18" x="3" y="5"></rect>
+                        <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"></path>
+                    </svg>
+                </button>
+            </p>
+            <form id="event-form">
+                <h2 id="attendee-heading">About you</h2>
+                <div class="field">
+                    <label for="attendee-name">Your name</label>
+                    <input autocomplete="name" id="attendee-name" name="name" placeholder="Your name" type="text"/>
+                </div>
+                <div class="field">
+                    <label for="attendee-email">Email address</label>
+                    <input autocomplete="email" id="attendee-email" name="email" type="email"/>
+                </div>
+                <h2 id="session-heading">Choose a session</h2>
+                <div class="field">
+                    <label for="event-date">Date</label>
+                    <input id="event-date" max="2027-05-02" min="2027-05-01" name="date" type="date"/>
+                </div>
+                <div class="field">
+                    <label for="event-time">Arrival time</label>
+                    <input id="event-time" name="time" type="time"/>
+                </div>
+                <fieldset>
+                    <legend>Group size</legend>
+                    <div class="choice">
+                        <input checked="" id="group-1" name="group" type="radio" value="1"/>
+                        <label for="group-1">Just me</label>
+                    </div>
+                    <div class="choice">
+                        <input id="group-2" name="group" type="radio" value="2"/>
+                        <label for="group-2">Two people</label>
+                    </div>
+                    <div class="choice">
+                        <input id="group-3" name="group" type="radio" value="3"/>
+                        <label for="group-3">Three or more</label>
+                    </div>
+                </fieldset>
+                <p>
+                    <button class="btn btn-secondary" id="access-options-toggle">
+                        Show accessibility options
+                    </button>
+                </p>
+                <div class="panel" hidden="" id="access-options">
+                    <div class="choice">
+                        <input id="need-bsl" name="needs" type="checkbox" value="bsl"/>
+                        <label for="need-bsl">British Sign Language interpreter</label>
+                    </div>
+                    <div class="choice">
+                        <input id="need-quiet" name="needs" type="checkbox" value="quiet"/>
+                        <label for="need-quiet">Quiet room</label>
+                    </div>
+                    <div class="choice">
+                        <input id="need-chair" name="needs" type="checkbox" value="chair"/>
+                        <label for="need-chair">Wheelchair space</label>
+                    </div>
+                </div>
+                <p>
+                    <button class="btn" id="event-submit" type="submit">Register</button>
+                </p>
+            </form>
+            <div aria-labelledby="confirm-heading" aria-modal="true" class="panel" hidden="" id="confirm-dialog" role="dialog" style="
+                position: fixed;
+                top: 20%;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 28rem;
+                box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.45);
+            ">
+                <h2 id="confirm-heading" style="margin-top: 0">You are registered</h2>
+                <p id="confirm-text">We have sent a confirmation email with your ticket.</p>
+                <button class="btn" id="confirm-close" type="button">Close</button>
+            </div>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div>
+                <h2 class="visually-hidden">Contact CityCare</h2>
+                <p id="footer-address">
+                    CityCare, 1 Market Street, Old Town<br/>
+                    Phone: <a href="tel:+441234567890">01234 567 890</a><br/>
+                    Email: <a href="mailto:hello@citycare.example">hello@citycare.example</a>
+                </p>
+                <ul class="social">
+                    <li>
+                        <a aria-label="CityCare on Facebook" class="icon-link" href="https://facebook.com/citycare" id="social-facebook">
+                            <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
+                                <path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"></path>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a aria-label="CityCare on X" class="icon-link" href="https://x.com/citycare" id="social-x">
+                            <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
+                                <path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="3"></path>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a aria-label="CityCare on Instagram" class="icon-link" href="https://instagram.com/citycare" id="social-instagram">
+                            <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
+                                <rect fill="none" height="16" rx="4" stroke="currentColor" stroke-width="2" width="16" x="4" y="4"></rect>
+                                <circle cx="12" cy="12" fill="none" r="3.5" stroke="currentColor" stroke-width="2"></circle>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a aria-label="CityCare on YouTube" class="icon-link" href="https://youtube.com/citycare" id="social-youtube">
+                            <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
+                                <rect fill="currentColor" height="14" rx="4" width="20" x="2" y="5"></rect>
+                                <path d="M10 9l5 3-5 3z" fill="#fff"></path>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <ul class="footer-links">
+                <li><a href="privacy.html" id="footer-privacy">Privacy notice</a></li>
+                <li><a href="accessibility.html" id="footer-accessibility">Accessibility statement</a></li>
+                <li><a href="terms.html" id="footer-terms">Terms of use</a></li>
+                <li><a href="careers.html" id="footer-careers">Work for CityCare</a></li>
+            </ul>
+        </div>
+    </footer>
+    <script>
+        function wireToggle(buttonId, panelId) {
+            var button = document.getElementById(buttonId);
+            var panel = document.getElementById(panelId);
+            button.addEventListener("click", function () {
+                panel.hidden = !panel.hidden;
+                if (button.tagName === "BUTTON") {
+                    button.setAttribute("aria-expanded", String(!panel.hidden));
+                }
+            });
+        }
+        wireToggle("access-options-toggle", "access-options");
+        var lastFocus = null;
+        document.getElementById("event-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+            lastFocus = document.activeElement;
+            document.getElementById("confirm-dialog").hidden = false;
+            document.getElementById("confirm-close").focus();
+        });
+        function closeDialog() {
+            document.getElementById("confirm-dialog").hidden = true;
+            if (lastFocus) {
+                lastFocus.focus();
+            }
+        }
+        document.getElementById("confirm-close").addEventListener("click", closeDialog);
+        document.getElementById("confirm-dialog").addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeDialog();
+            }
+            if (event.key === "Tab") {
+                event.preventDefault();
+                document.getElementById("confirm-close").focus();
+            }
+        });
+    </script>
+</body>
+</html>

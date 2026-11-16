@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Notification Settings Panel</title>
+	<style>
+		body {
+			font-size: 16px;
+		}
+		#large-text-mode:checked + .settings-panel {
+			font-size: 24px;
+		}
+		.settings-panel {
+			margin: 20px;
+			padding: 20px;
+			border: 1px solid #ccc;
+			border-radius: 10px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		}
+		.toggle {
+			margin: 10px;
+		}
+	</style>
+</head>
+<body>
+	<input id="sms-reminders" type="checkbox">
+	<label for="sms-reminders">SMS reminders</label>
+	<input id="email-reminders" type="checkbox">
+	<label for="email-reminders">Email reminders</label>
+	<input id="large-text-mode" type="checkbox">
+	<label for="large-text-mode">Large text mode</label>
+	<div class="settings-panel" id="settings-panel">
+		<p>This is some sample text to demonstrate the font size change.</p>
+	</div>
+
+	<script>
+		const toggles = document.querySelectorAll('input[type="checkbox"]');
+		toggles.forEach((toggle) => {
+			toggle.addEventListener('change', (e) => {
+				const settingsPanel = document.getElementById('settings-panel');
+				if (e.target.id === 'large-text-mode' && e.target.checked) {
+					document.body.style.fontSize = '24px';
+				} else if (e.target.id === 'large-text-mode' && !e.target.checked) {
+					document.body.style.fontSize = '';
+				}
+			});
+		});
+	</script>
+</body>
+</html>

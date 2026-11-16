@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Frequently Asked Questions</title>
+	<style>
+		.faq {
+			width: 50%;
+			margin: 0 auto;
+		}
+		.faq h2 {
+			cursor: pointer;
+		}
+		.answer {
+			display: none;
+		}
+	</style>
+</head>
+<body>
+	<div class="faq">
+		<h2 id="1" onclick="showAnswer(this)">How do I book an appointment?</h2>
+		<div class="answer" id="1-answer">You can book an appointment by calling us or by using our online booking system. Please note that appointments are available on a first-come, first-served basis.</div>
+		
+		<h2 id="2" onclick="showAnswer(this)">Can I bring someone with me?</h2>
+		<div class="answer" id="2-answer">Yes, you are welcome to bring a companion with you during your appointment. However, please note that only the person being tested is required to be present.</div>
+		
+		<h2 id="3" onclick="showAnswer(this)">Is parking available?</h2>
+		<div class="answer" id="3-answer">Yes, there is parking available near our location. Please note that parking spaces are limited, so we recommend arriving early.</div>
+		
+		<h2 id="4" onclick="showAnswer(this)">How do I get my test results?</h2>
+		<div class="answer" id="4-answer">Your test results will be available within 3-5 business days. You can contact us to schedule a follow-up appointment to discuss your results.</div>
+		
+		<h2 id="5" onclick="showAnswer(this)">What if I need an interpreter?</h2>
+		<div class="answer" id="5-answer">If you require an interpreter, please let us know at least 24 hours in advance. We will arrange for an interpreter to be present during your appointment.</div>
+	</div>
+	<script>
+		function showAnswer(element) {
+			var answer = document.getElementById(element.id + '-answer');
+			if (answer.style.display === 'none') {
+				answer.style.display = 'block';
+			} else {
+				answer.style.display = 'none';
+			}
+		}
+	</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Announcements Banner</title>
+    <style>
+        .banner {
+            width: 400px;
+            height: 50px;
+            border: 1px solid black;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner .slide {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .banner .slide .text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .banner .button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .banner .button:hover {
+            background-color: #444;
+        }
+        .banner .previous {
+            left: 0;
+            z-index: 2;
+        }
+        .banner .next {
+            right: 0;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner" id="banner">
+        <button class="button previous" onclick="previousSlide()">Previous</button>
+        <div class="slide" style="left: 0;">
+            <div class="text">Flu vaccinations are now available</div>
+        </div>
+        <div class="slide" style="left: 400px;">
+            <div class="text">New evening hours at Riverside</div>
+        </div>
+        <div class="slide" style="left: 800px;">
+            <div class="text">Download the CityCare app</div>
+        </div>
+        <button class="button next" onclick="nextSlide()">Next</button>
+    </div>
+
+    <script>
+        let slides = document.querySelectorAll('.slide');
+        let currentIndex = 0;
+        let intervalId = null;
+
+        function nextSlide() {
+            clearInterval(intervalId);
+            slides[currentIndex].style.left = '-400px';
+            currentIndex = (currentIndex + 1) % 3;
+            slides[currentIndex].style.left = '0px';
+            intervalId = setInterval(autoAdvance, 5000);
+        }
+
+        function previousSlide() {
+            clearInterval(intervalId);
+            slides[currentIndex].style.left = '400px';
+            currentIndex = (currentIndex - 1 + 3) % 3;
+            slides[currentIndex].style.left = '0px';
+            intervalId = setInterval(autoAdvance, 5000);
+        }
+
+        function autoAdvance() {
+            nextSlide();
+        }
+
+        intervalId = setInterval(autoAdvance, 5000);
+    </script>
+</body>
+</html>

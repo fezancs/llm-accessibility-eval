@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Control</title>
+    <style>
+        /* Accessible styles */
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #pain-scale {
+            margin-bottom: 20px;
+        }
+        #pain-scale label {
+            margin-right: 20px;
+        }
+        #pain-scale .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            background-color: #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #pain-scale .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #666;
+            cursor: pointer;
+        }
+        #pain-scale .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #666;
+            cursor: pointer;
+        }
+        #pain-scale .selected {
+            position: absolute;
+            background-color: #666;
+            color: #fff;
+            padding: 5px;
+            border-radius: 5px;
+            top: -30px;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="pain-scale">
+        <label for="pain-slider">Pain Scale (0-10)</label>
+        <input type="range" id="pain-slider" min="0" max="10" value="0" step="1" oninput="updateSlider(this)">
+        <span id="pain-value">0</span>
+    </div>
+
+    <script>
+        function updateSlider(input) {
+            const painScale = document.getElementById('pain-scale');
+            const painValue = input.value;
+            const painValueSpan = document.getElementById('pain-value');
+            const slider = input;
+
+            painValueSpan.textContent = painValue;
+
+            if (slider.value !== 0) {
+                const selected = document.createElement('span');
+                selected.className = 'selected';
+                selected.textContent = painValue;
+                painScale.appendChild(selected);
+            } else {
+                const selected = painScale.querySelector('.selected');
+                if (selected) {
+                    selected.remove();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

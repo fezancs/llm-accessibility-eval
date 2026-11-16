@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-size: 16px;
+        }
+        
+        #large-text-mode-on {
+            font-size: 24px;
+        }
+        
+        .toggle {
+            display: inline-block;
+            margin: 10px;
+        }
+        
+        .toggle label {
+            display: inline-block;
+            width: 150px;
+        }
+        
+        .toggle input {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Notification Settings</h1>
+    <div class="toggle">
+        <input id="sms-reminders" type="checkbox" checked>
+        <label for="sms-reminders">SMS Reminders</label>
+    </div>
+    <div class="toggle">
+        <input id="email-reminders" type="checkbox" checked>
+        <label for="email-reminders">Email Reminders</label>
+    </div>
+    <div class="toggle">
+        <input id="large-text-mode" type="checkbox" checked>
+        <label for="large-text-mode">Large Text Mode</label>
+    </div>
+    
+    <script>
+        document.getElementById('large-text-mode').addEventListener('change', () => {
+            if (document.getElementById('large-text-mode').checked) {
+                document.body.style.fontSize = '24px';
+                document.body.id = 'large-text-mode-on';
+            } else {
+                document.body.style.fontSize = '';
+                document.body.id = '';
+            }
+        });
+    </script>
+</body>
+</html>

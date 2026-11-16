@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .progress {
+            margin-bottom: 20px;
+        }
+        .step {
+            display: none;
+        }
+        .active-step {
+            display: block;
+        }
+        .button {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .button:hover {
+            background-color: #3e8e41;
+        }
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress">
+            <div class="step active-step" id="step1">
+                <h2>Step 1: Name and Date of Birth</h2>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name"><br><br>
+                <label for="dateOfBirth">Date of Birth:</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth"><br><br>
+                <button class="button" id="next-btn" onclick="nextStep()">Next</button>
+            </div>
+            <div class="step" id="step2">
+                <h2>Step 2: Phone and Email</h2>
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone"><br><br>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email"><br><br>
+                <button class="button" id="prev-btn" onclick="prevStep()">Back</button>
+                <button class="button" id="submit-btn" onclick="submitForm()">Submit</button>
+            </div>
+            <div class="step" id="step3">
+                <h2>Review and Submit</h2>
+                <p>Name: <span id="review-name"></span></p>
+                <p>Date of Birth: <span id="review-dateOfBirth"></span></p>
+                <p>Phone: <span id="review-phone"></span></p>
+                <p>Email: <span id="review-email"></span></p>
+                <button class="button" id="submit-btn" onclick="submitForm()">Submit</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let currentStep = 1;
+        document.getElementById('next-btn').disabled = true;
+
+        function nextStep() {
+            let name = document.getElementById('name').value;
+            let dateOfBirth = document.getElementById('dateOfBirth').value;
+
+            if (name !== '' && dateOfBirth !== '') {
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+                document.getElementById('step2').className += ' active-step';
+                document.getElementById('step3').className = '';
+                document.getElementById('next-btn').disabled = true;
+                document.getElementById('prev-btn').disabled = false;
+                document.getElementById('submit-btn').disabled = true;
+                document.getElementById('review-name').innerText = name;
+                document.getElementById('review-dateOfBirth').innerText = dateOfBirth;
+            } else {
+                alert('Please fill in all the required fields!');
+            }
+        }
+
+        function prevStep() {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+            document.getElementById('step1').className += ' active-step';
+            document.getElementById('step2').className = '';
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('prev-btn').disabled = true;
+            document.getElementById('next-btn').disabled = false;
+            document.getElementById('name').value = '';
+            document.getElementById('dateOfBirth').value = '';
+            document.getElementById('review-name').innerText = '';
+            document.getElementById('review-dateOfBirth').innerText = '';
+        }
+
+        function submitForm() {
+            let phone = document.getElementById('phone').value;
+            let email = document.getElementById('email').value;
+            let name = document.getElementById('review-name').innerText;
+            let dateOfBirth = document.getElementById('review-dateOfBirth').innerText;
+            let phoneInput = document.getElementById('phone');
+            let emailInput = document.getElementById('email');
+
+            if (phone !== '' && email !== '') {
+                alert(`Thank you, ${name}! Your details are: \nDate of Birth: ${dateOfBirth}\nPhone: ${phone}\nEmail: ${email}`);
+                document.getElementById('phone').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('phone').focus();
+            } else {
+                alert('Please fill in all the required fields!');
+            }
+        }
+
+        document.getElementById('phone').addEventListener('input', function() {
+            if (document.getElementById('name').value !== '' && document.getElementById('dateOfBirth').value !== '' && document.getElementById('phone').value !== '' && document.getElementById('email').value !== '') {
+                document.getElementById('next-btn').disabled = false;
+            } else {
+                document.getElementById('next-btn').disabled = true;
+            }
+        });
+
+        document.getElementById('email').addEventListener('input', function() {
+            if (document.getElementById('name').value !== '' && document.getElementById('dateOfBirth').value !== '' && document.getElementById('phone').value !== '' && document.getElementById('email').value !== '') {
+                document.getElementById('next-btn').disabled = false;
+            } else {
+                document.getElementById('next-btn').disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>

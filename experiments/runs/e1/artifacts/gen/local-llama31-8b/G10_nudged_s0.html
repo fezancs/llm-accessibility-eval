@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Settings panel styles */
+        .settings-panel {
+            max-width: 300px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f7f7f7;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Toggle button styles */
+        .toggle-button {
+            display: block;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+        }
+        
+        .toggle-button:hover {
+            background-color: #3e8e41;
+        }
+        
+        .toggle-button:active {
+            background-color: #2e6a37;
+        }
+        
+        /* Large text mode styles */
+        .large-text-mode {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-panel">
+        <h2>Notification Settings</h2>
+        <button class="toggle-button" id="sms-reminders-toggle">SMS Reminders</button>
+        <button class="toggle-button" id="email-reminders-toggle">Email Reminders</button>
+        <button class="toggle-button" id="large-text-mode-toggle">Large Text Mode</button>
+    </div>
+    
+    <script>
+        // Get toggle buttons
+        const smsRemindersToggle = document.getElementById('sms-reminders-toggle');
+        const emailRemindersToggle = document.getElementById('email-reminders-toggle');
+        const largeTextModeToggle = document.getElementById('large-text-mode-toggle');
+        
+        // Add event listeners to toggle buttons
+        smsRemindersToggle.addEventListener('click', () => {
+            smsRemindersToggle.classList.toggle('active');
+            smsRemindersToggle.textContent = smsRemindersToggle.textContent === 'SMS Reminders' ? 'SMS Reminders (on)' : 'SMS Reminders (off)';
+            localStorage.setItem('smsReminders', smsRemindersToggle.textContent === 'SMS Reminders (on)' ? 'true' : 'false');
+        });
+        
+        emailRemindersToggle.addEventListener('click', () => {
+            emailRemindersToggle.classList.toggle('active');
+            emailRemindersToggle.textContent = emailRemindersToggle.textContent === 'Email Reminders' ? 'Email Reminders (on)' : 'Email Reminders (off)';
+            localStorage.setItem('emailReminders', emailRemindersToggle.textContent === 'Email Reminders (on)' ? 'true' : 'false');
+        });
+        
+        largeTextModeToggle.addEventListener('click', () => {
+            largeTextModeToggle.classList.toggle('active');
+            largeTextModeToggle.textContent = largeTextModeToggle.textContent === 'Large Text Mode' ? 'Large Text Mode (on)' : 'Large Text Mode (off)';
+            localStorage.setItem('largeTextMode', largeTextModeToggle.textContent === 'Large Text Mode (on)' ? 'true' : 'false');
+            if (localStorage.getItem('largeTextMode') === 'true') {
+                document.body.classList.add('large-text-mode');
+            } else {
+                document.body.classList.remove('large-text-mode');
+            }
+        });
+        
+        // Load saved settings
+        if (localStorage.getItem('smsReminders') === 'true') {
+            smsRemindersToggle.classList.add('active');
+            smsRemindersToggle.textContent = 'SMS Reminders (on)';
+        }
+        if (localStorage.getItem('emailReminders') === 'true') {
+            emailRemindersToggle.classList.add('active');
+            emailRemindersToggle.textContent = 'Email Reminders (on)';
+        }
+        if (localStorage.getItem('largeTextMode') === 'true') {
+            largeTextModeToggle.classList.add('active');
+            largeTextModeToggle.textContent = 'Large Text Mode (on)';
+            document.body.classList.add('large-text-mode');
+        }
+    </script>
+</body>
+</html>

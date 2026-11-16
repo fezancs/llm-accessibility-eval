@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        #gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            width: calc(33.33% - 20px);
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-item img:hover {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .gallery-item.show {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .gallery-item.show img {
+            max-width: 80%;
+            max-height: 80%;
+            margin: auto;
+            cursor: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities Gallery</h1>
+    <div id="gallery">
+        <div class="gallery-item" data-image="images/reception.jpg" data-caption="Our Reception Area">
+            <img src="images/reception.jpg" alt="Reception Area">
+            <span class="caption">Reception Area</span>
+        </div>
+        <div class="gallery-item" data-image="images/play-area.jpg" data-caption="Our Play Area for Kids">
+            <img src="images/play-area.jpg" alt="Play Area">
+            <span class="caption">Play Area</span>
+        </div>
+        <div class="gallery-item" data-image="images/step-free-entrance.jpg" data-caption="Step-Free Entrance">
+            <img src="images/step-free-entrance.jpg" alt="Entrance">
+            <span class="caption">Entrance</span>
+        </div>
+        <div class="gallery-item" data-image="images/pharmacy-counter.jpg" data-caption="Our Pharmacy Counter">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+            <span class="caption">Pharmacy Counter</span>
+        </div>
+        <div class="gallery-item" data-image="images/waiting-room.jpg" data-caption="Our Waiting Room">
+            <img src="images/waiting-room.jpg" alt="Waiting Room">
+            <span class="caption">Waiting Room</span>
+        </div>
+        <div class="gallery-item" data-image="images/garden.jpg" data-caption="Our Garden">
+            <img src="images/garden.jpg" alt="Garden">
+            <span class="caption">Garden</span>
+        </div>
+    </div>
+    
+    <div id="lightbox" class="gallery-item show">
+        <img src="" alt="Large Image">
+    </div>
+    
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                lightbox.innerHTML = `
+                    <img src="${item.dataset.image}" alt="Large Image">
+                    <button class="close-button" onclick="closeLightbox()">Close</button>
+                `;
+                lightbox.classList.remove('show');
+                setTimeout(() => {
+                    lightbox.classList.add('show');
+                }, 100);
+            });
+        });
+        
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+        }
+    </script>
+</body>
+</html>

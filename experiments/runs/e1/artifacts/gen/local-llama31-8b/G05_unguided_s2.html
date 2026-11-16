@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .site-header {
+            background-color: #f7f7f7;
+            padding: 1em;
+            text-align: center;
+        }
+        .site-header a {
+            text-decoration: none;
+            color: #333;
+        }
+        .site-header a:hover {
+            color: #666;
+        }
+        .nav-toggle {
+            display: none;
+        }
+        .nav-toggle.show {
+            display: block;
+        }
+        .nav-toggle label {
+            display: block;
+            margin-bottom: 1em;
+        }
+        .nav-toggle input[type="checkbox"] {
+            display: none;
+        }
+        .nav-toggle input[type="checkbox"]:checked + label + ul {
+            display: block;
+        }
+        .nav-toggle label:hover + ul {
+            display: block;
+        }
+        .nav-toggle ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background-color: #f7f7f7;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+        }
+        .nav-toggle li {
+            padding: 1em;
+            border-bottom: 1px solid #ccc;
+        }
+        .nav-toggle li:hover {
+            background-color: #ddd;
+        }
+        .nav-toggle li.current {
+            background-color: #aaa;
+        }
+        .nav-toggle li a {
+            display: block;
+            width: 100%;
+        }
+        .nav-toggle li a:hover {
+            background-color: #999;
+        }
+        @media (max-width: 600px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav-toggle input[type="checkbox"] {
+                display: block;
+            }
+            .nav-header {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-header">
+        <span class="nav-header">CityCare</span>
+        <input type="checkbox" id="nav-toggle" />
+        <label for="nav-toggle">Menu</label>
+        <ul class="nav-toggle">
+            <li class="current"><a href="#">Home</a></li>
+            <li><a href="#">Services</a>
+                <ul>
+                    <li><a href="#">Vaccinations</a></li>
+                    <li><a href="#">Check-ups</a></li>
+                    <li><a href="#">Pharmacy</a></li>
+                    <li><a href="#">Mental health</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Appointments</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+    <script>
+        let navToggle = document.querySelector('.nav-toggle');
+        let navToggleInput = navToggle.querySelector('input[type="checkbox"]');
+        navToggleInput.addEventListener('change', function() {
+            navToggle.classList.toggle('show');
+        });
+    </script>
+</body>
+</html>

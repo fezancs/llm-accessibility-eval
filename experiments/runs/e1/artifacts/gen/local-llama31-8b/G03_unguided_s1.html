@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        .tabs {
+            overflow: hidden;
+            border: 1px solid #ccc;
+            background-color: #f1f1f1;
+        }
+        
+        .tabs button {
+            background-color: inherit;
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            transition: 0.3s;
+        }
+        
+        .tabs button.active {
+            background-color: #ccc;
+        }
+        
+        .tabs button:hover:not(.active) {
+            background-color: #ddd;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-top: none;
+        }
+        
+        .tab-content.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="tabs">
+        <button class="active" onclick="openTab('Vaccinations')">Vaccinations</button>
+        <button onclick="openTab('Check-ups')">Check-ups</button>
+        <button onclick="openTab('Pharmacy')">Pharmacy</button>
+    </div>
+    <div id="Vaccinations" class="tab-content show">
+        <h2>Vaccinations</h2>
+        <p>Our vaccination services are designed to protect you and your family from a range of diseases. From flu jabs to travel vaccinations, our expert team will guide you through the process and ensure you receive the necessary protection.</p>
+    </div>
+    <div id="Check-ups" class="tab-content">
+        <h2>Check-ups</h2>
+        <p>Regular check-ups are essential for maintaining good health. Our team of healthcare professionals will conduct a thorough examination, identify any potential health issues, and provide personalized advice and guidance to help you stay healthy.</p>
+    </div>
+    <div id="Pharmacy" class="tab-content">
+        <h2>Pharmacy</h2>
+        <p>Our on-site pharmacy is fully stocked with a range of medications and healthcare products. Our pharmacists are always happy to offer advice and guidance on the best course of treatment for your specific needs.</p>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            event.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>

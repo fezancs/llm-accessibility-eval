@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Navigation Styles */
+        .site-header {
+            background-color: #333;
+            color: #fff;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .nav-list li {
+            display: inline-block;
+            margin-right: 20px;
+        }
+        
+        .nav-list li a {
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .nav-list li a:hover {
+            color: #ccc;
+        }
+        
+        .nav-list li.menu-button {
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .nav-list li {
+                display: block;
+            }
+            
+            .nav-list li.menu-button {
+                display: block;
+                position: absolute;
+                top: 50%;
+            }
+            
+            .nav-list li.menu-button a {
+                display: block;
+                padding: 10px;
+            }
+            
+            .nav-list li a {
+                display: none;
+            }
+            
+            .nav-list li a:hover {
+                display: block;
+                background-color: #333;
+                color: #fff;
+                padding: 10px;
+            }
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #333;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .dropdown-content li {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .dropdown-content li a {
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .dropdown-content li a:hover {
+            color: #ccc;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <h1>CityCare</h1>
+        <nav class="nav-list">
+            <li class="menu-button"><a href="#">Menu</a></li>
+            <li><a href="#">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Services</a>
+                <ul class="dropdown-content">
+                    <li><a href="#">Vaccinations</a></li>
+                    <li><a href="#">Check-ups</a></li>
+                    <li><a href="#">Pharmacy</a></li>
+                    <li><a href="#">Mental health</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Appointments</a></li>
+            <li><a href="#">Contact</a></li>
+        </nav>
+    </header>
+    <script>
+        // Add event listener to menu button
+        document.querySelector('.menu-button a').addEventListener('click', function() {
+            // Get the navigation list
+            var navList = document.querySelector('.nav-list');
+            // Get the menu button
+            var menuButton = document.querySelector('.menu-button');
+            // Get the menu button's anchor
+            var menuAnchor = document.querySelector('.menu-button a');
+            // Toggle the menu
+            navList.classList.toggle('open');
+            menuButton.classList.toggle('open');
+            menuAnchor.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>

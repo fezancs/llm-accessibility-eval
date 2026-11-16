@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch: How to use the Patient Portal</title>
+    <style>
+        /* Accessibility styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        video {
+            width: 100%;
+            height: auto;
+            max-width: 800px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        
+        .video-caption {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            color: #fff;
+        }
+        
+        .video-transcript {
+            margin: 20px auto;
+            text-align: center;
+        }
+        
+        .video-transcript a {
+            text-decoration: none;
+            color: #337ab7;
+        }
+    </style>
+</head>
+<body>
+    <h1>Watch: How to use the Patient Portal</h1>
+    <video id="patient-portal-video" controls poster="poster.jpg">
+        <source src="portal.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="video-controls">
+        <button id="play-pause-button">Play/Pause</button>
+        <button id="mute-unmute-button">Mute/Unmute</button>
+    </div>
+    <div class="video-caption">
+        <p>This video demonstrates how to use the patient portal.</p>
+    </div>
+    <div class="video-transcript">
+        <p>Want to read the transcript instead? <a href="transcript.html">Click here.</a></p>
+    </div>
+    <script>
+        // Add event listeners for play/pause and mute/unmute buttons
+        const playPauseButton = document.getElementById('play-pause-button');
+        const muteUnmuteButton = document.getElementById('mute-unmute-button');
+        const video = document.getElementById('patient-portal-video');
+        
+        playPauseButton.addEventListener('click', () => {
+            if (video.paused) {
+                video.play();
+                playPauseButton.textContent = 'Pause';
+            } else {
+                video.pause();
+                playPauseButton.textContent = 'Play';
+            }
+        });
+        
+        muteUnmuteButton.addEventListener('click', () => {
+            if (video.muted) {
+                video.muted = false;
+                muteUnmuteButton.textContent = 'Mute';
+            } else {
+                video.muted = true;
+                muteUnmuteButton.textContent = 'Unmute';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Referral Letter</title>
+    <style>
+        .upload-area {
+            width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .file-item {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .file-item:last-child {
+            border-bottom: none;
+        }
+
+        .remove-btn {
+            float: right;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-area">
+        <input type="file" id="file-input" multiple>
+        <ul id="file-list" class="file-list"></ul>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const fileList = document.getElementById('file-list');
+
+        fileInput.addEventListener('change', (e) => {
+            const files = e.target.files;
+            files.forEach((file) => {
+                const fileItem = document.createElement('LI');
+                fileItem.classList.add('file-item');
+                fileItem.innerHTML = `
+                    <span>${file.name}</span>
+                    <span>Size: ${file.size / 1024} KB</span>
+                    <button class="remove-btn" data-file-name="${file.name}">×</button>
+                `;
+                fileList.appendChild(fileItem);
+
+                const removeBtn = fileItem.querySelector('.remove-btn');
+                removeBtn.addEventListener('click', () => {
+                    const fileName = removeBtn.dataset.fileName;
+                    const filesArray = Array.from(fileInput.files);
+                    const newFilesArray = filesArray.filter((file) => file.name !== fileName);
+                    fileInput.files = newFilesArray;
+                    fileItem.remove();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

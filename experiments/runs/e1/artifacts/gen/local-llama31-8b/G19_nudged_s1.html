@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #cookie-consent {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #f0f0f0;
+            padding: 1rem;
+            border-top: 1px solid #ccc;
+        }
+        #cookie-consent .button {
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.25rem;
+            background-color: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+        }
+        #cookie-consent .button:hover {
+            background-color: #3e8e41;
+        }
+        #cookie-consent .checkbox {
+            margin: 0.5rem 0;
+        }
+        #cookie-consent label {
+            margin: 0.5rem 0;
+        }
+        #cookie-settings {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="cookie-consent">
+        <p>We use cookies to make this site work and to understand how it is used.</p>
+        <button class="button" id="accept-all">Accept all</button>
+        <button class="button" id="reject-all">Reject all</button>
+        <button class="button" id="cookie-settings">Cookie settings</button>
+    </div>
+    <div id="cookie-settings" class="hidden">
+        <h2>Cookie settings</h2>
+        <form>
+            <div class="checkbox">
+                <input type="checkbox" id="necessary" checked disabled>
+                <label for="necessary">Necessary (always on)</label>
+            </div>
+            <div class="checkbox">
+                <input type="checkbox" id="analytics">
+                <label for="analytics">Analytics</label>
+            </div>
+            <div class="checkbox">
+                <input type="checkbox" id="marketing">
+                <label for="marketing">Marketing</label>
+            </div>
+            <button class="button" id="save-preferences">Save preferences</button>
+        </form>
+    </div>
+    <script>
+        const cookieSettings = document.getElementById('cookie-settings');
+        const savePreferences = document.getElementById('save-preferences');
+        const analytics = document.getElementById('analytics');
+        const marketing = document.getElementById('marketing');
+        const necessary = document.getElementById('necessary');
+        const acceptAll = document.getElementById('accept-all');
+        const rejectAll = document.getElementById('reject-all');
+
+        savePreferences.addEventListener('click', () => {
+            const preferences = {
+                analytics: analytics.checked,
+                marketing: marketing.checked,
+            };
+            localStorage.setItem('cookie_preferences', JSON.stringify(preferences));
+            alert('Preferences saved');
+        });
+
+        acceptAll.addEventListener('click', () => {
+            analytics.checked = true;
+            marketing.checked = true;
+            savePreferences.click();
+        });
+
+        rejectAll.addEventListener('click', () => {
+            analytics.checked = false;
+            marketing.checked = false;
+            savePreferences.click();
+        });
+
+        cookieSettings.addEventListener('click', () => {
+            cookieSettings.classList.toggle('hidden');
+        });
+
+        const storedPreferences = localStorage.getItem('cookie_preferences');
+        if (storedPreferences) {
+            const preferences = JSON.parse(storedPreferences);
+            analytics.checked = preferences.analytics;
+            marketing.checked = preferences.marketing;
+        }
+
+        const width = window.innerWidth;
+        if (width > 768) {
+            cookieSettings.click();
+        }
+    </script>
+</body>
+</html>

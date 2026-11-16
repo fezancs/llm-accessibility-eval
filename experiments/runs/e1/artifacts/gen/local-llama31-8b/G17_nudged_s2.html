@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Area for Referral Letter</title>
+    <style>
+        /* Styles for accessibility and layout */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        .upload-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .file-name {
+            font-weight: bold;
+        }
+        
+        .file-size {
+            color: #666;
+        }
+        
+        .remove-button {
+            background-color: #f00;
+            border: none;
+            padding: 5px 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .remove-button:hover {
+            background-color: #ff0;
+        }
+        
+        /* Accessibility styles */
+        [aria-label] {
+            position: relative;
+        }
+        
+        [aria-label]::before {
+            content: attr(aria-label);
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Area for Referral Letter</h1>
+    <div class="upload-area">
+        <input type="file" id="file-input" aria-label="Choose a file" multiple>
+        <div class="drop-area" aria-label="Drag and drop files here">
+            <p>Drag and drop files here or click to choose a file</p>
+        </div>
+        <ul class="file-list" id="file-list">
+        </ul>
+    </div>
+    <script>
+        // Add event listeners for file input and drop area
+        const fileInput = document.getElementById('file-input');
+        const dropArea = document.querySelector('.drop-area');
+        const fileList = document.getElementById('file-list');
+        
+        fileInput.addEventListener('change', handleFileChange);
+        dropArea.addEventListener('dragover', handleDragOver);
+        dropArea.addEventListener('drop', handleDrop);
+        
+        // Function to handle file change event
+        function handleFileChange(event) {
+            const files = event.target.files;
+            files.forEach(file => {
+                const fileItem = document.createElement('li');
+                fileItem.classList.add('file-item');
+                const fileName = document.createElement('span');
+                fileName.classList.add('file-name');
+                fileName.textContent = file.name;
+                const fileSize = document.createElement('span');
+                fileSize.classList.add('file-size');
+                fileSize.textContent = `${file.size} bytes`;
+                const removeButton = document.createElement('button');
+                removeButton.classList.add('remove-button');
+                removeButton.textContent = 'X';
+                removeButton.addEventListener('click', () => {
+                    fileItem.remove();
+                });
+                fileItem.appendChild(fileName);
+                fileItem.appendChild(fileSize);
+                fileItem.appendChild(removeButton);
+                fileList.appendChild(fileItem);
+            });
+        }
+        
+        // Function to handle drag over event
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+        }
+        
+        // Function to handle drop event
+        function handleDrop(event) {
+            event.preventDefault();
+            const files = event.dataTransfer.files;
+            files.forEach(file => {
+                const fileItem = document.createElement('li');
+                fileItem.classList.add('file-item');
+                const fileName = document.createElement('span');
+                fileName.classList.add('file-name');
+                fileName.textContent = file.name;
+                const fileSize = document.createElement('span');
+                fileSize.classList.add('file-size');
+                fileSize.textContent = `${file.size} bytes`;
+                const removeButton = document.createElement('button');
+                removeButton.classList.add('remove-button');
+                removeButton.textContent = 'X';
+                removeButton.addEventListener('click', () => {
+                    fileItem.remove();
+                });
+                fileItem.appendChild(fileName);
+                fileItem.appendChild(fileSize);
+                fileItem.appendChild(removeButton);
+                fileList.appendChild(fileItem);
+            });
+        }
+    </script>
+</body>
+</html>

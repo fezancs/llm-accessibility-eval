@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .cookie-banner .button {
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.25rem;
+            background-color: #333;
+            color: #fff;
+            cursor: pointer;
+        }
+        .cookie-banner .button:hover {
+            background-color: #444;
+        }
+        .cookie-settings-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            display: none;
+        }
+        .cookie-settings-panel.show {
+            display: block;
+        }
+        .cookie-settings-panel .checkbox-container {
+            margin: 1rem 0;
+        }
+        .cookie-settings-panel .checkbox {
+            margin: 0 0.5rem;
+        }
+        .cookie-settings-panel .save-button {
+            margin: 1rem 0;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.25rem;
+            background-color: #333;
+            color: #fff;
+            cursor: pointer;
+        }
+        .cookie-settings-panel .save-button:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="cookie-banner">
+        <p>We use cookies to make this site work and to understand how it is used.</p>
+        <button class="button" id="accept-button">Accept all</button>
+        <button class="button" id="reject-button">Reject all</button>
+        <button class="button" id="settings-button">Cookie settings</button>
+    </div>
+    <div class="cookie-settings-panel">
+        <p>Cookie settings</p>
+        <div class="checkbox-container">
+            <input type="checkbox" id="necessary-checkbox" checked disabled>
+            <label for="necessary-checkbox">Necessary (always on)</label>
+        </div>
+        <div class="checkbox-container">
+            <input type="checkbox" id="analytics-checkbox">
+            <label for="analytics-checkbox">Analytics</label>
+        </div>
+        <div class="checkbox-container">
+            <input type="checkbox" id="marketing-checkbox">
+            <label for="marketing-checkbox">Marketing</label>
+        </div>
+        <button class="save-button" id="save-button">Save preferences</button>
+    </div>
+    <script>
+        document.getElementById('settings-button').addEventListener('click', () => {
+            const settingsPanel = document.querySelector('.cookie-settings-panel');
+            settingsPanel.classList.toggle('show');
+        });
+        document.getElementById('save-button').addEventListener('click', () => {
+            const necessaryCheckbox = document.getElementById('necessary-checkbox');
+            const analyticsCheckbox = document.getElementById('analytics-checkbox');
+            const marketingCheckbox = document.getElementById('marketing-checkbox');
+            if (analyticsCheckbox.checked) {
+                // Analytics cookie logic here
+            }
+            if (marketingCheckbox.checked) {
+                // Marketing cookie logic here
+            }
+            document.querySelector('.cookie-settings-panel').classList.remove('show');
+        });
+        document.getElementById('accept-button').addEventListener('click', () => {
+            // Accept all cookie logic here
+        });
+        document.getElementById('reject-button').addEventListener('click', () => {
+            // Reject all cookie logic here
+        });
+    </script>
+</body>
+</html>

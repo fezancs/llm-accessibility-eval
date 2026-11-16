@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        caption {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        [aria-sort="ascending"] ~ th::after {
+            content: '\2191';
+        }
+        [aria-sort="descending"] ~ th::after {
+            content: '\2193';
+        }
+    </style>
+</head>
+<body>
+    <h1>Clinic Opening Hours</h1>
+    <table id="clinics">
+        <caption>Opening Hours for Five Clinics</caption>
+        <thead>
+            <tr>
+                <th scope="col" aria-sort="none">Clinic Name <button aria-label="Sort by Clinic Name in ascending order" onclick="toggleSort(this)">A to Z</button></th>
+                <th scope="col">Monday</th>
+                <th scope="col">Tuesday</th>
+                <th scope="col">Wednesday</th>
+                <th scope="col">Thursday</th>
+                <th scope="col">Friday</th>
+                <th scope="col">Saturday</th>
+                <th scope="col">Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row" aria-sort="none">Hilltop</th>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+            </tr>
+            <tr>
+                <th scope="row" aria-sort="none">Harbour</th>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <th scope="row" aria-sort="none">Old Town</th>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+            </tr>
+            <tr>
+                <th scope="row" aria-sort="none">Riverside</th>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+                <td>09:00 - 17:00</td>
+            </tr>
+            <tr>
+                <th scope="row" aria-sort="none">Northside</th>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+                <td>08:00 - 18:00</td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        function toggleSort(button) {
+            const headerCells = button.parentNode.parentNode.cells;
+            const currentSort = button.getAttribute('aria-sort');
+            const newSort = (currentSort === 'ascending') ? 'descending' : 'ascending';
+            headerCells[0].setAttribute('aria-sort', newSort);
+            button.setAttribute('aria-label', `Sort by Clinic Name in ${newSort} order`);
+            const sortedArray = Array.from(headerCells.slice(1)).sort((a, b) => newSort === 'ascending' ? a.textContent.localeCompare(b.textContent) : b.textContent.localeCompare(a.textContent));
+            for (let i = 0; i < sortedArray.length; i++) {
+                headerCells[i + 1].textContent = sortedArray[i].textContent;
+            }
+        }
+    </script>
+</body>
+</html>

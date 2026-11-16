@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f0f0f0;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .step {
+            display: inline-block;
+            width: 33.33%;
+            text-align: center;
+        }
+        
+        .active {
+            background-color: #337ab7;
+            color: #fff;
+        }
+        
+        .button {
+            background-color: #337ab7;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .button:hover {
+            background-color: #23527c;
+        }
+        
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Step 1 Styles */
+        .step-1 {
+            padding: 20px;
+        }
+        
+        .name-input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        .date-input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        /* Step 2 Styles */
+        .step-2 {
+            padding: 20px;
+        }
+        
+        .phone-input {
+            width: 49%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            float: left;
+        }
+        
+        .email-input {
+            width: 49%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            float: right;
+        }
+        
+        /* Step 3 Styles */
+        .step-3 {
+            padding: 20px;
+        }
+        
+        .review-details {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="step active">Step 1: Name and Date of Birth</div>
+            <div class="step">Step 2: Phone and Email</div>
+            <div class="step">Step 3: Review and Submit</div>
+        </div>
+        <div class="step-1">
+            <input type="text" id="name" placeholder="Name" class="name-input">
+            <input type="date" id="date-of-birth" placeholder="Date of Birth" class="date-input">
+            <button id="next-1" class="button" disabled>Next</button>
+        </div>
+        <div class="step-2 hidden">
+            <input type="tel" id="phone" placeholder="Phone" class="phone-input">
+            <input type="email" id="email" placeholder="Email" class="email-input">
+            <button id="back-2" class="button">Back</button>
+            <button id="next-2" class="button" disabled>Next</button>
+        </div>
+        <div class="step-3 hidden">
+            <textarea id="review-details" placeholder="Review your details" class="review-details"></textarea>
+            <button id="back-3" class="button">Back</button>
+            <button id="submit" class="button">Submit</button>
+        </div>
+    </div>
+    <script>
+        // Get all elements
+        const nameInput = document.getElementById('name');
+        const dateOfBirthInput = document.getElementById('date-of-birth');
+        const nextButton1 = document.getElementById('next-1');
+        const phoneInput = document.getElementById('phone');
+        const emailInput = document.getElementById('email');
+        const backButton2 = document.getElementById('back-2');
+        const nextButton2 = document.getElementById('next-2');
+        const reviewDetailsTextArea = document.getElementById('review-details');
+        const backButton3 = document.getElementById('back-3');
+        const submitButton = document.getElementById('submit');
+        const progressBar = document.querySelector('.progress-bar');
+        const step1 = document.querySelector('.step-1');
+        const step2 = document.querySelector('.step-2');
+        const step3 = document.querySelector('.step-3');
+        const step1Width = progressBar.offsetWidth / 3;
+        const step2Width = progressBar.offsetWidth / 3;
+        const step3Width = progressBar.offsetWidth / 3;
+
+        // Add event listeners
+        nextButton1.addEventListener('click', () => {
+            if (nameInput.value !== '' && dateOfBirthInput.value !== '') {
+                step1.style.display = 'none';
+                step2.style.display = 'block';
+                step2.classList.remove('hidden');
+                step1.classList.add('hidden');
+                progressBar.style.width = step1Width + 'px';
+                progressBar.style.transition = 'width 0.5s';
+                nextButton1.disabled = true;
+                phoneInput.focus();
+                nextButton2.disabled = false;
+            }
+        });
+
+        backButton2.addEventListener('click', () => {
+            step2.style.display = 'none';
+            step1.style.display = 'block';
+            step1.classList.remove('hidden');
+            step2.classList.add('hidden');
+            progressBar.style.width = step1Width + 'px';
+            progressBar.style.transition = 'width 0.5s';
+            nextButton2.disabled = true;
+            nextButton1.disabled = false;
+            nameInput.focus();
+        });
+
+        nextButton2.addEventListener('click', () => {
+            if (phoneInput.value !== '' && emailInput.value !== '') {
+                step2.style.display = 'none';
+                step3.style.display = 'block';
+                step3.classList.remove('hidden');
+                step2.classList.add('hidden');
+                progressBar.style.width = step1Width + step2Width + 'px';
+                progressBar.style.transition = 'width 0.5s';
+                nextButton2.disabled = true;
+                reviewDetailsTextArea.focus();
+                backButton3.disabled = false;
+                submitButton.disabled = false;
+            }
+        });
+
+        backButton3.addEventListener('click', () => {
+            step3.style.display = 'none';
+            step2.style.display = 'block';
+            step2.classList.remove('hidden');
+            step3.classList.add('hidden');
+            progressBar.style.width = step1Width + step2Width + 'px';
+            progressBar.style.transition = 'width 0.5s';
+            backButton3.disabled = true;
+            nextButton2.disabled = false;
+            phoneInput.focus();
+        });
+
+        submitButton.addEventListener('click', () => {
+            alert('Form submitted successfully!');
+            step3.style.display = 'none';
+            step1.style.display = 'block';
+            step1.classList.remove('hidden');
+            step3.classList.add('hidden');
+            progressBar.style.width = step1Width + 'px';
+            progressBar.style.transition = 'width 0.5s';
+            nextButton2.disabled = true;
+            nextButton1.disabled = false;
+            nameInput.focus();
+        });
+
+        // Add event listener to name and date of birth inputs
+        nameInput.addEventListener('input', () => {
+            if (nameInput.value !== '' && dateOfBirthInput.value !== '') {
+                nextButton1.disabled = false;
+            } else {
+                nextButton1.disabled = true;
+            }
+        });
+
+        dateOfBirthInput.addEventListener('input', () => {
+            if (nameInput.value !== '' && dateOfBirthInput.value !== '') {
+                nextButton1.disabled = false;
+            } else {
+                nextButton1.disabled = true;
+            }
+        });
+
+        // Add event listener to phone and email inputs
+        phoneInput.addEventListener('input', () => {
+            if (phoneInput.value !== '' && emailInput.value !== '') {
+                nextButton2.disabled = false;
+            } else {
+                nextButton2.disabled = true;
+            }
+        });
+
+        emailInput.addEventListener('input', () => {
+            if (phoneInput.value !== '' && emailInput.value !== '') {
+                nextButton2.disabled = false;
+            } else {
+                nextButton2.disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>

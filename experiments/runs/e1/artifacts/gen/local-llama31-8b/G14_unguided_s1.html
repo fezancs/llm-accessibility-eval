@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Watch: How to Use the Patient Portal</title>
+    <style>
+        /* Add some basic styling to make the video and transcript look good */
+        #video-container {
+            width: 100%;
+            height: 500px;
+            margin-bottom: 20px;
+        }
+        
+        #video-container video {
+            width: 100%;
+            height: 100%;
+        }
+        
+        #transcript-link {
+            text-decoration: none;
+            color: blue;
+        }
+        
+        #transcript-link:hover {
+            color: #008000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Watch: How to Use the Patient Portal</h1>
+    <div id="video-container">
+        <video controls>
+            <source src="portal.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <p>Unable to watch the video? You can view the <a id="transcript-link" href="transcript.html">transcript here</a>.</p>
+
+    <script>
+        // Add some basic JavaScript to add a hover effect to the transcript link
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("transcript-link").addEventListener("mouseover", function() {
+                this.style.color = "#008000";
+            });
+            
+            document.getElementById("transcript-link").addEventListener("mouseout", function() {
+                this.style.color = "blue";
+            });
+        });
+    </script>
+</body>
+</html>

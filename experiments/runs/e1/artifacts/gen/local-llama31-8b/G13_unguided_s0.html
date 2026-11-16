@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>How to prepare for a blood test</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+		}
+		#breadcrumb {
+			background-color: #f0f0f0;
+			padding: 10px;
+			border-bottom: 1px solid #ccc;
+		}
+		#breadcrumb ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+		#breadcrumb ul li {
+			display: inline;
+			margin-right: 20px;
+		}
+		#breadcrumb ul li a {
+			text-decoration: none;
+			color: #337ab7;
+		}
+		#breadcrumb ul li a:hover {
+			color: #23527c;
+		}
+		#content {
+			padding: 20px;
+		}
+		#print-button {
+			background-color: #337ab7;
+			color: #fff;
+			border: none;
+			padding: 10px 20px;
+			font-size: 16px;
+			cursor: pointer;
+		}
+		#print-button:hover {
+			background-color: #23527c;
+		}
+	</style>
+</head>
+<body>
+	<div id="breadcrumb">
+		<ul>
+			<li><a href="#">Home</a></li>
+			<li><a href="#">Health information</a></li>
+			<li>Tests</li>
+		</ul>
+	</div>
+	<div id="content">
+		<h1>How to prepare for a blood test</h1>
+		<h2>Before your test</h2>
+		<p>Plan to arrive 15 minutes before your scheduled test time. Wear loose, comfortable clothing that allows easy access to your arm. Do not eat or drink anything that may affect your test results, such as citrus fruits or caffeine.</p>
+		<h2>On the day</h2>
+		<p>Bring a list of your medications and a valid ID. Inform your healthcare provider of any medical conditions or allergies. The phlebotomist will explain the test and answer any questions you may have.</p>
+		<h2>After your test</h2>
+		<p>After the test, apply pressure to the needle site with a cotton ball or gauze for a few minutes to stop any bleeding. You may experience some bruising or discomfort at the site.</p>
+		<button id="print-button" onclick="print()">Print this page</button>
+	</div>
+	<script>
+		function print() {
+			window.print();
+		}
+	</script>
+	<div style="padding: 20px;">
+		<p>Was this page helpful?</p>
+		<button id="yes-button" onclick="alert('Yes, thank you for your feedback.')">Yes</button>
+		<button id="no-button" onclick="alert('No, please let us know how we can improve.')">No</button>
+	</div>
+</body>
+</html>

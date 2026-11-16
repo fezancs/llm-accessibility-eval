@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Control</title>
+    <style>
+        .pain-scale {
+            width: 200px;
+        }
+        .pain-scale input[type="range"] {
+            width: 100%;
+            height: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            background-color: #ccc;
+            border-radius: 5px;
+            outline: none;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .pain-scale input[type="range"]:hover {
+            background-color: #aaa;
+        }
+        .pain-scale input[type="range"]:focus {
+            background-color: #aaa;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        .pain-scale label {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 10px;
+            pointer-events: none;
+        }
+        .pain-scale span {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 10px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="pain-scale">
+        <input type="range" min="0" max="10" value="0" id="pain-slider">
+        <label for="pain-slider">No pain</label>
+        <span id="pain-value">0</span>
+    </div>
+
+    <script>
+        const painSlider = document.getElementById('pain-slider');
+        const painValue = document.getElementById('pain-value');
+
+        painSlider.addEventListener('input', () => {
+            painValue.textContent = painSlider.value;
+        });
+
+        painSlider.addEventListener('change', () => {
+            console.log(`Pain level: ${painSlider.value} (out of 10)`);
+        });
+    </script>
+</body>
+</html>

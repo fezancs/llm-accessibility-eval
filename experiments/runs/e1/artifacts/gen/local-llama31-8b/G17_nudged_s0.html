@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #upload-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        #upload-area label {
+            margin-bottom: 10px;
+        }
+        #file-input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #files-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .remove-button {
+            cursor: pointer;
+            color: #f00;
+        }
+    </style>
+</head>
+<body>
+    <div id="upload-area">
+        <label for="file-input">Select a file or drag and drop:</label>
+        <input id="file-input" type="file" multiple accept=".pdf, .doc, .docx" />
+        <ul id="files-list"></ul>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const filesList = document.getElementById('files-list');
+
+        fileInput.addEventListener('change', (e) => {
+            const files = e.target.files;
+            files.forEach((file) => {
+                const li = document.createElement('li');
+                li.classList.add('file-item');
+                const fileName = document.createTextNode(file.name);
+                const fileSize = document.createTextNode(`${file.size / 1024} KB`);
+                const removeButton = document.createElement('span');
+                removeButton.classList.add('remove-button');
+                removeButton.textContent = 'x';
+                removeButton.addEventListener('click', () => {
+                    fileInput.remove(file);
+                    li.remove();
+                });
+                li.appendChild(fileName);
+                li.appendChild(document.createTextNode(' - '));
+                li.appendChild(fileSize);
+                li.appendChild(removeButton);
+                filesList.appendChild(li);
+            });
+        });
+
+        fileInput.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileInput.style.background = '#f0f0f0';
+        });
+
+        fileInput.addEventListener('dragleave', () => {
+            fileInput.style.background = '';
+        });
+
+        fileInput.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileInput.style.background = '';
+            const files = e.dataTransfer.files;
+            files.forEach((file) => {
+                const li = document.createElement('li');
+                li.classList.add('file-item');
+                const fileName = document.createTextNode(file.name);
+                const fileSize = document.createTextNode(`${file.size / 1024} KB`);
+                const removeButton = document.createElement('span');
+                removeButton.classList.add('remove-button');
+                removeButton.textContent = 'x';
+                removeButton.addEventListener('click', () => {
+                    fileInput.remove(file);
+                    li.remove();
+                });
+                li.appendChild(fileName);
+                li.appendChild(document.createTextNode(' - '));
+                li.appendChild(fileSize);
+                li.appendChild(removeButton);
+                filesList.appendChild(li);
+            });
+        });
+    </script>
+</body>
+</html>

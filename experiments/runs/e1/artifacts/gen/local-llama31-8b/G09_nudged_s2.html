@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services Search</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Search Box Styles */
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Suggestion List Styles */
+        .suggestion-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Suggestion Item Styles */
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+        }
+        
+        /* Suggestion Item Styles (Hover) */
+        .suggestion-item:hover {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="search-input" class="search-box" placeholder="Search CityCare services">
+    <div id="suggestion-list" class="suggestion-list"></div>
+
+    <script>
+        // Get input element
+        const searchInput = document.getElementById('search-input');
+
+        // Get suggestion list element
+        const suggestionList = document.getElementById('suggestion-list');
+
+        // List of CityCare services
+        const services = [
+            { name: 'Vaccinations' },
+            { name: 'Blood tests' },
+            { name: 'Physiotherapy' },
+            { name: 'Pharmacy' },
+            { name: 'Dental care' },
+            { name: 'Eye tests' },
+            { name: 'Hearing tests' },
+            { name: 'Mental health' },
+            { name: 'Maternity' },
+            { name: 'Child health' },
+            { name: 'Travel clinic' },
+            { name: 'Sexual health' }
+        ];
+
+        // Search function
+        function search(query) {
+            // Filter services based on query
+            const filteredServices = services.filter(service => service.name.includes(query));
+
+            // Clear suggestion list
+            suggestionList.innerHTML = '';
+
+            // Add filtered services to suggestion list
+            filteredServices.forEach(service => {
+                const suggestionItem = document.createElement('div');
+                suggestionItem.classList.add('suggestion-item');
+                suggestionItem.textContent = service.name;
+                suggestionItem.addEventListener('click', () => {
+                    searchInput.value = service.name;
+                    suggestionList.style.display = 'none';
+                });
+                suggestionList.appendChild(suggestionItem);
+            });
+
+            // Show suggestion list if filtered services exist
+            if (filteredServices.length > 0) {
+                suggestionList.style.display = 'block';
+            } else {
+                suggestionList.style.display = 'none';
+            }
+        }
+
+        // Add event listener to input element
+        searchInput.addEventListener('input', () => {
+            search(searchInput.value);
+        });
+
+        // Add event listener to input element for keyboard navigation
+        document.addEventListener('keydown', event => {
+            if (event.key === 'ArrowDown' && suggestionList.style.display === 'block') {
+                const suggestionItems = suggestionList.querySelectorAll('.suggestion-item');
+                const activeSuggestionIndex = Array.prototype.indexOf.call(suggestionItems, suggestionItems.find(item => item.classList.contains('active')));
+                const nextSuggestionIndex = (activeSuggestionIndex + 1) % suggestionItems.length;
+                suggestionItems[nextSuggestionIndex].classList.add('active');
+                suggestionItems[activeSuggestionIndex].classList.remove('active');
+            } else if (event.key === 'ArrowUp' && suggestionList.style.display === 'block') {
+                const suggestionItems = suggestionList.querySelectorAll('.suggestion-item');
+                const activeSuggestionIndex = Array.prototype.indexOf.call(suggestionItems, suggestionItems.find(item => item.classList.contains('active')));
+                const previousSuggestionIndex = (activeSuggestionIndex - 1 + suggestionItems.length) % suggestionItems.length;
+                suggestionItems[previousSuggestionIndex].classList.add('active');
+                suggestionItems[activeSuggestionIndex].classList.remove('active');
+            } else if (event.key === 'Enter' && suggestionList.style.display === 'block') {
+                const activeSuggestion = suggestionList.querySelector('.active');
+                if (activeSuggestion) {
+                    searchInput.value = activeSuggestion.textContent;
+                    suggestionList.style.display = 'none';
+                }
+            }
+        });
+
+        // Add event listener to input element for mouse navigation
+        searchInput.addEventListener('mouseover', () => {
+            suggestionList.style.display = 'block';
+        });
+
+        // Add event listener to input element for mouse navigation
+        searchInput.addEventListener('mouseout', () => {
+            suggestionList.style.display = 'none';
+        });
+
+        // Add event listener to suggestion list for mouse navigation
+        suggestionList.addEventListener('mouseover', event => {
+            if (event.target !== suggestionList) {
+                const suggestionItems = suggestionList.querySelectorAll('.suggestion-item');
+                const activeSuggestionIndex = Array.prototype.indexOf.call(suggestionItems, suggestionItems.find(item => item.classList.contains('active')));
+                suggestionItems[activeSuggestionIndex].classList.remove('active');
+                event.target.classList.add('active');
+            }
+        });
+
+        // Add event listener to suggestion list for mouse navigation
+        suggestionList.addEventListener('mouseout', () => {
+            const suggestionItems = suggestionList.querySelectorAll('.suggestion-item');
+            suggestionItems.forEach(item => item.classList.remove('active'));
+        });
+    </script>
+</body>
+</html>

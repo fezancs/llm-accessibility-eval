@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        /* Accessibility styles */
+        .screen-reader-text {
+            position: absolute;
+            clip: rect(1px, 1px, 1px, 1px);
+            padding: 0;
+            border: 0;
+            height: 1px;
+            width: 1px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            position: relative;
+            width: 100%;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #ddd;
+            display: inline-block;
+        }
+        
+        .progress-bar > span {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            display: block;
+            width: 0;
+            height: 2px;
+            background-color: #007bff;
+            transition: width 0.2s ease-in-out;
+        }
+        
+        .form-section {
+            margin-bottom: 20px;
+        }
+        
+        .form-section > h2 {
+            margin-top: 0;
+        }
+        
+        .form-section > form {
+            margin-bottom: 10px;
+        }
+        
+        .form-section > button {
+            margin-top: 10px;
+        }
+        
+        /* Step 1 styles */
+        #step-1 {
+            display: block;
+        }
+        
+        #step-1 > input {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        #step-1 > input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        
+        #step-1 > input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        
+        /* Step 2 styles */
+        #step-2 {
+            display: none;
+        }
+        
+        #step-2 > input {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        #step-2 > input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        
+        #step-2 > input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        
+        /* Step 3 styles */
+        #step-3 {
+            display: none;
+        }
+        
+        #step-3 > p {
+            margin-bottom: 10px;
+        }
+        
+        #step-3 > input[type="submit"] {
+            padding: 10px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        
+        #step-3 > input[type="submit"]:hover {
+            background-color: #0069d9;
+        }
+    </style>
+</head>
+<body>
+    <div role="main">
+        <div class="progress-bar" aria-label="Progress indicator">
+            <span style="width: 33.33%"></span>
+        </div>
+        <div class="form-section" id="step-1">
+            <h2>Step 1: Name and Date of Birth</h2>
+            <form>
+                <input type="text" id="name" placeholder="Name" aria-label="Name">
+                <input type="date" id="date-of-birth" placeholder="Date of birth" aria-label="Date of birth">
+                <button id="next-step-1" aria-label="Next button">Next</button>
+            </form>
+        </div>
+        <div class="form-section" id="step-2">
+            <h2>Step 2: Phone and Email</h2>
+            <form>
+                <input type="tel" id="phone" placeholder="Phone number" aria-label="Phone number">
+                <input type="email" id="email" placeholder="Email address" aria-label="Email address">
+                <button id="back-step-2" aria-label="Back button">Back</button>
+                <button id="next-step-2" aria-label="Next button">Next</button>
+            </form>
+        </div>
+        <div class="form-section" id="step-3">
+            <h2>Step 3: Review and Submit</h2>
+            <p id="review-details"></p>
+            <input type="submit" id="submit-form" aria-label="Submit button">
+        </div>
+    </div>
+    <script>
+        let step = 1;
+        
+        document.getElementById('next-step-1').addEventListener('click', function() {
+            document.querySelector('.progress-bar > span').style.width = '33.33%';
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('step-2').style.display = 'block';
+            document.getElementById('back-step-2').style.display = 'block';
+            document.getElementById('next-step-1').disabled = true;
+            step++;
+        });
+        
+        document.getElementById('back-step-2').addEventListener('click', function() {
+            document.querySelector('.progress-bar > span').style.width = '0';
+            document.getElementById('step-2').style.display = 'none';
+            document.getElementById('step-1').style.display = 'block';
+            document.getElementById('back-step-2').style.display = 'none';
+            document.getElementById('next-step-1').disabled = false;
+            step--;
+        });
+        
+        document.getElementById('next-step-2').addEventListener('click', function() {
+            document.querySelector('.progress-bar > span').style.width = '66.67%';
+            document.getElementById('step-2').style.display = 'none';
+            document.getElementById('step-3').style.display = 'block';
+            document.getElementById('next-step-2').disabled = true;
+            document.getElementById('submit-form').disabled = false;
+            document.getElementById('review-details').innerText = `Name: ${document.getElementById('name').value}\nDate of Birth: ${document.getElementById('date-of-birth').value}\nPhone: ${document.getElementById('phone').value}\nEmail: ${document.getElementById('email').value}`;
+            step++;
+        });
+        
+        document.getElementById('submit-form').addEventListener('click', function() {
+            alert(`Registration submitted successfully!\nName: ${document.getElementById('name').value}\nDate of Birth: ${document.getElementById('date-of-birth').value}\nPhone: ${document.getElementById('phone').value}\nEmail: ${document.getElementById('email').value}`);
+        });
+    </script>
+</body>
+</html>

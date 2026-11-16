@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .gallery-item {
+            width: 250px;
+            height: 150px;
+            border-radius: 10px;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        .gallery-item span {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+        
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+    <div class="gallery">
+        <div class="gallery-item" data-image="images/reception.jpg" data-caption="Reception">
+            <img src="images/reception.jpg" alt="Reception">
+            <span>Reception</span>
+        </div>
+        <div class="gallery-item" data-image="images/play-area.jpg" data-caption="Play Area">
+            <img src="images/play-area.jpg" alt="Play Area">
+            <span>Play Area</span>
+        </div>
+        <div class="gallery-item" data-image="images/step-free-entrance.jpg" data-caption="Step-Free Entrance">
+            <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance">
+            <span>Step-Free Entrance</span>
+        </div>
+        <div class="gallery-item" data-image="images/pharmacy-counter.jpg" data-caption="Pharmacy Counter">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+            <span>Pharmacy Counter</span>
+        </div>
+        <div class="gallery-item" data-image="images/waiting-room.jpg" data-caption="Waiting Room">
+            <img src="images/waiting-room.jpg" alt="Waiting Room">
+            <span>Waiting Room</span>
+        </div>
+        <div class="gallery-item" data-image="images/garden.jpg" data-caption="Garden">
+            <img src="images/garden.jpg" alt="Garden">
+            <span>Garden</span>
+        </div>
+    </div>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <img id="modal-image" alt="Modal Image">
+            <p id="modal-caption"></p>
+        </div>
+    </div>
+
+    <script>
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const modal = document.getElementById('modal');
+        const closeBtn = document.getElementById('close-modal');
+        const modalImage = document.getElementById('modal-image');
+        const modalCaption = document.getElementById('modal-caption');
+
+        galleryItems.forEach((item) => {
+            item.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                modalImage.src = item.getAttribute('data-image');
+                modalCaption.textContent = item.getAttribute('data-caption');
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

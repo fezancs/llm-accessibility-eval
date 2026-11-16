@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Area</title>
+    <style>
+        #upload-area {
+            width: 50%;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #files-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        #files-list li {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        #files-list li:last-child {
+            border-bottom: none;
+        }
+        
+        #files-list li .remove {
+            float: right;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="upload-area">
+        <input type="file" id="file-input" multiple>
+        <ul id="files-list"></ul>
+    </div>
+
+    <script>
+        let filesList = document.getElementById('files-list');
+
+        document.getElementById('file-input').addEventListener('change', (e) => {
+            const files = e.target.files;
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const li = document.createElement('LI');
+                const fileName = document.createTextNode(file.name);
+                const fileSize = document.createTextNode(`Size: ${file.size} bytes`);
+                const removeBtn = document.createElement('SPAN');
+                removeBtn.classList.add('remove');
+                removeBtn.textContent = 'x';
+                removeBtn.addEventListener('click', () => {
+                    removeBtn.parentNode.remove();
+                    filesList.innerHTML = '';
+                    const uploadedFiles = document.querySelectorAll('input[type="file"]')[0].files;
+                    uploadedFiles.forEach((file) => {
+                        const li = document.createElement('LI');
+                        const fileName = document.createTextNode(file.name);
+                        const fileSize = document.createTextNode(`Size: ${file.size} bytes`);
+                        const removeBtn = document.createElement('SPAN');
+                        removeBtn.classList.add('remove');
+                        removeBtn.textContent = 'x';
+                        removeBtn.addEventListener('click', () => {
+                            removeBtn.parentNode.remove();
+                            filesList.innerHTML = '';
+                            const uploadedFiles = document.querySelectorAll('input[type="file"]')[0].files;
+                            uploadedFiles.forEach((file) => {
+                                const li = document.createElement('LI');
+                                const fileName = document.createTextNode(file.name);
+                                const fileSize = document.createTextNode(`Size: ${file.size} bytes`);
+                                const removeBtn = document.createElement('SPAN');
+                                removeBtn.classList.add('remove');
+                                removeBtn.textContent = 'x';
+                                removeBtn.addEventListener('click', () => {
+                                    removeBtn.parentNode.remove();
+                                    filesList.innerHTML = '';
+                                });
+                                li.appendChild(fileName);
+                                li.appendChild(document.createTextNode(' '));
+                                li.appendChild(fileSize);
+                                li.appendChild(removeBtn);
+                                filesList.appendChild(li);
+                            });
+                        });
+                        li.appendChild(fileName);
+                        li.appendChild(document.createTextNode(' '));
+                        li.appendChild(fileSize);
+                        li.appendChild(removeBtn);
+                        filesList.appendChild(li);
+                    });
+                });
+                li.appendChild(fileName);
+                li.appendChild(document.createTextNode(' '));
+                li.appendChild(fileSize);
+                li.appendChild(removeBtn);
+                filesList.appendChild(li);
+            }
+        });
+    </script>
+</body>
+</html>

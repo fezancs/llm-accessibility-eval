@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements Banner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        .announcements-banner {
+            position: relative;
+            width: 800px;
+            margin: 40px auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .announcements-banner ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: relative;
+            display: flex;
+        }
+        
+        .announcements-banner li {
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+            transition: opacity 0.5s;
+        }
+        
+        .announcements-banner li.show {
+            opacity: 1;
+        }
+        
+        .announcements-banner li.hide {
+            opacity: 0;
+        }
+        
+        .announcements-banner button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: transparent;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .announcements-banner button.prev {
+            left: 10px;
+        }
+        
+        .announcements-banner button.next {
+            right: 10px;
+        }
+        
+        @media screen and (max-width: 800px) {
+            .announcements-banner {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="announcements-banner">
+        <button class="prev" onclick="showPrevious()">&laquo;</button>
+        <ul>
+            <li class="show">
+                <p>Flu vaccinations are now available</p>
+            </li>
+            <li class="hide">
+                <p>New evening hours at Riverside</p>
+            </li>
+            <li class="hide">
+                <p>Download the CityCare app</p>
+            </li>
+        </ul>
+        <button class="next" onclick="showNext()">&raquo;</button>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        let slides = document.querySelectorAll('.announcements-banner li');
+        let intervalId = setInterval(autoAdvance, 5000);
+        
+        function autoAdvance() {
+            slides.forEach((slide) => {
+                slide.classList.remove('show');
+                slide.classList.remove('hide');
+            });
+            slides[currentSlide].classList.add('show');
+            currentSlide = (currentSlide + 1) % slides.length;
+        }
+        
+        function showPrevious() {
+            clearInterval(intervalId);
+            slides[currentSlide].classList.remove('show');
+            slides[currentSlide].classList.remove('hide');
+            slides[(currentSlide - 1 + slides.length) % slides.length].classList.add('show');
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            intervalId = setInterval(autoAdvance, 5000);
+        }
+        
+        function showNext() {
+            clearInterval(intervalId);
+            slides[currentSlide].classList.remove('show');
+            slides[currentSlide].classList.remove('hide');
+            slides[(currentSlide + 1) % slides.length].classList.add('show');
+            currentSlide = (currentSlide + 1) % slides.length;
+            intervalId = setInterval(autoAdvance, 5000);
+        }
+        
+        slides.forEach((slide) => {
+            slide.addEventListener('webkitTransitionEnd', function() {
+                this.classList.remove('hide');
+            });
+        });
+        
+        autoAdvance();
+    </script>
+</body>
+</html>

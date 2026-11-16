@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flu Vaccine Eligibility Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button[type="button"] {
+            width: 100%;
+            height: 40px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button[type="button"]:hover {
+            background-color: #3e8e41;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Flu Vaccine Eligibility Checker</h2>
+        <form id="eligibility-form">
+            <label for="age">Age:</label>
+            <input type="number" id="age" required>
+            <label for="postcode">Postcode:</label>
+            <input type="text" id="postcode" required>
+            <button type="button" id="check-btn">Check Eligibility</button>
+        </form>
+        <p id="result"></p>
+    </div>
+    <script>
+        const form = document.getElementById('eligibility-form');
+        const ageInput = document.getElementById('age');
+        const postcodeInput = document.getElementById('postcode');
+        const checkBtn = document.getElementById('check-btn');
+        const resultText = document.getElementById('result');
+
+        checkBtn.addEventListener('click', checkEligibility);
+
+        function checkEligibility() {
+            const age = parseInt(ageInput.value);
+            const postcode = postcodeInput.value.trim();
+
+            if (isNaN(age) || age < 0) {
+                resultText.textContent = 'Please enter a valid age.';
+                return;
+            }
+
+            if (postcode === '') {
+                resultText.textContent = 'Please enter a postcode.';
+                return;
+            }
+
+            if (age >= 65) {
+                resultText.textContent = 'You are eligible for a free flu vaccination.';
+            } else {
+                resultText.textContent = 'You are not eligible for a free flu vaccination.';
+            }
+        }
+    </script>
+</body>
+</html>

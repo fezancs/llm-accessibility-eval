@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pain Scale Control</title>
+    <style>
+        #slider-container {
+            text-align: center;
+        }
+        
+        #slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 300px;
+            height: 10px;
+            background-color: #ccc;
+            border-radius: 10px;
+            outline: none;
+        }
+        
+        #slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #f00;
+            cursor: pointer;
+        }
+        
+        #slider-value {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="slider-container">
+        <input type="range" id="slider" min="0" max="10" value="0" step="1">
+        <span id="slider-value">0</span>
+    </div>
+
+    <script>
+        const slider = document.getElementById('slider');
+        const sliderValue = document.getElementById('slider-value');
+
+        slider.addEventListener('input', (e) => {
+            sliderValue.textContent = e.target.value;
+        });
+    </script>
+</body>
+</html>

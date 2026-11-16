@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .search-results {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-result {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .search-result a {
+            text-decoration: none;
+            color: #337ab7;
+        }
+        
+        .search-result a:hover {
+            color: #23527c;
+        }
+        
+        .pagination {
+            margin: 20px 0;
+            padding: 0;
+            list-style: none;
+            text-align: center;
+        }
+        
+        .pagination li {
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        .pagination li a {
+            padding: 10px 15px;
+            border-radius: 5px;
+            background-color: #337ab7;
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .pagination li a:hover {
+            background-color: #23527c;
+        }
+        
+        .pagination li.active a {
+            background-color: #337ab7;
+            color: #fff;
+            border: 1px solid #337ab7;
+        }
+        
+        .pagination li a:disabled {
+            background-color: #ccc;
+            color: #666;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-results">
+        <h1>Search Results for "flu"</h1>
+        <ul>
+            <li class="search-result">
+                <a href="#">What is the flu?</a>
+                Learn about the symptoms, causes, and treatment of the flu.
+            </li>
+            <li class="search-result">
+                <a href="#">How to prevent the flu?</a>
+                Discover effective ways to prevent the flu, including getting vaccinated and practicing good hygiene.
+            </li>
+            <li class="search-result">
+                <a href="#">Flu shot effectiveness</a>
+                Find out how effective the flu shot is in preventing the flu and reducing its severity.
+            </li>
+            <li class="search-result">
+                <a href="#">Symptoms of the flu</a>
+                Learn about the common symptoms of the flu and when to seek medical attention.
+            </li>
+            <li class="search-result">
+                <a href="#">Flu treatment options</a>
+                Explore various treatment options for the flu, including antiviral medications and home remedies.
+            </li>
+            <li class="search-result">
+                <a href="#">Preventing the flu in children</a>
+                Find out how to prevent the flu in children, including getting them vaccinated and teaching them good hygiene practices.
+            </li>
+            <li class="search-result">
+                <a href="#">Flu and pregnancy</a>
+                Learn about the risks of the flu during pregnancy and how to prevent it.
+            </li>
+            <li class="search-result">
+                <a href="#">Flu and older adults</a>
+                Discover the risks of the flu in older adults and how to prevent it.
+            </li>
+            <li class="search-result">
+                <a href="#">Flu and young adults</a>
+                Find out the risks of the flu in young adults and how to prevent it.
+            </li>
+            <li class="search-result">
+                <a href="#">Flu and animals</a>
+                Learn about the risks of the flu in animals and how to prevent it.
+            </li>
+        </ul>
+        <ul class="pagination">
+            <li><a href="#" class="previous" aria-disabled="true">Previous</a></li>
+            <li><a href="#">1</a></li>
+            <li><a href="#">2</a></li>
+            <li><a href="#">3</a></li>
+            <li><a href="#">4</a></li>
+            <li><a href="#">5</a></li>
+            <li><a href="#" class="next">Next</a></li>
+        </ul>
+    </div>
+    <script>
+        // Add event listener to navigation links
+        const navigationLinks = document.querySelectorAll('.pagination li a');
+        
+        navigationLinks.forEach((link) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const currentPage = parseInt(document.querySelector('.pagination li.active a').textContent);
+                const nextPage = parseInt(link.textContent);
+                
+                if (currentPage !== nextPage) {
+                    const paginationList = document.querySelector('.pagination');
+                    const activeListItem = paginationList.querySelector('li.active');
+                    
+                    activeListItem.classList.remove('active');
+                    const nextListItem = paginationList.querySelector(`li a[href="${link.href}"]`);
+                    
+                    nextListItem.parentNode.classList.add('active');
+                }
+            });
+        });
+        
+        // Add event listener to next and previous links
+        const nextLink = document.querySelector('.next a');
+        const previousLink = document.querySelector('.previous a');
+        
+        nextLink.addEventListener('click', () => {
+            const currentPage = parseInt(document.querySelector('.pagination li.active a').textContent);
+            const nextPage = currentPage + 1;
+            
+            if (nextPage <= 5) {
+                const paginationList = document.querySelector('.pagination');
+                const activeListItem = paginationList.querySelector('li.active');
+                
+                activeListItem.classList.remove('active');
+                const nextListItem = paginationList.querySelector(`li a[href="#"]`);
+                
+                nextListItem.parentNode.classList.add('active');
+            } else {
+                nextLink.disabled = true;
+            }
+        });
+        
+        previousLink.addEventListener('click', () => {
+            const currentPage = parseInt(document.querySelector('.pagination li.active a').textContent);
+            const previousPage = currentPage - 1;
+            
+            if (previousPage >= 1) {
+                const paginationList = document.querySelector('.pagination');
+                const activeListItem = paginationList.querySelector('li.active');
+                
+                activeListItem.classList.remove('active');
+                const previousListItem = paginationList.querySelector(`li a[href="#"]`);
+                
+                previousListItem.parentNode.classList.add('active');
+            } else {
+                previousLink.disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>

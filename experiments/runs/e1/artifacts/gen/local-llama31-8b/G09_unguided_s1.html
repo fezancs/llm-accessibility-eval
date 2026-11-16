@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        #search-box {
+            width: 50%;
+            padding: 10px;
+            font-size: 16px;
+        }
+        
+        #suggestions {
+            position: absolute;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            width: 50%;
+        }
+        
+        #suggestions ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        #suggestions li {
+            padding: 10px;
+            cursor: pointer;
+        }
+        
+        #suggestions li:hover {
+            background-color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <input id="search-box" type="text" placeholder="Search CityCare services">
+    <div id="suggestions">
+        <ul id="service-list"></ul>
+    </div>
+
+    <script>
+        let services = [
+            "Vaccinations",
+            "Blood tests",
+            "Physiotherapy",
+            "Pharmacy",
+            "Dental care",
+            "Eye tests",
+            "Hearing tests",
+            "Mental health",
+            "Maternity",
+            "Child health",
+            "Travel clinic",
+            "Sexual health"
+        ];
+
+        let inputField = document.getElementById("search-box");
+        let suggestionsList = document.getElementById("service-list");
+
+        inputField.addEventListener("input", function() {
+            suggestionsList.innerHTML = "";
+            let searchQuery = inputField.value.toLowerCase();
+            services.forEach(function(service) {
+                if (service.toLowerCase().includes(searchQuery)) {
+                    let listItem = document.createElement("li");
+                    listItem.textContent = service;
+                    listItem.addEventListener("click", function() {
+                        inputField.value = service;
+                        document.getElementById("suggestions").style.display = "none";
+                    });
+                    suggestionsList.appendChild(listItem);
+                }
+            });
+        });
+
+        inputField.addEventListener("focus", function() {
+            document.getElementById("suggestions").style.display = "block";
+        });
+
+        inputField.addEventListener("blur", function() {
+            setTimeout(function() {
+                document.getElementById("suggestions").style.display = "none";
+            }, 100);
+        });
+    </script>
+</body>
+</html>

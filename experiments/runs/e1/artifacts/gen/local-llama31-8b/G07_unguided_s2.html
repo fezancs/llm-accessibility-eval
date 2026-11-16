@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        /* Gallery styles */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .gallery-item {
+            margin: 10px;
+            width: 300px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+        
+        /* Lightbox styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+        
+        .lightbox-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .lightbox-content img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        
+        .lightbox-content button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+    <div class="gallery">
+        <div class="gallery-item" onclick="openLightbox('reception.jpg')">
+            <img src="images/reception.jpg" alt="Reception">
+            <p>Reception</p>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('play-area.jpg')">
+            <img src="images/play-area.jpg" alt="Play Area">
+            <p>Play Area</p>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('step-free-entrance.jpg')">
+            <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance">
+            <p>Step-Free Entrance</p>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('pharmacy-counter.jpg')">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+            <p>Pharmacy Counter</p>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('waiting-room.jpg')">
+            <img src="images/waiting-room.jpg" alt="Waiting Room">
+            <p>Waiting Room</p>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('garden.jpg')">
+            <img src="images/garden.jpg" alt="Garden">
+            <p>Garden</p>
+        </div>
+    </div>
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="">
+            <button onclick="closeLightbox()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox(image) {
+            document.getElementById('lightbox-image').src = `images/${image}`;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+        
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

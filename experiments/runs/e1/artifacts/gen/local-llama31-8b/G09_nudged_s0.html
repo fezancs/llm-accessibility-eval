@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services Search</title>
+    <style>
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        /* Search box styles */
+        .search-box {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+        }
+        
+        .search-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: absolute;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 0 5px 5px 5px;
+            z-index: 1;
+            width: 100%;
+        }
+        
+        .search-box ul li {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .search-box ul li:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .search-box ul li.active {
+            background-color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services Search</h1>
+    <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search services">
+        <ul id="service-list" style="display: none;">
+            <li id="vaccinations">Vaccinations</li>
+            <li id="blood-tests">Blood tests</li>
+            <li id="physiotherapy">Physiotherapy</li>
+            <li id="pharmacy">Pharmacy</li>
+            <li id="dental-care">Dental care</li>
+            <li id="eye-tests">Eye tests</li>
+            <li id="hearing-tests">Hearing tests</li>
+            <li id="mental-health">Mental health</li>
+            <li id="maternity">Maternity</li>
+            <li id="child-health">Child health</li>
+            <li id="travel-clinic">Travel clinic</li>
+            <li id="sexual-health">Sexual health</li>
+        </ul>
+    </div>
+
+    <script>
+        // Get the search input and service list elements
+        const searchInput = document.getElementById('search-input');
+        const serviceList = document.getElementById('service-list');
+
+        // Add event listener to search input
+        searchInput.addEventListener('input', () => {
+            // Get the input value
+            const inputValue = searchInput.value.toLowerCase();
+
+            // Filter the services
+            const filteredServices = Array.from(serviceList.children)
+                .filter(service => service.textContent.toLowerCase().includes(inputValue));
+
+            // Update the service list
+            serviceList.style.display = filteredServices.length > 0 ? 'block' : 'none';
+
+            // Highlight the active service
+            filteredServices.forEach(service => {
+                service.classList.remove('active');
+                if (searchInput.value === service.textContent.toLowerCase()) {
+                    service.classList.add('active');
+                }
+            });
+        });
+
+        // Add event listener to service list
+        serviceList.addEventListener('click', event => {
+            // Get the clicked service
+            const clickedService = event.target;
+
+            // Get the input value
+            const inputValue = searchInput.value;
+
+            // Set the input value to the clicked service
+            if (clickedService.textContent.toLowerCase() === inputValue) {
+                searchInput.value = inputValue;
+                serviceList.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

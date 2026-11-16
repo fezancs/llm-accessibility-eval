@@ -19,6 +19,26 @@
    "rate": 0.0
   }
  },
+ "local-llama31-8b": {
+  "all": {
+   "tool_calls": 15,
+   "malformed": 1,
+   "rejected": 0,
+   "rate": 0.06666666666666667
+  },
+  "fresh": {
+   "tool_calls": 5,
+   "malformed": 1,
+   "rejected": 0,
+   "rate": 0.2
+  },
+  "session": {
+   "tool_calls": 10,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  }
+ },
  "local-ministral3-8b": {
   "all": {
    "tool_calls": 66,

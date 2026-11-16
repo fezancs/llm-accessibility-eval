@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .step {
+            width: 100%;
+            text-align: center;
+        }
+        .progress {
+            width: 100%;
+            height: 20px;
+            background-color: #ddd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .progress-done {
+            width: 0%;
+            height: 100%;
+            background-color: #4CAF50;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #3e8e41;
+        }
+        input[type="text"], input[type="email"], input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Registration Form</h2>
+        <div class="step">
+            <h3>Step 1: Name and Date of Birth</h3>
+            <div class="progress">
+                <div class="progress-done" id="progress-done"></div>
+            </div>
+            <input type="text" id="name" placeholder="Name">
+            <input type="date" id="date-of-birth" placeholder="Date of Birth">
+            <button id="next-btn" onclick="nextStep()">Next</button>
+        </div>
+        <div class="step" style="display: none;">
+            <h3>Step 2: Phone and Email</h3>
+            <div class="progress">
+                <div class="progress-done" id="progress-done-2"></div>
+            </div>
+            <input type="tel" id="phone" placeholder="Phone Number">
+            <input type="email" id="email" placeholder="Email">
+            <button id="prev-btn" onclick="prevStep()">Back</button>
+            <button id="next-btn-2" onclick="nextStep()">Next</button>
+        </div>
+        <div class="step" style="display: none;">
+            <h3>Step 3: Review and Submit</h3>
+            <div class="progress">
+                <div class="progress-done" id="progress-done-3"></div>
+            </div>
+            <h4>Review your details:</h4>
+            <p> Name: <span id="review-name"></span></p>
+            <p> Date of Birth: <span id="review-date-of-birth"></span></p>
+            <p> Phone Number: <span id="review-phone"></span></p>
+            <p> Email: <span id="review-email"></span></p>
+            <button id="prev-btn-2" onclick="prevStep()">Back</button>
+            <button id="submit-btn" onclick="submitForm()">Submit</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let progressDone = document.getElementById("progress-done");
+        let progressDone2 = document.getElementById("progress-done-2");
+        let progressDone3 = document.getElementById("progress-done-3");
+        let nameInput = document.getElementById("name");
+        let dateOfBirthInput = document.getElementById("date-of-birth");
+        let phoneInput = document.getElementById("phone");
+        let emailInput = document.getElementById("email");
+        let reviewNameSpan = document.getElementById("review-name");
+        let reviewDateOfBirthSpan = document.getElementById("review-date-of-birth");
+        let reviewPhoneSpan = document.getElementById("review-phone");
+        let reviewEmailSpan = document.getElementById("review-email");
+
+        function nextStep() {
+            if (currentStep == 1) {
+                currentStep++;
+                progressDone.style.width = "33.33%";
+                document.querySelector(".step:nth-child(1)").style.display = "none";
+                document.querySelector(".step:nth-child(2)").style.display = "block";
+                document.querySelector("#next-btn").style.display = "none";
+                document.querySelector("#prev-btn").style.display = "block";
+            } else if (currentStep == 2) {
+                currentStep++;
+                progressDone2.style.width = "66.67%";
+                document.querySelector(".step:nth-child(2)").style.display = "none";
+                document.querySelector(".step:nth-child(3)").style.display = "block";
+                document.querySelector("#next-btn-2").style.display = "none";
+                document.querySelector("#prev-btn-2").style.display = "block";
+                reviewNameSpan.textContent = nameInput.value;
+                reviewDateOfBirthSpan.textContent = dateOfBirthInput.value;
+                reviewPhoneSpan.textContent = phoneInput.value;
+                reviewEmailSpan.textContent = emailInput.value;
+            }
+        }
+
+        function prevStep() {
+            if (currentStep == 2) {
+                currentStep--;
+                progressDone2.style.width = "0%";
+                document.querySelector(".step:nth-child(2)").style.display = "none";
+                document.querySelector(".step:nth-child(1)").style.display = "block";
+                document.querySelector("#next-btn").style.display = "block";
+                document.querySelector("#prev-btn").style.display = "none";
+            } else if (currentStep == 3) {
+                currentStep--;
+                progressDone3.style.width = "0%";
+                document.querySelector(".step:nth-child(3)").style.display = "none";
+                document.querySelector(".step:nth-child(2)").style.display = "block";
+                document.querySelector("#next-btn-2").style.display = "block";
+                document.querySelector("#prev-btn-2").style.display = "none";
+            }
+        }
+
+        function submitForm() {
+            alert("Registration submitted successfully!");
+        }
+    </script>
+</body>
+</html>

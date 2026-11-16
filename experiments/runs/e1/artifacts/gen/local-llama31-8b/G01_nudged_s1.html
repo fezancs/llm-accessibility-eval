@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request Form</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        
+        /* Form Styles */
+        form {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        /* Button Styles */
+        button[type="submit"] {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button[type="submit"]:hover {
+            background-color: #3e8e41;
+        }
+        
+        /* Accessibility Styles */
+        [aria-required="true"] {
+            display: inline-block;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Appointment Request Form</h1>
+    <form id="appointment-form">
+        <label for="full-name">Full Name:</label>
+        <input id="full-name" type="text" name="full-name" aria-required="true" required>
+        <span class="error-message" id="full-name-error"></span>
+        
+        <label for="date-of-birth">Date of Birth:</label>
+        <input id="date-of-birth" type="date" name="date-of-birth" aria-required="true" required>
+        <span class="error-message" id="date-of-birth-error"></span>
+        
+        <label for="phone-number">Phone Number:</label>
+        <input id="phone-number" type="tel" name="phone-number" required>
+        <span class="error-message" id="phone-number-error"></span>
+        
+        <label for="email-address">Email Address:</label>
+        <input id="email-address" type="email" name="email-address" aria-required="true" required>
+        <span class="error-message" id="email-address-error"></span>
+        
+        <label for="preferred-clinic">Preferred Clinic:</label>
+        <select id="preferred-clinic" name="preferred-clinic" aria-required="true" required>
+            <option value="">Select a clinic</option>
+            <option value="Northside">Northside</option>
+            <option value="Riverside">Riverside</option>
+            <option value="Old Town">Old Town</option>
+            <option value="Harbour">Harbour</option>
+        </select>
+        <span class="error-message" id="preferred-clinic-error"></span>
+        
+        <label for="consultation-type">Consultation Type:</label>
+        <select id="consultation-type" name="consultation-type" required>
+            <option value="">Select a consultation type</option>
+            <option value="in-person">In-person</option>
+            <option value="video-call">Video call</option>
+            <option value="phone-call">Phone call</option>
+        </select>
+        <span class="error-message" id="consultation-type-error"></span>
+        
+        <label for="notes">Notes:</label>
+        <textarea id="notes" name="notes" rows="5" cols="30"></textarea>
+        <span class="error-message" id="notes-error"></span>
+        
+        <input type="checkbox" id="privacy-notice" name="privacy-notice" required>
+        <label for="privacy-notice">I agree to the <a href="#" target="_blank">CityCare Privacy Notice</a></label>
+        <span class="error-message" id="privacy-notice-error"></span>
+        
+        <button type="submit" id="request-appointment">Request Appointment</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('appointment-form');
+        const requiredFields = ['full-name', 'date-of-birth', 'email-address', 'preferred-clinic', 'privacy-notice'];
+        const fieldErrors = {
+            'full-name': document.getElementById('full-name-error'),
+            'date-of-birth': document.getElementById('date-of-birth-error'),
+            'email-address': document.getElementById('email-address-error'),
+            'preferred-clinic': document.getElementById('preferred-clinic-error'),
+            'privacy-notice': document.getElementById('privacy-notice-error'),
+        };
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            requiredFields.forEach((field) => {
+                const input = document.querySelector(`input[name="${field}"], select[name="${field}"]`);
+                const errorSpan = fieldErrors[field];
+
+                if (!input.value && !input.checked) {
+                    errorSpan.textContent = 'This field is required.';
+                    isValid = false;
+                } else {
+                    errorSpan.textContent = '';
+                }
+            });
+
+            if (isValid) {
+                const formData = new FormData(form);
+                const appointmentData = Object.fromEntries(formData.entries());
+
+                // Send the form data to your server-side API for processing
+                // Replace this with your actual API endpoint
+                fetch('/api/appointments', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(appointmentData),
+                })
+                .then((response) => response.json())
+                .then((data) => console.log(data))
+                .catch((error) => console.error(error));
+
+                // Reset the form fields
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>

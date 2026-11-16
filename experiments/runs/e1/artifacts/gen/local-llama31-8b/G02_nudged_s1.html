@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f7f7f7;
+        }
+
+        .appointment-card {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3e8e41;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-dialog {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-dialog p {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="appointment-card">
+        <h2>Appointment Details</h2>
+        <p>Date: 12 March</p>
+        <p>Time: 10:30</p>
+        <p>Clinic: Riverside</p>
+        <button id="cancel-btn">Cancel appointment</button>
+    </div>
+
+    <div class="modal" id="cancel-modal">
+        <div class="modal-dialog">
+            <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+            <button id="cancel-yes-btn">Yes, cancel</button>
+            <button id="cancel-no-btn">Keep appointment</button>
+        </div>
+    </div>
+
+    <script>
+        let modal = document.getElementById('cancel-modal');
+        let cancelYesBtn = document.getElementById('cancel-yes-btn');
+        let cancelNoBtn = document.getElementById('cancel-no-btn');
+        let cancelBtn = document.getElementById('cancel-btn');
+
+        cancelBtn.addEventListener('click', () => {
+            modal.style.display = 'block';
+        });
+
+        cancelNoBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        cancelYesBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.innerHTML += '<p style="color: green; font-weight: bold;">Your appointment has been cancelled.</p>';
+        });
+    </script>
+</body>
+</html>

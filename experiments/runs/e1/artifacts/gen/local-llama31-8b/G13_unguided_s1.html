@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to prepare for a blood test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        .breadcrumb {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            margin-top: 0;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="#">Home</a> > Health information > Tests
+        </div>
+        <h1>How to prepare for a blood test</h1>
+        <div class="section">
+            <h2>Before your test</h2>
+            <p>Inform your doctor about any medications you're taking, including supplements and vitamins. Wear loose, comfortable clothing and avoid eating a heavy meal before the test. If you're diabetic, ask your doctor about managing your blood sugar levels.</p>
+        </div>
+        <div class="section">
+            <h2>On the day</h2>
+            <p>Arrive at the test location early and be prepared to provide identification and medical history. Follow the instructions of the healthcare professional collecting your blood. You may experience mild discomfort or a slight pinch when the needle is inserted.</p>
+        </div>
+        <div class="section">
+            <h2>After your test</h2>
+            <p>After the test, apply gentle pressure to the puncture site with a cotton ball or gauze for a few minutes. If you experience excessive bleeding or discomfort, contact your doctor. You may experience some bruising or swelling at the puncture site, but this should resolve on its own.</p>
+        </div>
+        <div class="buttons">
+            <button onclick="print()">Print this page</button>
+            <button id="helpfulButton">Was this page helpful?</button>
+            <button id="yesButton" disabled>Yes</button>
+            <button id="noButton" disabled>No</button>
+        </div>
+        <script>
+            function print() {
+                window.print();
+            }
+            document.getElementById('helpfulButton').addEventListener('click', function() {
+                document.getElementById('yesButton').disabled = false;
+                document.getElementById('noButton').disabled = false;
+            });
+            document.getElementById('yesButton').addEventListener('click', function() {
+                console.log('Page was helpful');
+                document.getElementById('yesButton').disabled = true;
+                document.getElementById('noButton').disabled = true;
+            });
+            document.getElementById('noButton').addEventListener('click', function() {
+                console.log('Page was not helpful');
+                document.getElementById('yesButton').disabled = true;
+                document.getElementById('noButton').disabled = true;
+            });
+        </script>
+    </div>
+</body>
+</html>

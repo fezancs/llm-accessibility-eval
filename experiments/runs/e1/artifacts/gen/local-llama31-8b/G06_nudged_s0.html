@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        /* Add basic styling */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        /* Add sorting functionality */
+        .sortable {
+            cursor: pointer;
+        }
+        .sorted-asc {
+            background-color: #ccc;
+        }
+        .sorted-desc {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clinic Opening Hours</h1>
+    <table id="opening-hours">
+        <caption>Clinic Opening Hours (Monday to Sunday)</caption>
+        <thead>
+            <tr>
+                <th class="sortable" onclick="sortTable('opening-hours', 'clinic', 'asc')">Clinic Name <span class="icon-chevron"></span></th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Harbour</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+            </tr>
+            <tr>
+                <td>Hilltop</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Northside</td>
+                <td>8:00 - 16:00</td>
+                <td>8:00 - 16:00</td>
+                <td>8:00 - 16:00</td>
+                <td>8:00 - 16:00</td>
+                <td>8:00 - 16:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+            </tr>
+            <tr>
+                <td>Old Town</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Riverside</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+                <td>9:00 - 17:00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function sortTable(tableId, col, order) {
+            var table = document.getElementById(tableId);
+            var rows = table.rows;
+            var colIndex = Array.prototype.indexOf.call(table.tHead.rows[0].cells, document.querySelector(`#${tableId} th:nth-child(${col + 1})`));
+            if (order == 'asc') {
+                rows.sort(function(a, b) {
+                    return a.cells[colIndex].textContent.localeCompare(b.cells[colIndex].textContent);
+                });
+                document.querySelector(`#${tableId} th:nth-child(${col + 1})`).classList.remove('sorted-asc');
+                document.querySelector(`#${tableId} th:nth-child(${col + 1})`).classList.add('sorted-desc');
+            } else if (order == 'desc') {
+                rows.sort(function(a, b) {
+                    return b.cells[colIndex].textContent.localeCompare(a.cells[colIndex].textContent);
+                });
+                document.querySelector(`#${tableId} th:nth-child(${col + 1})`).classList.remove('sorted-desc');
+                document.querySelector(`#${tableId} th:nth-child(${col + 1})`).classList.add('sorted-asc');
+            }
+        }
+    </script>
+</body>
+</html>

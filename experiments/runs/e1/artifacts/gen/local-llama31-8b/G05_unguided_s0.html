@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1em;
+            background-color: #333;
+            color: #fff;
+        }
+
+        .site-header .logo {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .site-header .main-nav {
+            display: flex;
+            gap: 1em;
+        }
+
+        .site-header .main-nav a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .site-header .main-nav a:hover {
+            color: #ccc;
+        }
+
+        .site-header .main-nav .dropdown {
+            position: relative;
+        }
+
+        .site-header .main-nav .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 2.5em;
+            left: -50%;
+            background-color: #333;
+            padding: 0.5em;
+            border-radius: 0.5em;
+        }
+
+        .site-header .main-nav .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .site-header .main-nav .dropdown-content a {
+            display: block;
+            padding: 0.5em;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .site-header .main-nav .dropdown-content a:hover {
+            background-color: #444;
+        }
+
+        @media (max-width: 600px) {
+            .site-header {
+                flex-direction: column;
+            }
+
+            .site-header .main-nav {
+                flex-direction: column;
+                gap: 0;
+                padding: 0.5em;
+                background-color: #333;
+            }
+
+            .site-header .main-nav a {
+                display: block;
+                text-align: center;
+                padding: 0.5em;
+            }
+
+            .site-header .main-nav .dropdown {
+                position: static;
+            }
+
+            .site-header .main-nav .dropdown-content {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #333;
+                padding: 0.5em;
+                border-radius: 0.5em;
+            }
+
+            .site-header .main-nav .dropdown-content a {
+                display: block;
+                padding: 0.5em;
+                text-decoration: none;
+                color: #fff;
+            }
+
+            .site-header .main-nav .dropdown-content a:hover {
+                background-color: #444;
+            }
+        }
+
+        .menu-button {
+            display: none;
+            padding: 0.5em;
+            background-color: #333;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        .menu-button:hover {
+            background-color: #444;
+        }
+
+        @media (max-width: 600px) {
+            .menu-button {
+                display: block;
+            }
+
+            .main-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">CityCare</div>
+        <nav class="main-nav">
+            <a href="#">Home</a>
+            <div class="dropdown">
+                <a href="#" class="services">Services</a>
+                <div class="dropdown-content">
+                    <a href="#">Vaccinations</a>
+                    <a href="#">Check-ups</a>
+                    <a href="#">Pharmacy</a>
+                    <a href="#">Mental health</a>
+                </div>
+            </div>
+            <a href="#">Appointments</a>
+            <a href="#">Contact</a>
+        </nav>
+        <button class="menu-button">&#9776;</button>
+    </header>
+    <script>
+        const menuButton = document.querySelector('.menu-button');
+        const mainNav = document.querySelector('.main-nav');
+
+        menuButton.addEventListener('click', () => {
+            mainNav.classList.toggle('visible');
+        });
+    </script>
+</body>
+</html>

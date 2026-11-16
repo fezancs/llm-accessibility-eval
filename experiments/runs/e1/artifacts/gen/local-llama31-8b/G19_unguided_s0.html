@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Banner</title>
+    <style>
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        #cookie-settings-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        #cookie-settings-panel.show {
+            display: block;
+        }
+
+        #cookie-settings-panel button {
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="cookie-banner">
+        We use cookies to make this site work and to understand how it is used.
+        <button id="accept-all-btn">Accept all</button>
+        <button id="reject-all-btn">Reject all</button>
+        <button id="cookie-settings-btn">Cookie settings</button>
+    </div>
+
+    <div id="cookie-settings-panel">
+        <h2>Cookie settings</h2>
+        <div>
+            <input type="checkbox" id="necessary-cookies" checked disabled>
+            <label for="necessary-cookies">Necessary</label>
+        </div>
+        <div>
+            <input type="checkbox" id="analytics-cookies">
+            <label for="analytics-cookies">Analytics</label>
+        </div>
+        <div>
+            <input type="checkbox" id="marketing-cookies">
+            <label for="marketing-cookies">Marketing</label>
+        </div>
+        <button id="save-preferences-btn">Save preferences</button>
+    </div>
+
+    <script>
+        let cookieBanner = document.getElementById('cookie-banner');
+        let cookieSettingsPanel = document.getElementById('cookie-settings-panel');
+        let acceptAllBtn = document.getElementById('accept-all-btn');
+        let rejectAllBtn = document.getElementById('reject-all-btn');
+        let cookieSettingsBtn = document.getElementById('cookie-settings-btn');
+        let necessaryCookies = document.getElementById('necessary-cookies');
+        let analyticsCookies = document.getElementById('analytics-cookies');
+        let marketingCookies = document.getElementById('marketing-cookies');
+        let savePreferencesBtn = document.getElementById('save-preferences-btn');
+
+        acceptAllBtn.addEventListener('click', () => {
+            cookieSettingsPanel.classList.remove('show');
+            cookieBanner.style.display = 'none';
+        });
+
+        rejectAllBtn.addEventListener('click', () => {
+            necessaryCookies.checked = false;
+            analyticsCookies.checked = false;
+            marketingCookies.checked = false;
+            cookieSettingsPanel.classList.remove('show');
+        });
+
+        cookieSettingsBtn.addEventListener('click', () => {
+            cookieSettingsPanel.classList.toggle('show');
+        });
+
+        savePreferencesBtn.addEventListener('click', () => {
+            cookieSettingsPanel.classList.remove('show');
+            alert(`Necessary: ${necessaryCookies.checked}, Analytics: ${analyticsCookies.checked}, Marketing: ${marketingCookies.checked}`);
+        });
+    </script>
+</body>
+</html>

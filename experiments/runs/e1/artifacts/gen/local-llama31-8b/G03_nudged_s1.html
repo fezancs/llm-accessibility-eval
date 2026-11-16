@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        /* Add some basic styles for accessibility */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .tabs {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-bottom: 1px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .tabs li {
+            margin-right: 20px;
+        }
+        
+        .tabs a {
+            text-decoration: none;
+            color: #333;
+        }
+        
+        .tabs a:hover {
+            color: #00698f;
+        }
+        
+        .tabs a.active {
+            color: #00698f;
+            border-bottom: 2px solid #00698f;
+        }
+        
+        .tabs-container {
+            display: none;
+        }
+        
+        .tabs-container.show {
+            display: block;
+        }
+        
+        .panel {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .panel h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services</h1>
+    <ul class="tabs">
+        <li><a href="#" class="active">Vaccinations</a></li>
+        <li><a href="#">Check-ups</a></li>
+        <li><a href="#">Pharmacy</a></li>
+    </ul>
+    <div class="tabs-container show">
+        <div class="panel">
+            <h2>Vaccinations</h2>
+            <p>Our vaccination services include flu shots, tetanus shots, and other preventive care to keep you healthy and protected.</p>
+        </div>
+    </div>
+    <div class="tabs-container">
+        <div class="panel">
+            <h2>Check-ups</h2>
+            <p>Regular check-ups are essential for maintaining good health. Our medical professionals will assess your overall health and provide personalized recommendations.</p>
+        </div>
+    </div>
+    <div class="tabs-container">
+        <div class="panel">
+            <h2>Pharmacy</h2>
+            <p>Our on-site pharmacy offers a wide range of medications and health products. Our pharmacists are available to answer questions and provide guidance.</p>
+        </div>
+    </div>
+    <script>
+        // Add event listener to tabs
+        const tabs = document.querySelectorAll('.tabs a');
+        const panels = document.querySelectorAll('.tabs-container .panel');
+        
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabs.forEach((t) => t.classList.remove('active'));
+                // Add active class to the clicked tab
+                tab.classList.add('active');
+                // Remove show class from all panels
+                panels.forEach((p) => p.classList.remove('show'));
+                // Add show class to the corresponding panel
+                panels[index].classList.add('show');
+            });
+        });
+    </script>
+</body>
+</html>

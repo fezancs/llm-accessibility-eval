@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Details</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background-color: #f7f7f7;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            margin: 40px auto;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #f7f7f7;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+
+        /* Button Styles */
+        button {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3e8e41;
+        }
+
+        /* Accessibility Styles */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Appointment Details</h2>
+        <p>Date: Tuesday 12 March</p>
+        <p>Time: 10:30</p>
+        <p>Location: Riverside clinic</p>
+        <button id="cancel-button">Cancel appointment</button>
+    </div>
+
+    <!-- Modal Dialog -->
+    <div class="modal visually-hidden">
+        <div class="modal-content">
+            <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+            <button id="yes-cancel-button">Yes, cancel</button>
+            <button id="keep-appointment-button">Keep appointment</button>
+        </div>
+    </div>
+
+    <script>
+        // Get button elements
+        const cancelButton = document.getElementById('cancel-button');
+        const yesCancelButton = document.getElementById('yes-cancel-button');
+        const keepAppointmentButton = document.getElementById('keep-appointment-button');
+
+        // Add event listeners
+        cancelButton.addEventListener('click', () => {
+            // Show modal dialog
+            document.querySelector('.modal').classList.remove('visually-hidden');
+        });
+
+        yesCancelButton.addEventListener('click', () => {
+            // Cancel appointment and show message
+            const messageElement = document.createElement('p');
+            messageElement.textContent = 'Your appointment has been cancelled.';
+            document.querySelector('.card').appendChild(messageElement);
+            // Hide modal dialog
+            document.querySelector('.modal').classList.add('visually-hidden');
+        });
+
+        keepAppointmentButton.addEventListener('click', () => {
+            // Hide modal dialog
+            document.querySelector('.modal').classList.add('visually-hidden');
+        });
+    </script>
+</body>
+</html>

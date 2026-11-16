@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch: How to use the patient portal</title>
+    <style>
+        /* Styles for accessibility */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        #video-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #video-container iframe {
+            width: 100%;
+            height: 400px;
+        }
+        
+        #video-container .video-description {
+            margin-top: 20px;
+        }
+        
+        #video-container .video-transcript-link {
+            margin-top: 20px;
+        }
+        
+        #video-container .video-transcript-link a {
+            text-decoration: none;
+            color: #337ab7;
+        }
+    </style>
+</head>
+<body>
+    <h1>Watch: How to use the patient portal</h1>
+    <div id="video-container">
+        <h2>Video: How to use the patient portal</h2>
+        <p class="video-description">This video demonstrates how to use the patient portal to access your medical records, communicate with your healthcare provider, and more.</p>
+        <iframe src="portal.mp4" frameborder="0" allowfullscreen controls></iframe>
+        <p class="video-transcript-link">Transcript: <a href="transcript.html">View transcript</a></p>
+    </div>
+
+    <script>
+        // Add ARIA attributes for accessibility
+        document.getElementById('video-container').setAttribute('role', 'region');
+        document.getElementById('video-container').setAttribute('aria-label', 'Video: How to use the patient portal');
+        
+        // Add ARIA attributes to iframe
+        var iframe = document.querySelector('iframe');
+        iframe.setAttribute('aria-label', 'Video player');
+        iframe.setAttribute('aria-describedby', 'video-description');
+        
+        // Add ARIA attributes to video description
+        var videoDescription = document.querySelector('.video-description');
+        videoDescription.setAttribute('id', 'video-description');
+        videoDescription.setAttribute('role', 'region');
+    </script>
+</body>
+</html>

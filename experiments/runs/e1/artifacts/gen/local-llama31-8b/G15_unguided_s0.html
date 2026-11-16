@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results for "flu"</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        .search-results {
+            margin-top: 20px;
+        }
+        
+        .result {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .result a {
+            text-decoration: none;
+            color: blue;
+        }
+        
+        .result a:hover {
+            color: red;
+        }
+        
+        .pagination {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .pagination a {
+            text-decoration: none;
+            color: blue;
+        }
+        
+        .pagination a:hover {
+            color: red;
+        }
+        
+        .pagination a.active {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Search Results for "flu"</h1>
+    <div class="search-results">
+        <div class="result">
+            <a href="#">Influenza</a>
+            A contagious respiratory illness caused by the influenza virus.
+        </div>
+        <div class="result">
+            <a href="#">Flu vaccine</a>
+            A vaccine that protects against the influenza virus.
+        </div>
+        <div class="result">
+            <a href="#">Common symptoms of flu</a>
+            Headache, fever, cough, sore throat, and muscle aches.
+        </div>
+        <div class="result">
+            <a href="#">How to prevent the flu</a>
+            Get vaccinated, wash your hands, avoid close contact with sick people.
+        </div>
+        <div class="result">
+            <a href="#">Flu treatment</a>
+            Antiviral medication, rest, and hydration.
+        </div>
+        <div class="result">
+            <a href="#">What is the flu season?</a>
+            The flu season typically runs from December to February.
+        </div>
+        <div class="result">
+            <a href="#">Flu risk factors</a>
+            Older adults, young children, pregnant women, and people with certain health conditions.
+        </div>
+        <div class="result">
+            <a href="#">How long is the flu contagious?</a>
+            Typically 5-7 days, but can be up to 2 weeks.
+        </div>
+        <div class="result">
+            <a href="#">Flu prevention tips for kids</a>
+            Teach children good hygiene, get vaccinated, avoid close contact with sick people.
+        </div>
+        <div class="result">
+            <a href="#">Flu treatment for older adults</a>
+            Antiviral medication, rest, and hydration, with close monitoring by a healthcare professional.
+        </div>
+    </div>
+    <div class="pagination">
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#">5</a>
+        <a href="#">Previous</a>
+        <a href="#">Next</a>
+    </div>
+
+    <script>
+        function gotoPage(page) {
+            // For demonstration purposes, we're just updating the text content of the page links
+            var pagination = document.querySelector('.pagination');
+            var links = pagination.children;
+            for (var i = 0; i < links.length; i++) {
+                if (links[i].href) {
+                    links[i].href = links[i].href.replace(/\/?\d+/, '/' + page);
+                }
+                if (links[i].textContent == page) {
+                    links[i].textContent = 'Active';
+                } else {
+                    links[i].textContent = links[i].textContent.replace('Active', '');
+                }
+            }
+        }
+        
+        gotoPage(1);
+    </script>
+</body>
+</html>

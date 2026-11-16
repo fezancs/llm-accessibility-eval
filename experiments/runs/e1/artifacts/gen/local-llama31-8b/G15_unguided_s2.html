@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        .search-results {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        
+        .result {
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .result a {
+            text-decoration: none;
+            color: #337ab7;
+        }
+        
+        .result a:hover {
+            color: #23527c;
+        }
+        
+        .pagination {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .pagination a {
+            text-decoration: none;
+            color: #337ab7;
+            margin: 0 10px;
+        }
+        
+        .pagination a:hover {
+            color: #23527c;
+        }
+        
+        .pagination a.active {
+            color: #337ab7;
+            border-bottom: 2px solid #337ab7;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-results">
+        <h1>Search Results for "flu"</h1>
+        <div class="result">
+            <a href="#">Influenza (Flu) - Mayo Clinic</a>
+            <p>A respiratory illness caused by the influenza virus.</p>
+        </div>
+        <div class="result">
+            <a href="#">Symptoms of the Flu (Influenza)</a>
+            <p>The flu can cause a range of symptoms, from mild to severe.</p>
+        </div>
+        <div class="result">
+            <a href="#">Preventing the Flu (Influenza)</a>
+            <p>Learn how to protect yourself and others from the flu.</p>
+        </div>
+        <div class="result">
+            <a href="#">Flu (Influenza) Vaccine</a>
+            <p>Get vaccinated against the flu to reduce your risk of getting sick.</p>
+        </div>
+        <div class="result">
+            <a href="#">What to Do If You Have the Flu</a>
+            <p>Find out how to manage your symptoms and recover from the flu.</p>
+        </div>
+        <div class="result">
+            <a href="#">Flu (Influenza) in Children</a>
+            <p>Learn how to keep your child safe from the flu.</p>
+        </div>
+        <div class="result">
+            <a href="#">Flu (Influenza) in Adults</a>
+            <p>Find out how to protect yourself from the flu as an adult.</p>
+        </div>
+        <div class="result">
+            <a href="#">Flu (Influenza) Treatment</a>
+            <p>Learn about the available treatments for the flu.</p>
+        </div>
+        <div class="result">
+            <a href="#">Flu (Influenza) Complications</a>
+            <p>Find out about the potential complications of the flu.</p>
+        </div>
+        <div class="result">
+            <a href="#">Flu (Influenza) Season</a>
+            <p>Learn about the flu season and how to prepare.</p>
+        </div>
+        <div class="result">
+            <a href="#">Flu (Influenza) Prevention</a>
+            <p>Find out how to prevent the flu and stay healthy.</p>
+        </div>
+    </div>
+    <div class="pagination">
+        <a href="#" class="active" rel="1">1</a>
+        <a href="#" rel="2">2</a>
+        <a href="#" rel="3">3</a>
+        <a href="#" rel="4">4</a>
+        <a href="#" rel="5">5</a>
+        <a href="#" class="next" rel="next">Next</a>
+        <a href="#" class="prev" rel="prev">Previous</a>
+    </div>
+    <script>
+        function gotoPage(pageNumber) {
+            const links = document.querySelectorAll('.pagination a');
+            links.forEach(link => {
+                if (link.rel === 'active') {
+                    link.classList.remove('active');
+                }
+            });
+            links.forEach(link => {
+                if (link.rel === pageNumber) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            gotoPage(1);
+        });
+
+        document.querySelector('.prev').addEventListener('click', () => {
+            const currentPage = document.querySelector('.pagination a.active');
+            if (currentPage) {
+                const nextPage = currentPage.previousElementSibling;
+                if (nextPage) {
+                    gotoPage(nextPage.rel);
+                }
+            }
+        });
+
+        document.querySelector('.next').addEventListener('click', () => {
+            const currentPage = document.querySelector('.pagination a.active');
+            if (currentPage) {
+                const nextPage = currentPage.nextElementSibling;
+                if (nextPage) {
+                    gotoPage(nextPage.rel);
+                }
+            }
+        });
+
+        document.querySelectorAll('.pagination a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                gotoPage(link.rel);
+            });
+        });
+    </script>
+</body>
+</html>

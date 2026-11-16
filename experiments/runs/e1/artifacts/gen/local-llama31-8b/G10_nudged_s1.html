@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        /* Toggle Button Styles */
+        .toggle-button {
+            position: relative;
+            display: inline-block;
+            width: 80px;
+            height: 30px;
+            margin: 10px;
+            border-radius: 10px;
+            background-color: #ccc;
+            cursor: pointer;
+        }
+        
+        .toggle-button input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            height: 0;
+            width: 0;
+        }
+        
+        .toggle-button label {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #fff;
+            transition: background-color 0.2s ease-in-out;
+        }
+        
+        .toggle-button input[type="checkbox"]:checked + label {
+            background-color: #f00;
+        }
+        
+        .toggle-button label::after {
+            content: '\2713';
+            position: absolute;
+            top: 3px;
+            left: 10px;
+            font-size: 12px;
+            color: #fff;
+            transform: scale(1);
+            transition: transform 0.2s ease-in-out;
+        }
+        
+        .toggle-button input[type="checkbox"]:checked ~ label::after {
+            transform: scale(0);
+        }
+        
+        /* Large Text Mode Styles */
+        .large-text-mode {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Notification Settings</h1>
+    <form>
+        <div class="toggle-button">
+            <input type="checkbox" id="sms-reminders">
+            <label for="sms-reminders">SMS Reminders</label>
+        </div>
+        
+        <div class="toggle-button">
+            <input type="checkbox" id="email-reminders">
+            <label for="email-reminders">Email Reminders</label>
+        </div>
+        
+        <div class="toggle-button">
+            <input type="checkbox" id="large-text-mode" onclick="toggleLargeTextMode()">
+            <label for="large-text-mode">Large Text Mode</label>
+        </div>
+    </form>
+    
+    <script>
+        function toggleLargeTextMode() {
+            var largeTextMode = document.querySelector('.large-text-mode');
+            if (largeTextMode) {
+                largeTextMode.classList.toggle('large-text-mode');
+            }
+        }
+    </script>
+</body>
+</html>

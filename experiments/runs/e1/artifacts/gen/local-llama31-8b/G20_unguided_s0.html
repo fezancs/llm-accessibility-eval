@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .footer-icons {
+            margin: 10px 0;
+        }
+        
+        .footer-icons svg {
+            width: 24px;
+            height: 24px;
+            margin: 0 8px;
+            fill: currentColor;
+        }
+        
+        footer form {
+            margin-top: 20px;
+        }
+        
+        footer form input[type="email"] {
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            width: 200px;
+        }
+        
+        footer form button[type="submit"] {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        footer form button[type="submit"]:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+    <footer>
+        <div class="footer-icons">
+            <a href="https://www.facebook.com" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+                    <path d="M8 1.674c-3.886 0-7 3.114-7 7s3.114 7 7 7 7-3.114 7-7-3.114-7-7-7zm0 2c2.276 0 4.86.448 6.637 1.106v-1.448A8.026 8.026 0 0112 3v.448h-1.695c-1.78 0-3.564.312-4.974.859v-.57c-.684-.317-1.342-.69-1.819-1.106A8.016 8.016 0 013 0zM12 10c0 1.657-1.343 3-3 3-1.657 0-3-1.343-3-3 0-1.657 1.343-3 3-3 1.657 0 3 1.343 3 3zm-7.974.28v-1.448A6.626 6.626 0 011 3v.448h1.695c.414 0 .928.189 1.319.527v.57c.726.69 1.419 1.106 1.97 1.106A6.629 6.629 0 0112 7zm-3 0c-1.657 0-3 1.343-3 3 0 1.657 1.343 3 3 3 1.657 0 3-1.343 3-3 0-1.657-1.343-3-3-3z"/>
+                </svg>
+            </a>
+            <a href="https://www.instagram.com" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+                    <path d="M8 1.674c-3.886 0-7 3.114-7 7s3.114 7 7 7 7-3.114 7-7-3.114-7-7-7zm0 2c2.276 0 4.86.448 6.637 1.106v-1.448A8.026 8.026 0 0112 3v.448h-1.695c-1.78 0-3.564.312-4.974.859v-.57c-.684-.317-1.342-.69-1.819-1.106A8.016 8.016 0 013 0zM12 10c0 1.657-1.343 3-3 3-1.657 0-3-1.343-3-3 0-1.657 1.343-3 3-3 1.657 0 3 1.343 3 3zm-7.974.28v-1.448A6.626 6.626 0 011 3v.448h1.695c.414 0 .928.189 1.319.527v.57c.726.69 1.419 1.106 1.97 1.106A6.629 6.629 0 0112 7zm-3 0c-1.657 0-3 1.343-3 3 0 1.657 1.343 3 3 3 1.657 0 3-1.343 3-3 0-1.657-1.343-3-3-3z"/>
+                </svg>
+            </a>
+            <a href="https://www.x.com" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
+                    <path d="M8 1a7.999 7.999 0 0 1 4 4v10H2V5a7.999 7.999 0 0 1 4-4h8zm0 0h-4.204v.896H8v-1.396l4.204-.896z"/>
+                </svg>
+            </a>
+            <a href="https://www.youtube.com" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16">
+                    <path d="M6 10C3.477 10 0 12.477 0 16s3.477 6 6 6 6-6 6-6c0-4.517-4.253-8-9-8S1 2 1 6s4.253 8 9 8c4.97 0 9-3.996 9-8z"/>
+                    <path d="M0 10c0-1.104.896-2 2-2h12c1.104 0 2 .896 2 2v2c0 1.104-.896 2-2 2H2c-1.104 0-2-.896-2-2v-2zm0-4c0-1.104.896-2 2-2h6c1.104 0 2 .896 2 2v2c0 1.104-.896 2-2 2H2c-1.104 0-2-.896-2-2v-2zm10.523 0c0 .552-.447 1-1 1H8c-.552 0-1-.448-1-1v-2c0-.552.448-1 1-1h6c.552 0 1 .448 1 1v2z"/>
+                </svg>
+            </a>
+        </div>
+        <h4>CityCare</h4>
+        <p>1 Market Street, Old Town</p>
+        <p>Phone: 123-456-7890</p>
+        <p>Email: <a href="mailto:info@citycare.com">info@citycare.com</a></p>
+        
+        <form>
+            <input type="email" placeholder="Enter your email">
+            <button type="submit">Subscribe</button>
+        </form>
+    </footer>
+</body>
+</html>

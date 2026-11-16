@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Referral Letter</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Upload Area */
+        .upload-area {
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .file-list li {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .file-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .file-list li:hover {
+            background-color: #f7f7f7;
+        }
+        
+        .file-name {
+            font-weight: bold;
+        }
+        
+        .file-size {
+            color: #666;
+        }
+        
+        .remove-button {
+            float: right;
+            background-color: #f00;
+            color: #fff;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .remove-button:hover {
+            background-color: #ff0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Referral Letter</h1>
+    <div class="upload-area">
+        <input type="file" id="file-input" multiple>
+        <ul class="file-list" id="file-list"></ul>
+    </div>
+    <script>
+        // Get file input and file list elements
+        const fileInput = document.getElementById('file-input');
+        const fileList = document.getElementById('file-list');
+        
+        // Add event listener to file input
+        fileInput.addEventListener('change', (e) => {
+            // Get selected files
+            const files = e.target.files;
+            
+            // Clear file list
+            fileList.innerHTML = '';
+            
+            // Loop through files and add to file list
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const li = document.createElement('LI');
+                const span = document.createElement('SPAN');
+                const fileName = document.createTextNode(file.name);
+                const fileSize = document.createTextNode(`${file.size} bytes`);
+                const removeButton = document.createElement('BUTTON');
+                removeButton.textContent = 'x';
+                removeButton.classList.add('remove-button');
+                
+                // Add event listener to remove button
+                removeButton.addEventListener('click', (e) => {
+                    // Remove file from file list
+                    fileList.removeChild(li);
+                    
+                    // Remove file from input
+                    fileInput.value = '';
+                });
+                
+                // Add elements to list item
+                span.appendChild(fileName);
+                span.appendChild(document.createTextNode(` (${fileSize})`));
+                li.appendChild(span);
+                li.appendChild(removeButton);
+                fileList.appendChild(li);
+            }
+        });
+    </script>
+</body>
+</html>

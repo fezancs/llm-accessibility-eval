@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #search-box {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        #suggestions {
+            position: absolute;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <input id="search-box" type="text" placeholder="Search CityCare services...">
+    <div id="suggestions">
+        <ul>
+            <li>Vaccinations</li>
+            <li>Blood tests</li>
+            <li>Physiotherapy</li>
+            <li>Pharmacy</li>
+            <li>Dental care</li>
+            <li>Eye tests</li>
+            <li>Hearing tests</li>
+            <li>Mental health</li>
+            <li>Maternity</li>
+            <li>Child health</li>
+            <li>Travel clinic</li>
+            <li>Sexual health</li>
+        </ul>
+    </div>
+    <script>
+        const searchBox = document.getElementById('search-box');
+        const suggestions = document.getElementById('suggestions');
+
+        searchBox.addEventListener('input', () => {
+            const query = searchBox.value.toLowerCase();
+            const suggestionsList = document.querySelectorAll('#suggestions ul li');
+            suggestionsList.forEach((item) => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            if (query !== '') {
+                suggestions.style.display = 'block';
+            } else {
+                suggestions.style.display = 'none';
+            }
+        });
+
+        searchBox.addEventListener('click', () => {
+            suggestions.style.display = 'none';
+        });
+
+        searchBox.addEventListener('change', () => {
+            const selectedText = searchBox.value;
+            const suggestionsList = document.querySelectorAll('#suggestions ul li');
+            suggestionsList.forEach((item) => {
+                if (item.textContent === selectedText) {
+                    item.style.background = 'lightblue';
+                } else {
+                    item.style.background = '';
+                }
+            });
+            suggestions.style.display = 'none';
+            setTimeout(() => {
+                searchBox.value = selectedText;
+            }, 100);
+        });
+    </script>
+</body>
+</html>
