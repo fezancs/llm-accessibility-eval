@@ -545,6 +545,54 @@ models:
     roles: [e1, e2]
     local_candidate: true
 
+  # Added 2026-11-17 (DEVIATIONS.md): E2 with a 65,536-token window on a second machine with a
+  # 16 GB GPU (RTX 5070 Ti; docs/RUN_16GB.md, local/run_64k.sh). Same GGUF, alias, sampling and
+  # seeds as the 32K entries; only the window, max_output_tokens and the GPU differ. The keys are
+  # separate so the 8 GB results are untouched and the response cache (keyed by model key) is
+  # never shared. Role e2_64k: no default model selection picks them up. Qwen3 8B is not included:
+  # its native window is 40,960 tokens, and 64K would need YaRN rope scaling (a model change).
+  - key: local-gptoss-20b-64k
+    display: "gpt-oss 20B (local, 64K, 16 GB)"
+    family: openai-local
+    access: open
+    tier: optional
+    provider: local
+    provider_model_id: "gpt-oss-20b-MXFP4"
+    gguf: {repo: "ggml-org/gpt-oss-20b-GGUF", file: "gpt-oss-20b-MXFP4.gguf",
+           sha256: "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"}
+    released: "2025-08"
+    vision: false
+    context_tokens: 65536       # served -c 65536, all weights on the GPU (native 131,072)
+    max_output_tokens: 65536    # as for the 32K entry: the window bounds prompt + output
+    architecture: "MoE 21B total, 3.6B active"
+    test_time_compute: "reasoning effort (default medium); reasoning not sent by the harness"
+    price: {input: 0, output: 0}
+    price_source: "self-hosted; no per-token cost"
+    sampling_defaults: {temperature: 1.0, top_k: 0, top_p: 1.0, min_p: 0}
+    roles: [e2_64k]
+    local_candidate: true
+
+  - key: local-ministral3-8b-64k
+    display: "Ministral 3 8B (local, 64K, 16 GB)"
+    family: mistral-local
+    access: open
+    tier: optional
+    provider: local
+    provider_model_id: "Ministral-3-8B-Instruct-2512-Q4_K_M"
+    gguf: {repo: "mistralai/Ministral-3-8B-Instruct-2512-GGUF", file: "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+           sha256: "33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761"}
+    released: "2025-12"
+    vision: false               # text-only profile, as local-ministral3-8b-text
+    context_tokens: 65536       # served -c 65536, KV q8_0 (native 262,144)
+    max_output_tokens: 8192
+    architecture: "dense 8B + vision encoder"
+    test_time_compute: "--"
+    price: {input: 0, output: 0}
+    price_source: "self-hosted; no per-token cost"
+    sampling_defaults: {temperature: 0.15, top_k: 40, top_p: 0.9, min_p: 0}
+    roles: [e2_64k]
+    local_candidate: true
+
 # Judge panel for CMBPE (E3): exactly one judge per family.
 # For a cloud run use the four lines below. For a fully local run, comment those out and use
 # the local map instead (needs >= 3 families; local-qwen25vl-7b + local-gemma3-4b give two,

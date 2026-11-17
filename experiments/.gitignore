@@ -22,6 +22,7 @@ runs/local_pipeline/.server
 runs/local_pipeline/.launching
 runs/local_pipeline/.loaded
 runs/local_pipeline/.logline
+runs/local_pipeline_64k/.loaded
 local/run_local.active.sh
 # temporary files the E3 judge and E1/E2 runners write mid-step
 runs/**/*.jsonl.partial

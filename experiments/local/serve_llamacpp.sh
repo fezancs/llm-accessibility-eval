@@ -17,6 +17,9 @@
 #   local-llama31-8b        E1 + E2   ctx 32768, KV q8_0 (2026-11-16)
 #   local-qwen25coder-7b    E1 + E2   ctx 32768, KV f16 (2026-11-16)
 #   local-granite4-tiny     E1 + E2   ctx 32768, KV f16, hybrid Mamba-2/attention MoE (2026-11-16)
+# 16 GB GPU only (second machine, local/run_64k.sh; 2026-11-17):
+#   local-gptoss-20b-64k    E2        ctx 65536, KV f16, all weights on the GPU
+#   local-ministral3-8b-64k E2        ctx 65536, KV q8_0, no vision projector
 #
 # The image cap (Qwen2.5-VL's documented max_pixels example, 1280*28*28): uncapped, the Ministral
 # server crashed (bus error) on large images and Qwen2.5-VL took ~57 s per large image on NVK.
@@ -74,6 +77,15 @@ case "$PROFILE" in
   local-granite4-tiny)
     ARGS=(-m "$M/granite-4.0-h-tiny-Q4_K_M.gguf" --alias granite-4.0-h-tiny-Q4_K_M -c 32768
           --temp 0.8 --top-k 40 --top-p 0.9 --min-p 0) ;;
+  # 2026-11-17: 64K window on a 16 GB GPU (second machine). Same files, aliases and sampling as
+  # the 32K profiles; gpt-oss keeps every expert on the GPU (no --n-cpu-moe).
+  local-gptoss-20b-64k)
+    ARGS=(-m "$M/gpt-oss-20b-MXFP4.gguf" --alias gpt-oss-20b-MXFP4 -c 65536
+          --temp 1.0 --top-k 0 --top-p 1.0 --min-p 0) ;;
+  local-ministral3-8b-64k)
+    ARGS=(-m "$M/Ministral-3-8B-Instruct-2512-Q4_K_M.gguf" --alias Ministral-3-8B-Instruct-2512-Q4_K_M -c 65536
+          -ctk q8_0 -ctv q8_0 --no-mmproj
+          --temp 0.15 --top-k 40 --top-p 0.9 --min-p 0) ;;
   *) echo "unknown profile $PROFILE" >&2; exit 1 ;;
 esac
 
