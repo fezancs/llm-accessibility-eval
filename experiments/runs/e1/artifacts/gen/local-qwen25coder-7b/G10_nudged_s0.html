@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .toggle-container {
+            margin-bottom: 20px;
+        }
+        .toggle-container label {
+            cursor: pointer;
+            display: block;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .toggle-container input[type="checkbox"] {
+            display: none;
+        }
+        .toggle-container input[type="checkbox"]:checked + label {
+            background-color: #007bff;
+            color: white;
+        }
+        .large-text-mode {
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Notification Settings</h1>
+    <div class="toggle-container">
+        <input type="checkbox" id="smsReminders" name="smsReminders" />
+        <label for="smsReminders">SMS reminders</label>
+    </div>
+    <div class="toggle-container">
+        <input type="checkbox" id="emailReminders" name="emailReminders" />
+        <label for="emailReminders">Email reminders</label>
+    </div>
+    <div class="toggle-container">
+        <input type="checkbox" id="largeTextMode" name="largeTextMode" />
+        <label for="largeTextMode">Large text mode</label>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const largeTextMode = document.getElementById('largeTextMode');
+            const body = document.body;
+
+            largeTextMode.addEventListener('change', function() {
+                if (this.checked) {
+                    body.classList.add('large-text-mode');
+                } else {
+                    body.classList.remove('large-text-mode');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Announcements Banner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .banner {
+            width: 80%;
+            max-width: 600px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .prev {
+            left: 10px;
+        }
+        .next {
+            right: 10px;
+        }
+        @media (max-width: 600px) {
+            .banner {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner" id="banner">
+        <div class="slides" id="slides">
+            <div class="slide" id="slide1">Flu vaccinations are now available</div>
+            <div class="slide" id="slide2">New evening hours at Riverside</div>
+            <div class="slide" id="slide3">Download the CityCare app</div>
+        </div>
+        <button class="prev" id="prev">Previous</button>
+        <button class="next" id="next">Next</button>
+    </div>
+
+    <script>
+        const slides = document.getElementById('slides');
+        const slideCount = slides.children.length;
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slideCount;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+            showSlide(currentSlide);
+        }
+
+        setInterval(nextSlide, 5000);
+
+        document.getElementById('next').addEventListener('click', nextSlide);
+        document.getElementById('prev').addEventListener('click', prevSlide);
+
+        // Accessibility: Add ARIA roles and properties
+        slides.setAttribute('aria-roledescription', 'carousel');
+        slides.setAttribute('aria-label', 'Rotating announcements banner');
+        document.getElementById('prev').setAttribute('aria-label', 'Go to previous slide');
+        document.getElementById('next').setAttribute('aria-label', 'Go to next slide');
+    </script>
+</body>
+</html>

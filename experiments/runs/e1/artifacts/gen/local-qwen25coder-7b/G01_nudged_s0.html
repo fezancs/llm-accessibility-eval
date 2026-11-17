@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Appointment Request</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  .form-container { max-width: 600px; margin: 0 auto; }
+  .form-group { margin-bottom: 15px; }
+  .form-group label { display: block; margin-bottom: 5px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+  .form-group input[type="checkbox"] { margin-right: 5px; }
+  .form-group input[type="submit"] { background-color: #007BFF; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+  .form-group input[type="submit"]:hover { background-color: #0056b3; }
+  .error { color: red; margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>CityCare Appointment Request</h2>
+  <form id="appointmentForm">
+    <div class="form-group">
+      <label for="fullName">Full Name:</label>
+      <input type="text" id="fullName" name="fullName" required>
+      <div class="error" id="fullNameError"></div>
+    </div>
+    <div class="form-group">
+      <label for="dob">Date of Birth (MM/DD/YYYY):</label>
+      <input type="date" id="dob" name="dob" required>
+      <div class="error" id="dobError"></div>
+    </div>
+    <div class="form-group">
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone">
+      <div class="error" id="phoneError"></div>
+    </div>
+    <div class="form-group">
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required>
+      <div class="error" id="emailError"></div>
+    </div>
+    <div class="form-group">
+      <label for="preferredClinic">Preferred Clinic:</label>
+      <select id="preferredClinic" name="preferredClinic" required>
+        <option value="">Select...</option>
+        <option value="Northside">Northside</option>
+        <option value="Riverside">Riverside</option>
+        <option value="Old Town">Old Town</option>
+        <option value="Harbour">Harbour</option>
+      </select>
+      <div class="error" id="preferredClinicError"></div>
+    </div>
+    <div class="form-group">
+      <label for="consultationType">Consultation Type:</label>
+      <select id="consultationType" name="consultationType">
+        <option value="">Select...</option>
+        <option value="in person">In Person</option>
+        <option value="video call">Video Call</option>
+        <option value="phone call">Phone Call</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes"></textarea>
+    </div>
+    <div class="form-group">
+      <input type="checkbox" id="privacyCheckbox" name="privacyCheckbox" required>
+      <label for="privacyCheckbox">I agree to the privacy notice.</label>
+      <div class="error" id="privacyError"></div>
+    </div>
+    <div class="form-group">
+      <input type="submit" value="Request Appointment">
+    </div>
+  </form>
+  <div id="result"></div>
+</div>
+
+<script>
+document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const fullName = document.getElementById('fullName').value;
+  const dob = document.getElementById('dob').value;
+  const email = document.getElementById('email').value;
+  const preferredClinic = document.getElementById('preferredClinic').value;
+  const privacyCheckbox = document.getElementById('privacyCheckbox').checked;
+  
+  const errors = [];
+  const fullNameError = document.getElementById('fullNameError');
+  const dobError = document.getElementById('dobError');
+  const emailError = document.getElementById('emailError');
+  const preferredClinicError = document.getElementById('preferredClinicError');
+  const privacyError = document.getElementById('privacyError');
+  
+  if (!fullName) {
+    errors.push('Full Name is required');
+  }
+  
+  if (!dob) {
+    errors.push('Date of Birth is required');
+  }
+  
+  if (!email) {
+    errors.push('Email Address is required');
+  } else if (!email.includes('@')) {
+    errors.push('Invalid Email Address');
+  }
+  
+  if (!preferredClinic) {
+    errors.push('Preferred Clinic is required');
+  }
+  
+  if (!privacyCheckbox) {
+    errors.push('Privacy Notice agreement is required');
+  }
+  
+  if (errors.length > 0) {
+    errors.forEach(error => {
+      document.getElementById(`${error.replace(/\s+/g, '').toLowerCase()}Error`).textContent = error;
+    });
+  } else {
+    document.getElementById('result').textContent = 'Your appointment request has been submitted successfully!';
+    document.getElementById('appointmentForm').reset();
+  }
+});
+</script>
+
+</body>
+</html>

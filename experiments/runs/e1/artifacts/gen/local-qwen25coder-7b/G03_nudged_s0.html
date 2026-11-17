@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Services</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+  .tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+  }
+  .tab {
+    cursor: pointer;
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    background-color: #f1f1f1;
+    border-bottom: none;
+    outline: none;
+  }
+  .tab.active {
+    background-color: #fff;
+    border-bottom: 2px solid #007BFF;
+  }
+  .tab-content {
+    display: none;
+    padding: 20px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+  }
+  .tab-content.active {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <div class="tab active" onclick="openTab(event, 'Vaccinations')">Vaccinations</div>
+  <div class="tab" onclick="openTab(event, 'Check-ups')">Check-ups</div>
+  <div class="tab" onclick="openTab(event, 'Pharmacy')">Pharmacy</div>
+</div>
+
+<div id="Vaccinations" class="tab-content active">
+  <h2>Vaccinations</h2>
+  <p>CityCare offers a wide range of vaccinations to protect you and your community. From routine childhood vaccines to travel vaccinations, we have you covered.</p>
+</div>
+
+<div id="Check-ups" class="tab-content">
+  <h2>Check-ups</h2>
+  <p>Regular check-ups with our healthcare professionals ensure that you are healthy and can catch any issues early. Book your next appointment today.</p>
+</div>
+
+<div id="Pharmacy" class="tab-content">
+  <h2>Pharmacy</h2>
+  <p>CityCare Pharmacy provides a convenient way to access prescription medications. Our friendly staff can help you find the right medicine and fill your prescriptions.</p>
+</div>
+
+<script>
+function openTab(evt, tabName) {
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tab-content");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].classList.remove("active");
+  }
+  tablinks = document.getElementsByClassName("tab");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].classList.remove("active");
+  }
+  document.getElementById(tabName).classList.add("active");
+  evt.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>

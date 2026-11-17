@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .toggle-label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        .toggle {
+            width: 50px;
+            height: 26px;
+            background-color: #ccc;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .toggle:before {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 4px;
+            transition: transform 0.3s;
+        }
+        .toggle.active {
+            background-color: #2196F3;
+        }
+        .toggle.active:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <h1>Notification Settings</h1>
+    <div class="toggle-label">
+        <span>SMS reminders</span>
+        <div class="toggle" onclick="toggleSetting('sms')">
+            <div class="toggle-label"></div>
+        </div>
+    </div>
+    <div class="toggle-label">
+        <span>Email reminders</span>
+        <div class="toggle" onclick="toggleSetting('email')">
+            <div class="toggle-label"></div>
+        </div>
+    </div>
+    <div class="toggle-label">
+        <span>Large text mode</span>
+        <div class="toggle" onclick="toggleSetting('largeText')">
+            <div class="toggle-label"></div>
+        </div>
+    </div>
+
+    <script>
+        const settings = {
+            sms: false,
+            email: false,
+            largeText: false
+        };
+
+        function toggleSetting(setting) {
+            settings[setting] = !settings[setting];
+            const toggleElement = document.querySelector(`.toggle.${setting}`);
+            toggleElement.classList.toggle('active', settings[setting]);
+
+            if (settings.largeText) {
+                document.body.style.fontSize = '24px';
+            } else {
+                document.body.style.fontSize = '16px';
+            }
+        }
+    </script>
+</body>
+</html>

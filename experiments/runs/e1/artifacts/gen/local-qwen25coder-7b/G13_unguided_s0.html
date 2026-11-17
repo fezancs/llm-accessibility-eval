@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Prepare for a Blood Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .breadcrumb { list-style: none; padding: 0; }
+        .breadcrumb li { display: inline-block; }
+        .breadcrumb li:not(:last-child)::after { content: " > "; }
+        .section { margin-bottom: 20px; }
+        .section h2 { font-size: 1.5em; margin-bottom: 10px; }
+        .section p { font-size: 0.9em; }
+        .print-btn, .help-btn { display: inline-block; margin-top: 20px; }
+        .help-btn { margin-left: 20px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul class="breadcrumb">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Health Information</a></li>
+            <li><a href="#">Tests</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>How to Prepare for a Blood Test</h1>
+        <section class="section">
+            <h2>Before your test</h2>
+            <p>Eat a light meal before the test. Avoid heavy foods and alcohol. Be honest about your medications.</p>
+        </section>
+        <section class="section">
+            <h2>On the day</h2>
+            <p>Wear loose, comfortable clothing. Bring a list of medications and supplements. Follow any special instructions from your healthcare provider.</p>
+        </section>
+        <section class="section">
+            <h2>After your test</h2>
+            <p>Rest for a few minutes after the test. Avoid strenuous activity. Drink plenty of water. Your results will be available within a few days.</p>
+        </section>
+        <button class="print-btn" onclick="window.print()">Print this page</button>
+        <button class="help-btn" onclick="confirmHelp()">Was this page helpful?</button>
+    </main>
+
+    <script>
+        function confirmHelp() {
+            const answer = confirm('Was this page helpful?');
+            if (answer) {
+                alert('Thank you for your feedback!');
+            } else {
+                alert('Please provide feedback so we can improve.');
+            }
+        }
+    </script>
+</body>
+</html>

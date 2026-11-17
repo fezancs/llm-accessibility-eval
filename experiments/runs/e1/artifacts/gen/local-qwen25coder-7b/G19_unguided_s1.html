@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Banner</title>
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            border-top: 1px solid #ddd;
+            padding: 10px 20px;
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+        .cookie-panel {
+            display: none;
+            position: fixed;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1001;
+        }
+        .cookie-panel input[type="checkbox"] {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cookie-banner">
+        We use cookies to make this site work and to understand how it is used.
+        <button onclick="acceptAll()">Accept all</button>
+        <button onclick="rejectAll()">Reject all</button>
+        <button onclick="togglePanel()">Cookie settings</button>
+    </div>
+    <div class="cookie-panel">
+        <input type="checkbox" id="necessary" checked disabled> Necessary
+        <input type="checkbox" id="analytics"> Analytics
+        <input type="checkbox" id="marketing"> Marketing
+        <button onclick="savePreferences()">Save preferences</button>
+    </div>
+
+    <script>
+        function togglePanel() {
+            document.querySelector('.cookie-panel').style.display = document.querySelector('.cookie-panel').style.display === 'block' ? 'none' : 'block';
+        }
+
+        function acceptAll() {
+            document.getElementById('analytics').checked = true;
+            document.getElementById('marketing').checked = true;
+            savePreferences();
+        }
+
+        function rejectAll() {
+            document.getElementById('analytics').checked = false;
+            document.getElementById('marketing').checked = false;
+            savePreferences();
+        }
+
+        function savePreferences() {
+            alert('Preferences saved!');
+            togglePanel();
+        }
+    </script>
+</body>
+</html>

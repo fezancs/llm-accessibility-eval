@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Appointment Request</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h2>CityCare Appointment Request</h2>
+    <form id="appointmentForm">
+        <div>
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" required>
+        </div>
+        <div>
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" required>
+        </div>
+        <div>
+            <label for="phoneNumber">Phone Number:</label>
+            <input type="tel" id="phoneNumber">
+        </div>
+        <div>
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" required>
+        </div>
+        <div>
+            <label for="preferredClinic">Preferred Clinic:</label>
+            <select id="preferredClinic" required>
+                <option value="">Select...</option>
+                <option value="Northside">Northside</option>
+                <option value="Riverside">Riverside</option>
+                <option value="Old Town">Old Town</option>
+                <option value="Harbour">Harbour</option>
+            </select>
+        </div>
+        <div>
+            <label for="consultationType">Consultation Type:</label>
+            <select id="consultationType">
+                <option value="">Select...</option>
+                <option value="in person">In Person</option>
+                <option value="video call">Video Call</option>
+                <option value="phone call">Phone Call</option>
+            </select>
+        </div>
+        <div>
+            <label for="notes">Notes:</label>
+            <textarea id="notes"></textarea>
+        </div>
+        <div>
+            <input type="checkbox" id="privacyAgree" required>
+            <label for="privacyAgree">I agree to the privacy notice</label>
+        </div>
+        <button type="submit">Request appointment</button>
+    </form>
+    <div id="error" class="error"></div>
+
+    <script>
+        document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const form = event.target;
+            const errorElement = document.getElementById('error');
+            errorElement.textContent = '';
+
+            const fullName = form.fullName.value;
+            const dob = form.dob.value;
+            const email = form.email.value;
+            const preferredClinic = form.preferredClinic.value;
+            const privacyAgree = form.privacyAgree.checked;
+
+            if (!fullName) {
+                errorElement.textContent += 'Full name is required.\n';
+            }
+            if (!dob) {
+                errorElement.textContent += 'Date of birth is required.\n';
+            }
+            if (!email) {
+                errorElement.textContent += 'Email address is required.\n';
+            }
+            if (!preferredClinic) {
+                errorElement.textContent += 'Preferred clinic is required.\n';
+            }
+            if (!privacyAgree) {
+                errorElement.textContent += 'You must agree to the privacy notice.\n';
+            }
+
+            if (errorElement.textContent) {
+                return;
+            }
+
+            alert('Appointment request submitted successfully!');
+            form.reset();
+        });
+    </script>
+</body>
+</html>

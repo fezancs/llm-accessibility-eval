@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File Upload Area</title>
+<style>
+  .upload-area {
+    border: 2px dashed #ccc;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .file-list {
+    list-style-type: none;
+    padding: 0;
+  }
+  .file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+  }
+  .file-name {
+    flex-grow: 1;
+  }
+  .file-remove {
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="upload-area" id="upload-area">
+  <p>Drag and drop files here or <span class="file-upload">click to select</span></p>
+  <input type="file" id="file-input" multiple style="display: none;">
+</div>
+<ul class="file-list" id="file-list"></ul>
+
+<script>
+  const uploadArea = document.getElementById('upload-area');
+  const fileInput = document.getElementById('file-input');
+  const fileList = document.getElementById('file-list');
+
+  uploadArea.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', (event) => {
+    const files = event.target.files;
+    for (let i = 0; i < files.length; i++) {
+      addFile(files[i]);
+    }
+  });
+
+  uploadArea.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    uploadArea.style.borderColor = '#007bff';
+  });
+
+  uploadArea.addEventListener('dragleave', () => {
+    uploadArea.style.borderColor = '#ccc';
+  });
+
+  uploadArea.addEventListener('drop', (event) => {
+    event.preventDefault();
+    uploadArea.style.borderColor = '#ccc';
+    const files = event.dataTransfer.files;
+    for (let i = 0; i < files.length; i++) {
+      addFile(files[i]);
+    }
+  });
+
+  function addFile(file) {
+    const li = document.createElement('li');
+    li.className = 'file-item';
+
+    const fileName = document.createElement('span');
+    fileName.className = 'file-name';
+    fileName.textContent = file.name;
+
+    const fileSize = document.createElement('span');
+    fileSize.textContent = formatSize(file.size);
+
+    const fileRemove = document.createElement('span');
+    fileRemove.className = 'file-remove';
+    fileRemove.textContent = 'x';
+    fileRemove.addEventListener('click', () => removeFile(li));
+
+    li.appendChild(fileName);
+    li.appendChild(fileSize);
+    li.appendChild(fileRemove);
+
+    fileList.appendChild(li);
+  }
+
+  function formatSize(bytes) {
+    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+    if (bytes === 0) return '0 Byte';
+    const i = Math.floor(Math.log(bytes) / Math.log(1024));
+    return parseFloat((bytes / Math.pow(1024, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  function removeFile(item) {
+    fileList.removeChild(item);
+  }
+</script>
+
+</body>
+</html>

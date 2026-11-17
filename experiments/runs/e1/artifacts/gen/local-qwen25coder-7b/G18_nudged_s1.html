@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .progress-step {
+            width: 30%;
+            text-align: center;
+            background-color: #ccc;
+            padding: 10px 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .progress-step.active {
+            background-color: #007BFF;
+            color: white;
+        }
+        .form-step {
+            display: none;
+        }
+        .form-step.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .form-group button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .form-group button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress">
+        <div class="progress-step active" onclick="showStep(1)">Name & DOB</div>
+        <div class="progress-step" onclick="showStep(2)">Phone & Email</div>
+        <div class="progress-step" onclick="showStep(3)">Review</div>
+    </div>
+    <form id="registrationForm">
+        <div class="form-step active" id="step1">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <button type="button" onclick="showStep(2)">Next</button>
+        </div>
+        <div class="form-step" id="step2">
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required>
+                <small>Format: 123-456-7890</small>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <button type="button" onclick="showStep(1)">Back</button>
+            <button type="button" onclick="showStep(3)">Next</button>
+        </div>
+        <div class="form-step" id="step3">
+            <div class="form-group">
+                <label for="reviewName">Name</label>
+                <input type="text" id="reviewName" name="reviewName" disabled>
+            </div>
+            <div class="form-group">
+                <label for="reviewDOB">Date of Birth</label>
+                <input type="date" id="reviewDOB" name="reviewDOB" disabled>
+            </div>
+            <div class="form-group">
+                <label for="reviewPhone">Phone</label>
+                <input type="tel" id="reviewPhone" name="reviewPhone" disabled>
+            </div>
+            <div class="form-group">
+                <label for="reviewEmail">Email</label>
+                <input type="email" id="reviewEmail" name="reviewEmail" disabled>
+            </div>
+            <button type="button" onclick="showStep(2)">Back</button>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+
+    <script>
+        function showStep(step) {
+            const steps = document.querySelectorAll('.form-step');
+            steps.forEach((step) => step.classList.remove('active'));
+            steps[step - 1].classList.add('active');
+
+            const progressSteps = document.querySelectorAll('.progress-step');
+            progressSteps.forEach((step) => step.classList.remove('active'));
+            progressSteps[step - 1].classList.add('active');
+
+            if (step === 3) {
+                const form = document.getElementById('registrationForm');
+                const name = document.getElementById('name').value;
+                const dob = document.getElementById('dob').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                document.getElementById('reviewName').value = name;
+                document.getElementById('reviewDOB').value = dob;
+                document.getElementById('reviewPhone').value = phone;
+                document.getElementById('reviewEmail').value = email;
+            }
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Form submitted successfully!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #333;
+                color: #fff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Notification Settings</h1>
+        <label>
+            <input type="checkbox" id="smsReminders" aria-label="Enable SMS Reminders">
+            SMS reminders
+        </label>
+        <label>
+            <input type="checkbox" id="emailReminders" aria-label="Enable Email Reminders">
+            Email reminders
+        </label>
+        <label>
+            <input type="checkbox" id="largeTextMode" aria-label="Enable Large Text Mode" onchange="toggleLargeText()">
+            Large text mode
+        </label>
+    </div>
+    <script>
+        function toggleLargeText() {
+            const largeTextMode = document.getElementById('largeTextMode');
+            const body = document.body;
+            if (largeTextMode.checked) {
+                body.style.fontSize = '1.5em';
+            } else {
+                body.style.fontSize = '1em';
+            }
+        }
+    </script>
+</body>
+</html>

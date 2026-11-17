@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referral Letter Upload</title>
+<style>
+  .upload-area {
+    border: 2px dashed #ccc;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .upload-area:hover {
+    border-color: #666;
+  }
+  .file-list {
+    margin-top: 20px;
+  }
+  .file-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .file-name {
+    flex-grow: 1;
+  }
+  .file-size {
+    margin-right: 10px;
+  }
+  .remove-btn {
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="upload-area" id="uploadArea">
+  <p>Drag and drop a referral letter here, or click to select a file</p>
+  <input type="file" id="fileInput" style="display: none;" multiple>
+</div>
+<div class="file-list" id="fileList"></div>
+
+<script>
+  document.getElementById('uploadArea').addEventListener('click', () => {
+    document.getElementById('fileInput').click();
+  });
+
+  document.getElementById('fileInput').addEventListener('change', (event) => {
+    const files = event.target.files;
+    const fileList = document.getElementById('fileList');
+    fileList.innerHTML = '';
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const fileItem = document.createElement('div');
+      fileItem.className = 'file-item';
+
+      const fileName = document.createElement('span');
+      fileName.className = 'file-name';
+      fileName.textContent = file.name;
+
+      const fileSize = document.createElement('span');
+      fileSize.className = 'file-size';
+      fileSize.textContent = `${file.size} bytes`;
+
+      const removeBtn = document.createElement('span');
+      removeBtn.className = 'remove-btn';
+      removeBtn.textContent = 'x';
+      removeBtn.addEventListener('click', () => {
+        fileList.removeChild(fileItem);
+      });
+
+      fileItem.appendChild(fileName);
+      fileItem.appendChild(fileSize);
+      fileItem.appendChild(removeBtn);
+      fileList.appendChild(fileItem);
+    }
+  });
+</script>
+
+</body>
+</html>

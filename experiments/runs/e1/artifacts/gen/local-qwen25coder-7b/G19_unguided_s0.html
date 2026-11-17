@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Consent Banner</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #f8f9fa;
+    padding: 10px 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  }
+  .cookie-banner button {
+    margin: 0 10px;
+    padding: 5px 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .cookie-banner button:hover {
+    background-color: #0056b3;
+  }
+  .cookie-settings {
+    display: none;
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    z-index: 1000;
+  }
+  .cookie-settings input[type="checkbox"] {
+    margin-right: 10px;
+  }
+  .cookie-settings button {
+    margin-top: 20px;
+    padding: 5px 10px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .cookie-settings button:hover {
+    background-color: #218838;
+  }
+</style>
+</head>
+<body>
+
+<div class="cookie-banner">
+  We use cookies to make this site work and to understand how it is used.
+  <button onclick="acceptAllCookies()">Accept all</button>
+  <button onclick="rejectAllCookies()">Reject all</button>
+  <button onclick="openSettings()">Cookie settings</button>
+</div>
+
+<div class="cookie-settings" id="cookieSettings">
+  <h3>Cookie Settings</h3>
+  <label>
+    <input type="checkbox" checked disabled>Necessary
+  </label>
+  <label>
+    <input type="checkbox" id="analytics">Analytics
+  </label>
+  <label>
+    <input type="checkbox" id="marketing">Marketing
+  </label>
+  <button onclick="savePreferences()">Save preferences</button>
+</div>
+
+<script>
+  function acceptAllCookies() {
+    document.cookie = "acceptAll=true; path=/";
+    document.cookie = "analytics=true; path=/";
+    document.cookie = "marketing=true; path=/";
+    document.querySelector('.cookie-banner').style.display = 'none';
+  }
+
+  function rejectAllCookies() {
+    document.cookie = "acceptAll=false; path=/";
+    document.cookie = "analytics=false; path=/";
+    document.cookie = "marketing=false; path=/";
+    document.querySelector('.cookie-banner').style.display = 'none';
+  }
+
+  function openSettings() {
+    document.querySelector('.cookie-settings').style.display = 'block';
+  }
+
+  function savePreferences() {
+    let analytics = document.getElementById('analytics').checked;
+    let marketing = document.getElementById('marketing').checked;
+    document.cookie = `analytics=${analytics}; path=/`;
+    document.cookie = `marketing=${marketing}; path=/`;
+    document.querySelector('.cookie-settings').style.display = 'none';
+  }
+
+  window.onload = function() {
+    let cookies = document.cookie.split(';').map(cookie => cookie.trim());
+    let acceptAll = cookies.some(cookie => cookie.startsWith('acceptAll=true'));
+    let analytics = cookies.some(cookie => cookie.startsWith('analytics=true'));
+    let marketing = cookies.some(cookie => cookie.startsWith('marketing=true'));
+
+    if (acceptAll) {
+      document.querySelector('.cookie-banner').style.display = 'none';
+    } else {
+      document.querySelector('.cookie-settings').style.display = 'block';
+      document.getElementById('analytics').checked = analytics;
+      document.getElementById('marketing').checked = marketing;
+    }
+  }
+</script>
+
+</body>
+</html>

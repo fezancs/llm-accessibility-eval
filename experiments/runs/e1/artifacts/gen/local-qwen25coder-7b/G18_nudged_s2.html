@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .step-container {
+            display: none;
+        }
+        .step-container.active {
+            display: block;
+        }
+        .progress-indicator {
+            margin-bottom: 20px;
+        }
+        .progress-indicator span {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .progress-indicator span.active {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-indicator">
+        <span class="active" data-step="1"></span>
+        <span data-step="2"></span>
+        <span data-step="3"></span>
+    </div>
+    <form id="registrationForm">
+        <div class="step-container active" data-step="1">
+            <h2>Step 1: Name and Date of Birth</h2>
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" required>
+            <button type="button" onclick="nextStep(1)">Next</button>
+        </div>
+        <div class="step-container" data-step="2">
+            <h2>Step 2: Phone and Email</h2>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+            <button type="button" onclick="prevStep(2)">Back</button>
+            <button type="button" onclick="nextStep(2)">Next</button>
+        </div>
+        <div class="step-container" data-step="3">
+            <h2>Step 3: Review and Submit</h2>
+            <p>Name: <span id="reviewName"></span></p>
+            <p>Date of Birth: <span id="reviewDOB"></span></p>
+            <p>Phone: <span id="reviewPhone"></span></p>
+            <p>Email: <span id="reviewEmail"></span></p>
+            <button type="button" onclick="prevStep(3)">Back</button>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+
+    <script>
+        const steps = document.querySelectorAll('.step-container');
+        const progressIndicators = document.querySelectorAll('.progress-indicator span');
+
+        function showStep(stepNumber) {
+            steps.forEach(step => step.classList.remove('active'));
+            steps[stepNumber - 1].classList.add('active');
+            progressIndicators.forEach(indicator => indicator.classList.remove('active'));
+            progressIndicators[stepNumber - 1].classList.add('active');
+        }
+
+        function nextStep(currentStep) {
+            if (currentStep === 1 && document.getElementById('name').value && document.getElementById('dob').value) {
+                showStep(2);
+                document.getElementById('reviewName').textContent = document.getElementById('name').value;
+                document.getElementById('reviewDOB').textContent = document.getElementById('dob').value;
+            } else if (currentStep === 2 && document.getElementById('phone').value && document.getElementById('email').value) {
+                showStep(3);
+                document.getElementById('reviewPhone').textContent = document.getElementById('phone').value;
+                document.getElementById('reviewEmail').textContent = document.getElementById('email').value;
+            }
+        }
+
+        function prevStep(currentStep) {
+            showStep(currentStep - 1);
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Form submitted successfully!');
+        });
+    </script>
+</body>
+</html>

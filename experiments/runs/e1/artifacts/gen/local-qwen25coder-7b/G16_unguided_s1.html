@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient ID Form</title>
+<style>
+  .form-container {
+    display: flex;
+    align-items: center;
+  }
+  .form-field {
+    margin-right: 10px;
+  }
+  .question-mark {
+    color: #007bff;
+    cursor: pointer;
+  }
+  .tooltip {
+    visibility: hidden;
+    width: 220px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%; /* Position the tooltip above the text */
+    left: 50%;
+    margin-left: -110px; /* Use half of the width (110px) to center */
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: black transparent transparent transparent;
+  }
+  .form-field:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="form-field">
+    <label for="patient-id">Patient ID number</label>
+    <input type="text" id="patient-id" name="patient-id">
+  </div>
+  <div class="question-mark" title="Your 10-digit patient ID is printed on your clinic card.">?</div>
+  <div class="tooltip">
+    Your 10-digit patient ID is printed on your clinic card.
+  </div>
+</div>
+
+</body>
+</html>

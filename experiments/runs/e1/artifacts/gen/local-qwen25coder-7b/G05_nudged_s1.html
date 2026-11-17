@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav {
+            list-style: none;
+            display: flex;
+        }
+        .nav li {
+            margin-left: 20px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #fff;
+        }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        @media (max-width: 600px) {
+            .nav {
+                display: none;
+            }
+            .nav.active {
+                display: flex;
+            }
+            .menu-button {
+                display: block;
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">CityCare</div>
+        <button class="menu-button" onclick="toggleNav()">☰</button>
+        <ul class="nav" id="nav">
+            <li><a href="#home">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Services</a>
+                <div class="dropdown-content">
+                    <a href="#vaccinations">Vaccinations</a>
+                    <a href="#check-ups">Check-ups</a>
+                    <a href="#pharmacy">Pharmacy</a>
+                    <a href="#mental-health">Mental Health</a>
+                </div>
+            </li>
+            <li><a href="#appointments">Appointments</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </header>
+    <script>
+        function toggleNav() {
+            var nav = document.getElementById("nav");
+            if (nav.classList.contains("active")) {
+                nav.classList.remove("active");
+            } else {
+                nav.classList.add("active");
+            }
+        }
+    </script>
+</body>
+</html>

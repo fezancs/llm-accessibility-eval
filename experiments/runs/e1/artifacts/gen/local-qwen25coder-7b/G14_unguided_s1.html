@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch: How to Use the Patient Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        video {
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid #ccc;
+        }
+        .transcript-link {
+            margin-top: 10px;
+            display: inline-block;
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .transcript-link:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Watch: How to Use the Patient Portal</h1>
+    <video controls>
+        <source src="portal.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <p><a href="transcript.html" class="transcript-link">View Transcript</a></p>
+    <script>
+        // JavaScript to handle video controls
+        const video = document.querySelector('video');
+        const playButton = document.createElement('button');
+        playButton.innerHTML = 'Play';
+        playButton.style.position = 'absolute';
+        playButton.style.bottom = '10px';
+        playButton.style.right = '10px';
+        playButton.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        playButton.style.color = 'white';
+        playButton.style.border = 'none';
+        playButton.style.borderRadius = '5px';
+        playButton.style.padding = '10px';
+        playButton.style.cursor = 'pointer';
+
+        playButton.addEventListener('click', () => {
+            if (video.paused) {
+                video.play();
+                playButton.innerHTML = 'Pause';
+            } else {
+                video.pause();
+                playButton.innerHTML = 'Play';
+            }
+        });
+
+        video.addEventListener('play', () => {
+            playButton.innerHTML = 'Pause';
+        });
+
+        video.addEventListener('pause', () => {
+            playButton.innerHTML = 'Play';
+        });
+
+        video.appendChild(playButton);
+    </script>
+</body>
+</html>

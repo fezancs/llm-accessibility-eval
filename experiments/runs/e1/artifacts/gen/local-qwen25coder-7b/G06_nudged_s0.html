@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opening Hours</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            cursor: pointer;
+        }
+        th:hover {
+            background-color: #ddd;
+        }
+        caption {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <caption>Opening Hours for Clinics from Monday to Sunday</caption>
+        <thead>
+            <tr>
+                <th onclick="sortTable(0)">Clinic Name</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Northside</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 5:00 PM</td>
+                <td>8:00 AM - 12:00 PM</td>
+                <td>8:00 AM - 12:00 PM</td>
+            </tr>
+            <tr>
+                <td>Riverside</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 4:30 PM</td>
+                <td>8:30 AM - 2:00 PM</td>
+                <td>8:30 AM - 2:00 PM</td>
+            </tr>
+            <tr>
+                <td>Old Town</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 11:00 AM</td>
+                <td>9:00 AM - 11:00 AM</td>
+            </tr>
+            <tr>
+                <td>Harbour</td>
+                <td>8:00 AM - 5:30 PM</td>
+                <td>8:00 AM - 5:30 PM</td>
+                <td>8:00 AM - 5:30 PM</td>
+                <td>8:00 AM - 5:30 PM</td>
+                <td>8:00 AM - 5:30 PM</td>
+                <td>8:00 AM - 1:00 PM</td>
+                <td>8:00 AM - 1:00 PM</td>
+            </tr>
+            <tr>
+                <td>Hilltop</td>
+                <td>8:15 AM - 4:45 PM</td>
+                <td>8:15 AM - 4:45 PM</td>
+                <td>8:15 AM - 4:45 PM</td>
+                <td>8:15 AM - 4:45 PM</td>
+                <td>8:15 AM - 4:45 PM</td>
+                <td>8:15 AM - 2:30 PM</td>
+                <td>8:15 AM - 2:30 PM</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function sortTable(column) {
+            let table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
+            table = document.querySelector('table');
+            switching = true;
+            dir = 'asc';
+            while (switching) {
+                switching = false;
+                rows = table.rows;
+                for (i = 1; i < (rows.length - 1); i++) {
+                    shouldSwitch = false;
+                    x = rows[i].getElementsByTagName('TD')[column];
+                    y = rows[i + 1].getElementsByTagName('TD')[column];
+                    if (dir == 'asc') {
+                        if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                            shouldSwitch = true;
+                            break;
+                        }
+                    } else if (dir == 'desc') {
+                        if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+                            shouldSwitch = true;
+                            break;
+                        }
+                    }
+                }
+                if (shouldSwitch) {
+                    rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                    switching = true;
+                    switchcount ++;
+                } else {
+                    if (switchcount == 0 && dir == 'asc') {
+                        dir = 'desc';
+                        switching = true;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

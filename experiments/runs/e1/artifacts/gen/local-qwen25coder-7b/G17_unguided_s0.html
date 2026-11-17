@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .upload-area {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+        }
+        .upload-area.dragover {
+            border-color: blue;
+        }
+        .file-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        .file-name {
+            flex-grow: 1;
+        }
+        .file-size {
+            margin-right: 10px;
+        }
+        .remove-btn {
+            cursor: pointer;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-area" id="uploadArea">
+        <p>Drag & Drop a file here or click to select</p>
+        <input type="file" id="fileInput" style="display: none;">
+    </div>
+    <ul class="file-list" id="fileList"></ul>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (event) => {
+            const files = event.target.files;
+            for (let i = 0; i < files.length; i++) {
+                addFileToList(files[i]);
+            }
+        });
+
+        uploadArea.addEventListener('dragover', (event) => {
+            event.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (event) => {
+            event.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = event.dataTransfer.files;
+            for (let i = 0; i < files.length; i++) {
+                addFileToList(files[i]);
+            }
+        });
+
+        function addFileToList(file) {
+            const li = document.createElement('li');
+            li.className = 'file-item';
+            li.innerHTML = `
+                <span class="file-name">${file.name}</span>
+                <span class="file-size">${file.size} bytes</span>
+                <span class="remove-btn" onclick="removeFile(this)">x</span>
+            `;
+            fileList.appendChild(li);
+        }
+
+        function removeFile(button) {
+            const li = button.parentElement;
+            fileList.removeChild(li);
+        }
+    </script>
+</body>
+</html>

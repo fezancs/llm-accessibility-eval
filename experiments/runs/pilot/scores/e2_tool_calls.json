@@ -59,6 +59,26 @@
    "rate": 0.0
   }
  },
+ "local-qwen25coder-7b": {
+  "all": {
+   "tool_calls": 0,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": null
+  },
+  "fresh": {
+   "tool_calls": 0,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": null
+  },
+  "session": {
+   "tool_calls": 0,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": null
+  }
+ },
  "local-qwen3-8b": {
   "all": {
    "tool_calls": 34,

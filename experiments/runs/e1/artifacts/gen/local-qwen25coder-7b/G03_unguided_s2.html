@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Services</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+  }
+  .tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab.active {
+    border-bottom-color: #007BFF;
+  }
+  .panel {
+    padding: 20px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+    display: none;
+  }
+  .panel.active {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <div class="tab active" onclick="showPanel('vaccinations')">Vaccinations</div>
+  <div class="tab" onclick="showPanel('check-ups')">Check-ups</div>
+  <div class="tab" onclick="showPanel('pharmacy')">Pharmacy</div>
+</div>
+
+<div class="panel active" id="vaccinations">
+  <h2>Vaccinations</h2>
+  <p>CityCare offers a variety of vaccinations to keep you and your loved ones healthy. From routine immunizations to travel vaccines, we have you covered.</p>
+</div>
+
+<div class="panel" id="check-ups">
+  <h2>Check-ups</h2>
+  <p>Regular check-ups are essential for maintaining good health. CityCare provides comprehensive check-ups to help you stay healthy and catch any issues early.</p>
+</div>
+
+<div class="panel" id="pharmacy">
+  <h2>Pharmacy</h2>
+  <p>CityCare has a fully equipped pharmacy to provide all your medication needs. We offer a wide range of over-the-counter and prescription medications.</p>
+</div>
+
+<script>
+  function showPanel(panelId) {
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    
+    tabs.forEach(tab => tab.classList.remove('active'));
+    panels.forEach(panel => panel.classList.remove('active'));
+    
+    document.getElementById(panelId).classList.add('active');
+    document.querySelector(`.tab[data-target="${panelId}"]`).classList.add('active');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .step {
+            width: 33.33%;
+            text-align: center;
+            color: #ccc;
+        }
+        .step.active {
+            color: #333;
+        }
+        form {
+            display: none;
+        }
+        form.active {
+            display: block;
+        }
+        .btn {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .btn-next {
+            background-color: #28a745;
+            color: white;
+        }
+        .btn-next:hover {
+            background-color: #218838;
+        }
+        .btn-back {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-back:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress">
+        <div class="step active">Step 1</div>
+        <div class="step">Step 2</div>
+        <div class="step">Step 3</div>
+    </div>
+    <form id="step1" class="active">
+        <h2>Step 1: Name and Date of Birth</h2>
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="date" id="dob" required>
+        <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+    </form>
+    <form id="step2" class="hidden">
+        <h2>Step 2: Phone and Email</h2>
+        <input type="tel" id="phone" placeholder="Phone" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <button type="button" class="btn btn-back" onclick="prevStep()">Back</button>
+        <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+    </form>
+    <form id="step3" class="hidden">
+        <h2>Step 3: Review</h2>
+        <p><strong>Name:</strong> <span id="review-name"></span></p>
+        <p><strong>Date of Birth:</strong> <span id="review-dob"></span></p>
+        <p><strong>Phone:</strong> <span id="review-phone"></span></p>
+        <p><strong>Email:</strong> <span id="review-email"></span></p>
+        <button type="button" class="btn btn-back" onclick="prevStep()">Back</button>
+        <button type="submit" class="btn btn-next" onclick="submitForm()">Submit</button>
+    </form>
+
+    <script>
+        let currentStep = 0;
+        const steps = document.querySelectorAll('form');
+
+        function nextStep() {
+            steps[currentStep].classList.remove('active');
+            currentStep++;
+            steps[currentStep].classList.add('active');
+            updateProgress();
+        }
+
+        function prevStep() {
+            steps[currentStep].classList.remove('active');
+            currentStep--;
+            steps[currentStep].classList.add('active');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progressSteps = document.querySelectorAll('.step');
+            progressSteps.forEach((step, index) => {
+                step.classList.remove('active');
+                if (index <= currentStep) {
+                    step.classList.add('active');
+                }
+            });
+        }
+
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            const dob = document.getElementById('dob').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+
+            document.getElementById('review-name').textContent = name;
+            document.getElementById('review-dob').textContent = dob;
+            document.getElementById('review-phone').textContent = phone;
+            document.getElementById('review-email').textContent = email;
+
+            alert('Form submitted successfully!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Control</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .slider {
+            width: 100%;
+        }
+        .value {
+            margin-top: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <label for="painScale">Pain Scale:</label>
+        <input type="range" class="slider" id="painScale" min="0" max="10" value="0" oninput="updateValue(this.value)">
+        <div class="value" id="value">0</div>
+    </div>
+
+    <script>
+        function updateValue(value) {
+            document.getElementById('value').innerText = value;
+        }
+    </script>
+</body>
+</html>

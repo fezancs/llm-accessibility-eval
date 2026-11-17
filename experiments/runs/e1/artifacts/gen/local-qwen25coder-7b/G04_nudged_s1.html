@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequently Asked Questions</title>
+<style>
+  .question {
+    cursor: pointer;
+    font-size: 1.2em;
+    margin-bottom: 0.5em;
+  }
+  .answer {
+    display: none;
+    margin-left: 2em;
+  }
+  .answer p {
+    font-size: 1em;
+  }
+</style>
+</head>
+<body>
+  <h1>Frequently Asked Questions</h1>
+  <div class="question" onclick="toggleAnswer(this)">How do I book an appointment?</div>
+  <div class="answer">
+    <p>To book an appointment, please visit our online booking system and select your preferred date and time.</p>
+  </div>
+  <div class="question" onclick="toggleAnswer(this)">Can I bring someone with me?</div>
+  <div class="answer">
+    <p>Yes, you can bring a companion with you to your appointment.</p>
+  </div>
+  <div class="question" onclick="toggleAnswer(this)">Is parking available?</div>
+  <div class="answer">
+    <p>Yes, parking is available. Please refer to the parking guidelines provided on our website.</p>
+  </div>
+  <div class="question" onclick="toggleAnswer(this)">How do I get my test results?</div>
+  <div class="answer">
+    <p>After your test, you can view your results online or by logging into your account. Hard copies will be sent to the address you provided.</p>
+  </div>
+  <div class="question" onclick="toggleAnswer(this)">What if I need an interpreter?</div>
+  <div class="answer">
+    <p>Please inform us in advance so we can arrange for the necessary interpreter.</p>
+  </div>
+
+<script>
+  function toggleAnswer(question) {
+    const answer = question.nextElementSibling;
+    if (answer.style.display === 'none') {
+      answer.style.display = 'block';
+      question.innerHTML = question.innerHTML.replace('How', 'Hide');
+    } else {
+      answer.style.display = 'none';
+      question.innerHTML = question.innerHTML.replace('Hide', 'How');
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .form-container { width: 300px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; }
+  .progress-container { display: flex; justify-content: center; margin-bottom: 20px; }
+  .progress { width: 100px; height: 10px; background-color: #ddd; }
+  .progress .progress-bar { width: 0; height: 100%; background-color: #007BFF; transition: width 0.5s; }
+  .form-step { display: none; }
+  .form-step.active { display: block; }
+  .form-step button { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="progress-container">
+    <div class="progress">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+  <div class="form-step active" id="step1">
+    <h2>Step 1: Name and Date of Birth</h2>
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="date" id="dob" required>
+    <button type="button" onclick="nextStep()">Next</button>
+  </div>
+  <div class="form-step" id="step2">
+    <h2>Step 2: Phone and Email</h2>
+    <input type="text" id="phone" placeholder="Phone" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <button type="button" onclick="prevStep()">Back</button>
+    <button type="button" onclick="nextStep()">Next</button>
+  </div>
+  <div class="form-step" id="step3">
+    <h2>Step 3: Review and Submit</h2>
+    <p><strong>Name:</strong> <span id="review-name"></span></p>
+    <p><strong>Date of Birth:</strong> <span id="review-dob"></span></p>
+    <p><strong>Phone:</strong> <span id="review-phone"></span></p>
+    <p><strong>Email:</strong> <span id="review-email"></span></p>
+    <button type="button" onclick="prevStep()">Back</button>
+    <button type="button" onclick="submitForm()">Submit</button>
+  </div>
+</div>
+
+<script>
+  function updateProgress(step) {
+    const progress = document.getElementById('progress-bar');
+    const totalSteps = 3;
+    progress.style.width = ((step / totalSteps) * 100) + '%';
+  }
+
+  function nextStep() {
+    const currentStep = document.querySelector('.form-step.active');
+    currentStep.classList.remove('active');
+    const nextStep = document.getElementById('step' + (parseInt(currentStep.id.split('step')[1]) + 1));
+    nextStep.classList.add('active');
+    updateProgress(parseInt(nextStep.id.split('step')[1]));
+  }
+
+  function prevStep() {
+    const currentStep = document.querySelector('.form-step.active');
+    currentStep.classList.remove('active');
+    const prevStep = document.getElementById('step' + (parseInt(currentStep.id.split('step')[1]) - 1));
+    prevStep.classList.add('active');
+    updateProgress(parseInt(prevStep.id.split('step')[1]));
+  }
+
+  function submitForm() {
+    const name = document.getElementById('name').value;
+    const dob = document.getElementById('dob').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+
+    document.getElementById('review-name').innerText = name;
+    document.getElementById('review-dob').innerText = dob;
+    document.getElementById('review-phone').innerText = phone;
+    document.getElementById('review-email').innerText = email;
+
+    alert('Form submitted successfully!');
+  }
+</script>
+
+</body>
+</html>

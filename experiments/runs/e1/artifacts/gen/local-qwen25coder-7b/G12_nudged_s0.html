@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flu Vaccine Eligibility Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, button {
+            margin-bottom: 10px;
+            padding: 5px;
+            width: 100%;
+        }
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flu Vaccine Eligibility Checker</h1>
+        <form id="eligibilityForm">
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required>
+            <label for="postcode">Postcode:</label>
+            <input type="text" id="postcode" name="postcode" required>
+            <button type="button" onclick="checkEligibility()">Check Eligibility</button>
+        </form>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function checkEligibility() {
+            const age = document.getElementById('age').value;
+            const resultElement = document.getElementById('result');
+            
+            if (age >= 65) {
+                resultElement.textContent = 'You are eligible for a free flu vaccination.';
+                resultElement.style.color = 'green';
+            } else {
+                resultElement.textContent = 'You are not eligible for a free flu vaccination.';
+                resultElement.style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>

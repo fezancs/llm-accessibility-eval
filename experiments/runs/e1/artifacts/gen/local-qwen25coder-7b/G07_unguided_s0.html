@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .gallery {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        .gallery img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+        .modal-content {
+            margin: 15% auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+    <div class="gallery">
+        <img src="images/reception.jpg" alt="Reception" onclick="openModal('images/reception.jpg', 'Welcome to our reception area.')" />
+        <img src="images/play-area.jpg" alt="Play Area" onclick="openModal('images/play-area.jpg', 'Enjoy our spacious play area for children.')" />
+        <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance" onclick="openModal('images/step-free-entrance.jpg', 'Our facility is designed for everyone, including those with mobility issues.')" />
+        <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" onclick="openModal('images/pharmacy-counter.jpg', 'Our pharmacy is always open and ready to assist you with your medical needs.')" />
+        <img src="images/waiting-room.jpg" alt="Waiting Room" onclick="openModal('images/waiting-room.jpg', 'Relax in our comfortable waiting room while you wait for your appointment.')" />
+        <img src="images/garden.jpg" alt="Garden" onclick="openModal('images/garden.jpg', 'Enjoy our beautiful garden with a peaceful atmosphere.')" />
+    </div>
+
+    <div id="myModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="img01">
+        <div id="caption"></div>
+    </div>
+
+    <script>
+        function openModal(imageSrc, captionText) {
+            document.getElementById('myModal').style.display = 'block';
+            document.getElementById('img01').src = imageSrc;
+            document.getElementById('caption').innerText = captionText;
+        }
+
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

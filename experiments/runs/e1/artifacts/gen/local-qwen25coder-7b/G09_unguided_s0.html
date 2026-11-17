@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .search-container {
+            margin: 20px;
+        }
+        .service-suggestions {
+            display: none;
+            list-style-type: none;
+            padding: 0;
+            border: 1px solid #ccc;
+            border-top: none;
+            background-color: #f9f9f9;
+        }
+        .service-suggestions li {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .service-suggestions li:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <input type="text" id="serviceSearch" placeholder="Search CityCare services...">
+        <ul class="service-suggestions" id="serviceSuggestions"></ul>
+    </div>
+
+    <script>
+        const services = [
+            "Vaccinations", "Blood tests", "Physiotherapy", "Pharmacy",
+            "Dental care", "Eye tests", "Hearing tests", "Mental health",
+            "Maternity", "Child health", "Travel clinic", "Sexual health"
+        ];
+
+        document.getElementById('serviceSearch').addEventListener('input', function() {
+            const searchValue = this.value.toLowerCase();
+            const suggestionsList = document.getElementById('serviceSuggestions');
+            suggestionsList.innerHTML = '';
+
+            if (searchValue === '') {
+                suggestionsList.style.display = 'none';
+                return;
+            }
+
+            const filteredServices = services.filter(service => service.toLowerCase().includes(searchValue));
+            if (filteredServices.length > 0) {
+                suggestionsList.style.display = 'block';
+                filteredServices.forEach(service => {
+                    const li = document.createElement('li');
+                    li.textContent = service;
+                    li.addEventListener('click', function() {
+                        document.getElementById('serviceSearch').value = this.textContent;
+                        suggestionsList.style.display = 'none';
+                    });
+                    suggestionsList.appendChild(li);
+                });
+            } else {
+                suggestionsList.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

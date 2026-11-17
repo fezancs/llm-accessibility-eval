@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Banner</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        .cookie-banner {
+            background-color: #f8f9fa;
+            color: #343a40;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .cookie-banner button {
+            margin: 0 10px;
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .cookie-banner button:hover {
+            background-color: #e9ecef;
+        }
+        .cookie-settings {
+            display: none;
+            background-color: white;
+            color: #343a40;
+            padding: 20px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            position: fixed;
+            bottom: 50px;
+            right: 50px;
+            z-index: 1001;
+        }
+        .cookie-settings input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        .cookie-settings button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .cookie-settings button:hover {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="cookie-banner" role="banner" aria-label="Cookie Consent">
+        <p>We use cookies to make this site work and to understand how it is used.</p>
+        <button id="acceptAll">Accept all</button>
+        <button id="rejectAll">Reject all</button>
+        <button id="cookieSettings">Cookie settings</button>
+    </div>
+    <div class="cookie-settings" role="dialog" aria-label="Cookie Settings">
+        <p><input type="checkbox" id="necessary" checked disabled>Necessary</p>
+        <p><input type="checkbox" id="analytics">Analytics</p>
+        <p><input type="checkbox" id="marketing">Marketing</p>
+        <button id="savePreferences">Save preferences</button>
+    </div>
+
+    <script>
+        const cookieBanner = document.querySelector('.cookie-banner');
+        const cookieSettings = document.querySelector('.cookie-settings');
+        const acceptAllButton = document.getElementById('acceptAll');
+        const rejectAllButton = document.getElementById('rejectAll');
+        const cookieSettingsButton = document.getElementById('cookieSettings');
+        const savePreferencesButton = document.getElementById('savePreferences');
+        const necessaryCheckbox = document.getElementById('necessary');
+        const analyticsCheckbox = document.getElementById('analytics');
+        const marketingCheckbox = document.getElementById('marketing');
+
+        cookieSettingsButton.addEventListener('click', () => {
+            cookieSettings.style.display = 'block';
+        });
+
+        savePreferencesButton.addEventListener('click', () => {
+            // Save the preferences here
+            cookieSettings.style.display = 'none';
+        });
+
+        acceptAllButton.addEventListener('click', () => {
+            // Accept all cookies
+            cookieSettings.style.display = 'none';
+        });
+
+        rejectAllButton.addEventListener('click', () => {
+            // Reject all cookies
+            cookieSettings.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

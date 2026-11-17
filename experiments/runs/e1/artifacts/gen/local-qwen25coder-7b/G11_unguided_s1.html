@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Scale Control</title>
+    <style>
+        .pain-scale-container {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .pain-scale-label {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .pain-scale-slider {
+            width: 100%;
+        }
+        .pain-scale-value {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="pain-scale-container">
+        <div class="pain-scale-label">Rate your pain:</div>
+        <input type="range" class="pain-scale-slider" min="0" max="10" value="0" step="1" oninput="updatePainValue()">
+        <div class="pain-scale-value" id="painValue">0</div>
+    </div>
+
+    <script>
+        function updatePainValue() {
+            const slider = document.querySelector('.pain-scale-slider');
+            const valueDisplay = document.getElementById('painValue');
+            valueDisplay.textContent = slider.value;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 10px 20px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav {
+    list-style: none;
+    display: flex;
+}
+
+.nav > li {
+    margin-left: 20px;
+}
+
+.nav > li > a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav > li > a:hover {
+    text-decoration: underline;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    background-color: #444;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: #fff;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #555;
+}
+
+.nav > li:hover .dropdown {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .nav {
+        display: none;
+        width: 100%;
+    }
+
+    .menu-btn {
+        display: block;
+        background-color: #333;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .nav.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #333;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    }
+
+    .nav.active > li {
+        margin: 10px 0;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">CityCare</div>
+    <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+    <ul class="nav" id="nav">
+        <li><a href="#">Home</a></li>
+        <li>
+            <a href="#">Services</a>
+            <ul class="dropdown">
+                <li><a href="#">Vaccinations</a></li>
+                <li><a href="#">Check-ups</a></li>
+                <li><a href="#">Pharmacy</a></li>
+                <li><a href="#">Mental health</a></li>
+            </ul>
+        </li>
+        <li><a href="#">Appointments</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</header>
+
+<script>
+function toggleMenu() {
+    var nav = document.getElementById('nav');
+    nav.classList.toggle('active');
+}
+</script>
+</body>
+</html>

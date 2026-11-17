@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Services</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  .tab {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .tab button {
+    padding: 10px 20px;
+    margin-right: 10px;
+    background-color: #f1f1f1;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+  }
+  .tab button:hover {
+    background-color: #ddd;
+  }
+  .tab button.active {
+    background-color: #ccc;
+  }
+  .tabcontent {
+    display: none;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  .tabcontent.active {
+    display: block;
+  }
+</style>
+<script>
+  function openTab(evt, tabName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+      tabcontent[i].classList.remove("active");
+    }
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+      tablinks[i].classList.remove("active");
+    }
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+  }
+
+  window.onload = function() {
+    document.querySelector('.tablinks').click();
+  }
+</script>
+</head>
+<body>
+
+<h2>CityCare Services</h2>
+
+<div class="tab">
+  <button class="tablinks" onclick="openTab(event, 'Vaccinations')">Vaccinations</button>
+  <button class="tablinks" onclick="openTab(event, 'Check-ups')">Check-ups</button>
+  <button class="tablinks" onclick="openTab(event, 'Pharmacy')">Pharmacy</button>
+</div>
+
+<div id="Vaccinations" class="tabcontent active">
+  <h3>Vaccinations</h3>
+  <p>Our CityCare Vaccinations service provides quick and convenient access to the latest vaccines, ensuring you and your loved ones stay protected against various diseases.</p>
+</div>
+
+<div id="Check-ups" class="tabcontent">
+  <h3>Check-ups</h3>
+  <p>The CityCare Check-ups service offers comprehensive health assessments to help you maintain good health and catch any issues early.</p>
+</div>
+
+<div id="Pharmacy" class="tabcontent">
+  <h3>Pharmacy</h3>
+  <p>CityCare Pharmacy provides a wide range of prescription and over-the-counter medications, as well as health and beauty products.</p>
+</div>
+
+</body>
+</html>

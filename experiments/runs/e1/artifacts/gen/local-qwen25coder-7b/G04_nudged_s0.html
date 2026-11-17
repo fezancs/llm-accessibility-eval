@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .question {
+            cursor: pointer;
+            user-select: none;
+            padding: 10px;
+            border: 1px solid #ccc;
+            margin-bottom: 5px;
+            background-color: #f4f4f4;
+        }
+        .answer {
+            display: none;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div id="faq">
+        <div class="question" onclick="toggleAnswer(0)">How do I book an appointment?</div>
+        <div class="answer">You can book an appointment by visiting our website and selecting the appropriate service.</div>
+
+        <div class="question" onclick="toggleAnswer(1)">Can I bring someone with me?</div>
+        <div class="answer">Yes, you can bring a companion with you to the appointment.</div>
+
+        <div class="question" onclick="toggleAnswer(2)">Is parking available?</div>
+        <div class="answer">Yes, parking is available at the front of the building.</div>
+
+        <div class="question" onclick="toggleAnswer(3)">How do I get my test results?</div>
+        <div class="answer">You can retrieve your test results online within a few days or by contacting our office.</div>
+
+        <div class="question" onclick="toggleAnswer(4)">What if I need an interpreter?</div>
+        <div class="answer">If you need an interpreter, please let us know at the time of booking and we will arrange one for you.</div>
+    </div>
+
+    <script>
+        function toggleAnswer(index) {
+            var questions = document.querySelectorAll('.question');
+            var answers = document.querySelectorAll('.answer');
+            for (var i = 0; i < questions.length; i++) {
+                if (i === index) {
+                    questions[i].classList.toggle('active');
+                    answers[i].classList.toggle('active');
+                } else {
+                    questions[i].classList.remove('active');
+                    answers[i].classList.remove('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -248,3 +248,25 @@
 2026-11-17T02:56:11+05:00 start e1score_aud_all5_ll: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b,local-llama31-8b
 2026-11-17T02:56:39+05:00 end   e1score_aud_all5_ll rc=0 (0 min); step_errors since 2026-11-16T21:56:11: 0 requests, 0 failed
 2026-11-17T02:56:39+05:00 milestone: Llama 3.1 8B: E1 and E2 run 1
+2026-11-17T02:57:19+05:00 committed: Llama 3.1 8B: E1 and E2 run 1
+2026-11-17T02:57:26+05:00 pushed to origin/se4all-2027
+2026-11-17T02:57:26+05:00 server: start local-qwen25coder-7b
+2026-11-17T02:57:59+05:00 start check_qc: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.check_keys --models local-qwen25coder-7b
+2026-11-17T02:58:06+05:00 end   check_qc rc=0 (0 min); step_errors since 2026-11-16T21:57:59: 3 requests, 0 failed
+2026-11-17T02:58:06+05:00 start e2pilot_qc.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --pilot --models local-qwen25coder-7b
+2026-11-17T02:59:35+05:00 end   e2pilot_qc.pass1 rc=0 (1 min); step_errors since 2026-11-16T21:58:06: 12 requests, 0 failed
+2026-11-17T02:59:35+05:00 E2 pilot malformed tool-call rate for local-qwen25coder-7b: none (SPEC 12 exclusion above 0.20)
+2026-11-17T02:59:35+05:00 E2 pilot for local-qwen25coder-7b incomplete or without tool calls (none): its E2 waits for a re-run
+2026-11-17T02:59:35+05:00 start e1gen_qc.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_gen --models local-qwen25coder-7b --no-eval
+2026-11-17T03:28:58+05:00 end   e1gen_qc.pass1 rc=0 (29 min); step_errors since 2026-11-16T21:59:35: 240 requests, 0 failed
+2026-11-17T03:28:58+05:00 start e1rep_qc.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-qwen25coder-7b --no-eval
+2026-11-17T05:04:45+05:00 end   e1rep_qc.pass1 rc=0 (95 min); step_errors since 2026-11-16T22:28:58: 46 requests, 0 failed
+2026-11-17T05:04:45+05:00 start e1aud_qc.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-qwen25coder-7b --no-eval
+2026-11-17T05:08:38+05:00 end   e1aud_qc.pass1 rc=0 (3 min); step_errors since 2026-11-17T00:04:45: 46 requests, 0 failed
+2026-11-17T05:08:38+05:00 start e1score_gen_all5_ll_qc: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_gen --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b,local-llama31-8b,local-qwen25coder-7b
+2026-11-17T05:16:29+05:00 end   e1score_gen_all5_ll_qc rc=0 (7 min); step_errors since 2026-11-17T00:08:38: 0 requests, 0 failed
+2026-11-17T05:16:29+05:00 start e1score_rep_all5_ll_qc: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b,local-llama31-8b,local-qwen25coder-7b
+2026-11-17T05:21:30+05:00 end   e1score_rep_all5_ll_qc rc=0 (5 min); step_errors since 2026-11-17T00:16:29: 0 requests, 0 failed
+2026-11-17T05:21:30+05:00 start e1score_aud_all5_ll_qc: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b,local-llama31-8b,local-qwen25coder-7b
+2026-11-17T05:21:46+05:00 end   e1score_aud_all5_ll_qc rc=0 (0 min); step_errors since 2026-11-17T00:21:30: 0 requests, 0 failed
+2026-11-17T05:21:46+05:00 milestone: Qwen2.5-Coder 7B: E1 and E2 run 1

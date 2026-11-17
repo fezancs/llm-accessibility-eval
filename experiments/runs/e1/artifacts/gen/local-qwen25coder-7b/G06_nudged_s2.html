@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Opening Hours</title>
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+    cursor: pointer;
+  }
+  tr:hover {
+    background-color: #f5f5f5;
+  }
+  th:active {
+    background-color: #ddd;
+  }
+</style>
+</head>
+<body>
+
+<table id="openingHours">
+  <caption>Clinic Opening Hours from Monday to Sunday</caption>
+  <thead>
+    <tr>
+      <th onclick="sortTable(0)">Clinic Name</th>
+      <th onclick="sortTable(1)">Monday</th>
+      <th onclick="sortTable(2)">Tuesday</th>
+      <th onclick="sortTable(3)">Wednesday</th>
+      <th onclick="sortTable(4)">Thursday</th>
+      <th onclick="sortTable(5)">Friday</th>
+      <th onclick="sortTable(6)">Saturday</th>
+      <th onclick="sortTable(7)">Sunday</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Northside</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>Closed</td>
+      <td>9:00 AM - 5:00 PM</td>
+    </tr>
+    <tr>
+      <td>Riverside</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 1:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+    </tr>
+    <tr>
+      <td>Old Town</td>
+      <td>8:30 AM - 5:30 PM</td>
+      <td>8:30 AM - 5:30 PM</td>
+      <td>8:30 AM - 5:30 PM</td>
+      <td>8:30 AM - 5:30 PM</td>
+      <td>8:30 AM - 5:30 PM</td>
+      <td>Closed</td>
+      <td>8:30 AM - 5:30 PM</td>
+    </tr>
+    <tr>
+      <td>Harbour</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 1:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+    </tr>
+    <tr>
+      <td>Hilltop</td>
+      <td>8:00 AM - 5:00 PM</td>
+      <td>8:00 AM - 5:00 PM</td>
+      <td>8:00 AM - 5:00 PM</td>
+      <td>8:00 AM - 5:00 PM</td>
+      <td>8:00 AM - 5:00 PM</td>
+      <td>Closed</td>
+      <td>8:00 AM - 5:00 PM</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+function sortTable(n) {
+  var table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
+  table = document.getElementById("openingHours");
+  switching = true;
+  dir = "asc"; 
+  while (switching) {
+    switching = false;
+    rows = table.rows;
+    for (i = 1; i < (rows.length - 1); i++) {
+      shouldSwitch = false;
+      x = rows[i].getElementsByTagName("TD")[n];
+      y = rows[i + 1].getElementsByTagName("TD")[n];
+      if (dir == "asc") {
+        if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+          shouldSwitch= true;
+          break;
+        }
+      } else if (dir == "desc") {
+        if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+          shouldSwitch = true;
+          break;
+        }
+      }
+    }
+    if (shouldSwitch) {
+      rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+      switching = true;
+      switchcount ++;      
+    } else {
+      if (switchcount == 0 && dir == "asc") {
+        dir = "desc";
+        switching = true;
+      }
+    }
+  }
+}
+</script>
+
+</body>
+</html>

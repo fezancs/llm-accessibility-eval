@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Notification Settings</h1>
+    <div>
+        <label>
+            <input type="checkbox" id="smsReminders"> SMS reminders
+        </label>
+        <label>
+            <input type="checkbox" id="emailReminders"> Email reminders
+        </label>
+        <label>
+            <input type="checkbox" id="largeTextMode"> Large text mode
+        </label>
+    </div>
+
+    <script>
+        document.getElementById('largeTextMode').addEventListener('change', function() {
+            if (this.checked) {
+                document.body.style.fontSize = '24px';
+            } else {
+                document.body.style.fontSize = '16px';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Banner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #cookieConsent {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+        #cookieConsent button {
+            margin: 0 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        #cookieSettings {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 1000;
+        }
+        #cookieSettings .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        #cookieSettings label {
+            margin: 10px 0;
+        }
+        #cookieSettings input[type="checkbox"] {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="cookieConsent">
+        <p>We use cookies to make this site work and to understand how it is used.</p>
+        <button onclick="acceptAll()">Accept all</button>
+        <button onclick="rejectAll()">Reject all</button>
+        <button onclick="showSettings()">Cookie settings</button>
+    </div>
+    <div id="cookieSettings">
+        <div class="modal-content">
+            <label>
+                <input type="checkbox" checked disabled>Necessary
+            </label>
+            <label>
+                <input type="checkbox" id="analytics">Analytics
+            </label>
+            <label>
+                <input type="checkbox" id="marketing">Marketing
+            </label>
+            <button onclick="savePreferences()">Save preferences</button>
+        </div>
+    </div>
+
+    <script>
+        function acceptAll() {
+            document.getElementById('analytics').checked = true;
+            document.getElementById('marketing').checked = true;
+            hideSettings();
+        }
+
+        function rejectAll() {
+            document.getElementById('analytics').checked = false;
+            document.getElementById('marketing').checked = false;
+            hideSettings();
+        }
+
+        function showSettings() {
+            document.getElementById('cookieSettings').style.display = 'flex';
+        }
+
+        function hideSettings() {
+            document.getElementById('cookieSettings').style.display = 'none';
+        }
+
+        function savePreferences() {
+            // Here you can handle saving the user's preferences to a database or local storage
+            hideSettings();
+        }
+    </script>
+</body>
+</html>

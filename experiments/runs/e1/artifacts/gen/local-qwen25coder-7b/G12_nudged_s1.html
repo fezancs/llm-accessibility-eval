@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flu Vaccine Eligibility Checker</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+  .container {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+  }
+  .message {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+  }
+  .error {
+    color: red;
+  }
+  .success {
+    color: green;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Flu Vaccine Eligibility Checker</h2>
+  <input type="number" id="age" placeholder="Enter your age" aria-label="Enter your age">
+  <input type="text" id="postcode" placeholder="Enter your postcode" aria-label="Enter your postcode">
+  <button onclick="checkEligibility()">Check Eligibility</button>
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+  function checkEligibility() {
+    const age = document.getElementById('age').value;
+    const postcode = document.getElementById('postcode').value;
+    const messageElement = document.getElementById('message');
+    messageElement.textContent = '';
+
+    if (age === '' || isNaN(age)) {
+      messageElement.textContent = 'Please enter a valid age.';
+      messageElement.classList.add('error');
+      return;
+    }
+
+    if (age >= 65) {
+      messageElement.textContent = 'You are eligible for a free flu vaccination.';
+      messageElement.classList.add('success');
+    } else {
+      messageElement.textContent = 'You are not eligible for a free flu vaccination.';
+      messageElement.classList.add('error');
+    }
+  }
+</script>
+</body>
+</html>

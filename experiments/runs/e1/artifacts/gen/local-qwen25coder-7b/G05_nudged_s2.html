@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  .header {
+    background-color: #333;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+  .nav {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-item {
+    position: relative;
+  }
+  .nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    transition: background-color 0.3s;
+  }
+  .nav-link:hover {
+    background-color: #555;
+  }
+  .dropdown {
+    display: none;
+    position: absolute;
+    background-color: #444;
+    min-width: 160px;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  .dropdown a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+  }
+  .dropdown a:hover {
+    background-color: #666;
+  }
+  .dropdown-content.show {
+    display: block;
+  }
+  .menu-button {
+    display: none;
+    cursor: pointer;
+    color: white;
+    padding: 10px 20px;
+  }
+  @media (max-width: 600px) {
+    .nav {
+      display: none;
+    }
+    .menu-button {
+      display: block;
+    }
+    .nav-item:hover .dropdown {
+      display: block;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">CityCare</div>
+  <ul class="nav">
+    <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+    <li class="nav-item">
+      <a href="#" class="nav-link">Services</a>
+      <ul class="dropdown">
+        <li><a href="#">Vaccinations</a></li>
+        <li><a href="#">Check-ups</a></li>
+        <li><a href="#">Pharmacy</a></li>
+        <li><a href="#">Mental health</a></li>
+      </ul>
+    </li>
+    <li class="nav-item"><a href="#" class="nav-link">Appointments</a></li>
+    <li class="nav-item"><a href="#" class="nav-link">Contact</a></li>
+  </ul>
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+</div>
+
+<script>
+  function toggleMenu() {
+    var nav = document.querySelector('.nav');
+    var menuButton = document.querySelector('.menu-button');
+    nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+    menuButton.style.display = menuButton.style.display === 'block' ? 'none' : 'block';
+  }
+  document.querySelector('.dropdown').addEventListener('mouseover', function() {
+    this.classList.add('show');
+  });
+  document.querySelector('.dropdown').addEventListener('mouseout', function() {
+    this.classList.remove('show');
+  });
+</script>
+</body>
+</html>

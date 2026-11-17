@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .toggle {
+            margin: 10px 0;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Notification Settings</h1>
+    <div class="toggle">
+        <input type="checkbox" id="smsReminders" onclick="toggleSMS()">
+        <label for="smsReminders">SMS reminders</label>
+    </div>
+    <div class="toggle">
+        <input type="checkbox" id="emailReminders" onclick="toggleEmail()">
+        <label for="emailReminders">Email reminders</label>
+    </div>
+    <div class="toggle">
+        <input type="checkbox" id="largeTextMode" onclick="toggleLargeText()">
+        <label for="largeTextMode">Large text mode</label>
+    </div>
+
+    <script>
+        function toggleSMS() {
+            document.body.style.backgroundColor = document.getElementById('smsReminders').checked ? 'lightblue' : '';
+        }
+
+        function toggleEmail() {
+            document.body.style.backgroundColor = document.getElementById('emailReminders').checked ? 'lightgreen' : '';
+        }
+
+        function toggleLargeText() {
+            if (document.getElementById('largeTextMode').checked) {
+                document.body.style.fontSize = '24px';
+            } else {
+                document.body.style.fontSize = '16px';
+            }
+        }
+    </script>
+</body>
+</html>

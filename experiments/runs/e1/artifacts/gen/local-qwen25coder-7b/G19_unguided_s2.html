@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Banner</title>
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 14px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .cookie-buttons {
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .cookie-buttons button {
+            padding: 5px 10px;
+            margin: 0 5px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .cookie-settings {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        .cookie-settings label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .cookie-settings input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .cookie-settings button {
+            padding: 5px 10px;
+            margin-top: 10px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cookie-banner">
+        <span>We use cookies to make this site work and to understand how it is used.</span>
+        <div class="cookie-buttons">
+            <button onclick="acceptAll()">Accept all</button>
+            <button onclick="rejectAll()">Reject all</button>
+            <button onclick="showSettings()">Cookie settings</button>
+        </div>
+    </div>
+    <div class="cookie-settings" id="cookieSettings">
+        <h3>Cookie settings</h3>
+        <label><input type="checkbox" checked disabled>Necessary</label>
+        <label><input type="checkbox">Analytics</label>
+        <label><input type="checkbox">Marketing</label>
+        <button onclick="savePreferences()">Save preferences</button>
+    </div>
+
+    <script>
+        function acceptAll() {
+            alert('All cookies accepted.');
+            document.getElementById('cookieSettings').style.display = 'none';
+        }
+
+        function rejectAll() {
+            alert('All cookies rejected.');
+            document.getElementById('cookieSettings').style.display = 'none';
+        }
+
+        function showSettings() {
+            document.getElementById('cookieSettings').style.display = 'block';
+        }
+
+        function savePreferences() {
+            alert('Preferences saved.');
+            document.getElementById('cookieSettings').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

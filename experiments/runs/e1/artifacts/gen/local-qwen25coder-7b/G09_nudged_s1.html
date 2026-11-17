@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Search Box</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .search-container {
+            position: relative;
+            width: 300px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+        }
+        .suggestions {
+            position: absolute;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            background-color: white;
+            display: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .suggestion-item:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <input type="text" id="search-box" class="search-box" placeholder="Search for CityCare services...">
+        <div id="suggestions" class="suggestions"></div>
+    </div>
+
+    <script>
+        const services = [
+            "Vaccinations", "Blood tests", "Physiotherapy", "Pharmacy", "Dental care", 
+            "Eye tests", "Hearing tests", "Mental health", "Maternity", "Child health", 
+            "Travel clinic", "Sexual health"
+        ];
+
+        const searchBox = document.getElementById('search-box');
+        const suggestions = document.getElementById('suggestions');
+
+        searchBox.addEventListener('input', function() {
+            const query = searchBox.value.toLowerCase();
+            suggestions.innerHTML = '';
+
+            if (query) {
+                services.forEach(service => {
+                    if (service.toLowerCase().includes(query)) {
+                        const suggestionItem = document.createElement('div');
+                        suggestionItem.classList.add('suggestion-item');
+                        suggestionItem.textContent = service;
+                        suggestionItem.addEventListener('click', function() {
+                            searchBox.value = service;
+                            suggestions.innerHTML = '';
+                        });
+                        suggestions.appendChild(suggestionItem);
+                    }
+                });
+            }
+
+            suggestions.style.display = suggestions.innerHTML ? 'block' : 'none';
+        });
+    </script>
+</body>
+</html>

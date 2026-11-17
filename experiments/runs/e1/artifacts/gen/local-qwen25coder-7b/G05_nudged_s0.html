@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    color: white;
+    padding: 10px;
+  }
+  .navbar a, .navbar button {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+  }
+  .navbar a:hover, .navbar button:hover {
+    background-color: #555;
+  }
+  .navbar .menu-button {
+    display: none;
+  }
+  .navbar .menu {
+    display: flex;
+  }
+  @media (max-width: 600px) {
+    .navbar .menu {
+      display: none;
+    }
+    .navbar .menu-button {
+      display: block;
+    }
+    .navbar.open .menu {
+      display: flex;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="navbar">
+  <a href="#home">CityCare</a>
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+  <div class="menu">
+    <a href="#home">Home</a>
+    <div class="dropdown">
+      <button class="dropbtn">Services</button>
+      <div class="dropdown-content">
+        <a href="#vaccinations">Vaccinations</a>
+        <a href="#check-ups">Check-ups</a>
+        <a href="#pharmacy">Pharmacy</a>
+        <a href="#mental-health">Mental Health</a>
+      </div>
+    </div> 
+    <a href="#appointments">Appointments</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+
+<script>
+function toggleMenu() {
+  const navbar = document.querySelector('.navbar');
+  navbar.classList.toggle('open');
+}
+</script>
+</body>
+</html>

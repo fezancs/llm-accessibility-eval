@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Footer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .footer-content div {
+            margin: 0 10px;
+        }
+        .footer-content a {
+            color: #fff;
+            text-decoration: none;
+        }
+        .footer-content a:hover {
+            text-decoration: underline;
+        }
+        .footer-content .newsletter {
+            display: flex;
+            flex-direction: column;
+        }
+        .footer-content .newsletter input {
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .footer-content .newsletter button {
+            padding: 10px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        .footer-content .newsletter button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <footer>
+        <div class="footer-content">
+            <div>
+                <p>CityCare</p>
+                <p>1 Market Street, Old Town</p>
+                <p>Phone: +123 456 7890</p>
+                <p>Email: info@citycare.com</p>
+            </div>
+            <div>
+                <a href="https://www.facebook.com/citycare" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.04C6.68 2.04 2 6.7 2 12s4.68 10 10 10 10-4.68 10-10S17.32 2.04 12 2.04zm-1 15h2v-2h-2v2zm0-4h2v-4h-2v4zm6-11c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 5h-1.2c-.3 0-.5.2-.5.5v2c0 .3.2.5.5.5h1.2v1.8c0 .3.2.5.5.5s.5-.2.5-.5v-1.8h1.2c.3 0 .5-.2.5-.5v-2c0-.3-.2-.5-.5-.5zm-2 2h-1v1h1v-1zM7 6h1v4h-1V6zm13-2v14h-2v-14h2zm-13 7h1v2h-1v-2z"/></svg></a>
+                <a href="https://www.x.com/citycare" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M21 11v10h-17v-10h-2v12h5v-7h4v7h5v-12h-2v6h-2v-6h-5z"/></svg></a>
+                <a href="https://www.instagram.com/citycare" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M22.56 5.64c-1.2-1.2-2.84-1.2-4.04 0l-7.48 7.46-7.48-7.46c-1.2-1.2-2.84-1.2-4.04 0s-1.2 2.84 0 4.04l7.48 7.46-7.48 7.46c-1.2 1.2-1.2 2.84 0 4.04s2.84 1.2 4.04 0l7.48-7.46 7.48 7.46c1.2 1.2 2.84 1.2 4.04 0s1.2-2.84 0-4.04l-7.48-7.46 7.48-7.46c1.2-1.2 1.2-2.84 0-4.04z"/></svg></a>
+                <a href="https://www.youtube.com/citycare" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M19 11h-6v6h6v-6zm-7 8H5V5h7v6zm7-8h-6v6h6v-6zM12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9zm0 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg></a>
+            </div>
+            <div class="newsletter">
+                <input type="email" placeholder="Email" required>
+                <button onclick="subscribe()">Subscribe</button>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function subscribe() {
+            alert('Thank you for subscribing!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequently Asked Questions</title>
+<style>
+  .answer {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>Frequently Asked Questions</h1>
+
+<div>
+  <h2>How do I book an appointment?</h2>
+  <p class="answer">You can book an appointment by visiting our online booking page and selecting your preferred date and time.</p>
+</div>
+
+<div>
+  <h2>Can I bring someone with me?</h2>
+  <p class="answer">Yes, you can bring a companion with you to your appointment.</p>
+</div>
+
+<div>
+  <h2>Is parking available?</h2>
+  <p class="answer">Yes, parking is available at our facility. Please refer to the signage for more details.</p>
+</div>
+
+<div>
+  <h2>How do I get my test results?</h2>
+  <p class="answer">You can check your test results online through your account, or by contacting our customer service team.</p>
+</div>
+
+<div>
+  <h2>What if I need an interpreter?</h2>
+  <p class="answer">If you require an interpreter, please let us know at the time of booking or when you arrive, and we will arrange one for you.</p>
+</div>
+
+<script>
+  document.querySelectorAll('h2').forEach(function(header) {
+    header.addEventListener('click', function() {
+      var answer = this.nextElementSibling;
+      if (answer.style.display === 'none') {
+        answer.style.display = 'block';
+      } else {
+        answer.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

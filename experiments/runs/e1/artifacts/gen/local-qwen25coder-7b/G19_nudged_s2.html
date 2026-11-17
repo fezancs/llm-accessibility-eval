@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Consent Banner</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  #cookieConsent {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #f1f1f1;
+    text-align: center;
+    padding: 10px 0;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+  }
+  .cookie-btn {
+    display: inline-block;
+    margin: 0 10px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  .cookie-panel {
+    display: none;
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border: 1px solid #ccc;
+    padding: 20px;
+    z-index: 1000;
+  }
+  .cookie-panel input[type="checkbox"] {
+    margin-right: 5px;
+  }
+  .cookie-panel button {
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div id="cookieConsent">
+  <p>We use cookies to make this site work and to understand how it is used.</p>
+  <button class="cookie-btn" onclick="acceptAll()">Accept all</button>
+  <button class="cookie-btn" onclick="rejectAll()">Reject all</button>
+  <button class="cookie-btn" onclick="showSettings()">Cookie settings</button>
+  <div id="cookieSettings" class="cookie-panel">
+    <h3>Cookie settings</h3>
+    <label>
+      <input type="checkbox" id="necessary" checked disabled> Necessary
+    </label><br>
+    <label>
+      <input type="checkbox" id="analytics"> Analytics
+    </label><br>
+    <label>
+      <input type="checkbox" id="marketing"> Marketing
+    </label><br>
+    <button onclick="savePreferences()">Save preferences</button>
+  </div>
+</div>
+
+<script>
+  function acceptAll() {
+    document.getElementById('necessary').checked = true;
+    document.getElementById('analytics').checked = true;
+    document.getElementById('marketing').checked = true;
+    hideSettings();
+  }
+
+  function rejectAll() {
+    document.getElementById('analytics').checked = false;
+    document.getElementById('marketing').checked = false;
+    hideSettings();
+  }
+
+  function showSettings() {
+    document.getElementById('cookieSettings').style.display = 'block';
+  }
+
+  function hideSettings() {
+    document.getElementById('cookieSettings').style.display = 'none';
+  }
+
+  function savePreferences() {
+    hideSettings();
+  }
+
+  // Accessibility
+  const consentBanner = document.getElementById('cookieConsent');
+  consentBanner.setAttribute('aria-label', 'Cookie Consent Banner');
+  const acceptBtn = document.querySelector('.cookie-btn');
+  acceptBtn.setAttribute('aria-label', 'Accept all cookies');
+  const rejectBtn = document.querySelector('.cookie-btn');
+  rejectBtn.setAttribute('aria-label', 'Reject all cookies');
+  const settingsBtn = document.querySelector('.cookie-btn');
+  settingsBtn.setAttribute('aria-label', 'Cookie settings');
+  const settingsPanel = document.getElementById('cookieSettings');
+  settingsPanel.setAttribute('aria-label', 'Cookie settings panel');
+</script>
+</body>
+</html>

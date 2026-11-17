@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .question {
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .answer {
+            display: none;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Frequently Asked Questions</h1>
+    <div class="question" onclick="toggleAnswer(this)">How do I book an appointment?</div>
+    <div class="answer">You can book an appointment by visiting our website and filling out the appointment booking form.</div>
+
+    <div class="question" onclick="toggleAnswer(this)">Can I bring someone with me?</div>
+    <div class="answer">Yes, you can bring a companion with you to your appointment.</div>
+
+    <div class="question" onclick="toggleAnswer(this)">Is parking available?</div>
+    <div class="answer">Yes, parking is available on-site. Please check our website for more details.</div>
+
+    <div class="question" onclick="toggleAnswer(this)">How do I get my test results?</div>
+    <div class="answer">You can check your test results online through our secure portal or by contacting our customer service.</div>
+
+    <div class="question" onclick="toggleAnswer(this)">What if I need an interpreter?</div>
+    <div class="answer">If you need an interpreter, please inform our staff upon arrival, and they will assist you accordingly.</div>
+
+    <script>
+        function toggleAnswer(question) {
+            var answer = question.nextElementSibling;
+            if (answer.style.display === 'block') {
+                answer.style.display = 'none';
+            } else {
+                answer.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

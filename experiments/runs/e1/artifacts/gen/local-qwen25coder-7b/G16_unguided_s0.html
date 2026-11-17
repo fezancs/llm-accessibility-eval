@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient ID Form</title>
+    <style>
+        .form-container {
+            margin: 20px;
+        }
+        .patient-id-field {
+            margin-bottom: 10px;
+        }
+        .question-mark {
+            display: inline-block;
+            margin-left: 5px;
+            cursor: help;
+        }
+        .tooltip {
+            visibility: hidden;
+            width: 200px;
+            background-color: black;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%; /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -100px; /* Use half of the width (100px) to center the tooltip */
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .question-mark:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="patient-id-field">
+            <label for="patient-id">Patient ID number</label>
+            <input type="text" id="patient-id" name="patient-id">
+            <span class="question-mark">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2L2 22h20L12 2z'/></svg>" alt="Question Mark">
+                <span class="tooltip">Your 10-digit patient ID is printed on your clinic card.</span>
+            </span>
+        </div>
+    </div>
+</body>
+</html>

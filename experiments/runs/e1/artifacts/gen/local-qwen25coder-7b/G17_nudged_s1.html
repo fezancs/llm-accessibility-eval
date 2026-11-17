@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .upload-area {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .upload-area.highlight {
+            border-color: #007bff;
+        }
+        .file-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+        }
+        .file-item span {
+            margin-right: 10px;
+        }
+        .remove-btn {
+            cursor: pointer;
+            color: #007bff;
+        }
+        .remove-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Referral Letter</h1>
+    <div class="upload-area" id="upload-area" role="button" tabindex="0">
+        <p>Drag & Drop your referral letter here</p>
+        <p>or</p>
+        <input type="file" id="file-input" style="display: none;" accept=".pdf, .doc, .docx">
+    </div>
+    <ul class="file-list" id="file-list"></ul>
+
+    <script>
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const fileList = document.getElementById('file-list');
+
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (event) => {
+            handleFileUpload(event.target.files);
+        });
+
+        uploadArea.addEventListener('dragover', (event) => {
+            event.preventDefault();
+            uploadArea.classList.add('highlight');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('highlight');
+        });
+
+        uploadArea.addEventListener('drop', (event) => {
+            event.preventDefault();
+            uploadArea.classList.remove('highlight');
+            handleFileUpload(event.dataTransfer.files);
+        });
+
+        function handleFileUpload(files) {
+            for (let file of files) {
+                const fileItem = document.createElement('li');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <span>${file.name}</span>
+                    <span>${file.size} bytes</span>
+                    <span class="remove-btn" onclick="removeFile(this)">x</span>
+                `;
+                fileList.appendChild(fileItem);
+            }
+        }
+
+        function removeFile(button) {
+            const fileItem = button.parentElement;
+            fileList.removeChild(fileItem);
+        }
+    </script>
+</body>
+</html>

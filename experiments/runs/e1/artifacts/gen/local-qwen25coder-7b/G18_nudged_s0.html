@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .form-step {
+            display: none;
+        }
+        .form-step.active {
+            display: block;
+        }
+        .progress {
+            margin-bottom: 20px;
+        }
+        .progress span {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin-right: 5px;
+            text-align: center;
+            line-height: 20px;
+        }
+        .progress span.active {
+            background-color: #007bff;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .btn {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <div class="progress">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+    </div>
+    <form id="registrationForm">
+        <div class="form-step active" id="step1">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <button type="button" class="btn" onclick="nextStep()">Next</button>
+        </div>
+        <div class="form-step" id="step2">
+            <div class="form-group">
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <button type="button" class="btn" onclick="prevStep()">Back</button>
+            <button type="button" class="btn" onclick="nextStep()">Next</button>
+        </div>
+        <div class="form-step" id="step3">
+            <h3>Review Your Information</h3>
+            <p><strong>Name:</strong> <span id="reviewName"></span></p>
+            <p><strong>Date of Birth:</strong> <span id="reviewDob"></span></p>
+            <p><strong>Phone:</strong> <span id="reviewPhone"></span></p>
+            <p><strong>Email:</strong> <span id="reviewEmail"></span></p>
+            <button type="button" class="btn" onclick="prevStep()">Back</button>
+            <button type="submit" class="btn">Submit</button>
+        </div>
+    </form>
+
+    <script>
+        const steps = document.querySelectorAll('.form-step');
+        const progressSpans = document.querySelectorAll('.progress span');
+        let currentStep = 0;
+
+        function nextStep() {
+            steps[currentStep].classList.remove('active');
+            currentStep++;
+            steps[currentStep].classList.add('active');
+            updateProgress();
+        }
+
+        function prevStep() {
+            steps[currentStep].classList.remove('active');
+            currentStep--;
+            steps[currentStep].classList.add('active');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            progressSpans.forEach((span, index) => {
+                span.classList.toggle('active', index < currentStep);
+            });
+        }
+
+        steps[currentStep].classList.add('active');
+        updateProgress();
+
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Form submitted successfully!');
+        });
+
+        document.getElementById('step2').addEventListener('change', function() {
+            const name = document.getElementById('name').value;
+            const dob = document.getElementById('dob').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            document.getElementById('reviewName').textContent = name;
+            document.getElementById('reviewDob').textContent = dob;
+            document.getElementById('reviewPhone').textContent = phone;
+            document.getElementById('reviewEmail').textContent = email;
+        });
+    </script>
+</body>
+</html>

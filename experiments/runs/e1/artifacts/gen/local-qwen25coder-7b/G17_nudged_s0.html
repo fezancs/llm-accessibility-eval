@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referral Letter Upload</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  .upload-area {
+    border: 2px dashed #ccc;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .file-list {
+    list-style: none;
+    padding: 0;
+  }
+  .file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .file-name {
+    margin-right: 10px;
+  }
+  .remove-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #ff6347;
+  }
+  .remove-btn:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="upload-area" onclick="triggerFileInput()">
+  <p>Drag & Drop a file here or <span>Click to select</span></p>
+  <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelect(event)">
+</div>
+<ul class="file-list" id="fileList"></ul>
+
+<script>
+  function triggerFileInput() {
+    document.getElementById('fileInput').click();
+  }
+
+  function handleFileSelect(event) {
+    const files = event.target.files;
+    const fileList = document.getElementById('fileList');
+    fileList.innerHTML = '';
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const li = document.createElement('li');
+      li.className = 'file-item';
+
+      const fileNameSpan = document.createElement('span');
+      fileNameSpan.className = 'file-name';
+      fileNameSpan.textContent = file.name;
+
+      const fileSizeSpan = document.createElement('span');
+      fileSizeSpan.textContent = formatFileSize(file.size);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.className = 'remove-btn';
+      removeBtn.textContent = 'x';
+      removeBtn.onclick = () => {
+        removeFile(file);
+        li.remove();
+      };
+
+      li.appendChild(fileNameSpan);
+      li.appendChild(fileSizeSpan);
+      li.appendChild(removeBtn);
+      fileList.appendChild(li);
+    }
+  }
+
+  function formatFileSize(bytes) {
+    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+    if (bytes === 0) return '0 Byte';
+    const i = Math.floor(Math.log(bytes) / Math.log(1024));
+    return parseFloat((bytes / Math.pow(1024, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  function removeFile(file) {
+    // Implement your file removal logic here
+    console.log('File removed:', file.name);
+  }
+</script>
+</body>
+</html>

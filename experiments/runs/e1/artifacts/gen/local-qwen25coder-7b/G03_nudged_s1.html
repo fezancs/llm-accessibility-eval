@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Services</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+  }
+  .tab {
+    padding: 14px 20px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    background-color: #f1f1f1;
+  }
+  .tab.active {
+    background-color: #ddd;
+  }
+  .tabcontent {
+    display: none;
+    padding: 14px 20px;
+    border: 1px solid #ccc;
+    border-top: none;
+    background-color: #f1f1f1;
+  }
+  .tabcontent.active {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<h2>CityCare Services</h2>
+
+<div class="tabs">
+  <div class="tab active" onclick="openTab(event, 'Vaccinations')">Vaccinations</div>
+  <div class="tab" onclick="openTab(event, 'Check-ups')">Check-ups</div>
+  <div class="tab" onclick="openTab(event, 'Pharmacy')">Pharmacy</div>
+</div>
+
+<div id="Vaccinations" class="tabcontent active">
+  <h3>Vaccinations</h3>
+  <p>CityCare offers a comprehensive vaccination program to protect against various infectious diseases. Our team of healthcare professionals can provide vaccinations for children and adults, including flu shots, vaccines for travelers, and other recommended vaccines.</p>
+</div>
+
+<div id="Check-ups" class="tabcontent">
+  <h3>Check-ups</h3>
+  <p>Regular health check-ups are essential for maintaining good health and early detection of any potential issues. CityCare provides routine check-ups for children and adults, including vaccinations, physical exams, and blood tests.</p>
+</div>
+
+<div id="Pharmacy" class="tabcontent">
+  <h3>Pharmacy</h3>
+  <p>CityCare's pharmacy is fully equipped to provide a wide range of medications and health-related products. Our pharmacists are trained to provide personalized advice and ensure that patients receive the right medication for their needs.</p>
+</div>
+
+<script>
+function openTab(evt, tabName) {
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tabcontent");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].classList.remove("active");
+  }
+  tablinks = document.getElementsByClassName("tab");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].classList.remove("active");
+  }
+  document.getElementById(tabName).classList.add("active");
+  evt.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>

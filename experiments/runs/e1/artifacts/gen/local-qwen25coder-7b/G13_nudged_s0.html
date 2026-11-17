@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to prepare for a blood test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        p {
+            color: #666;
+        }
+        .breadcrumb {
+            margin-bottom: 20px;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .feedback {
+            margin-top: 20px;
+        }
+        .feedback button {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="breadcrumb">
+        <a href="/">Home</a> > <a href="/health-information">Health information</a> > <a href="/health-information/tests">Tests</a>
+    </div>
+    <h1>How to prepare for a blood test</h1>
+    
+    <h2>Before your test</h2>
+    <p>Eat a light meal, avoid caffeine and alcohol the day before. Wear comfortable, loose clothing.</p>
+
+    <h2>On the day</h2>
+    <p>Arrive early, follow any instructions given. Have someone drive you home.</p>
+
+    <h2>After your test</h2>
+    <p>Eat normally, rest. Follow any specific instructions given by your healthcare provider.</p>
+
+    <div class="button" onclick="printPage()">Print this page</div>
+
+    <div class="feedback">
+        Was this page helpful?
+        <button onclick="markAsHelpful(true)">Yes</button>
+        <button onclick="markAsHelpful(false)">No</button>
+    </div>
+
+    <script>
+        function printPage() {
+            window.print();
+        }
+
+        function markAsHelpful(isHelpful) {
+            alert(isHelpful ? "Thank you for your feedback!" : "We're sorry to hear that. Please let us know how we can improve.");
+        }
+    </script>
+</body>
+</html>

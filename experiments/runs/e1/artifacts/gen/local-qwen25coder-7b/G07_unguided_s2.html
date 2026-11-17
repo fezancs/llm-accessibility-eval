@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Facilities</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px; }
+  .gallery img { width: 200px; height: 150px; object-fit: cover; cursor: pointer; }
+  .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 1000; }
+  .lightbox img { max-width: 90%; max-height: 90%; }
+</style>
+</head>
+<body>
+
+<h1>Our Facilities</h1>
+<div class="gallery">
+  <img src="images/reception.jpg" alt="Reception" onclick="showLightbox('images/reception.jpg', 'Welcome to our reception area.')" />
+  <img src="images/play-area.jpg" alt="Play Area" onclick="showLightbox('images/play-area.jpg', 'Enjoy our play area for kids.')" />
+  <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance" onclick="showLightbox('images/step-free-entrance.jpg', 'Our step-free entrance ensures accessibility for all.')"/>
+  <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" onclick="showLightbox('images/pharmacy-counter.jpg', 'We have a pharmacy counter for your medical needs.')"/>
+  <img src="images/waiting-room.jpg" alt="Waiting Room" onclick="showLightbox('images/waiting-room.jpg', 'Comfortable waiting room with plenty of space.')"/>
+  <img src="images/garden.jpg" alt="Garden" onclick="showLightbox('images/garden.jpg', 'Indoor garden for a bit of nature.')"/>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImage" alt="Large Image">
+  <button onclick="closeLightbox()">Close</button>
+</div>
+
+<script>
+  function showLightbox(imageUrl, caption) {
+    document.getElementById('lightbox').style.display = 'flex';
+    document.getElementById('lightboxImage').src = imageUrl;
+    document.getElementById('lightboxImage').alt = caption;
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
