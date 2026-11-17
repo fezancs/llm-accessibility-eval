@@ -298,3 +298,7 @@
 2026-11-17T07:44:34+05:00 start e2ext_gr.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --models local-granite4-tiny --runs 3 --first-run 1
 2026-11-17T08:03:49+05:00 end   e2ext_gr.pass1 rc=0 (19 min); step_errors since 2026-11-17T02:44:34: 280 requests, 0 failed
 2026-11-17T08:03:49+05:00 milestone: Granite 4.0 H-Tiny: E2 runs 2-3
+2026-11-17T08:04:22+05:00 committed: Granite 4.0 H-Tiny: E2 runs 2-3
+2026-11-17T08:04:26+05:00 pushed to origin/se4all-2027
+2026-11-17T08:04:31+05:00 failed steps this pass: check_ll e2pilot_ll e2pilot_ll e2pilot_qc
+2026-11-17T08:04:31+05:00 milestone: partial extension (failed: check_ll e2pilot_ll e2pilot_ll e2pilot_qc; see runs/local_pipeline/pipeline.log)

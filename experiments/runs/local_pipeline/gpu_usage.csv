@@ -37594,3 +37594,7 @@ time,vram_used_mib,vram_total_mib,model,state,tok_s,prompt_tok_s,server_cpu_pct,
 2026-11-17T08:03:55,5383,8438,granite-4.0-h-tiny-Q4_K_M,idle,0.0,0.0,0.2,e2ext_gr.pass1 (finished)
 2026-11-17T08:04:05,5379,8438,granite-4.0-h-tiny-Q4_K_M,idle,0.0,0.0,0.0,e2ext_gr.pass1 (finished)
 2026-11-17T08:04:15,5379,8438,granite-4.0-h-tiny-Q4_K_M,idle,0.0,0.0,0.2,e2ext_gr.pass1 (finished)
+2026-11-17T08:04:25,5381,8438,granite-4.0-h-tiny-Q4_K_M,idle,0.0,0.0,0.2,e2ext_gr.pass1 (finished)
+2026-11-17T08:04:36,710,8438,no server,idle,,,,e2ext_gr.pass1 (finished)
+2026-11-17T08:04:45,710,8438,no server,idle,0.0,0.0,,e2ext_gr.pass1 (finished)
+2026-11-17T08:04:55,710,8438,no server,idle,0.0,0.0,,e2ext_gr.pass1 (finished)
