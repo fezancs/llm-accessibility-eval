@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        .tab-content {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        label {
+            display: block;
+            padding: 10px;
+            background-color: #f2f2f2;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <input type="radio" name="citycare-tab" id="vaccinations-tab" checked>
+    <label for="vaccinations-tab">Vaccinations</label>
+    <input type="radio" name="citycare-tab" id="check-ups-tab">
+    <label for="check-ups-tab">Check-ups</label>
+    <input type="radio" name="citycare-tab" id="pharmacy-tab">
+    <label for="pharmacy-tab">Pharmacy</label>
+
+    <div class="tab-content active" id="vaccinations-tab">
+        <h2>Vaccinations</h2>
+        <p>CityCare offers a comprehensive range of vaccinations to protect you and your community. Our experienced healthcare professionals provide all necessary vaccines, from routine childhood shots to travel-specific immunizations.</p>
+    </div>
+    <div class="tab-content" id="check-ups-tab">
+        <h2>Check-ups</h2>
+        <p>Regular check-ups are essential for maintaining your health. CityCare provides thorough physical examinations, screening tests, and personalized health assessments to help detect and prevent potential health issues.</p>
+    </div>
+    <div class="tab-content" id="pharmacy-tab">
+        <h2>Pharmacy</h2>
+        <p>Our on-site pharmacy provides convenient access to a wide selection of medications, over-the-counter products, and health supplies. Our knowledgeable pharmacists are available to answer questions and offer expert advice on medication management.</p>
+    </div>
+
+    <script>
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.querySelector('input[name="citycare-tab"]:checked').closest('.tab-content').classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

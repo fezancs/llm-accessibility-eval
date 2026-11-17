@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .faq-container {
+            background: white;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .faq-question {
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            user-select: none;
+            transition: color 0.3s ease;
+        }
+        .faq-question:hover {
+            color: #007bff;
+        }
+        .faq-answer {
+            display: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            font-size: 16px;
+            color: #666;
+        }
+        .faq-answer.active {
+            display: block;
+            max-height: 500px;
+        }
+        .faq-container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .faq-container button:hover {
+            background-color: #0056b3;
+        }
+        .faq-container input[type="checkbox"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="faq-container">
+        <h2>Frequently Asked Questions</h2>
+        <input type="checkbox" id="faq1" name="faq1" class="faq-input">
+        <label class="faq-question" for="faq1">How do I book an appointment?</label>
+        <div class="faq-answer">
+            To book an appointment, please visit our website and navigate to the "Book Now" section. There, you can select your preferred date and time, fill in your details, and confirm your booking.
+        </div>
+
+        <input type="checkbox" id="faq2" name="faq2" class="faq-input">
+        <label class="faq-question" for="faq2">Can I bring someone with me?</label>
+        <div class="faq-answer">
+            Yes, you are welcome to bring someone with you for support. Just let our staff know when you book your appointment so they can accommodate your request.
+        </div>
+
+        <input type="checkbox" id="faq3" name="faq3" class="faq-input">
+        <label class="faq-question" for="faq3">Is parking available?</label>
+        <div class="faq-answer">
+            Yes, we offer parking facilities for our clients. There is a dedicated parking lot nearby, and spaces are available on a first-come, first-served basis.
+        </div>
+
+        <input type="checkbox" id="faq4" name="faq4" class="faq-input">
+        <label class="faq-question" for="faq4">How do I get my test results?</label>
+        <div class="faq-answer">
+            Once your test is completed, you will receive an email notification with a link to access your results securely. Alternatively, you can schedule a follow-up appointment to discuss your results with a healthcare professional.
+        </div>
+
+        <input type="checkbox" id="faq5" name="faq5" class="faq-input">
+        <label class="faq-question" for="faq5">What if I need an interpreter?</label>
+        <div class="faq-answer">
+            We offer interpretation services for clients who require assistance in languages other than English. Please inform us of your needs when booking your appointment, and we will make the necessary arrangements to ensure effective communication.
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const isActive = answer.classList.contains('active');
+                answer.classList.toggle('active');
+                button.textContent = isActive ? 'Hide Answer' : 'Show Answer';
+            });
+        });
+    </script>
+</body>
+</html>

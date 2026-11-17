@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #333;
+            color: #fff;
+            padding: 10px 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .nav li {
+            position: relative;
+        }
+        .nav li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 5px 10px;
+        }
+        .nav li ul {
+            display: none;
+            position: absolute;
+            background-color: #444;
+        }
+        .nav li:hover ul {
+            display: block;
+        }
+        .nav li ul li {
+            display: block;
+        }
+        .nav li ul li a {
+            color: #fff;
+            padding: 10px;
+            width: 100%;
+            text-align: center;
+        }
+        .nav li ul li a:hover {
+            background-color: #555;
+        }
+        .menu-button {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .menu-button span {
+            flex-grow: 1;
+            height: 2px;
+            background-color: #fff;
+            margin-bottom: 5px;
+        }
+        @media screen and (max-width: 600px) {
+            .nav {
+                flex-direction: column;
+                display: none;
+            }
+            .menu-button {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">CityCare</div>
+        <nav class="nav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Services</a>
+                    <ul>
+                        <li><a href="#">Vaccinations</a></li>
+                        <li><a href="#">Check-ups</a></li>
+                        <li><a href="#">Pharmacy</a></li>
+                        <li><a href="#">Mental Health</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Appointments</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="menu-button" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.querySelector('.nav');
+            const menuButton = document.querySelector('.menu-button');
+            if (nav.style.display === 'flex') {
+                nav.style.display = 'none';
+                menuButton.style.display = 'flex';
+            } else {
+                nav.style.display = 'flex';
+                menuButton.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

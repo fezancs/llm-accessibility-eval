@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #f9f9f9;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+            z-index: 9999;
+        }
+        .cookie-settings {
+            display: none;
+            margin-top: 20px;
+        }
+        .checkbox-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .save-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="cookie-banner">
+        <p>We use cookies to make this site work and to understand how it is used.</p>
+        <div class="cookie-settings">
+            <div class="checkbox-container">
+                <input type="checkbox" id="necessary" checked disabled>
+                <label for="necessary">Necessary</label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="analytics">
+                <label for="analytics">Analytics</label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="marketing">
+                <label for="marketing">Marketing</label>
+            </div>
+            <button class="save-button" onclick="savePreferences()">Save preferences</button>
+        </div>
+        <button id="acceptAll">Accept all</button>
+        <button id="rejectAll">Reject all</button>
+    </div>
+
+    <script>
+        function savePreferences() {
+            const necessary = document.getElementById('necessary').checked;
+            const analytics = document.getElementById('analytics').checked;
+            const marketing = document.getElementById('marketing').checked;
+
+            localStorage.setItem('cookieConsent', JSON.stringify({
+                necessary: necessary,
+                analytics: analytics,
+                marketing: marketing
+            }));
+            document.querySelector('.cookie-settings').style.display = 'none';
+            document.querySelector('.cookie-banner').style.display = 'none';
+        }
+
+        const consent = JSON.parse(localStorage.getItem('cookieConsent'));
+        if (consent) {
+            document.getElementById('necessary').checked = consent.necessary;
+            document.getElementById('analytics').checked = consent.analytics;
+            document.getElementById('marketing').checked = consent.marketing;
+        }
+
+        document.getElementById('acceptAll').onclick = function() {
+            document.querySelector('.cookie-settings').style.display = 'block';
+            document.querySelector('.cookie-banner').style.display = 'none';
+        };
+
+        document.getElementById('rejectAll').onclick = function() {
+            document.querySelector('.cookie-settings').style.display = 'none';
+            document.querySelector('.cookie-banner').style.display = 'none';
+        };
+    </script>
+</body>
+</html>

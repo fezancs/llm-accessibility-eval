@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .gallery img {
+            max-width: 300px;
+            max-height: 200px;
+            margin: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .overlay.active {
+            opacity: 1;
+        }
+        .photo-details {
+            max-width: 800px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .photo-details h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .photo-details p {
+            color: #666;
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f00;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .close-btn:hover {
+            background: #c00;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+    <div class="gallery">
+        <img src="images/reception.jpg" alt="Reception Area" class="overlay" data-large="images/reception.jpg" data-caption="Welcome to our welcoming reception area.">
+        <img src="images/play-area.jpg" alt="Play Area" class="overlay" data-large="images/play-area.jpg" data-caption="A safe and fun play area for children.">
+        <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance" class="overlay" data-large="images/step-free-entrance.jpg" data-caption="Fully step-free entrance for accessibility.">
+        <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" class="overlay" data-large="images/pharmacy-counter.jpg" data-caption="On-site pharmacy for your convenience.">
+        <img src="images/waiting-room.jpg" alt="Waiting Room" class="overlay" data-large="images/waiting-room.jpg" data-caption="Comfortable seating and a relaxing atmosphere.">
+        <img src="images/garden.jpg" alt="Garden" class="overlay" data-large="images/garden.jpg" data-caption="Beautiful outdoor garden space for relaxation.">
+    </div>
+    <div class="overlay active" aria-hidden="false">
+        <div class="photo-details">
+            <h2>Click an image to view details</h2>
+            <p>Hover over an image to see its details.</p>
+            <button class="close-btn" aria-label="Close image details">Close</button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryImages = document.querySelectorAll('.gallery img');
+            const overlay = document.querySelector('.overlay');
+            const closeBtn = document.querySelector('.close-btn');
+            
+            galleryImages.forEach(img => {
+                img.addEventListener('click', function() {
+                    overlay.classList.add('active');
+                    const largeImgSrc = this.getAttribute('data-large');
+                    const caption = this.getAttribute('data-caption');
+                    document.querySelector('.photo-details h2').textContent = 'Image Details';
+                    document.querySelector('.photo-details p').textContent = caption;
+                    const detailsImg = document.createElement('img');
+                    detailsImg.src = largeImgSrc;
+                    detailsImg.alt = 'Large Image';
+                    overlay.appendChild(detailsImg);
+                });
+            });
+            
+            closeBtn.addEventListener('click', function() {
+                overlay.classList.remove('active');
+                overlay.querySelector('img').remove();
+            });
+        });
+    </script>
+</body>
+</html>

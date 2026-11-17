@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent</title>
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #f9f9f9;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .cookie-banner button {
+            margin: 0 5px;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+        .cookie-settings {
+            display: none;
+        }
+        .cookie-settings input[type="checkbox"] {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cookie-banner">
+        We use cookies to make this site work and to understand how it is used.
+        <button class="cookie-accept">Accept all</button>
+        <button class="cookie-reject">Reject all</button>
+        <button class="cookie-settings-btn">Cookie settings</button>
+    </div>
+    <div class="cookie-settings">
+        <h3>Cookie Preferences</h3>
+        <input type="checkbox" id="necessary" checked disabled>
+        <label for="necessary">Necessary</label>
+        <br>
+        <input type="checkbox" id="analytics">
+        <label for="analytics">Analytics</label>
+        <br>
+        <input type="checkbox" id="marketing">
+        <label for="marketing">Marketing</label>
+        <br>
+        <button class="cookie-save">Save preferences</button>
+    </div>
+
+    <script>
+        document.querySelector('.cookie-accept').addEventListener('click', function() {
+            document.cookie = "cookieConsent=true; path=/; max-age=" + (365*24*60*60);
+            document.querySelector('.cookie-banner').style.display = 'none';
+        });
+
+        document.querySelector('.cookie-reject').addEventListener('click', function() {
+            document.cookie = "cookieConsent=false; path=/; max-age=" + (0);
+            document.querySelector('.cookie-banner').style.display = 'none';
+        });
+
+        document.querySelector('.cookie-settings-btn').addEventListener('click', function() {
+            document.querySelector('.cookie-settings').style.display = 'block';
+        });
+
+        document.querySelector('.cookie-save').addEventListener('click', function() {
+            const analytics = document.getElementById('analytics').checked;
+            const marketing = document.getElementById('marketing').checked;
+            document.cookie = "cookieAnalytics=" + (analytics ? 'true' : 'false') + "; path=/";
+            document.cookie = "cookieMarketing=" + (marketing ? 'true' : 'false') + "; path=/";
+            document.querySelector('.cookie-settings').style.display = 'none';
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const consent = document.cookie.split('; ').find(c => c.startsWith('cookieConsent='));
+            if (consent && consent.split('=')[1] === 'true') {
+                document.querySelector('.cookie-banner').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

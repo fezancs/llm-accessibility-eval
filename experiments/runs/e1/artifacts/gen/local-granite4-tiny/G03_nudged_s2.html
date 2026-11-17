@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Services</title>
+<style>
+  /* CSS for styling */
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+  }
+  header {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+  }
+  .tab-content {
+    display: none;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  .tab {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .tab:hover {
+    background-color: #444;
+  }
+  .panel {
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  button {
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #444;
+  }
+  /* Accessibility enhancements */
+  button:focus,
+  input:focus,
+  label:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+  }
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .tab,
+    .tab-content {
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CityCare Services</h1>
+</header>
+
+<div class="tab-content active" id="vaccinations">
+  <div class="panel" id="vaccinations-panel">
+    <h2>Vaccinations</h2>
+    <p>CityCare offers a wide range of vaccinations to protect you and your family. Our trained professionals ensure that all vaccines are administered safely and effectively.</p>
+    <label for="vaccination-name">Enter vaccination details:</label>
+    <input type="text" id="vaccination-name" placeholder="Vaccination name">
+  </div>
+</div>
+
+<div class="tab-content" id="check-ups">
+  <div class="panel" id="check-ups-panel">
+    <h2>Check-ups</h2>
+    <p>Regular check-ups are essential for maintaining your health. Our comprehensive check-up services include physical examinations, screenings, and personalized health advice.</p>
+    <label for="checkup-type">Select check-up type:</label>
+    <select id="checkup-type">
+      <option value="annual">Annual Check-up</option>
+      <option value="wellness">Wellness Check-up</option>
+    </select>
+  </div>
+</div>
+
+<div class="tab-content" id="pharmacy">
+  <div class="panel" id="pharmacy-panel">
+    <h2>Pharmacy</h2>
+    <p>Our pharmacy provides essential medications and health supplies. We offer consultations for medication management and offer home delivery services.</p>
+    <label for="pharmacy-product">Enter medication or product:</label>
+    <input type="text" id="pharmacy-product" placeholder="Medication or product name">
+  </div>
+</div>
+
+<div class="tab" onclick="switchTab('vaccinations')">Vaccinations</div>
+<div class="tab" onclick="switchTab('check-ups')">Check-ups</div>
+<div class="tab" onclick="switchTab('pharmacy')">Pharmacy</div>
+
+<script>
+  // JavaScript for tab functionality
+  function switchTab(tabName) {
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+
+    tabs.forEach(tab => {
+      tab.classList.remove('active');
+      panel.classList.remove('active');
+    });
+
+    const selectedTab = document.querySelector(`.tab[id="${tabName}"]`);
+    const selectedPanel = document.querySelector(`.panel[id="${tabName.replace(' ', '-')}"]`);
+
+    selectedTab.classList.add('active');
+    selectedPanel.classList.add('active');
+  }
+</script>
+</body>
+</html>

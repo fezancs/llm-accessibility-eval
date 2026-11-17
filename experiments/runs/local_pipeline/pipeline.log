@@ -270,3 +270,26 @@
 2026-11-17T05:21:30+05:00 start e1score_aud_all5_ll_qc: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b,local-llama31-8b,local-qwen25coder-7b
 2026-11-17T05:21:46+05:00 end   e1score_aud_all5_ll_qc rc=0 (0 min); step_errors since 2026-11-17T00:21:30: 0 requests, 0 failed
 2026-11-17T05:21:46+05:00 milestone: Qwen2.5-Coder 7B: E1 and E2 run 1
+2026-11-17T05:22:21+05:00 committed: Qwen2.5-Coder 7B: E1 and E2 run 1
+2026-11-17T05:22:26+05:00 pushed to origin/se4all-2027
+2026-11-17T05:22:26+05:00 server: start local-granite4-tiny
+2026-11-17T05:22:55+05:00 start check_gr: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.check_keys --models local-granite4-tiny
+2026-11-17T05:23:03+05:00 end   check_gr rc=0 (0 min); step_errors since 2026-11-17T00:22:55: 4 requests, 0 failed
+2026-11-17T05:23:03+05:00 start e2pilot_gr.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --pilot --models local-granite4-tiny
+2026-11-17T05:25:07+05:00 end   e2pilot_gr.pass1 rc=0 (2 min); step_errors since 2026-11-17T00:23:03: 36 requests, 0 failed
+2026-11-17T05:25:08+05:00 E2 pilot malformed tool-call rate for local-granite4-tiny: 0.0 (SPEC 12 exclusion above 0.20)
+2026-11-17T05:25:08+05:00 start e2full_gr.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e2_run --models local-granite4-tiny --runs 1
+2026-11-17T05:34:25+05:00 end   e2full_gr.pass1 rc=0 (9 min); step_errors since 2026-11-17T00:25:08: 137 requests, 0 failed
+2026-11-17T05:34:25+05:00 start e1gen_gr.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_gen --models local-granite4-tiny --no-eval
+2026-11-17T05:52:15+05:00 end   e1gen_gr.pass1 rc=0 (17 min); step_errors since 2026-11-17T00:34:25: 243 requests, 0 failed
+2026-11-17T05:52:15+05:00 start e1rep_gr.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-granite4-tiny --no-eval
+2026-11-17T06:27:04+05:00 end   e1rep_gr.pass1 rc=0 (34 min); step_errors since 2026-11-17T00:52:15: 46 requests, 0 failed
+2026-11-17T06:27:04+05:00 start e1aud_gr.pass1: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-granite4-tiny --no-eval
+2026-11-17T07:31:11+05:00 end   e1aud_gr.pass1 rc=0 (64 min); step_errors since 2026-11-17T01:27:04: 76 requests, 0 failed
+2026-11-17T07:31:11+05:00 start e1score_gen_all5_ll_qc_gr: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_gen --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b,local-llama31-8b,local-qwen25coder-7b,local-granite4-tiny
+2026-11-17T07:39:19+05:00 end   e1score_gen_all5_ll_qc_gr rc=0 (8 min); step_errors since 2026-11-17T02:31:11: 0 requests, 0 failed
+2026-11-17T07:39:19+05:00 start e1score_rep_all5_ll_qc_gr: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_repair --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b,local-llama31-8b,local-qwen25coder-7b,local-granite4-tiny
+2026-11-17T07:43:33+05:00 end   e1score_rep_all5_ll_qc_gr rc=0 (4 min); step_errors since 2026-11-17T02:39:19: 0 requests, 0 failed
+2026-11-17T07:43:33+05:00 start e1score_aud_all5_ll_qc_gr: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/.venv/bin/python -m harness.e1_audit --models local-qwen3-8b,local-qwen25vl-7b,local-ministral3-8b,local-gemma3-4b,local-gptoss-20b,local-llama31-8b,local-qwen25coder-7b,local-granite4-tiny
+2026-11-17T07:43:54+05:00 end   e1score_aud_all5_ll_qc_gr rc=0 (0 min); step_errors since 2026-11-17T02:43:33: 0 requests, 0 failed
+2026-11-17T07:43:54+05:00 milestone: Granite 4.0 H-Tiny: E1 and E2 run 1

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .settings-panel {
+            background-color: #f8f8f8;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .toggle-label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        .toggle-input {
+            display: none;
+        }
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .toggle-switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+        }
+        .slider:before { 
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+        .toggle-input:checked + .slider {
+            background-color: #2196F3;
+        }
+        .slider:hover {
+            background-color: #999;
+        }
+        .slider:active {
+            background-color: #555;
+        }
+        .slider:before {
+            transform: translateX(0);
+        }
+        input:checked ~ .slider {
+            background-color: #2196F3;
+        }
+        .checkbox-switch {
+            margin-left: 20px;
+        }
+        .font-size-toggle {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-panel">
+        <h2>Notification Settings</h2>
+        <div class="checkbox-switch">
+            <label for="sms-reminder">SMS reminders</label>
+            <input type="checkbox" id="sms-reminder" class="toggle-input">
+            <label class="toggle-switch" for="sms-reminder"></label>
+        </div>
+        <div class="checkbox-switch">
+            <label for="email-reminder">Email reminders</label>
+            <input type="checkbox" id="email-reminder" class="toggle-input">
+            <label class="toggle-switch" for="email-reminder"></label>
+        </div>
+        <div class="checkbox-switch">
+            <label for="large-text-mode">Large text mode</label>
+            <input type="checkbox" id="large-text-mode" class="toggle-input">
+            <label class="toggle-switch" for="large-text-mode"></label>
+        </div>
+        <div class="font-size-toggle">
+            <button onclick="increaseFontSize()">Increase Font Size</button>
+            <button onclick="decreaseFontSize()">Decrease Font Size</button>
+        </div>
+    </div>
+
+    <script>
+        function increaseFontSize() {
+            document.body.style.fontSize = '125%';
+        }
+
+        function decreaseFontSize() {
+            document.body.style.fontSize = '100%';
+        }
+    </script>
+</body>
+</html>

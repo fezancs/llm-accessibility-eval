@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .faq-item {
+            margin-bottom: 20px;
+        }
+        .faq-question {
+            cursor: pointer;
+            color: #007BFF;
+            text-decoration: underline;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 0 20px;
+        }
+        .faq-answer.show {
+            max-height: 500px;
+        }
+        .faq-answer pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Frequently Asked Questions</h1>
+    <div class="faq-item" tabindex="0">
+        <p class="faq-question" aria-expanded="false" aria-controls="answer-1">How do I book an appointment?</p>
+        <div class="faq-answer" id="answer-1" aria-hidden="true">
+            <p>To book an appointment, please visit our website and select the "Schedule an Appointment" option. Alternatively, you can call our office during business hours to speak with a representative who can assist you.</p>
+        </div>
+    </div>
+    <div class="faq-item" tabindex="0">
+        <p class="faq-question" aria-expanded="false" aria-controls="answer-2">Can I bring someone with me?</p>
+        <div class="faq-answer" id="answer-2" aria-hidden="true">
+            <p>Yes, you are welcome to bring a support person with you to your appointment. Please inform the staff when scheduling so they can make any necessary arrangements.</p>
+        </div>
+    </div>
+    <div class="faq-item" tabindex="0">
+        <p class="faq-question" aria-expanded="false" aria-controls="answer-3">Is parking available?</p>
+        <div class="faq-answer" id="answer-3" aria-hidden="true">
+            <p>Yes, we have ample parking available on-site for our patients. Please feel free to use the designated parking areas during your visit.</p>
+        </div>
+    </div>
+    <div class="faq-item" tabindex="0">
+        <p class="faq-question" aria-expanded="false" aria-controls="answer-4">How do I get my test results?</p>
+        <div class="faq-answer" id="answer-4" aria-hidden="true">
+            <p>Your test results will be sent to your healthcare provider, who will discuss them with you during your next appointment. If you have any questions about the results, please contact our office for a follow-up appointment.</p>
+        </div>
+    </div>
+    <div class="faq-item" tabindex="0">
+        <p class="faq-question" aria-expanded="false" aria-controls="answer-5">What if I need an interpreter?</p>
+        <div class="faq-answer" id="answer-5" aria-hidden="true">
+            <p>If you require an interpreter, please let us know in advance so we can arrange a qualified interpreter to be present during your appointment. This ensures that you have full access to the information and care you need.</p>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !expanded);
+                answer.classList.toggle('show');
+                answer.style.maxHeight = answer.style.maxHeight ? null : answer.scrollHeight + 'px';
+            });
+        });
+    </script>
+</body>
+</html>

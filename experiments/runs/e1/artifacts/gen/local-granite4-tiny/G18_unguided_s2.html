@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .form-step {
+            display: none;
+            margin-bottom: 20px;
+        }
+        .form-step.active {
+            display: block;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        progress {
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <form id="registrationForm">
+        <div id="progress">
+            <progress value="0" max="2"></progress>
+        </div>
+        <div class="form-step" id="step1">
+            <h2>Step 1: Personal Information</h2>
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" required>
+            <button type="button" onclick="nextStep(1)">Next</button>
+            <button type="button" onclick="prevStep(1)">Back</button>
+        </div>
+        <div class="form-step" id="step2" style="display: none;">
+            <h2>Step 2: Contact Information</h2>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+            <button type="button" onclick="nextStep(2)">Next</button>
+            <button type="button" onclick="prevStep(2)">Back</button>
+        </div>
+        <div class="form-step" id="step3" style="display: none;">
+            <h2>Step 3: Review and Submit</h2>
+            <p>Your details:</p>
+            <p>Name: <span id="reviewName"></span></p>
+            <p>Date of Birth: <span id="reviewDob"></span></p>
+            <p>Phone: <span id="reviewPhone"></span></p>
+            <p>Email: <span id="reviewEmail"></span></p>
+            <button type="button" onclick="prevStep(3)">Back</button>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+
+    <script>
+        let currentStep = 1;
+        const steps = document.querySelectorAll('.form-step');
+        const progress = document.querySelector('progress');
+
+        function updateProgress(value) {
+            progress.value = value;
+        }
+
+        function showStep(step) {
+            steps.forEach(s => s.classList.remove('active'));
+            steps[step - 1].classList.add('active');
+            updateProgress(step);
+        }
+
+        function nextStep(step) {
+            if (step < steps.length) {
+                currentStep = step + 1;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep(step) {
+            if (step > 1) {
+                currentStep = step - 1;
+                showStep(currentStep);
+            }
+        }
+
+        showStep(currentStep);
+    </script>
+</body>
+</html>

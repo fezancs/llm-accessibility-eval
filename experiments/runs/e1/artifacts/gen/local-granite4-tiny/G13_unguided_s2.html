@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to prepare for a blood test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .breadcrumb {
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+        .breadcrumb a {
+            text-decoration: none;
+            color: #0275d8;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        section {
+            padding: 20px;
+        }
+        .print-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #0275d8;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .helpful-question {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+        .helpful-question button {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="breadcrumb">
+            <a href="#">Home</a> &gt; <a href="#">Health information</a> &gt; <a href="#">Tests</a>
+        </div>
+    </nav>
+    <section>
+        <h1>How to prepare for a blood test</h1>
+    </section>
+    <section id="before-your-test">
+        <h2>Before your test</h2>
+        <p>Ensure you follow any specific instructions provided by your healthcare provider. This may include fasting for certain tests or adjusting medication schedules. Staying hydrated and wearing comfortable clothing can also be helpful.</p>
+    </section>
+    <section id="on-the-day">
+        <h2>On the day</h2>
+        <p>Arrive at the testing facility with any required paperwork. Wear short-sleeved clothing for easy access to veins. Try to relax and stay calm to ensure a smooth procedure.</p>
+    </section>
+    <section id="after-your-test">
+        <h2>After your test</h2>
+        <p>After the test, you may experience slight bruising or discomfort at the puncture site. Keep the area clean and dry. If you have any concerns, contact your healthcare provider.</p>
+    </section>
+    <footer class="print-btn">
+        <button onclick="window.print()">Print this page</button>
+    </footer>
+    <footer class="helpful-question">
+        <p>Was this page helpful?</p>
+        <button>Yes</button>
+        <button>No</button>
+    </footer>
+    <script>
+        // Simple JavaScript to handle print functionality and feedback
+        document.querySelector('.print-btn').addEventListener('click', function() {
+            window.print();
+        });
+        document.querySelector('.helpful-question button').addEventListener('click', function() {
+            alert('Feedback submitted.');
+        });
+    </script>
+</body>
+</html>

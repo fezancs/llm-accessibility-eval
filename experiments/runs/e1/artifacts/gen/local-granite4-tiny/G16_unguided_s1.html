@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Field Example</title>
+    <style>
+        label {
+            display: inline-block;
+            width: 120px;
+            margin-bottom: 5px;
+        }
+        .question-mark {
+            cursor: pointer;
+            color: #007bff;
+            text-decoration: none;
+            margin-left: 5px;
+        }
+        .question-mark:hover {
+            text-decoration: underline;
+        }
+        .tooltip {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 4px;
+            z-index: 1000;
+            font-size: 12px;
+        }
+        .tooltip.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <label for="patient-id">Patient ID number:</label>
+        <input type="text" id="patient-id" name="patient-id">
+        <span class="question-mark" title="Your 10-digit patient ID is printed on your clinic card." onclick="showTooltip(this)"></span>
+    </form>
+    
+    <script>
+        function showTooltip(element) {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.innerHTML = "Your 10-digit patient ID is printed on your clinic card.";
+            tooltip.style.left = `${element.offsetLeft + element.offsetWidth}px`;
+            tooltip.style.top = `${element.offsetTop + element.offsetHeight}px`;
+            tooltip.style.position = 'absolute';
+            tooltip.style.background = '#f9f9f9';
+            tooltip.style.border = '1px solid #ddd';
+            tooltip.style.padding = '8px';
+            tooltip.style.borderRadius = '4px';
+            tooltip.style.zIndex = '1000';
+            tooltip.style.fontSize = '12px';
+            tooltip.style.display = 'none';
+            document.body.appendChild(tooltip);
+            tooltip.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

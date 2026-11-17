@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .gallery { display: flex; flex-wrap: wrap; justify-content: center; }
+        .gallery img { width: 30%; max-width: 600px; margin: 10px; cursor: pointer; }
+        .gallery img:hover { opacity: 0.8; }
+        .modal { display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; 
+                 background-color: rgba(0, 0, 0, 0.8); background-image: url('images/garden.jpg'); 
+                 background-size: cover; background-position: center; }
+        .modal-content { position: relative; bottom: 15%; left: 50%; transform: translateX(-50%); 
+                         max-width: 600px; padding: 20px; background-color: white; }
+        .close { position: absolute; top: 20px; right: 20px; padding: 10px; background-color: #444; 
+                 color: white; font-size: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<h2>Our Facilities</h2>
+
+<div class="gallery">
+    <img src="images/reception.jpg" alt="Reception" onclick="openModal('images/reception.jpg', 'Reception')">
+    <img src="images/play-area.jpg" alt="Play Area" onclick="openModal('images/play-area.jpg', 'Play Area')">
+    <img src="images/step-free-entrance.jpg" alt="Step Free Entrance" onclick="openModal('images/step-free-entrance.jpg', 'Step Free Entrance')">
+    <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" onclick="openModal('images/pharmacy-counter.jpg', 'Pharmacy Counter')">
+    <img src="images/waiting-room.jpg" alt="Waiting Room" onclick="openModal('images/waiting-room.jpg', 'Waiting Room')">
+    <img src="images/garden.jpg" alt="Garden" onclick="openModal('images/garden.jpg', 'Garden')">
+</div>
+
+<div id="galleryModal" class="modal">
+    <span class="close" onclick="closeModal()">×</span>
+    <div class="modal-content">
+        <img id="modalImage" src="" alt="Facility Image">
+        <div id="modalCaption" style="text-align: center;"></div>
+    </div>
+</div>
+
+<script>
+    function openModal(src, caption) {
+        document.getElementById("galleryModal").style.display = "block";
+        document.getElementById("modalImage").src = src;
+        document.getElementById("modalCaption").innerText = caption;
+    }
+
+    function closeModal() {
+        document.getElementById("galleryModal").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

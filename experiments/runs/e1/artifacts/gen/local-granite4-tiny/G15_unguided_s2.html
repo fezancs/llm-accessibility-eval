@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Results for flu</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  h1 { text-align: center; }
+  .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .results a { text-decoration: none; color: black; }
+  .results a:hover { text-decoration: underline; }
+  .results .title { font-weight: bold; }
+  .results .summary { font-size: 14px; }
+  .pagination { text-align: center; margin-top: 20px; }
+  .pagination a { margin: 0 5px; }
+  .pagination .current { font-weight: bold; background-color: #f0f0f0; padding: 5px 10px; }
+</style>
+</head>
+<body>
+
+<h1>Search Results for flu</h1>
+
+<div class="results">
+  <div class="title"><a href="#">Flu: Symptoms, Treatment, and Prevention</a></div>
+  <div class="summary">Learn about the symptoms, treatment options, and prevention methods for the flu virus.</div>
+  <div class="title"><a href="#">Flu Vaccine: Protect Yourself and Others</a></div>
+  <div class="summary">Find out why getting the flu vaccine is important for protecting your health and the community.</div>
+  <div class="title"><a href="#">Flu Complications: When to Seek Medical Help</a></div>
+  <div class="summary">Understand the potential complications of the flu and when it's necessary to seek medical attention.</div>
+  <div class="title"><a href="#">Flu Myths: Separating Fact from Fiction</a></div>
+  <div class="summary">Debunk common misconceptions about the flu and learn the facts about this contagious illness.</div>
+  <div class="title"><a href="#">Flu Season: What to Expect and How to Prepare</a></div>
+  <div class="summary">Get tips on preparing for flu season and understanding what to expect during the peak months.</div>
+  <div class="title"><a href="#">Flu vs. Common Cold: How to Tell the Difference</a></div>
+  <div class="summary">Discover the key differences between the flu and the common cold to help you identify your symptoms accurately.</div>
+  <div class="title"><a href="#">Flu Prevention: Tips for Staying Healthy During Cold and Flu Season</a></div>
+  <div class="summary">Explore effective strategies for preventing the spread of the flu and keeping yourself and your loved ones healthy.</div>
+  <div class="title"><a href="#">Flu Treatment Options: What Works Best?</a></div>
+  <div class="summary">Compare different treatment options for the flu and find out which methods are most effective for symptom relief.</div>
+  <div class="title"><a href="#">Flu Vaccination Schedule: When to Get Your Shot</a></div>
+  <div class="summary">Learn the recommended flu vaccination schedule to ensure optimal protection throughout the flu season.</div>
+  <div class="title"><a href="#">Flu and Pregnancy: What Expecting Mothers Need to Know</a></div>
+  <div class="summary">Get essential information about the risks and precautions related to the flu during pregnancy.</div>
+</div>
+
+<div class="pagination">
+  <a href="#" class="prev">&laquo; Previous</a>
+  <span class="current">Page 1 of 5</span>
+  <a href="#" class="next">Next &raquo;</a>
+</div>
+
+<script>
+  document.querySelector('.prev').addEventListener('click', () => {
+    // Logic to handle previous page navigation
+  });
+
+  document.querySelector('.next').addEventListener('click', () => {
+    // Logic to handle next page navigation
+  });
+</script>
+
+</body>
+</html>

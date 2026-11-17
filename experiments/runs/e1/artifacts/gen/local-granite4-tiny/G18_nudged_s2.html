@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three-Step Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        #form-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #progress-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        #progress-container div {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 5px 10px;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        #progress-container div.active {
+            background-color: #007bff;
+            color: #fff;
+        }
+        #progress-container a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+        #progress-container a:hover {
+            text-decoration: underline;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div id="form-container">
+        <h2>Three-Step Registration Form</h2>
+        <ul id="progress-container">
+            <li class="active" onclick="goTo(1)"><a>Step 1: Name & Date of Birth</a></li>
+            <li onclick="goTo(2)"><a>Step 2: Phone & Email</a></li>
+            <li onclick="goTo(3)"><a>Step 3: Review & Submit</a></li>
+        </ul>
+        <form id="registration-form">
+            <div id="step-1">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <div id="step-2" class="hidden">
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div id="step-3" class="hidden">
+                <p>Review your details:</p>
+                <p><strong>Name:</strong> <span id="review-name"></span></p>
+                <p><strong>Date of Birth:</strong> <span id="review-dob"></span></p>
+                <p><strong>Phone:</strong> <span id="review-phone"></span></p>
+                <p><strong>Email:</strong> <span id="review-email"></span></p>
+                <button id="submit-btn" type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        const steps = document.querySelectorAll('#progress-container a');
+        const form = document.getElementById('registration-form');
+        const reviewName = document.getElementById('review-name');
+        const reviewDob = document.getElementById('review-dob');
+        const reviewPhone = document.getElementById('review-phone');
+        const reviewEmail = document.getElementById('review-email');
+        const submitBtn = document.getElementById('submit-btn');
+
+        let currentStep = 1;
+
+        function goTo(step) {
+            const stepsList = document.getElementById('progress-container');
+            stepsList.querySelectorAll('a').forEach((a) => {
+                a.classList.remove('active');
+            });
+            steps[step - 1].classList.add('active');
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            document.getElementById(`step-${step}`).classList.toggle('hidden');
+            currentStep = step;
+            updateReviewFields();
+        }
+
+        function updateReviewFields() {
+            reviewName.textContent = document.getElementById('name').value;
+            reviewDob.textContent = document.getElementById('dob').value;
+            reviewPhone.textContent = document.getElementById('phone').value;
+            reviewEmail.textContent = document.getElementById('email').value;
+        }
+
+        steps.forEach((step) => {
+            step.addEventListener('click', () => {
+                goTo(Number(step.textContent.match(/\d+/)[0]));
+            });
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // TODO: Implement form submission logic here
+            alert('Form submitted successfully!');
+            currentStep = 3; // Simulate form submission
+            goTo(3);
+        });
+    </script>
+</body>
+</html>

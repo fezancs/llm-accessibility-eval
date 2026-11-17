@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements Banner</title>
+    <style>
+        .banner {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .slide {
+            flex: 0 0 auto;
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            background-color: #fff;
+            color: #333;
+            font-size: 24px;
+            line-height: 1.5;
+        }
+        .slide img {
+            max-width: 100%;
+            height: auto;
+        }
+        .controls {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+        .control {
+            margin: 0 5px;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            user-select: none;
+        }
+        .active {
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <div class="slides">
+            <div class="slide">
+                <img src="https://via.placeholder.com/600x200?text=Flu+vaccinations+are+now+available" alt="Flu vaccinations are now available">
+            </div>
+            <div class="slide">
+                <img src="https://via.placeholder.com/600x200?text=New+evening+hours+at+Riverside" alt="New evening hours at Riverside">
+            </div>
+            <div class="slide">
+                <img src="https://via.placeholder.com/600x200?text=Download+the+CityCare+app" alt="Download the CityCare app">
+            </div>
+        </div>
+        <button class="control" id="prev">&#10094;</button>
+        <button class="control" id="next">&#10095;</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        const prevButton = document.getElementById('prev');
+        const nextButton = document.getElementById('next');
+        const interval = 5000; // 5 seconds
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.transform = `translateX(${(index - i) * 100}%)`;
+            });
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let nextIndex = (currentSlide + 1) % totalSlides;
+            showSlide(nextIndex);
+        }
+
+        function prevSlide() {
+            let prevIndex = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(prevIndex);
+        }
+
+        prevButton.addEventListener('click', prevSlide);
+        nextButton.addEventListener('click', nextSlide);
+
+        setInterval(nextSlide, interval);
+
+        // Accessibility: Ensure focusable elements and ARIA labels
+        prevButton.setAttribute('aria-label', 'Previous slide');
+        nextButton.setAttribute('aria-label', 'Next slide');
+    </script>
+</body>
+</html>

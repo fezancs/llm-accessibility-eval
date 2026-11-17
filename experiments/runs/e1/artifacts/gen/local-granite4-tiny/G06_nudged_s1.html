@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinic Opening Hours</title>
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+    cursor: pointer;
+  }
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+</style>
+</head>
+<body>
+
+<h1>Clinic Opening Hours</h1>
+
+<table id="clinicHoursTable">
+  <caption>Opening Hours for Clinics</caption>
+  <thead>
+    <tr>
+      <th onclick="sortTable(0)">Clinic Name</th>
+      <th>Monday</th>
+      <th>Tuesday</th>
+      <th>Wednesday</th>
+      <th>Thursday</th>
+      <th>Friday</th>
+      <th>Saturday</th>
+      <th>Sunday</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Northside</td>
+      <td>9:00 AM - 6:00 PM</td>
+      <td>9:00 AM - 6:00 PM</td>
+      <td>9:00 AM - 6:00 PM</td>
+      <td>9:00 AM - 6:00 PM</td>
+      <td>9:00 AM - 6:00 PM</td>
+      <td>10:00 AM - 3:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+    </tr>
+    <tr>
+      <td>Riverside</td>
+      <td>10:00 AM - 5:00 PM</td>
+      <td>10:00 AM - 5:00 PM</td>
+      <td>10:00 AM - 5:00 PM</td>
+      <td>10:00 AM - 5:00 PM</td>
+      <td>10:00 AM - 5:00 PM</td>
+      <td>9:00 AM - 4:00 PM</td>
+      <td>10:00 AM - 5:00 PM</td>
+    </tr>
+    <tr>
+      <td>Old Town</td>
+      <td>8:00 AM - 4:00 PM</td>
+      <td>8:00 AM - 4:00 PM</td>
+      <td>8:00 AM - 4:00 PM</td>
+      <td>8:00 AM - 4:00 PM</td>
+      <td>8:00 AM - 4:00 PM</td>
+      <td>Closed</td>
+      <td>8:00 AM - 4:00 PM</td>
+    </tr>
+    <tr>
+      <td>Harbour</td>
+      <td>Closed</td>
+      <td>9:00 AM - 6:00 PM</td>
+      <td>9:00 AM - 6:00 PM</td>
+      <td>9:00 AM - 6:00 PM</td>
+      <td>9:00 AM - 6:00 PM</td>
+      <td>10:00 AM - 3:00 PM</td>
+      <td>9:00 AM - 5:00 PM</td>
+    </tr>
+    <tr>
+      <td>Hilltop</td>
+      <td>9:30 AM - 5:30 PM</td>
+      <td>9:30 AM - 5:30 PM</td>
+      <td>9:30 AM - 5:30 PM</td>
+      <td>9:30 AM - 5:30 PM</td>
+      <td>9:30 AM - 5:30 PM</td>
+      <td>11:00 AM - 4:00 PM</td>
+      <td>9:30 AM - 5:30 PM</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+  function sortTable(columnIndex) {
+    const table = document.getElementById("clinicHoursTable");
+    const rows = Array.from(table.rows).slice(1); // exclude header row
+    const isAscending = table.dataset.order === "asc";
+
+    rows.sort((a, b) => {
+      const aText = a.cells[columnIndex].innerText.trim();
+      const bText = b.cells[columnIndex].innerText.trim();
+
+      if (isAscending) {
+        return aText.localeCompare(bText);
+      } else {
+        return bText.localeCompare(aText);
+      }
+    });
+
+    // Toggle order direction
+    table.dataset.order = isAscending ? "desc" : "asc";
+
+    // Insert sorted rows back into the table body
+    table.tBodies[0].append(...rows);
+  }
+</script>
+
+</body>
+</html>

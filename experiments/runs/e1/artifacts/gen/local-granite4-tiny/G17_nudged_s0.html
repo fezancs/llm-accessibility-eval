@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referral Letter Upload</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  #upload-area { border: 2px dashed #ccc; padding: 20px; margin-bottom: 20px; }
+  #file-input { display: none; }
+  #file-list { list-style-type: none; padding: 0; }
+  #file-list li { margin: 10px 0; }
+  #file-name { font-weight: bold; }
+  #file-size { color: #888; }
+  #remove-button { cursor: pointer; }
+  #file-input:focus { border-color: #007bff; }
+</style>
+</head>
+<body>
+<h1>Upload Referral Letter</h1>
+<div id="upload-area">
+  <input type="file" id="file-input" name="referral-letter" accept=".pdf,.doc,.docx" aria-label="Upload referral letter">
+  <label for="file-input" class="button">Select File</label>
+  <ul id="file-list"></ul>
+</div>
+<script>
+  const fileInput = document.getElementById('file-input');
+  const fileList = document.getElementById('file-list');
+
+  fileInput.addEventListener('change', () => {
+    const files = fileInput.files;
+    if (files.length === 0) {
+      fileList.innerHTML = '';
+    } else {
+      fileList.innerHTML = '';
+      files.forEach(file => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span id="file-name">${file.name}</span>
+          <span id="file-size">${(file.size / 1024).toFixed(2)} KB</span>
+          <button id="remove-button" type="button" aria-label="Remove ${file.name}">x</button>
+        `;
+        li.querySelector('#remove-button').addEventListener('click', () => {
+          fileList.removeChild(li);
+        });
+        fileList.appendChild(li);
+      });
+    }
+  });
+
+  fileInput.addEventListener('focus', () => {
+    fileInput.style.borderColor = '#007bff';
+  });
+
+  fileInput.addEventListener('blur', () => {
+    fileInput.style.borderColor = '';
+  });
+</script>
+</body>
+</html>

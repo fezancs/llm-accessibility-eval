@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch: How to Use the Patient Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .video-container {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .video-container video {
+            width: 100%;
+            height: auto;
+            padding-top: 56.25%; /* 16:9 aspect ratio */
+        }
+        .video-controls {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .video-controls button {
+            margin: 0 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .links {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .links a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <video controls>
+            <source src="portal.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-controls">
+            <button onclick="this.previousElementSibling.currentTime -= 10"><<</button>
+            <button onclick="this.previousElementSibling.currentTime -= 1">-</button>
+            <button onclick="this.nextElementSibling.currentTime += 1">+</button>
+            <button onclick="this.nextElementElementSibling.currentTime += 10">>></button>
+        </div>
+    </div>
+    <div class="links">
+        <a href="transcript.html">Watch the Transcript</a>
+    </div>
+    <script>
+        // Inline JavaScript for any additional interactivity if needed
+    </script>
+</body>
+</html>

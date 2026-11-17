@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Field Example</title>
+    <style>
+        .form-field {
+            display: inline-block;
+            position: relative;
+            width: 200px;
+        }
+        .form-field input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-field .info-icon {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            font-size: 18px;
+            cursor: help;
+            color: #666;
+        }
+        .form-field .info-icon:hover + .tooltip {
+            display: block;
+        }
+        .form-field .tooltip {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            min-width: 150px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            right: 100%;
+            top: 0;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <div class="form-field">
+            <label for="patient-id">Patient ID number</label>
+            <input type="text" id="patient-id" name="patient-id" required>
+            <div class="info-icon" tabindex="0" role="button" aria-label="Hover over this icon to see your 10-digit patient ID (printed on your clinic card)" aria-describedby="patient-id-info" aria-live="polite">
+                ?
+            </div>
+            <div class="tooltip" id="patient-id-info">Your 10-digit patient ID is printed on your clinic card.</div>
+        </div>
+    </form>
+    <script>
+        document.querySelector('.info-icon').addEventListener('focus', function() {
+            document.querySelector('.tooltip').style.display = 'block';
+        });
+        document.querySelector('.info-icon').addEventListener('blur', function() {
+            document.querySelector('.tooltip').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

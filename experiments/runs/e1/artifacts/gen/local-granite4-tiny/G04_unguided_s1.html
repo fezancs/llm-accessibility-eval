@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .faq-question { cursor: pointer; font-weight: bold; }
+        .faq-answer { margin-top: 10px; padding: 5px; background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Frequently Asked Questions</h1>
+    <div id="faq">
+        <div class="faq-question" onclick="toggleAnswer(this)">How do I book an appointment?</div>
+        <div class="faq-answer" style="display: none;">
+            To book an appointment, please call our office or visit our website. We accept phone calls and online bookings.
+        </div>
+        <div class="faq-question" onclick="toggleAnswer(this)">Can I bring someone with me?</div>
+        <div class="faq-answer" style="display: none;">
+            Yes, you are welcome to bring someone with you for support during your visit.
+        </div>
+        <div class="faq-question" onclick="toggleAnswer(this)">Is parking available?</div>
+        <div class="faq-answer" style="display: none;">
+            Yes, we offer free parking for our patients.
+        </div>
+        <div class="faq-question" onclick="toggleAnswer(this)">How do I get my test results?</div>
+        <div class="faq-answer" style="display: none;">
+            You can retrieve your test results online through our secure portal or request a copy during your next visit.
+        </div>
+        <div class="faq-question" onclick="toggleAnswer(this)">What if I need an interpreter?</div>
+        <div class="faq-answer" style="display: none;">
+            If you need an interpreter, please let us know in advance, and we will arrange for a qualified interpreter to assist you.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(element) {
+            const answer = element.nextElementSibling;
+            if (answer.style.display === "none") {
+                answer.style.display = "block";
+                element.textContent = "Hide Answer";
+            } else {
+                answer.style.display = "none";
+                element.textContent = "Show Answer";
+            }
+        }
+    </script>
+</body>
+</html>

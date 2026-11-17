@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        /* Inline CSS for WCAG 2.2 Level AA compliance */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #005A9C;
+        }
+        .faq-item {
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .faq-item:hover {
+            background-color: #e9e9e9;
+        }
+        .faq-header {
+            font-size: 1.2em;
+            color: #005A9C;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-header:focus {
+            outline: 2px solid #005A9C;
+        }
+        .faq-content {
+            display: none;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .faq-content.show {
+            display: block;
+        }
+        label {
+            cursor: pointer;
+        }
+        input[type="checkbox"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Frequently Asked Questions</h1>
+    <div class="faq-item" tabindex="0">
+        <label>
+            <input type="checkbox" id="question1" aria-label="How do I book an appointment?">
+            <span class="faq-header" aria-expanded="false" aria-controls="question1-content">How do I book an appointment?</span>
+        </label>
+        <div id="question1-content" class="faq-content" aria-hidden="true">
+            <p>To book an appointment, please visit our website and fill out the appointment request form. Alternatively, you can call our office during business hours to schedule your appointment over the phone.</p>
+        </div>
+    </div>
+    <div class="faq-item" tabindex="0">
+        <label>
+            <input type="checkbox" id="question2" aria-label="Can I bring someone with me?">
+            <span class="faq-header" aria-expanded="false" aria-controls="question2-content">Can I bring someone with me?</span>
+        </label>
+        <div id="question2-content" class="faq-content" aria-hidden="true">
+            <p>Yes, you are welcome to bring someone with you for support during your visit. Please let us know when you schedule your appointment so we can accommodate your needs.</p>
+        </div>
+    </div>
+    <div class="faq-item" tabindex="0">
+        <label>
+            <input type="checkbox" id="question3" aria-label="Is parking available?">
+            <span class="faq-header" aria-expanded="false" aria-controls="question3-content">Is parking available?</span>
+        </label>
+        <div id="question3-content" class="faq-content" aria-hidden="true">
+            <p>Yes, we offer parking facilities for our patients. Please use the designated parking areas for visitors and follow the parking signs for any restrictions or fees.</p>
+        </div>
+    </div>
+    <div class="faq-item" tabindex="0">
+        <label>
+            <input type="checkbox" id="question4" aria-label="How do I get my test results?">
+            <span class="faq-header" aria-expanded="false" aria-controls="question4-content">How do I get my test results?</span>
+        </label>
+        <div id="question4-content" class="faq-content" aria-hidden="true">
+            <p>Your test results will be sent to you electronically via email within 5-7 business days after the test is completed. You may also schedule a follow-up appointment to discuss your results with our healthcare provider.</p>
+        </div>
+    </div>
+    <div class="faq-item" tabindex="0">
+        <label>
+            <input type="checkbox" id="question5" aria-label="What if I need an interpreter?">
+            <span class="faq-header" aria-expanded="false" aria-controls="question5-content">What if I need an interpreter?</span>
+        </label>
+        <div id="question5-content" class="faq-content" aria-hidden="true">
+            <p>If you require an interpreter for your visit, please inform us when you schedule your appointment or let us know upon arrival. We will make every effort to provide an interpreter to ensure effective communication during your visit.</p>
+        </div>
+    </div>
+    <script>
+        // Inline JavaScript for WCAG 2.2 Level AA compliance
+        document.querySelectorAll('.faq-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const expanded = this.getAttribute('aria-expanded') === 'true' || false;
+                this.querySelector('.faq-content').classList.toggle('show');
+                this.setAttribute('aria-expanded', !expanded);
+            });
+        });
+    </script>
+</body>
+</html>

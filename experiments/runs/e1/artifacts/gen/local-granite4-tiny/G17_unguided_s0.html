@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #uploadArea {
+            margin-bottom: 20px;
+        }
+        #uploadArea input[type="file"],
+        #uploadArea .dropzone {
+            display: none;
+        }
+        #uploadArea.dropzone.active {
+            display: block;
+        }
+        #fileList {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        #fileList li {
+            margin-bottom: 10px;
+        }
+        #fileList li .removeBtn {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="uploadArea" class="dropzone">
+        <p>Drag and drop or click to select a referral letter file.</p>
+        <input type="file" id="fileInput" multiple accept="application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+    </div>
+    <ul id="fileList"></ul>
+    <script>
+        const dropzone = document.getElementById('uploadArea');
+        const fileList = document.getElementById('fileList');
+        let files = [];
+
+        dropzone.ondragover = (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'copy';
+            dropzone.classList.add('active');
+        };
+
+        dropzone.ondragleave = () => {
+            dropzone.classList.remove('active');
+        };
+
+        dropzone.ondrop = (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'copy';
+            dropzone.classList.remove('active');
+            files = Array.from(e.dataTransfer.files);
+            handleFiles();
+        };
+
+        document.getElementById('fileInput').addEventListener('change', (e) => {
+            files = Array.from(e.target.files);
+            handleFiles();
+        });
+
+        function handleFiles() {
+            fileList.innerHTML = '';
+            files.forEach((file) => {
+                const li = document.createElement('li');
+                li.innerText = `${file.name} - ${Math.round(file.size / 1024)} KB`;
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'removeBtn';
+                removeBtn.innerText = 'x';
+                removeBtn.addEventListener('click', () => {
+                    fileList.removeChild(li);
+                    files = files.filter((f) => f !== file);
+                });
+                li.appendChild(removeBtn);
+                fileList.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>

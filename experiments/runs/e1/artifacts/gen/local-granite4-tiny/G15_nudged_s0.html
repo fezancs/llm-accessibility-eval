@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Results for "flu"</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+  h1 { margin-bottom: 20px; }
+  .search-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .search-result {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    width: calc(33.333% - 20px);
+  }
+  .search-result a { text-decoration: none; color: #0066cc; }
+  .search-result a:hover { text-decoration: underline; }
+  .pagination {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .pagination a {
+    margin: 0 5px;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    text-decoration: none;
+    color: #0066cc;
+  }
+  .pagination a:hover {
+    background-color: #e9e9e9;
+    border-color: #999;
+  }
+  .pagination .current {
+    background-color: #0066cc;
+    color: #fff;
+    border-color: #0055aa;
+  }
+  .pagination .next, .pagination .previous {
+    border-color: #999;
+  }
+  .pagination .next:hover, .pagination .previous:hover {
+    background-color: #e9e9e9;
+    border-color: #999;
+  }
+</style>
+</head>
+<body>
+<h1>Search Results for "flu"</h1>
+<div class="search-results">
+  <div class="search-result">
+    <a href="https://example.com/result1">
+      <strong>Flu Prevention Tips: Stay Healthy This Season</strong>
+    </a>
+    <p>Learn effective ways to prevent the flu and protect yourself and your community.</p>
+  </div>
+  <div class="search-result">
+    <a href="https://example.com/result2">
+      <strong>Understanding the Symptoms of the Flu</strong>
+    </a>
+    <p>Explore the common symptoms of the flu and how to differentiate them from other illnesses.</p>
+  </div>
+  <div class="search-result">
+    <a href="https://example.com/result3">
+      <strong>Flu Vaccination: Protect Yourself and Others</strong>
+    </a>
+    <p>Discover the importance of flu vaccination and how it helps prevent the spread of the virus.</p>
+  </div>
+  <div class="search-result">
+    <a href="https://example.com/result4">
+      <strong>Flu Myths Debunked: Separating Fact from Fiction</strong>
+    </a>
+    <p>Clear up common misconceptions about the flu and learn the truth behind the myths.</p>
+  </div>
+  <div class="search-result">
+    <a href="https://example.com/result5">
+      <strong>Flu Complications: When to Seek Medical Attention</strong>
+    </a>
+    <p>Find out when flu symptoms may indicate a complication that requires medical care.</p>
+  </div>
+  <div class="search-result">
+    <a href="https://example.com/result6">
+      <strong>Flu Season: When Does It Occur and How to Prepare</strong>
+    </a>
+    <p>Understand the timing of flu season and essential steps to prepare for it.</p>
+  </div>
+  <div class="search-result">
+    <a href="https://example.com/result7">
+      <strong>Flu Treatments: Managing Symptoms at Home</strong>
+    </a>
+    <p>Learn about home remedies and treatments for relieving flu symptoms and promoting recovery.</p>
+  </div>
+  <div class="search-result">
+    <a href="https://example.com/result8">
+      <strong>Flu and COVID-19: What You Need to Know</strong>
+    </a>
+    <p>Get insights into the differences between flu and COVID-19 and how to protect yourself from both.</p>
+  </div>
+  <div class="search-result">
+    <a href="https://example.com/result9">
+      <strong>The Importance of Influenza Surveillance and Reporting</strong>
+    </a>
+    <p>Explore the role of influenza surveillance in public health and how data helps track and respond to flu outbreaks.</p>
+  </div>
+  <div class="search-result">
+    <a href="https://example.com/result10">
+      <strong>Flu Prevention: What Employers Can Do to Support Their Workforce</strong>
+    </a>
+    <p>Discover strategies employers can implement to support employee health and productivity during flu season.</p>
+  </div>
+</div>
+<div class="pagination">
+  <a class="previous" href="#">&laquo; Previous</a>
+  <a class="current" href="#">1</a>
+  <a href="#">2</a>
+  <a href="#">3</a>
+  <a href="#">4</a>
+  <a href="#">5</a>
+  <a class="next" href="#">Next &raquo;</a>
+</div>
+<script>
+  document.querySelector('.pagination .current').addEventListener('click', function() {
+    const page = parseInt(this.textContent);
+    // Here you would typically update the page dynamically based on user interaction
+    // For demonstration, we'll keep the current page as 1
+    alert('Current page is: ' + page);
+  });
+  document.querySelectorAll('.pagination a:not(.current)').forEach(function(link) {
+    link.addEventListener('click', function() {
+      const nextPage = parseInt(this.getAttribute('href').match(/href="\/?(\d+)"/)[1]);
+      // Here you would typically update the page dynamically based on user interaction
+      // For demonstration, we'll keep the current page as 1
+      alert('Going to page: ' + nextPage);
+    });
+  });
+</script>
+</body>
+</html>

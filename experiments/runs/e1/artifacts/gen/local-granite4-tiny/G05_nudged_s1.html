@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 20px 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 24px;
+            color: #007bff;
+        }
+        .nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav li {
+            margin-left: 20px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #007bff;
+            font-size: 16px;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+        .dropdown {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            min-width: 120px;
+            z-index: 1;
+        }
+        .dropdown a {
+            color: #007bff;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        .dropdown a:hover {
+            background-color: #f8f9fa;
+        }
+        .nav li:hover > .dropdown {
+            display: block;
+        }
+        @media screen and (max-width: 600px) {
+            .nav {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+            .nav li {
+                margin: 10px 0;
+            }
+            .menu-button {
+                display: block;
+                background-color: #007bff;
+                color: #ffffff;
+                padding: 10px;
+                border: none;
+                cursor: pointer;
+            }
+            .menu-button:focus {
+                outline: 2px solid #ffdb00;
+                outline-offset: 2px;
+            }
+            .dropdown {
+                position: relative;
+            }
+            .menu-button {
+                display: block;
+                margin: 10px auto;
+            }
+            .nav li {
+                display: none;
+            }
+            .nav li.show {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">CityCare</div>
+        <nav class="nav">
+            <ul>
+                <li class="nav-item"><a href="#">Home</a></li>
+                <li class="nav-item">
+                    <a href="#">Services</a>
+                    <ul class="dropdown">
+                        <li><a href="#">Vaccinations</a></li>
+                        <li><a href="#">Check-ups</a></li>
+                        <li><a href="#">Pharmacy</a></li>
+                        <li><a href="#">Mental Health</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#">Appointments</a></li>
+                <li class="nav-item"><a href="#">Contact</a></li>
+            </ul>
+            <button class="menu-button" onclick="toggleMenu()">Menu</button>
+        </nav>
+        <div id="menuToggle" onclick="toggleMenu()">☰</div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navItems = document.querySelectorAll('.nav li.show');
+            navItems.forEach(item => {
+                item.classList.remove('show');
+            });
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(item => {
+                item.style.display = 'none';
+            });
+            const menuButton = document.getElementById('menuToggle');
+            menuButton.style.display = 'none';
+            document.querySelectorAll('.nav li').forEach(item => {
+                item.classList.toggle('show');
+            });
+        }
+    </script>
+</body>
+</html>

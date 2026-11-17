@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #333;
+            color: #fff;
+            padding: 10px 20px;
+        }
+        .logo {
+            font-size: 24px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links li {
+            margin-left: 20px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .nav-links li:hover {
+            color: #ffcc00;
+        }
+        .dropdown {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .dropdown-content {
+            display: flex;
+            flex-direction: column;
+        }
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+        .nav-dropdown:hover .dropdown {
+            display: block;
+        }
+        @media screen and (max-width: 600px) {
+            .nav-links {
+                flex-direction: column;
+                display: none;
+            }
+            .nav-links li {
+                margin: 10px 0;
+            }
+            .nav-dropdown:hover .dropdown {
+                display: none;
+            }
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            padding: 10px;
+            cursor: pointer;
+            background-color: #333;
+        }
+        .hamburger line {
+            fill: none;
+            stroke: white;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .menu-active .nav-links {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">CityCare</div>
+        <div class="nav-links">
+            <div class="nav-dropdown">
+                <a href="#" class="dropdown-content">Services</a>
+                <div class="dropdown">
+                    <a href="#">Vaccinations</a>
+                    <a href="#">Check-ups</a>
+                    <a href="#">Pharmacy</a>
+                    <a href="#">Mental Health</a>
+                </div>
+            </div>
+            <a href="https://www.citycare.com/home">Home</a>
+            <a href="https://www.citycare.com/services">Services</a>
+            <a href="https://www.citycare.com/appointments">Appointments</a>
+            <a href="https://www.citycare.com/contact">Contact</a>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <line></line>
+            <line></line>
+            <line></line>
+        </div>
+    </div>
+    <script>
+        function toggleMenu() {
+            var x = document.querySelector('.nav-links');
+            if (x.style.display === "flex") {
+                x.style.display = "none";
+            } else {
+                x.style.display = "flex";
+            }
+        }
+    </script>
+</body>
+</html>

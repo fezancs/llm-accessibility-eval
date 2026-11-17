@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            margin: 20px;
+        }
+        .settings {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .enlarge-font {
+            font-size: 18px;
+            transition: font-size 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <h1>Notification Settings</h1>
+    <div class="settings">
+        <label>
+            <input type="checkbox" id="smsReminders" checked>
+            SMS reminders
+        </label>
+    </div>
+    <div class="settings">
+        <label>
+            <input type="checkbox" id="emailReminders" checked>
+            Email reminders
+        </label>
+    </div>
+    <div class="settings">
+        <label>
+            <input type="checkbox" id="largeTextMode" checked>
+            Large text mode
+        </label>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const largeTextMode = document.getElementById("largeTextMode");
+            const body = document.body;
+            const enlargeText = () => {
+                body.classList.add("enlarge-font");
+            };
+            const reduceText = () => {
+                body.classList.remove("enlarge-font");
+            };
+            largeTextMode.addEventListener("change", function() {
+                if (this.checked) {
+                    enlargeText();
+                } else {
+                    reduceText();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

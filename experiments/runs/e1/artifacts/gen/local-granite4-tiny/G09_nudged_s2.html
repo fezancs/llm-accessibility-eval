@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Services Search</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+  }
+  input[type="text"]:focus {
+    border-color: #007bff;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  li {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+  }
+  li:hover {
+    background: #f0f0f0;
+  }
+  li.active {
+    background: #007bff;
+    color: #fff;
+  }
+  button[type="submit"] {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button[type="submit"]:hover {
+    background-color: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<h2>CityCare Services</h2>
+<input type="text" id="service-search" placeholder="Search for services..." autocomplete="off">
+<ul id="service-list"></ul>
+<button type="submit" onclick="selectService()">Select</button>
+
+<script>
+  const services = [
+    "Vaccinations",
+    "Blood tests",
+    "Physiotherapy",
+    "Pharmacy",
+    "Dental care",
+    "Eye tests",
+    "Hearing tests",
+    "Mental health",
+    "Maternity",
+    "Child health",
+    "Travel clinic",
+    "Sexual health"
+  ];
+
+  const searchInput = document.getElementById('service-search');
+  const serviceList = document.getElementById('service-list');
+
+  function renderServices() {
+    serviceList.innerHTML = '';
+    const searchTerm = searchInput.value.toLowerCase();
+    services.forEach(service => {
+      if (service.toLowerCase().includes(searchTerm)) {
+        const li = document.createElement('li');
+        li.textContent = service;
+        li.classList.add('active');
+        li.addEventListener('click', () => {
+          searchInput.value = service;
+          serviceList.innerHTML = '';
+          selectService();
+        });
+        serviceList.appendChild(li);
+      }
+    });
+  }
+
+  searchInput.addEventListener('input', renderServices);
+
+  function selectService() {
+    const selectedService = searchInput.value;
+    if (selectedService) {
+      alert(`You selected: ${selectedService}`);
+      // Here you could make an API call or perform other actions
+    }
+  }
+
+  renderServices();
+</script>
+
+</body>
+</html>

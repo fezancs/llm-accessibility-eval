@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .search-container {
+            position: relative;
+            width: 300px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 0 0 4px 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1;
+            overflow: hidden;
+            max-height: 150px;
+            overflow-y: auto;
+            display: none;
+        }
+        .suggestions div {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+        .suggestions div:hover {
+            background-color: #f9f9f9;
+        }
+        input[type="text"]:focus + .suggestions {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search for CityCare services..." oninput="searchSuggestions()" autocomplete="off">
+        <div id="suggestions" class="suggestions"></div>
+    </div>
+
+    <script>
+        const services = [
+            "Vaccinations",
+            "Blood tests",
+            "Physiotherapy",
+            "Pharmacy",
+            "Dental care",
+            "Eye tests",
+            "Hearing tests",
+            "Mental health",
+            "Maternity",
+            "Child health",
+            "Travel clinic",
+            "Sexual health"
+        ];
+
+        const searchInput = document.getElementById('searchInput');
+        const suggestionsDiv = document.getElementById('suggestions');
+
+        searchInput.addEventListener('input', searchSuggestions);
+
+        function searchSuggestions() {
+            const searchTerm = searchInput.value.toLowerCase();
+            suggestionsDiv.innerHTML = '';
+
+            if (searchTerm.length === 0) {
+                suggestionsDiv.style.display = 'none';
+                return;
+            }
+
+            const suggestions = services.filter(service => service.toLowerCase().includes(searchTerm));
+
+            if (suggestions.length === 0) {
+                suggestionsDiv.style.display = 'none';
+                return;
+            }
+
+            suggestionsDiv.style.display = 'block';
+            suggestions.forEach(service => {
+                const div = document.createElement('div');
+                div.textContent = service;
+                div.addEventListener('click', () => {
+                    searchInput.value = service;
+                    suggestionsDiv.style.display = 'none';
+                });
+                suggestionsDiv.appendChild(div);
+            });
+        }
+
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const selectedService = searchInput.value;
+                const serviceElement = suggestionsDiv.querySelector(`div[textContent="${selectedService}"]`);
+                if (serviceElement) {
+                    serviceElement.click();
+                }
+                suggestionsDiv.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -19,6 +19,26 @@
    "rate": 0.0
   }
  },
+ "local-granite4-tiny": {
+  "all": {
+   "tool_calls": 24,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "fresh": {
+   "tool_calls": 17,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "session": {
+   "tool_calls": 7,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  }
+ },
  "local-llama31-8b": {
   "all": {
    "tool_calls": 15,

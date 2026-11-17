@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #upload-area {
+            margin-bottom: 20px;
+        }
+        #upload-area input[type="file"] {
+            display: none;
+        }
+        #upload-area label {
+            display: inline-block;
+            padding: 10px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        #upload-area label:hover {
+            background-color: #f0f0f0;
+        }
+        #upload-area .file-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        #upload-area .file-item {
+            margin-bottom: 10px;
+        }
+        #upload-area .file-item .remove-btn {
+            cursor: pointer;
+            color: red;
+            font-weight: bold;
+        }
+        #upload-area .file-item .remove-btn:hover {
+            text-decoration: none;
+            color: darkred;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Referral Letter</h1>
+    <div id="upload-area">
+        <label for="file-upload">
+            <input type="file" id="file-upload" name="referral-letter" accept=".pdf,.doc,.docx" multiple>
+            <span>Select or drag a file</span>
+        </label>
+        <ul class="file-list"></ul>
+    </div>
+
+    <script>
+        const fileUploadArea = document.getElementById('upload-area');
+        const fileList = document.querySelector('#upload-area .file-list');
+
+        document.getElementById('file-upload').addEventListener('change', (event) => {
+            const files = event.target.files;
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const listItem = document.createElement('li');
+                listItem.className = 'file-item';
+                listItem.innerHTML = `
+                    <span>${file.name}</span>
+                    <span>${(file.size / 1024).toFixed(2)} KB</span>
+                    <button class="remove-btn" onclick="removeFile('${file.name}')">x</button>
+                `;
+                fileList.appendChild(listItem);
+            }
+        });
+
+        function removeFile(fileName) {
+            const fileList = document.querySelectorAll('#upload-area .file-item span');
+            fileList.forEach(span => {
+                if (span.textContent.includes(fileName)) {
+                    span.parentElement.remove();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

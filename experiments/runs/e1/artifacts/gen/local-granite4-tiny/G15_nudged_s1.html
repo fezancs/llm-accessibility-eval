@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results for "flu"</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 1rem;
+            background: #ffffff;
+            margin-top: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .result {
+            margin-bottom: 1.5rem;
+        }
+        .result a {
+            color: #0275d8;
+            text-decoration: none;
+        }
+        .result a:hover {
+            text-decoration: underline;
+        }
+        .result p {
+            margin: 0.5rem 0;
+        }
+        footer {
+            background: #35424a;
+            color: #ffffff;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        .pagination {
+            text-align: center;
+        }
+        .pagination a {
+            color: #0275d8;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+        .pagination a:hover {
+            text-decoration: underline;
+        }
+        .active {
+            background-color: #0275d8;
+            color: #ffffff;
+            border-radius: 50%;
+            padding: 0.5rem 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Search Results for "flu"</h1>
+    </header>
+    <div class="container">
+        <h2>Search Results</h2>
+        <div class="result">
+            <a href="#">Result 1 Title</a>
+            <p>A concise summary of the first result.</p>
+        </div>
+        <div class="result">
+            <a href="#">Result 2 Title</a>
+            <p>A concise summary of the second result.</p>
+        </div>
+        <div class="result">
+            <a href="#">Result 3 Title</a>
+            <p>A concise summary of the third result.</p>
+        </div>
+        <div class="result">
+            <a href="#">Result 4 Title</a>
+            <p>A concise summary of the fourth result.</p>
+        </div>
+        <div class="result">
+            <a href="#">Result 5 Title</a>
+            <p>A concise summary of the fifth result.</p>
+        </div>
+        <div class="result">
+            <a href="#">Result 6 Title</a>
+            <p>A concise summary of the sixth result.</p>
+        </div>
+        <div class="result">
+            <a href="#">Result 7 Title</a>
+            <p>A concise summary of the seventh result.</p>
+        </div>
+        <div class="result">
+            <a href="#">Result 8 Title</a>
+            <p>A concise summary of the eighth result.</p>
+        </div>
+        <div class="result">
+            <a href="#">Result 9 Title</a>
+            <p>A concise summary of the ninth result.</p>
+        </div>
+        <div class="result">
+            <a href="#">Result 10 Title</a>
+            <p>A concise summary of the tenth result.</p>
+        </div>
+        <footer>
+            <nav class="pagination">
+                <a class="prev" href="#">Previous</a>
+                <span class="active">1</span>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <a href="#">5</a>
+                <a href="#">Next</a>
+            </nav>
+        </footer>
+    </div>
+    <script>
+        // Simple navigation simulation
+        document.querySelectorAll('.pagination a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = parseInt(e.target.textContent);
+                document.querySelectorAll('.result').forEach(result => {
+                    result.style.display = 'none';
+                });
+                document.querySelectorAll('.pagination span').forEach(span => {
+                    span.classList.remove('active');
+                });
+                document.querySelector(`.result:nth-child(${page})`).style.display = 'block';
+                document.querySelectorAll('.pagination span')[page-1].classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

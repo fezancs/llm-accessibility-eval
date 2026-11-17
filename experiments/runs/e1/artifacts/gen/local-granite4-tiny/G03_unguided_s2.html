@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Services</title>
+<style>
+  .tab-content {
+    display: none;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  .active {
+    display: block;
+  }
+  h2 {
+    margin-top: 0;
+  }
+</style>
+<script>
+  function showTab(tabName) {
+    const tabs = document.querySelectorAll('.tab-content');
+    tabs.forEach(t => t.classList.remove('active'));
+    document.querySelector(`#${tabName}`).classList.add('active');
+  }
+</script>
+</head>
+<body>
+
+<h1>CityCare Services</h1>
+
+<div id="tabs" class="tab-container">
+  <button class="tab" onclick="showTab('vaccinations')">Vaccinations</button>
+  <button class="tab" onclick="showTab('checkups')">Check-ups</button>
+  <button class="tab" onclick="showTab('pharmacy')">Pharmacy</button>
+</div>
+
+<div class="tab-content active" id="vaccinations">
+  <h2>Vaccinations</h2>
+  <p>CityCare offers a comprehensive range of vaccinations to protect you and your community. Our services include flu shots, travel vaccines, and routine childhood immunizations.</p>
+</div>
+
+<div class="tab-content" id="checkups">
+  <h2>Check-ups</h2>
+  <p>Regular check-ups are essential for maintaining your health. Our dedicated team provides annual physicals, wellness exams, and personalized health assessments to keep you on the path to optimal wellness.</p>
+</div>
+
+<div class="tab-content" id="pharmacy">
+  <h2>Pharmacy</h2>
+  <p>Access to a reliable pharmacy is crucial for managing your medications effectively. Our CityCare Pharmacy provides prescription fulfillment, medication counseling, and over-the-counter health products to support your health needs.</p>
+</div>
+
+</div>
+
+</body>
+</html>

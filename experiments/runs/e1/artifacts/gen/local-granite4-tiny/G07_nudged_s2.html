@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Facilities</title>
+<style>
+  body {font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6;}
+  .gallery {display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 20px;}
+  .gallery img {width: 300px; height: 200px; object-fit: cover; cursor: pointer; transition: transform 0.2s;}
+  .gallery img:hover {transform: scale(1.05);}
+  .gallery img:focus {outline: 2px solid #007bff; outline-offset: 2px;}
+  .info {width: 100%; max-width: 600px; margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.9); border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+  .info h2 {margin-top: 0; color: #333;}
+  .info p {margin: 5px 0;}
+  .close-btn {position: absolute; top: 10px; right: 10px; padding: 5px 10px; background: #f8f9fa; border: none; border-radius: 50%; cursor: pointer; font-size: 20px; color: #007bff;}
+  .large-image {width: 100%; max-width: 1000px; margin: auto; display: none;}
+</style>
+</head>
+<body>
+  <h1>Our Facilities</h1>
+  <div class="gallery">
+    <img src="images/reception.jpg" alt="Reception Area" tabindex="1" class="info-btn" aria-label="View reception area">
+    <img src="images/play-area.jpg" alt="Play Area" tabindex="2" class="info-btn" aria-label="View play area">
+    <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance" tabindex="3" class="info-btn" aria-label="View step-free entrance">
+    <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" tabindex="4" class="info-btn" aria-label="View pharmacy counter">
+    <img src="images/waiting-room.jpg" alt="Waiting Room" tabindex="5" class="info-btn" aria-label="View waiting room">
+    <img src="images/garden.jpg" alt="Garden" tabindex="6" class="info-btn" aria-label="View garden">
+  </div>
+  <div id="large-image" tabindex="7" aria-hidden="true"></div>
+  <button class="close-btn" aria-label="Close image">X</button>
+  <script>
+    document.querySelectorAll('.info-btn').forEach(img => {
+      img.addEventListener('click', function() {
+        const largeImg = document.getElementById('large-image');
+        largeImg.src = this.src;
+        largeImg.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    document.getElementById('large-image').addEventListener('click', function(event) {
+      if (event.target === this) {
+        this.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.querySelector('.close-btn').addEventListener('click', function() {
+      document.getElementById('large-image').style.display = 'none';
+      document.body.style.overflow = '';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Field Example</title>
+    <style>
+        .form-field {
+            position: relative;
+            display: inline-block;
+        }
+        .form-field input[type="text"] {
+            width: 200px;
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-field .question-mark {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 20px;
+            color: #888;
+            transition: color 0.3s ease;
+        }
+        .form-field .question-mark:hover {
+            color: #0056b3;
+        }
+        .form-field .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 8px;
+            font-size: 14px;
+            max-width: 200px;
+            text-align: left;
+            border-radius: 4px;
+            display: none;
+        }
+        .form-field:hover .tooltip {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <div class="form-field">
+            <input type="text" id="patient-id" name="patient-id" placeholder="Patient ID number" aria-describedby="patient-id-help">
+            <span class="question-mark" tabindex="0" aria-label="More information about Patient ID number" aria-describedby="patient-id-help">?</span>
+            <div id="patient-id-help" class="tooltip">Your 10-digit patient ID is printed on your clinic card.</div>
+        </div>
+    </form>
+
+    <script>
+        document.querySelector('.form-field .question-mark').addEventListener('focus', function() {
+            document.getElementById('patient-id-help').style.display = 'block';
+        });
+
+        document.querySelector('.form-field .question-mark').addEventListener('blur', function() {
+            document.getElementById('patient-id-help').style.display = 'none';
+        });
+
+        document.querySelector('.form-field .question-mark').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('patient-id-help').style.display = 'block';
+                event.preventDefault();
+            }
+        });
+
+        document.querySelector('.form-field .question-mark').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('patient-id-help').style.display = 'none';
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

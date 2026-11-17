@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .settings-panel {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .toggle-on {
+            color: green;
+        }
+        .toggle-off {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-panel">
+        <h2>Notification Settings</h2>
+        <label>
+            <input type="checkbox" id="sms-reminder">
+            SMS reminders
+        </label>
+        <label>
+            <input type="checkbox" id="email-reminder">
+            Email reminders
+        </label>
+        <label>
+            <input type="checkbox" id="large-text-mode">
+            Large text mode
+        </label>
+        <p id="settings-message" style="margin-top: 20px;"></p>
+    </div>
+
+    <script>
+        const smsToggle = document.getElementById('sms-reminder');
+        const emailToggle = document.getElementById('email-reminder');
+        const largeTextToggle = document.getElementById('large-text-mode');
+        const settingsMessage = document.getElementById('settings-message');
+
+        function updateSettingsMessage() {
+            if (smsToggle.checked && emailToggle.checked && largeTextToggle.checked) {
+                settingsMessage.textContent = "All notifications enabled.";
+                settingsMessage.classList.add('toggle-on');
+            } else if (smsToggle.checked && emailToggle.checked && !largeTextToggle.checked) {
+                settingsMessage.textContent = "Large text mode disabled.";
+                settingsMessage.classList.add('toggle-off');
+            } else if (smsToggle.checked && !emailToggle.checked && !largeTextToggle.checked) {
+                settingsMessage.textContent = "Only SMS reminders enabled.";
+                settingsMessage.classList.add('toggle-off');
+            } else if (!smsToggle.checked && emailToggle.checked && !largeTextToggle.checked) {
+                settingsMessage.textContent = "Only Email reminders enabled.";
+                settingsMessage.classList.add('toggle-off');
+            } else {
+                settingsMessage.textContent = "Notifications disabled.";
+                settingsMessage.classList.add('toggle-off');
+            }
+        }
+
+        smsToggle.addEventListener('change', updateSettingsMessage);
+        emailToggle.addEventListener('change', updateSettingsMessage);
+        largeTextToggle.addEventListener('change', updateSettingsMessage);
+
+        updateSettingsMessage();
+    </script>
+</body>
+</html>

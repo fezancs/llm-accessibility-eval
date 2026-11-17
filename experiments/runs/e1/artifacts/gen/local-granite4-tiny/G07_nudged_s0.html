@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+        }
+        .gallery img:hover {
+            opacity: 0.8;
+        }
+        .caption {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .large-view {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.5s ease-in-out;
+        }
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Our Facilities</h1>
+        <div class="gallery">
+            <img src="images/reception.jpg" alt="Reception Area" class="caption"> 
+            <div class="large-view">
+                <img src="images/reception.jpg" alt="Reception Area" class="large-img">
+                <div class="close" onclick="closeLargeView()">✖</div>
+            </div>
+            <img src="images/play-area.jpg" alt="Play Area" class="caption">
+            <div class="large-view">
+                <img src="images/play-area.jpg" alt="Play Area" class="large-img">
+                <div class="close" onclick="closeLargeView()">✖</div>
+            </div>
+            <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance" class="caption">
+            <div class="large-view">
+                <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance" class="large-img">
+                <div class="close" onclick="closeLargeView()">✖</div>
+            </div>
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" class="caption">
+            <div class="large-view">
+                <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" class="large-img">
+                <div class="close" onclick="closeLargeView()">✖</div>
+            </div>
+            <img src="images/waiting-room.jpg" alt="Waiting Room" class="caption">
+            <div class="large-view">
+                <img src="images/waiting-room.jpg" alt="Waiting Room" class="large-img">
+                <div class="close" onclick="closeLargeView()">✖</div>
+            </div>
+            <img src="images/garden.jpg" alt="Garden" class="caption">
+            <div class="large-view">
+                <img src="images/garden.jpg" alt="Garden" class="large-img">
+                <div class="close" onclick="closeLargeView()">✖</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLargeView(imageSrc, caption) {
+            document.querySelector('.large-view').style.visibility = 'visible';
+            document.querySelector('.large-view').style.opacity = '1';
+            document.querySelector('.large-img').src = imageSrc;
+            document.querySelector('.large-img').alt = caption;
+        }
+
+        function closeLargeView() {
+            document.querySelector('.large-view').style.visibility = 'hidden';
+            document.querySelector('.large-view').style.opacity = '0';
+        }
+    </script>
+</body>
+</html>

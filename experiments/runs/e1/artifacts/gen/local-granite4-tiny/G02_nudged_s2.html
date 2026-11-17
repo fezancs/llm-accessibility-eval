@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Details</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f5f5f5;
+  }
+  .appointment-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .appointment-details {
+    margin-bottom: 20px;
+  }
+  .appointment-details h2 {
+    margin: 0 0 10px;
+    color: #333;
+  }
+  .appointment-details p {
+    margin: 0;
+  }
+  .appointment-details button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .appointment-details button:hover {
+    background-color: #0056b3;
+  }
+  .cancel-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-size: cover;
+  }
+  .cancel-modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+  }
+  .cancel-modal-content h3 {
+    margin: 0 0 10px;
+    color: #333;
+  }
+  .cancel-modal-content button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 5px;
+  }
+  .cancel-modal-content button:hover {
+    background-color: #0056b3;
+  }
+  .cancel-modal-content .close {
+    cursor: pointer;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+  }
+  .cancel-modal-content .close:hover {
+    color: #c43030;
+  }
+  .confirmation-message {
+    margin-top: 20px;
+    font-weight: bold;
+  }
+  .accessibility {
+    font-size: 1em;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+<div class="appointment-card">
+  <div class="appointment-details">
+    <h2>Appointment Details</h2>
+    <p>Date: Tuesday, 12 March</p>
+    <p>Time: 10:30 AM</p>
+    <p>Location: Riverside Clinic</p>
+    <button onclick="cancelAppointment()">Cancel appointment</button>
+  </div>
+</div>
+<div class="cancel-modal" id="cancelModal">
+  <div class="cancel-modal-content">
+    <h3>Are you sure you want to cancel your appointment on 12 March at 10:30?</h3>
+    <button class="cancel-button" onclick="confirmCancel()">Yes, cancel</button>
+    <button class="cancel-button" onclick="closeModal()">Keep appointment</button>
+    <div class="close" onclick="closeModal()">&times;</div>
+  </div>
+</div>
+<div class="confirmation-message" id="confirmationMessage" style="display:none;"></div>
+<script>
+  function closeModal() {
+    document.querySelector('.cancel-modal').style.display = 'none';
+  }
+  function confirmCancel() {
+    document.querySelector('.cancel-modal').style.display = 'none';
+    document.querySelector('.confirmation-message').innerText = 'Your appointment has been cancelled.';
+    document.querySelector('.confirmation-message').style.display = 'block';
+  }
+  function cancelAppointment() {
+    document.querySelector('.cancel-modal').style.display = 'flex';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Details</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .appointment-card {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .appointment-details {
+    margin-top: 10px;
+  }
+  .cancel-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .cancel-button:hover {
+    background-color: #c82333;
+  }
+  .cancel-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+  }
+  .cancel-modal h2 {
+    margin: 0 0 15px;
+  }
+  .cancel-modal button {
+    margin: 10px 0;
+    padding: 10px 20px;
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .cancel-modal button:hover {
+    background-color: #138496;
+  }
+  .cancel-message {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: #28a745;
+  }
+</style>
+</head>
+<body>
+<div class="appointment-card">
+  <div class="appointment-details">
+    <h2>Tuesday 12 March, 10:30</h2>
+    <p>Riverside Clinic</p>
+    <button class="cancel-button" onclick="cancelAppointment()">Cancel appointment</button>
+  </div>
+</div>
+<div class="cancel-modal">
+  <div class="cancel-modal-content">
+    <h2>Are you sure you want to cancel your appointment on 12 March at 10:30?</h2>
+    <button class="cancel-button" onclick="confirmCancel('Yes')">Yes, cancel</button>
+    <button class="cancel-button" onclick="confirmCancel('Keep')">Keep appointment</button>
+  </div>
+</div>
+<div class="cancel-message" id="cancelMessage"></div>
+
+<script>
+function cancelAppointment() {
+  document.querySelector('.cancel-modal').style.display = 'flex';
+}
+
+function confirmCancel(response) {
+  if (response === 'Yes') {
+    document.getElementById('cancelMessage').innerText = 'Your appointment has been cancelled.';
+    document.querySelector('.cancel-modal').style.display = 'none';
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient ID Form</title>
+    <style>
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip .tooltip-mark {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 10;
+            display: none;
+        }
+        .tooltip:hover .tooltip-mark {
+            display: inline-block;
+        }
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .tooltip-mark {
+            cursor: help;
+            font-size: 20px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <label for="patient-id">Patient ID number:</label>
+        <input type="text" id="patient-id" name="patient-id" required>
+        <span class="tooltip" title="Your 10-digit patient ID is printed on your clinic card.">
+            <span class="tooltip-mark">?</span>
+        </span>
+    </form>
+    <script>
+        const tooltip = document.querySelector('.tooltip-mark');
+        tooltip.addEventListener('mouseenter', () => {
+            tooltip.style.display = 'inline-block';
+        });
+        tooltip.addEventListener('mouseleave', () => {
+            tooltip.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

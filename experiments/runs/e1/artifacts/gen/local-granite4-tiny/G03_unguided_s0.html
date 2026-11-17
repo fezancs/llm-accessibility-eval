@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services</title>
+    <style>
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>CityCare Services</h1>
+    <div class="tab">
+        <button class="tab-links" onclick="openTab('vaccinations')">Vaccinations</button>
+        <button class="tab-links" onclick="openTab('checkups')">Check-ups</button>
+        <button class="tab-links" onclick="openTab('pharmacy')">Pharmacy</button>
+    </div>
+    <div id="vaccinations" class="tab-content active">
+        <h2>Vaccinations</h2>
+        <p>CityCare offers a comprehensive range of vaccinations to protect you and your family from preventable diseases. Our experienced healthcare professionals provide all the necessary vaccines according to the latest health guidelines.</p>
+    </div>
+    <div id="checkups" class="tab-content">
+        <h2>Check-ups</h2>
+        <p>Regular check-ups are essential for maintaining optimal health. CityCare provides thorough physical examinations, screenings, and personalized advice to help you stay healthy and catch any potential issues early.</p>
+    </div>
+    <div id="pharmacy" class="tab-content">
+        <h2>Pharmacy</h2>
+        <p>Our in-house pharmacy is stocked with a wide selection of prescription and over-the-counter medications. Our knowledgeable pharmacists are available to assist with medication management, dosage instructions, and answering any health-related questions you may have.</p>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-links');
+            const contentDivs = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contentDivs.forEach(div => div.classList.remove('active'));
+
+            const selectedTab = document.querySelector(`.tab-links.${tabName}`);
+            const selectedContent = document.querySelector(`#${tabName}`);
+
+            selectedTab.classList.add('active');
+            selectedContent.classList.add('active');
+        }
+    </script>
+</body>
+</html>

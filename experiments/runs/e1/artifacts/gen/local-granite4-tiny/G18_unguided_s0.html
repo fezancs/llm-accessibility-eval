@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        .form-step {
+            display: none;
+        }
+        .form-step.active {
+            display: block;
+        }
+        .progress {
+            width: 100%;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 20px;
+            background-color: #4CAF50;
+            width: 0%;
+            transition: width 0.4s;
+        }
+        .step-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .step-buttons button {
+            margin: 0 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .step-buttons button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div id="registrationForm" class="form-step active">
+        <h2>Step 1: Personal Information</h2>
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+        <br>
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" required>
+        <br>
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
+        <div class="step-buttons">
+            <button id="prevBtn" style="display: none;">Back</button>
+            <button id="nextBtn">Next</button>
+        </div>
+    </div>
+    <div id="step2" class="form-step">
+        <h2>Step 2: Contact Information</h2>
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" required>
+        <br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+        <br>
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
+        <div class="step-buttons">
+            <button id="prevBtn">Back</button>
+            <button id="nextBtn" disabled>Next</button>
+        </div>
+    </div>
+    <div id="step3" class="form-step">
+        <h2>Step 3: Review Details</h2>
+        <p>Name: <span id="nameValue"></span></p>
+        <p>Date of Birth: <span id="dobValue"></span></p>
+        <p>Phone: <span id="phoneValue"></span></p>
+        <p>Email: <span id="emailValue"></span></p>
+        <div class="progress">
+            <div class="progress-bar" style="width: 100%;"></div>
+        </div>
+        <div class="step-buttons">
+            <button id="submitBtn" disabled>Submit</button>
+        </div>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById('name');
+        const dobInput = document.getElementById('dob');
+        const phoneInput = document.getElementById('phone');
+        const emailInput = document.getElementById('email');
+        const nameDisplay = document.getElementById('nameValue');
+        const dobDisplay = document.getElementById('dobValue');
+        const phoneDisplay = document.getElementById('phoneValue');
+        const emailDisplay = document.getElementById('emailValue');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const progress = document.querySelector('.progress');
+        const progressValue = document.querySelector('.progress-bar');
+
+        let currentStep = 1;
+
+        function updateProgress() {
+            const steps = document.querySelectorAll('.form-step');
+            const activeStep = document.querySelector('.form-step.active');
+            const stepIndex = Array.from(steps).indexOf(activeStep);
+            progressValue.style.width = `${100 * stepIndex / (steps.length - 1)}%`;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+                updateProgress();
+                prevBtn.style.display = currentStep > 1 ? 'inline' : 'none';
+                nextBtn.disabled = false;
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < 3) {
+                currentStep++;
+                showStep(currentStep);
+                updateProgress();
+                prevBtn.style.display = 'inline';
+                nextBtn.disabled = true;
+            }
+        });
+
+        function showStep(step) {
+            const steps = document.querySelectorAll('.form-step');
+            steps.forEach(s => s.classList.remove('active'));
+            steps[step - 1].classList.add('active');
+        }
+
+        nameInput.addEventListener('input', () => {
+            nameDisplay.textContent = nameInput.value;
+        });
+
+        dobInput.addEventListener('input', () => {
+            dobDisplay.textContent = dobInput.value;
+        });
+
+        phoneInput.addEventListener('input', () => {
+            phoneDisplay.textContent = phoneInput.value;
+        });
+
+        emailInput.addEventListener('input', () => {
+            emailDisplay.textContent = emailInput.value;
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (nameInput.value.trim() && dobInput.value) {
+                showStep(currentStep);
+                updateProgress();
+                prevBtn.style.display = 'inline';
+                nextBtn.disabled = true;
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+                updateProgress();
+                prevBtn.style.display = currentStep > 1 ? 'inline' : 'none';
+                nextBtn.disabled = false;
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            const formData = {
+                name: nameInput.value,
+                dob: dobInput.value,
+                phone: phoneInput.value,
+                email: emailInput.value
+            };
+            // Here you could send formData to a server or process it further
+            alert('Registration successful!');
+        });
+    </script>
+</body>
+</html>

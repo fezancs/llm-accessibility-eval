@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Field with Tooltip</title>
+<style>
+  label {
+    display: inline-block;
+    width: 200px;
+    margin-bottom: 10px;
+    vertical-align: top;
+  }
+  .tooltip {
+    position: relative;
+    display: inline-block;
+  }
+  .tooltip .tooltip-mark {
+    position: absolute;
+    top: -10px;
+    left: 100%;
+    margin-left: -10px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    display: none;
+    padding: 5px;
+    background-color: #f9f9f9;
+    color: #333;
+    text-align: left;
+    font-size: 12px;
+    line-height: 16px;
+    z-index: 10;
+    box-sizing: border-box;
+  }
+  .tooltip:hover .tooltip-mark {
+    display: block;
+  }
+  .tooltip .tooltip-text {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 200px;
+    text-align: left;
+    background: #f9f9f9;
+    color: #333;
+    padding: 5px;
+    border-top: 1px solid #ccc;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .tooltip:hover .tooltip-text {
+    display: block;
+  }
+  input[type="text"] {
+    padding: 5px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+  <form>
+    <div class="form-group">
+      <label for="patient-id">Patient ID number</label>
+      <input type="text" id="patient-id" name="patient-id" placeholder="Enter 10-digit patient ID" aria-describedby="patient-id-tooltip">
+      <div class="tooltip" tabindex="0" role="button" aria-label="Patient ID help" aria-describedby="patient-id-tooltip">
+        <span class="tooltip-mark"></span>
+        <div class="tooltip-text">Your 10-digit patient ID is printed on your clinic card.</div>
+      </div>
+    </div>
+    <input type="submit" value="Submit">
+  </form>
+  <script>
+    document.querySelector('.tooltip').addEventListener('focus', function() {
+      this.querySelector('.tooltip-text').style.display = 'block';
+    });
+    document.querySelector('.tooltip').addEventListener('blur', function() {
+      this.querySelector('.tooltip-text').style.display = 'none';
+    });
+  </script>
+</body>
+</html>

@@ -25,6 +25,32 @@
    "rate": 0.0
   }
  },
+ "local-granite4-tiny": {
+  "all": {
+   "tool_calls": 113,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "fresh": {
+   "tool_calls": 84,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "padded": {
+   "tool_calls": 4,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "session": {
+   "tool_calls": 25,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  }
+ },
  "local-ministral3-8b": {
   "all": {
    "tool_calls": 219,

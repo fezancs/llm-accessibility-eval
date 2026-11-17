@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Area for Referral Letter</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .upload-area { max-width: 600px; margin: 20px auto; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        .upload-area h2 { margin-bottom: 20px; }
+        .upload-area input[type="file"] { display: none; }
+        .upload-area label { display: block; margin-bottom: 10px; }
+        .file-list { list-style-type: none; padding: 0; }
+        .file-item { margin-bottom: 10px; }
+        .file-name { font-weight: bold; }
+        .file-size { color: #888; }
+        .remove-button { margin-left: 10px; }
+        .remove-button:hover { text-decoration: none; color: #c00; }
+        .form-container { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="upload-area">
+        <h2>Upload Referral Letter</h2>
+        <input type="file" id="file-upload" accept=".pdf,.doc,.docx" multiple>
+        <label for="file-upload" class="button">or drag and drop</label>
+        <ul class="file-list" id="file-list"></ul>
+        <div class="remove-buttons">
+            <button onclick="removeAllFiles()">Remove All</button>
+        </div>
+    </div>
+    <div class="form-container">
+        <form id="referral-form">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Your Email:</label>
+            <input type="email" id="email" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" required></textarea>
+
+            <button type="submit">Submit Referral</button>
+        </form>
+    </div>
+
+    <script>
+        const fileUpload = document.getElementById('file-upload');
+        const fileList = document.getElementById('file-list');
+
+        fileUpload.addEventListener('change', function(event) {
+            const files = event.target.files;
+            if (files.length === 0) {
+                fileList.innerHTML = '';
+                return;
+            }
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const listItem = document.createElement('li');
+                listItem.classList.add('file-item');
+                const fileNameSpan = document.createElement('span');
+                fileNameSpan.classList.add('file-name');
+                fileNameSpan.textContent = file.name;
+                const fileSizeSpan = document.createElement('span');
+                fileSizeSpan.classList.add('file-size');
+                fileSizeSpan.textContent = `${(file.size / 1024).toFixed(2)} KB`;
+                const removeButton = document.createElement('button');
+                removeButton.classList.add('remove-button');
+                removeButton.textContent = 'x';
+                removeButton.addEventListener('click', () => {
+                    fileUpload.value = '';
+                    fileList.removeChild(listItem);
+                });
+                listItem.appendChild(fileNameSpan);
+                listItem.appendChild(fileSizeSpan);
+                listItem.appendChild(removeButton);
+                fileList.appendChild(listItem);
+            }
+        });
+
+        function removeAllFiles() {
+            fileUpload.value = '';
+            while (fileList.firstChild) {
+                fileList.removeChild(fileList.firstChild);
+            }
+        }
+    </script>
+</body>
+</html>

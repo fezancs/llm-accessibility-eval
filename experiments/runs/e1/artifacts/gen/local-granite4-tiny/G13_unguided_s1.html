@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Prepare for a Blood Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 20px; }
+        header { background-color: #f4f4f4; padding: 10px; text-align: center; }
+        h1 { margin: 0; }
+        .breadcrumb { margin: 10px 0; }
+        .breadcrumb a { text-decoration: none; color: #0275d8; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .section { margin: 20px 0; }
+        button { margin: 10px 0; padding: 10px 20px; }
+        .help-question { margin: 20px 0; }
+        .help-question button { margin: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>How to Prepare for a Blood Test</h1>
+        <nav class="breadcrumb">
+            <a href="#">Home</a> > <a href="#">Health information</a> > <a href="#">Tests</a>
+        </nav>
+    </header>
+    <section class="section">
+        <h2>Before Your Test</h2>
+        <p>Follow any instructions provided by your healthcare provider, such as fasting or avoiding certain medications. Stay hydrated and wear comfortable clothing with easy access to your arm.</p>
+    </section>
+    <section class="section">
+        <h2>On the Day</h2>
+        <p>Arrive at the lab or clinic on time, and inform the staff about any allergies or medical conditions. Remain calm and relaxed to ensure a smooth procedure.</p>
+    </section>
+    <section class="section">
+        <h2>After Your Test</h2>
+        <p>Resume normal activities after the test. You may experience mild bruising or discomfort at the needle site; apply a bandage if necessary. Contact your doctor with any concerns.</p>
+    </section>
+    <button onclick="window.print()">Print this page</button>
+    <div class="help-question">
+        <p>Was this page helpful?</p>
+        <button>Yes</button>
+        <button>No</button>
+    </div>
+    <script>
+        // Simple JavaScript to handle the print and feedback buttons
+        document.querySelector('button').addEventListener('click', function() {
+            if (this.innerText === 'Print this page') {
+                window.print();
+            } else {
+                alert('Feedback submitted!');
+            }
+        });
+    </script>
+</body>
+</html>

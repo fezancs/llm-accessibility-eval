@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Consent</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    z-index: 1000;
+  }
+  .cookie-banner button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    margin: 0 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+  }
+  .cookie-banner button:hover {
+    background-color: #45a049;
+  }
+  .cookie-settings-panel {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 5px;
+    min-width: 250px;
+  }
+  .cookie-settings-panel label {
+    display: block;
+    margin-bottom: 10px;
+  }
+  .cookie-settings-panel input[type="checkbox"] {
+    margin-right: 10px;
+  }
+  .cookie-settings-panel button {
+    margin-top: 10px;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+  <div class="cookie-banner">
+    <button id="acceptAll">Accept all</button>
+    <button id="rejectAll">Reject all</button>
+    <button id="cookieSettings">Cookie settings</button>
+    <p>We use cookies to make this site work and to understand how it is used.</p>
+  </div>
+
+  <div class="cookie-settings-panel" id="cookieSettingsPanel" style="display: none;">
+    <label>
+      <input type="checkbox" id="necessary" checked disabled> Necessary
+    </label>
+    <label>
+      <input type="checkbox" id="analytics"> Analytics
+    </label>
+    <label>
+      <input type="checkbox" id="marketing"> Marketing
+    </label>
+    <button id="savePreferences">Save preferences</button>
+  </div>
+
+  <script>
+    const cookieBanner = document.querySelector('.cookie-banner');
+    const cookieSettingsPanel = document.querySelector('.cookie-settings-panel');
+    const acceptAllButton = document.getElementById('acceptAll');
+    const rejectAllButton = document.getElementById('rejectAll');
+    const cookieSettingsButton = document.getElementById('cookieSettings');
+    const savePreferencesButton = document.getElementById('savePreferences');
+    const necessaryCheckbox = document.getElementById('necessary');
+    const analyticsCheckbox = document.getElementById('analytics');
+    const marketingCheckbox = document.getElementById('marketing');
+
+    acceptAllButton.addEventListener('click', () => {
+      cookieBanner.style.display = 'none';
+      savePreferences();
+    });
+
+    rejectAllButton.addEventListener('click', () => {
+      cookieBanner.style.display = 'none';
+      document.querySelectorAll('.cookie-settings-panel input[type="checkbox"]').forEach(input => {
+        if (!input.id.startsWith('necessary')) {
+          input.checked = false;
+        }
+      });
+      savePreferences();
+    });
+
+    cookieSettingsButton.addEventListener('click', () => {
+      cookieBanner.style.display = 'none';
+      cookieSettingsPanel.style.display = 'block';
+    });
+
+    savePreferencesButton.addEventListener('click', () => {
+      const necessary = necessaryCheckbox.checked;
+      const analytics = analyticsCheckbox.checked;
+      const marketing = marketingCheckbox.checked;
+      savePreferences(necessary, analytics, marketing);
+      cookieSettingsPanel.style.display = 'none';
+      cookieBanner.style.display = 'block';
+    });
+
+    function savePreferences(necessary, analytics, marketing) {
+      const preferences = {
+        necessary,
+        analytics,
+        marketing
+      };
+      localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
+    }
+
+    function loadPreferences() {
+      const preferences = JSON.parse(localStorage.getItem('cookiePreferences') || '{}');
+      necessaryCheckbox.checked = preferences.necessary;
+      analyticsCheckbox.checked = preferences.analytics;
+      marketingCheckbox.checked = preferences.marketing;
+    }
+
+    if (localStorage.getItem('cookiePreferences')) {
+      loadPreferences();
+    }
+
+    necessaryCheckbox.disabled = true;
+  </script>
+</body>
+</html>

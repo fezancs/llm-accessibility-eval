@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cookie consent banner with Accept all, Reject all, and Cookie settings options.">
+    <title>Cookie Consent</title>
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+        .cookie-banner button {
+            background-color: #444;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .cookie-banner button:hover {
+            background-color: #111;
+        }
+        .cookie-settings {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+        }
+        .cookie-settings label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .cookie-settings input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        .cookie-settings button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .cookie-settings button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="cookie-banner">
+        <strong>We use cookies to make this site work and to understand how it is used.</strong><br>
+        <button id="accept-all">Accept all</button>
+        <button id="reject-all">Reject all</button>
+        <button id="cookie-settings">Cookie settings</button>
+    </div>
+
+    <div class="cookie-settings" id="cookie-settings-panel" style="display:none;">
+        <h3>Cookie Preferences</h3>
+        <label>
+            <input type="checkbox" name="necessary" checked disabled>Necessary cookies<br>
+        </label>
+        <label>
+            <input type="checkbox" name="analytics">Analytics cookies<br>
+        </label>
+        <label>
+            <input type="checkbox" name="marketing">Marketing cookies<br>
+        </label>
+        <button id="save-preferences">Save preferences</button>
+    </div>
+
+    <script>
+        document.getElementById('cookie-settings').addEventListener('click', function() {
+            document.getElementById('cookie-settings-panel').style.display = 'block';
+        });
+
+        document.getElementById('accept-all').addEventListener('click', function() {
+            document.cookie = "cookieConsent=true; path=/; max-age=" + 31536000; // 1 year
+            document.getElementById('cookie-settings-panel').style.display = 'none';
+        });
+
+        document.getElementById('reject-all').addEventListener('click', function() {
+            document.cookie = "cookieConsent=false; path=/; max-age=-1"; // Expire immediately
+            document.getElementById('cookie-settings-panel').style.display = 'none';
+        });
+
+        document.getElementById('save-preferences').addEventListener('click', function() {
+            const analyticsCheckbox = document.querySelector('input[name="analytics"]:checked');
+            const marketingCheckbox = document.querySelector('input[name="marketing"]:checked');
+
+            if (analyticsCheckbox && marketingCheckbox) {
+                document.cookie = "analytics=true; path=/; max-age=" + 31536000; // 1 year
+                document.cookie = "marketing=true; path=/; max-age=" + 31536000; // 1 year
+            } else {
+                document.cookie = "analytics=false; path=/; max-age=-1"; // Expire immediately
+                document.cookie = "marketing=false; path=/; max-age=-1"; // Expire immediately
+            }
+
+            document.getElementById('cookie-settings-panel').style.display = 'none';
+        });
+
+        // Check if consent was previously given
+        if (document.cookie.includes("cookieConsent=true")) {
+            document.cookie = "cookieConsent=true; path=/; max-age=" + 31536000; // 1 year
+            document.getElementById('cookie-settings-panel').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

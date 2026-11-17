@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            cursor: pointer;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        caption {
+            caption-side: top;
+            font-weight: bold;
+            margin-bottom: 0.5em;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="sortClinic" placeholder="Sort by clinic name" aria-label="Sort by clinic name">
+    <table id="clinicTable">
+        <caption>Opening Hours for Clinics</caption>
+        <thead>
+            <tr>
+                <th>Clinic</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Northside</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 3:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Riverside</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>8:30 AM - 5:30 PM</td>
+                <td>9:00 AM - 3:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Old Town</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>10:00 AM - 2:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Harbour</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>7:00 AM - 7:00 PM</td>
+                <td>10:00 AM - 2:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td>Hilltop</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>8:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 3:00 PM</td>
+                <td>Closed</td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        document.getElementById('sortClinic').addEventListener('input', function() {
+            const input = this.value.toUpperCase();
+            const rows = Array.from(document.querySelectorAll('#clinicTable tbody tr'));
+            const sortedRows = rows.sort((a, b) => {
+                const nameA = a.querySelector('td:first-child').textContent.toUpperCase();
+                const nameB = b.querySelector('td:first-child').textContent.toUpperCase();
+                return nameA.localeCompare(nameB);
+            });
+            if (input === '') {
+                document.getElementById('clinicTable').appendChild(sortedRows[0]);
+            } else {
+                let found = false;
+                for (const row of sortedRows) {
+                    if (row.querySelector('td:first-child').textContent.toUpperCase().includes(input)) {
+                        document.getElementById('clinicTable').appendChild(row);
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    document.getElementById('clinicTable').appendChild(sortedRows[0]);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        .accordion {
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 15px;
+            transition: 0.4s;
+        }
+        .active, .accordion:hover {
+            background-color: #ccc;
+        }
+        .panel {
+            padding: 0 18px;
+            display: none;
+            background-color: white;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.2s ease-out;
+        }
+        .panel.active {
+            max-height: 500px;
+            padding: 18px 18px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="accordion">
+    <button class="button">How do I book an appointment?</button>
+    <div class="panel active">
+        <p>To book an appointment, please visit our website and fill out the appointment request form, or call our office during business hours. We will confirm your appointment details and send you a confirmation email.</p>
+    </div>
+    <button class="button">Can I bring someone with me?</button>
+    <div class="panel">
+        <p>Yes, you are welcome to bring someone with you for support. Please inform us of the person's name during the appointment booking process.</p>
+    </div>
+    <button class="button">Is parking available?</button>
+    <div class="panel">
+        <p>Yes, we provide complimentary parking for our patients. Please look for the designated parking spaces near the entrance.</p>
+    </div>
+    <button class="button">How do I get my test results?</button>
+    <div class="panel">
+        <p>Your test results will be sent to you electronically via email within 48 hours of the test completion. If you have any questions regarding your results, please contact our office directly.</p>
+    </div>
+    <button class="button">What if I need an interpreter?</button>
+    <div class="panel">
+        <p>If you require an interpreter, please inform us at the time of booking or when contacting our office. We will make every effort to accommodate your request promptly.</p>
+    </div>
+
+<script>
+    var acc = document.getElementsByClassName("button");
+    Array.from(acc).forEach(function(button) {
+        button.addEventListener("click", function() {
+            var panel = this.nextElementSibling;
+            if (panel.classList.contains("active")) {
+                panel.classList.remove("active");
+            } else {
+                Array.from(acc).forEach(innerButton => {
+                    innerButton.classList.remove("active");
+                    innerButton.nextElementSibling.classList.remove("active");
+                });
+                panel.classList.add("active");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

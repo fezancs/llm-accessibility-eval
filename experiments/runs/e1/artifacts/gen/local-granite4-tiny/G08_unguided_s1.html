@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotating Announcements Banner</title>
+<style>
+  .banner {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+  .banner h2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 10px;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    font-size: 24px;
+  }
+  .slides {
+    display: flex;
+    width: 300%;
+    transition: transform 0.5s ease-in-out;
+  }
+  .slides > div {
+    flex: 0 0 33.33%;
+    text-align: center;
+  }
+  .nav-buttons {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 10px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 24px;
+    color: #fff;
+  }
+  .prev {
+    left: 10px;
+  }
+  .next {
+    right: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <h2>Flu Vaccinations are Now Available</h2>
+  <div class="slides">
+    <div>Flu Vaccinations are Now Available</div>
+    <div>New Evening Hours at Riverside</div>
+    <div>Download the CityCare App</div>
+  </div>
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slides > div');
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.style.transform = `translateX(${100 * i}%)`;
+    });
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    const nextIndex = (currentSlide + 1) % slides.length;
+    showSlide(nextIndex);
+  }
+
+  function prevSlide() {
+    const prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(prevIndex);
+  }
+
+  const banner = document.querySelector('.banner');
+  banner.addEventListener('click', nextSlide);
+
+  setInterval(() => {
+    nextSlide();
+  }, 5000);
+</script>
+</body>
+</html>

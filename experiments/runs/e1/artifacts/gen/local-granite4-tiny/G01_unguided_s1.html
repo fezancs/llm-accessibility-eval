@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Request Form - CityCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        form {
+            max-width: 600px;
+            margin: auto;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input[type="text"], input[type="email"], input[type="date"], select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <form id="appointmentForm">
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" name="fullName" required>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="clinic">Preferred Clinic:</label>
+        <select id="clinic" name="clinic" required>
+            <option value="">Select a clinic</option>
+            <option value="northside">Northside</option>
+            <option value="riverside">Riverside</option>
+            <option value="oldtown">Old Town</option>
+            <option value="harbour">Harbour</option>
+        </select>
+
+        <label for="consultationType">Consultation Type:</label>
+        <select id="consultationType" name="consultationType" required>
+            <option value="">Select a consultation type</option>
+            <option value="inPerson">In Person</option>
+            <option value="videoCall">Video Call</option>
+            <option value="phoneCall">Phone Call</option>
+        </select>
+
+        <label for="notes">Notes:</label>
+        <textarea id="notes" name="notes"></textarea>
+
+        <input type="checkbox" id="privacyNotice" name="privacyNotice" required>
+        <label for="privacyNotice">I agree to the privacy notice</label>
+
+        <input type="submit" value="Request appointment">
+    </form>
+
+    <div id="errorMessage" class="error"></div>
+
+    <script>
+        document.getElementById("appointmentForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById("fullName").value.trim();
+            const dob = document.getElementById("dob").value;
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const clinic = document.getElementById("clinic").value;
+            const consultationType = document.getElementById("consultationType").value;
+            const privacyNotice = document.getElementById("privacyNotice").checked;
+
+            const errorMessageDiv = document.getElementById("errorMessage");
+
+            if (!fullName || !dob || !phone || !email || !clinic || !consultationType || !privacyNotice) {
+                errorMessageDiv.textContent = "Please fill in all required fields.";
+                return;
+            }
+
+            if (phone.length < 10) {
+                errorMessageDiv.textContent = "Phone number must be at least 10 digits.";
+                return;
+            }
+
+            // Here you would typically submit the form data to a server
+            // For demonstration purposes, we'll just close the form
+            alert("Appointment request submitted successfully!");
+            event.target.reset();
+        });
+    </script>
+</body>
+</html>

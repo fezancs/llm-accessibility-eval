@@ -1,34 +1,41 @@
 [
  {
-  "key": "local-qwen25coder-7b",
+  "key": "local-granite4-tiny",
   "provider": "local",
   "text": {
    "ok": true,
    "status": "ok",
-   "model_returned": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
-   "provider_served": null,
-   "stop_reason": "end_turn",
-   "text": "OK.",
-   "cost_usd": 0.0,
-   "ttft_s": 0.3730237949639559,
-   "total_s": 0.4259503489593044
-  },
-  "tools": {
-   "ok": false,
-   "error": "RuntimeError: no tool call (stop_reason end_turn): <response>\n  <function name=\"list_files\" arguments=\"{}\"/>\n  <text>\n    The project workspace contain"
-  },
-  "injected": {
-   "ok": true,
-   "status": "ok",
-   "model_returned": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+   "model_returned": "granite-4.0-h-tiny-Q4_K_M",
    "provider_served": null,
    "stop_reason": "end_turn",
    "text": "OK",
    "cost_usd": 0.0,
-   "ttft_s": 0.16519212600542232,
-   "total_s": 0.18864495697198436,
+   "ttft_s": 0.9489983509993181,
+   "total_s": 1.0068965459940955
+  },
+  "tools": {
+   "ok": true,
+   "status": "ok",
+   "model_returned": "granite-4.0-h-tiny-Q4_K_M",
+   "provider_served": null,
+   "stop_reason": "end_turn",
+   "text": "There are **2** files listed.",
+   "cost_usd": 0.0,
+   "ttft_s": 0.17857589799677953,
+   "total_s": 0.2431855209870264
+  },
+  "injected": {
+   "ok": true,
+   "status": "ok",
+   "model_returned": "granite-4.0-h-tiny-Q4_K_M",
+   "provider_served": null,
+   "stop_reason": "end_turn",
+   "text": "OK",
+   "cost_usd": 0.0,
+   "ttft_s": 0.28420855599688366,
+   "total_s": 0.29724305699346587,
    "encoding": null
   },
-  "ok": false
+  "ok": true
  }
 ]

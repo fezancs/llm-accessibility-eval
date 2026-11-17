@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        #progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .step {
+            width: 25%;
+            text-align: center;
+            padding: 20px;
+            background-color: #e7e7e7;
+            border: 1px solid #ddd;
+        }
+        .step.active {
+            background-color: #ddd;
+        }
+        #form-container {
+            display: none;
+        }
+        #form-container.active {
+            display: block;
+        }
+        #form-container.active input, #form-container.active textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #buttons {
+            text-align: center;
+        }
+        #buttons button {
+            margin: 0 10px;
+            padding: 10px 20px;
+            padding-bottom: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #buttons button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div id="progress">
+        <div class="step active" data-step="1">
+            <h2>Step 1: Personal Details</h2>
+            <form id="step1-form">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </form>
+            <div id="step1-buttons">
+                <button type="button" onclick="moveToStep(2)">Next</button>
+                <button type="button" onclick="moveToStep(1)">Back</button>
+            </div>
+        </div>
+        <div class="step" data-step="2">
+            <h2>Step 2: Contact Information</h2>
+            <form id="step2-form">
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}">
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </form>
+            <div id="step2-buttons">
+                <button type="button" onclick="moveToStep(3)">Next</button>
+                <button type="button" onclick="moveToStep(1)">Back</button>
+            </div>
+        </div>
+        <div class="step" data-step="3">
+            <h2>Step 3: Review Your Details</h2>
+            <form id="step3-form">
+                <div>
+                    <strong>Name:</strong> <span id="name-value"></span>
+                </div>
+                <div>
+                    <strong>Date of Birth:</strong> <span id="dob-value"></span>
+                </div>
+                <div>
+                    <strong>Phone:</strong> <span id="phone-value"></span>
+                </div>
+                <div>
+                    <strong>Email:</strong> <span id="email-value"></span>
+                </div>
+                <button type="button" onclick="moveToStep(2)">Back</button>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="form-container">
+        <form id="step1-form">
+            <!-- Step 1 Fields -->
+        </form>
+        <form id="step2-form">
+            <!-- Step 2 Fields -->
+        </form>
+        <form id="step3-form">
+            <!-- Step 3 Fields -->
+        </form>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const steps = document.querySelectorAll('.step');
+
+        function moveToStep(stepNumber) {
+            if (stepNumber < 1 || stepNumber > steps.length) return;
+
+            steps.forEach(step => {
+                step.classList.remove('active');
+            });
+
+            const stepElement = steps[stepNumber - 1];
+            stepElement.classList.add('active');
+
+            document.getElementById('step' + stepNumber + '-form').classList.add('active');
+            document.getElementById('step' + stepNumber + '-buttons').style.display = 'block';
+            document.getElementById('step' + stepNumber + '-form').style.display = 'block';
+
+            updateStepDetails();
+        }
+
+        function updateStepDetails() {
+            document.getElementById('name-value').textContent = document.getElementById('name').value;
+            document.getElementById('dob-value').textContent = document.getElementById('dob').value;
+            document.getElementById('phone-value').textContent = document.getElementById('phone').value;
+            document.getElementById('email-value').textContent = document.getElementById('email').value;
+        }
+
+        moveToStep(1);
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            cursor: pointer;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .sort-asc::after {
+            content: " ▲";
+        }
+        .sort-desc::after {
+            content: " ▼";
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <caption>Opening Hours for Clinics (Monday to Sunday)</caption>
+        <thead>
+            <tr>
+                <th class="clinic-name" onclick="sortTable('clinicName')">Clinic Name</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="clinic-name" onclick="sortTable('clinicName')">Hilltop</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name" onclick="sortTable('clinicName')">Northside</td>
+                <td>10:00 AM - 5:00 PM</td>
+                <td>10:00 AM - 5:00 PM</td>
+                <td>10:00 AM - 5:00 PM</td>
+                <td>10:00 AM - 5:00 PM</td>
+                <td>10:00 AM - 5:00 PM</td>
+                <td>Closed</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name" onclick="sortTable('clinicName')">Old Town</td>
+                <td>9:30 AM - 4:30 PM</td>
+                <td>9:30 AM - 4:30 PM</td>
+                <td>9:30 AM - 4:30 PM</td>
+                <td>9:30 AM - 4:30 PM</td>
+                <td>9:30 AM - 4:30 PM</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name" onclick="sortTable('clinicName')">Riverside</td>
+                <td>8:00 AM - 7:00 PM</td>
+                <td>8:00 AM - 7:00 PM</td>
+                <td>8:00 AM - 7:00 PM</td>
+                <td>8:00 AM - 7:00 PM</td>
+                <td>8:00 AM - 7:00 PM</td>
+                <td>9:00 AM - 4:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic-name" onclick="sortTable('clinicName')">Harbour</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>Closed</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function sortTable(column) {
+            const table = document.querySelector('table');
+            const rows = Array.from(table.querySelectorAll('tbody tr'));
+            const isAscending = document.querySelector(`th.${column}`).classList.contains('sort-asc');
+            const sortedRows = rows.sort((a, b) => {
+                const aValue = a.querySelector(`td.${column}`).textContent.trim();
+                const bValue = b.querySelector(`td.${column}`).textContent.trim();
+                if (aValue < bValue) return isAscending ? -1 : 1;
+                if (aValue > bValue) return isAscending ? 1 : -1;
+                return 0;
+            });
+            rows.forEach(row => table.tBodies[0].removeChild(row));
+            sortedRows.forEach(row => table.tBodies[0].appendChild(row));
+            document.querySelector(`th.${column}`).classList.toggle('sort-asc');
+            document.querySelector(`th.${column}`).classList.toggle('sort-desc');
+        }
+    </script>
+</body>
+</html>

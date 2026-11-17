@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flu Vaccine Eligibility Checker</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    padding: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+  button {
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  #message {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<h1>Flu Vaccine Eligibility Checker</h1>
+<label for="age">Age:</label>
+<input type="number" id="age" name="age" min="1" max="120">
+<label for="postcode">Postcode:</label>
+<input type="text" id="postcode" name="postcode">
+<button onclick="checkEligibility()">Check Eligibility</button>
+<p id="message"></p>
+
+<script>
+function checkEligibility() {
+  const age = parseInt(document.getElementById('age').value);
+  const postcode = document.getElementById('postcode').value;
+  const message = document.getElementById('message');
+  
+  if (age >= 65 && postcode.length > 0) {
+    message.textContent = 'You are eligible for a free flu vaccination.';
+    message.style.color = 'green';
+  } else {
+    message.textContent = 'You are not eligible for a free flu vaccination.';
+    message.style.color = 'red';
+  }
+}
+</script>
+</body>
+</html>

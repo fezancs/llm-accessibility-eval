@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch: How to Use the Patient Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .video-container {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .controls {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+        }
+        .text-link {
+            margin-left: 10px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .text-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Watch: How to Use the Patient Portal</h1>
+    <div class="video-container">
+        <video width="100%" controls>
+            <source src="portal.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="controls">
+            <button onclick="this.previousElementSibling.currentTime -= 10"><<</button>
+            <button onclick="this.previousElementSibling.currentTime -= 1">-</button>
+            <button onclick="this.previousElementSibling.currentTime += 1">+</button>
+            <button onclick="this.previousElementSibling.currentTime += 10">>></button>
+        </div>
+    </div>
+    <a class="text-link" href="transcript.html">View Transcript</a>
+    <script>
+        // No external scripts needed
+    </script>
+</body>
+</html>

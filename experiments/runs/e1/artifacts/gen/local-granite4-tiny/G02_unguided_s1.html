@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .appointment-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            padding: 20px;
+            text-align: center;
+        }
+        .appointment-details {
+            margin-bottom: 20px;
+        }
+        .cancel-button {
+            background-color: #ff5252;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .cancel-button:hover {
+            background-color: #d9534f;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .modal-content {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        .modal button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .modal button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="appointment-card">
+        <div class="appointment-details">
+            <h2>Riverside Clinic</h2>
+            <p>Tuesday 12 March</p>
+            <p>10:30</p>
+            <button class="cancel-button" onclick="cancelAppointment()">Cancel appointment</button>
+        </div>
+    </div>
+    <div id="cancelModal" class="modal">
+        <div class="modal-content">
+            <p>Are you sure you want to cancel your appointment on 12 March at 10:30?</p>
+            <div>
+                <button onclick="confirmCancel()">Yes, cancel</button>
+                <button onclick="cancelAppointment()">Keep appointment</button>
+            </div>
+        </div>
+    </div>
+    <p id="cancelMessage" style="display: none; margin-top: 20px;"></p>
+
+    <script>
+        function cancelAppointment() {
+            const modal = document.getElementById("cancelModal");
+            modal.style.display = "flex";
+        }
+
+        function confirmCancel() {
+            document.getElementById("cancelMessage").innerText = "Your appointment has been cancelled.";
+            document.getElementById("cancelMessage").style.display = "block";
+            const modal = document.getElementById("cancelModal");
+            modal.style.display = "none";
+        }
+    </script>
+</body>
+</html>

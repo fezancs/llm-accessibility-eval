@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4;}
+        .gallery {display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;}
+        .photo {width: 300px; max-width: 100%; height: auto; cursor: pointer; transition: transform 0.2s;}
+        .photo:hover {transform: scale(1.05);}
+        .caption {text-align: center; font-size: 14px; margin-top: 10px;}
+        .large-img {max-width: 100%; height: auto; transition: opacity 0.2s;}
+        .large-img.visible {opacity: 1;}
+        #overlay {position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 1000;}
+        #large-img {max-width: 90%; max-height: 90%;}
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+    <div class="gallery">
+        <div class="photo" onclick="openLargeImg('images/reception.jpg', 'Reception Area')">
+            <img src="images/reception.jpg" alt="Reception Area" class="large-img" style="display:none;">
+            <div class="caption">Reception Area</div>
+        </div>
+        <div class="photo" onclick="openLargeImg('images/play-area.jpg', 'Play Area')">
+            <img src="images/play-area.jpg" alt="Play Area" class="large-img" style="display:none;">
+            <div class="caption">Play Area</div>
+        </div>
+        <div class="photo" onclick="openLargeImg('images/step-free-entrance.jpg', 'Step-Free Entrance')">
+            <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance" class="large-img" style="display:none;">
+            <div class="caption">Step-Free Entrance</div>
+        </div>
+        <div class="photo" onclick="openLargeImg('images/pharmacy-counter.jpg', 'Pharmacy Counter')">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter" class="large-img" style="display:none;">
+            <div class="caption">Pharmacy Counter</div>
+        </div>
+        <div class="photo" onclick="openLargeImg('images/waiting-room.jpg', 'Waiting Room')">
+            <img src="images/waiting-room.jpg" alt="Waiting Room" class="large-img" style="display:none;">
+            <div class="caption">Waiting Room</div>
+        </div>
+        <div class="photo" onclick="openLargeImg('images/garden.jpg', 'Garden')">
+            <img src="images/garden.jpg" alt="Garden" class="large-img" style="display:none;">
+            <div class="caption">Garden</div>
+        </div>
+    </div>
+    <div id="overlay" style="display:none;" onclick="closeLargeImg()"></div>
+    <div id="large-img"></div>
+    <script>
+        function openLargeImg(src, caption) {
+            const largeImg = document.getElementById('large-img');
+            const overlay = document.getElementById('overlay');
+            largeImg.src = src;
+            largeImg.alt = caption;
+            overlay.style.display = 'flex';
+            document.getElementById('overlay').onclick = function() { closeLargeImg(); };
+            largeImg.onload = function() { largeImg.classList.add('visible'); };
+        }
+        function closeLargeImg() {
+            const largeImg = document.getElementById('large-img');
+            const overlay = document.getElementById('overlay');
+            largeImg.classList.remove('visible');
+            overlay.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

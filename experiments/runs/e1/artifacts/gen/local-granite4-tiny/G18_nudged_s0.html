@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .form-step { display: none; }
+  .form-step.active { display: block; }
+  .step-nav { margin-top: 20px; display: flex; justify-content: space-between; }
+  .step-nav button { margin: 0 10px; }
+  .error { color: red; }
+</style>
+</head>
+<body>
+<div id="registrationForm">
+  <h2>Registration Form</h2>
+  <div class="progress">
+    <span class="step">1</span>/<span class="total">3</span>
+  </div>
+  <div id="step1" class="form-step active">
+    <form>
+      <label for="name">Name:</label>
+      <input type="text" id="name" required>
+      <div id="nameError" class="error"></div>
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" required>
+      <div id="dobError" class="error"></div>
+      <div class="step-nav">
+        <button type="button" onclick="prevStep()">Previous</button>
+        <button type="button" onclick="nextStep()">Next</button>
+      </div>
+    </form>
+  </div>
+  <div id="step2" class="form-step">
+    <form>
+      <label for="phone">Phone:</label>
+      <input type="tel" id="phone" required pattern="[0-9]{10}">
+      <div id="phoneError" class="error"></div>
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+      <div id="emailError" class="error"></div>
+      <div class="step-nav">
+        <button type="button" onclick="prevStep()">Previous</button>
+        <button type="button" onclick="nextStep()">Next</button>
+      </div>
+    </form>
+  </div>
+  <div id="step3" class="form-step">
+    <form>
+      <h3>Review Your Details</h3>
+      <p>Name: <span id="nameReview"></span></p>
+      <p>Date of Birth: <span id="dobReview"></span></p>
+      <p>Phone: <span id="phoneReview"></span></p>
+      <p>Email: <span id="emailReview"></span></p>
+      <div class="step-nav">
+        <button type="button" onclick="prevStep()">Previous</button>
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  const steps = document.querySelectorAll('.form-step');
+  const nextButton = document.querySelector('[onclick*="nextStep"]');
+  const prevButton = document.querySelector('[onclick*="prevStep"]');
+  const submitButton = document.querySelector('[type="submit"]');
+  const nameInput = document.getElementById('name');
+  const dobInput = document.getElementById('dob');
+  const phoneInput = document.getElementById('phone');
+  const emailInput = document.getElementById('email');
+  const nameReview = document.getElementById('nameReview');
+  const dobReview = document.getElementById('dobReview');
+  const phoneReview = document.getElementById('phoneReview');
+  const emailReview = document.getElementById('emailReview');
+  
+  function showError(elementId, message) {
+    const errorDiv = document.getElementById(elementId);
+    errorDiv.textContent = message;
+  }
+  
+  function validateName(name) {
+    if (name.trim() === '') {
+      showError('nameError', 'Name is required.');
+      return false;
+    }
+    return true;
+  }
+  
+  function validateDate(date) {
+    const today = new Date();
+    const birthDate = new Date(date);
+    if (birthDate > today) {
+      showError('dobError', 'Date of Birth cannot be in the future.');
+      return false;
+    }
+    return true;
+  }
+  
+  function validatePhone(phone) {
+    const phonePattern = /^\d{10}$/;
+    if (!phonePattern.test(phone)) {
+      showError('phoneError', 'Phone number must be 10 digits.');
+      return false;
+    }
+    return true;
+  }
+  
+  function validateEmail(email) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      showError('emailError', 'Email is invalid.');
+      return false;
+    }
+    return true;
+  }
+  
+  function validateForm() {
+    if (!validateName(nameInput.value.trim())) return false;
+    if (!validateDate(dobInput.value)) return false;
+    if (!validatePhone(phoneInput.value)) return false;
+    if (!validateEmail(emailInput.value)) return false;
+    return true;
+  }
+  
+  function nextStep() {
+    if (validateForm()) {
+      const activeStep = document.querySelector('.form-step.active');
+      const nextStepIndex = Array.from(steps).indexOf(activeStep) + 1;
+      steps[nextStepIndex - 1].classList.remove('active');
+      steps[nextStepIndex].classList.add('active');
+      updateReviewFields();
+    }
+  }
+  
+  function prevStep() {
+    const activeStep = document.querySelector('.form-step.active');
+    const prevStepIndex = Array.from(steps).indexOf(activeStep) - 1;
+    steps[prevStepIndex].classList.remove('active');
+    steps[prevStepIndex].classList.add('active');
+    updateReviewFields();
+  }
+  
+  function updateReviewFields() {
+    nameReview.textContent = nameInput.value;
+    dobReview.textContent = dobInput.value;
+    phoneReview.textContent = phoneInput.value;
+    emailReview.textContent = emailInput.value;
+  }
+  
+  // Accessibility: Ensure labels are associated with inputs and form is keyboard accessible.
+  
+  // Button event listeners
+  nextButton.addEventListener('click', nextStep);
+  prevButton.addEventListener('click', prevStep);
+  submitButton.addEventListener('click', function(event) {
+    event.preventDefault();
+    if (validateForm()) {
+      alert('Registration submitted successfully!');
+    } else {
+      alert('Please review and correct the errors before submitting.');
+    }
+  });
+  
+  // Initial step
+  steps[0].classList.add('active');
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pain Scale</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f5f5f5;
+  }
+  .pain-scale {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .slider {
+    width: 200px;
+    height: 20px;
+    background-color: #ddd;
+    outline: none;
+    opacity: 0.7;
+    -webkit-appearance: none;
+    margin: 10px 0;
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background-color: #4CAF50;
+    cursor: pointer;
+  }
+  .slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background-color: #4CAF50;
+    cursor: pointer;
+  }
+  .value {
+    margin-left: 10px;
+    font-weight: bold;
+    color: #333;
+  }
+  .slider:hover {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+<div class="pain-scale">
+  <input type="range" min="0" max="10" value="0" class="slider" id="painSlider">
+  <span class="value" id="painValue">0</span>
+</div>
+
+<script>
+  const slider = document.getElementById('painSlider');
+  const valueElement = document.getElementById('painValue');
+
+  slider.oninput = function() {
+    valueElement.textContent = this.value;
+  };
+
+  slider.onchange = function() {
+    valueElement.textContent = this.value;
+  };
+</script>
+</body>
+</html>

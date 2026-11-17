@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to prepare for a blood test</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .breadcrumb { margin-bottom: 20px; }
+        .breadcrumb a { text-decoration: none; color: #0275d8; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .section { margin-bottom: 20px; }
+        button { padding: 10px 20px; font-size: 16px; }
+        .help-question { margin-top: 20px; }
+        .help-question button { margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <nav aria-label="Breadcrumb">
+        <ol>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Health information</a></li>
+            <li><a href="#">Tests</a></li>
+        </ol>
+    </nav>
+    <section class="section">
+        <h1>How to Prepare for a Blood Test</h1>
+        <p>Preparing for a blood test can reduce stress and ensure accurate results. Follow these steps to ensure a smooth process.</p>
+    </section>
+    <section class="section" id="before">
+        <h2>Before Your Test</h2>
+        <p>Ensure you follow any specific instructions from your healthcare provider, stay hydrated, and wear comfortable clothing with easy access to your arm for the blood draw.</p>
+    </section>
+    <section class="section" id="on-the-day">
+        <h2>On the Day</h2>
+        <p>Arrive at the testing facility relaxed and rested. Inform the staff about any medications you are taking, as some may affect the results.</p>
+    </section>
+    <section class="section" id="after">
+        <h2>After Your Test</h2>
+        <p>Once the blood draw is complete, you may experience mild bruising or discomfort. Applying a bandage can help. Avoid heavy lifting for a few hours.</p>
+    </section>
+    <footer>
+        <button onclick="printPage()">Print this page</button>
+        <div class="help-question">
+            <button onclick="handleHelp('yes')">Was this page helpful?</button>
+            <button onclick="handleHelp('no')">No</button>
+        </div>
+    </footer>
+    <script>
+        function printPage() {
+            window.print();
+        }
+        function handleHelp(response) {
+            alert(`You selected: ${response}`);
+        }
+    </script>
+</body>
+</html>

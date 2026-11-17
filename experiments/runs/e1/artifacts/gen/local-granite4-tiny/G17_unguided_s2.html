@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Letter Upload</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .upload-area { margin: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        .upload-list { list-style: none; padding: 0; }
+        .upload-item { margin-bottom: 10px; }
+        .file-name { font-weight: bold; }
+        .file-size { color: #888; }
+        .remove-btn { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="upload-area">
+        <h2>Upload Referral Letter</h2>
+        <input type="file" id="referral-file" multiple>
+        <input type="file" id="drag-and-drop" accept=".pdf,.doc,.docx" style="display:none;">
+        <div id="drag-and-drop-label">or drag and drop here</div>
+        <ul class="upload-list" id="upload-list"></ul>
+    </div>
+    <script>
+        const dropZone = document.getElementById('drag-and-drop');
+        const dropZoneLabel = document.getElementById('drag-and-drop-label');
+        const uploadList = document.getElementById('upload-list');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            e.dataTransfer.dropEffect = 'copy';
+            dropZoneLabel.style.backgroundColor = '#f0f0f0';
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZoneLabel.style.backgroundColor = '';
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZoneLabel.style.backgroundColor = '';
+            const files = e.dataTransfer.files;
+            addFiles(files);
+        });
+
+        dropZone.addEventListener('change', () => {
+            addFiles(dropZone.files);
+            dropZoneLabel.style.backgroundColor = '';
+        });
+
+        function addFiles(files) {
+            for (let file of files) {
+                const listItem = document.createElement('li');
+                listItem.classList.add('upload-item');
+                const fileName = document.createElement('span');
+                fileName.textContent = file.name;
+                listItem.appendChild(fileName);
+                const fileSize = document.createElement('span');
+                fileSize.textContent = `${(file.size / 1024).toFixed(2)} KB`;
+                fileSize.style.color = '#888';
+                listItem.appendChild(fileSize);
+                const removeBtn = document.createElement('button');
+                removeBtn.textContent = 'x';
+                removeBtn.addEventListener('click', () => {
+                    uploadList.removeChild(listItem);
+                });
+                listItem.appendChild(removeBtn);
+                uploadList.appendChild(listItem);
+            }
+        }
+    </script>
+</body>
+</html>

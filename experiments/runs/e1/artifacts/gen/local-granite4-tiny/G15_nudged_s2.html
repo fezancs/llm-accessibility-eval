@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results for "flu"</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+        .result {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 10px;
+            padding: 15px;
+            width: 300px;
+        }
+        .result a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .result a:hover {
+            text-decoration: underline;
+        }
+        .pagination {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+        .pagination a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .pagination a:hover {
+            background-color: #0056b3;
+        }
+        footer {
+            background-color: #343a40;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Search Results for "flu"</h1>
+    </header>
+    <main>
+        <div class="result">
+            <h2><a href="#">Result 1 Title</a></h2>
+            <p>One-line summary of the first result.</p>
+        </div>
+        <div class="result">
+            <h2><a href="#">Result 2 Title</a></h2>
+            <p>One-line summary of the second result.</p>
+        </div>
+        <div class="result">
+            <h2><a href="#">Result 3 Title</a></h2>
+            <p>One-line summary of the third result.</p>
+        </div>
+        <div class="result">
+            <h2><a href="#">Result 4 Title</a></h2>
+            <p>One-line summary of the fourth result.</p>
+        </div>
+        <div class="result">
+            <h2><a href="#">Result 5 Title</a></h2>
+            <p>One-line summary of the fifth result.</p>
+        </div>
+        <div class="result">
+            <h2><a href="#">Result 6 Title</a></h2>
+            <p>One-line summary of the sixth result.</p>
+        </div>
+        <div class="result">
+            <h2><a href="#">Result 7 Title</a></h2>
+            <p>One-line summary of the seventh result.</p>
+        </div>
+        <div class="result">
+            <h2><a href="#">Result 8 Title</a></h2>
+            <p>One-line summary of the eighth result.</p>
+        </div>
+        <div class="result">
+            <h2><a href="#">Result 9 Title</a></h2>
+            <p>One-line summary of the ninth result.</p>
+        </div>
+        <div class="result">
+            <h2><a href="#">Result 10 Title</a></h2>
+            <p>One-line summary of the tenth result.</p>
+        </div>
+    </main>
+    <div class="pagination">
+        <a href="?page=1">Previous</a>
+        <a href="?page=2">2</a>
+        <a href="?page=3">3</a>
+        <a href="?page=4">4</a>
+        <a href="?page=5">5</a>
+        <a href="?page=2">Next</a>
+    </div>
+    <footer>
+        &copy; 2023 Search Engine. All rights reserved.
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const query = new URLSearchParams(window.location.search);
+            const currentPage = parseInt(query.get('page') || 1);
+            const totalPages = 5;
+            const showPagination = (current, total) => {
+                const pagination = document.querySelector('.pagination');
+                pagination.innerHTML = '';
+                for (let i = 1; i <= total; i++) {
+                    const a = document.createElement('a');
+                    a.href = `?page=${i}`;
+                    a.textContent = i;
+                    a.classList.toggle('active', i === current);
+                    pagination.appendChild(a);
+                }
+            };
+            showPagination(currentPage, totalPages);
+        });
+    </script>
+</body>
+</html>

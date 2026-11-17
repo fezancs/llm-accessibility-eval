@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .settings {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .toggle {
+            margin-right: 10px;
+        }
+        label {
+            margin-left: 10px;
+        }
+        .large-text {
+            font-size: 1.5em;
+        }
+        .instructions {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .instructions a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .instructions a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Notification Settings</h1>
+    <div class="settings">
+        <div class="toggle">
+            <label>
+                <input type="checkbox" id="smsReminders" aria-label="SMS reminders">
+                SMS reminders
+            </label>
+        </div>
+        <div class="toggle">
+            <label>
+                <input type="checkbox" id="emailReminders" aria-label="Email reminders">
+                Email reminders
+            </label>
+        </div>
+        <div class="toggle">
+            <label>
+                <input type="checkbox" id="largeTextMode" aria-label="Large text mode">
+                Large text mode
+            </label>
+        </div>
+    </div>
+    <div class="instructions">
+        <p>To change these settings, simply click on the checkboxes.</p>
+        <p><a href="https://www.w3.org/WAI/WCAG21/quickcheck/" target="_blank">Learn more about WCAG 2.2 Level AA guidelines here.</a></p>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const smsReminders = document.getElementById('smsReminders');
+            const emailReminders = document.getElementById('emailReminders');
+            const largeTextMode = document.getElementById('largeTextMode');
+
+            function toggleLargeText() {
+                document.body.classList.toggle('large-text');
+            }
+
+            smsReminders.addEventListener('change', toggleLargeText);
+            emailReminders.addEventListener('change', toggleLargeText);
+            largeTextMode.addEventListener('change', toggleLargeText);
+
+            // Initial state check
+            if (localStorage.getItem('largeTextMode') === 'true') {
+                largeTextMode.checked = true;
+                toggleLargeText();
+            }
+        });
+    </script>
+</body>
+</html>

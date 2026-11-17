@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Opening Hours</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        th:hover {
+            background-color: #45a049;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .sort {
+            cursor: pointer;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clinic Opening Hours</h1>
+    <table id="clinicTable">
+        <caption>Opening Hours for Clinics</caption>
+        <thead>
+            <tr>
+                <th class="sort" data-sort="clinic">Clinic Name</th>
+                <th class="sort" data-sort="monday">Monday</th>
+                <th class="sort" data-sort="tuesday">Tuesday</th>
+                <th class="sort" data-sort="wednesday">Wednesday</th>
+                <th class="sort" data-sort="thursday">Thursday</th>
+                <th class="sort" data-sort="friday">Friday</th>
+                <th class="sort" data-sort="saturday">Saturday</th>
+                <th class="sort" data-sort="sunday">Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="clinic">Harbour</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic">Hilltop</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>9:30 AM - 5:30 PM</td>
+                <td>Closed</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic">Northside</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>8:00 AM - 4:00 PM</td>
+                <td>Closed</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic">Old Town</td>
+                <td>Closed</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td>Closed</td>
+            </tr>
+            <tr>
+                <td class="clinic">Riverside</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>9:00 AM - 5:00 PM</td>
+                <td>Closed</td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        document.querySelectorAll('.sort').forEach(header => {
+            header.addEventListener('click', () => {
+                const table = header.closest('table');
+                const rows = Array.from(table.tBodies[0].rows);
+                const direction = header.dataset.sort === 'asc' ? 'desc' : 'asc';
+                rows.sort((a, b) => {
+                    const aValue = a.cells[0].textContent.trim();
+                    const bValue = b.cells[0].textContent.trim();
+                    if (aValue < bValue) return direction === 'asc' ? -1 : 1;
+                    if (aValue > bValue) return direction === 'asc' ? 1 : -1;
+                    return 0;
+                });
+                rows.forEach(row => table.tBodies[0].appendChild(row));
+                header.dataset.sort = header.dataset.sort === 'asc' ? 'desc' : 'asc';
+            });
+        });
+    </script>
+</body>
+</html>

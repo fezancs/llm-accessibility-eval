@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Facilities</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .gallery img {
+            width: 30%;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        .large-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 999;
+            padding-top: 40px;
+        }
+        .close {
+            margin-top: 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .photo-description {
+            text-align: center;
+            margin-top: 10px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Facilities</h1>
+    <div class="gallery">
+        <div class="photo" onclick="openPhoto('images/reception.jpg', 'Reception Area')">
+            <img src="images/reception.jpg" alt="Reception Area">
+        </div>
+        <div class="photo" onclick="openPhoto('images/play-area.jpg', 'Play Area')">
+            <img src="images/play-area.jpg" alt="Play Area">
+        </div>
+        <div class="photo" onclick="openPhoto('images/step-free-entrance.jpg', 'Step-Free Entrance')">
+            <img src="images/step-free-entrance.jpg" alt="Step-Free Entrance">
+        </div>
+        <div class="photo" onclick="openPhoto('images/pharmacy-counter.jpg', 'Pharmacy Counter')">
+            <img src="images/pharmacy-counter.jpg" alt="Pharmacy Counter">
+        </div>
+        <div class="photo" onclick="openPhoto('images/waiting-room.jpg', 'Waiting Room')">
+            <img src="images/waiting-room.jpg" alt="Waiting Room">
+        </div>
+        <div class="photo" onclick="openPhoto('images/garden.jpg', 'Garden')">
+            <img src="images/garden.jpg" alt="Garden">
+        </div>
+    </div>
+    <div id="large-view" class="large-view">
+        <div class="close" onclick="closePhoto()">
+            &times;
+        </div>
+        <div id="photo" class="photo-description"></div>
+    </div>
+
+    <script>
+        function openPhoto(imageSrc, caption) {
+            document.getElementById('large-view').style.display = 'flex';
+            document.getElementById('photo').innerHTML = `<h2>${caption}</h2><img src="${imageSrc}" alt="Large View">`;
+        }
+        function closePhoto() {
+            document.getElementById('large-view').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

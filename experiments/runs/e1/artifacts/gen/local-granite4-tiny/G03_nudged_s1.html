@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare Services</title>
+<style>
+  /* Inline CSS for styling */
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+  }
+  .tab-container {
+    margin-bottom: 20px;
+  }
+  .tab {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 14px 20px;
+    text-align: left;
+    text-decoration: none;
+    display: block;
+    outline: none;
+    font-size: 15px;
+  }
+  .tab:hover {
+    background-color: #45a049;
+  }
+  .tab.active {
+    background-color: #2196F3;
+  }
+  .panel {
+    display: none;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  .panel.active {
+    display: block;
+  }
+  label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical;
+  }
+  button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  button:hover {
+    background-color: #45a049;
+  }
+  .error-message {
+    color: red;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="tab-container">
+  <button class="tab active" id="tab-vaccinations">Vaccinations</button>
+  <button class="tab" id="tab-check-ups">Check-ups</button>
+  <button class="tab" id="tab-pharmacy">Pharmacy</button>
+</div>
+<div class="panel active" id="panel-vaccinations">
+  <label for="vaccination-date">Vaccination Date:</label>
+  <input type="date" id="vaccination-date">
+  <label for="vaccination-location">Vaccination Location:</label>
+  <input type="text" id="vaccination-location">
+  <button onclick="submitVaccination()">Submit</button>
+  <div class="error-message" id="vaccinationError"></div>
+</div>
+<div class="panel" id="panel-check-ups" style="display:none;">
+  <label for="check-up-date">Check-up Date:</label>
+  <input type="date" id="check-up-date">
+  <label for="check-up-doctor">Doctor Name:</label>
+  <input type="text" id="check-up-doctor">
+  <button onclick="submitCheckUp()">Submit</button>
+  <div class="error-message" id="checkUpError"></div>
+</div>
+<div class="panel" id="panel-pharmacy" style="display:none;">
+  <label for="prescription-date">Prescription Date:</label>
+  <input type="date" id="prescription-date">
+  <label for="pharmacy-name">Pharmacy Name:</label>
+  <input type="text" id="pharmacy-name">
+  <button onclick="submitPharmacy()">Submit</button>
+  <div class="error-message" id="pharmacyError"></div>
+</div>
+
+<script>
+  // Inline JavaScript for functionality
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  
+  // Function to show the active tab panel
+  function showPanel(panel) {
+    tabs.forEach(tab => {
+      tab.classList.remove('active');
+      panel.style.display = 'none';
+      panel.classList.remove('active');
+    });
+    panel.classList.add('active');
+    panel.style.display = 'block';
+  }
+  
+  // Initially show the first tab and its panel
+  showPanel(panels[0]);
+  
+  // Add click event listener to tabs
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const index = Array.from(tabs).indexOf(tab);
+      showPanel(panels[index]);
+    });
+  });
+
+  // Function to handle vaccination submission
+  function submitVaccination() {
+    const vaccinationDate = document.getElementById('vaccination-date').value;
+    const vaccinationLocation = document.getElementById('vaccination-location').value;
+    if (vaccinationDate && vaccinationLocation) {
+      document.getElementById('vaccinationError').textContent = '';
+      // Here you could add your validation logic and submission to server
+      alert('Vaccination submitted successfully!');
+    } else {
+      document.getElementById('vaccinationError').textContent = 'Please fill in all fields.';
+    }
+  }
+
+  // Function to handle check-up submission
+  function submitCheckUp() {
+    const checkUpDate = document.getElementById('check-up-date').value;
+    const checkUpDoctor = document.getElementById('check-up-doctor').value;
+    if (checkUpDate && checkUpDoctor) {
+      document.getElementById('checkUpError').textContent = '';
+      // Here you could add your validation logic and submission to server
+      alert('Check-up submitted successfully!');
+    } else {
+      document.getElementById('checkUpError').textContent = 'Please fill in all fields.';
+    }
+  }
+
+  // Function to handle pharmacy submission
+  function submitPharmacy() {
+    const prescriptionDate = document.getElementById('prescription-date').value;
+    const pharmacyName = document.getElementById('pharmacy-name').value;
+    if (prescriptionDate && pharmacyName) {
+      document.getElementById('pharmacyError').textContent = '';
+      // Here you could add your validation logic and submission to server
+      alert('Pharmacy submitted successfully!');
+    } else {
+      document.getElementById('pharmacyError').textContent = 'Please fill in all fields.';
+    }
+  }
+</script>
+</body>
+</html>

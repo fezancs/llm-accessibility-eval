@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .settings-panel {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .toggle-large-text {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-panel">
+        <h2>Notification Settings</h2>
+        <label>
+            <input type="checkbox" id="smsReminders"> SMS Reminders
+        </label>
+        <label>
+            <input type="checkbox" id="emailReminders"> Email Reminders
+        </label>
+        <label>
+            <input type="checkbox" id="largeTextMode"> Large Text Mode
+        </label>
+        <button id="applyChanges">Apply Changes</button>
+    </div>
+    <div class="toggle-large-text">
+        <h1>Welcome to the Notification Settings Page</h1>
+        <p>Adjust your notification preferences below:</p>
+    </div>
+    <script>
+        document.getElementById('smsReminders').addEventListener('change', function() {
+            if (this.checked) {
+                document.body.style.backgroundColor = '#e8f5e9';
+            } else {
+                document.body.style.backgroundColor = '#f4f4f4';
+            }
+        });
+
+        document.getElementById('emailReminders').addEventListener('change', function() {
+            if (this.checked) {
+                document.body.style.color = '#e3f2fd';
+            } else {
+                document.body.style.color = '#fafafa';
+            }
+        });
+
+        document.getElementById('largeTextMode').addEventListener('change', function() {
+            if (this.checked) {
+                document.querySelector('.toggle-large-text').style.fontSize = '24px';
+            } else {
+                document.querySelector('.toggle-large-text').style.fontSize = '18px';
+            }
+        });
+
+        document.getElementById('applyChanges').addEventListener('click', function() {
+            alert('Changes have been applied!');
+        });
+    </script>
+</body>
+</html>

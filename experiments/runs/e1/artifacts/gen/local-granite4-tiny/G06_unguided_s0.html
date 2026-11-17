@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinic Opening Hours</title>
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  th {
+    background-color: #f2f2f2;
+    cursor: pointer;
+  }
+  tr:hover {
+    background-color: #f5f5f5;
+  }
+  caption {
+    caption-side: top;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+</style>
+<script>
+  function sortTable(columnIndex) {
+    const table = document.getElementById("clinicTable");
+    const rows = Array.from(table.rows).slice(1);
+    const isAscending = table.getAttribute('data-sort') === 'asc';
+    rows.sort((a, b) => {
+      const colA = a.cells[columnIndex].textContent.trim();
+      const colB = b.cells[columnIndex].textContent.trim();
+      if (columnIndex === 0) {
+        return colA.localeCompare(colB);
+      } else {
+        return colA.localeCompare(colB);
+      }
+    });
+    if (!isAscending) {
+      rows.reverse();
+    }
+    rows.forEach(row => table.appendChild(row));
+    table.setAttribute('data-sort', isAscending ? 'desc' : 'asc');
+  }
+</script>
+</head>
+<body>
+<h1>Opening Hours for Clinics</h1>
+<table id="clinicTable">
+  <caption>Opening Hours for Each Clinic</caption>
+  <thead>
+    <tr>
+      <th onclick="sortTable(0)">Clinic Name</th>
+      <th>Monday</th>
+      <th>Tuesday</th>
+      <th>Wednesday</th>
+      <th>Thursday</th>
+      <th>Friday</th>
+      <th>Saturday</th>
+      <th>Sunday</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Northside</td>
+      <td>09:00 - 17:00</td>
+      <td>09:00 - 17:00</td>
+      <td>09:00 - 17:00</td>
+      <td>09:00 - 17:00</td>
+      <td>09:00 - 17:00</td>
+      <td>10:00 - 15:00</td>
+      <td>10:00 - 15:00</td>
+    </tr>
+    <tr>
+      <td>Riverside</td>
+      <td>08:00 - 16:00</td>
+      <td>08:00 - 16:00</td>
+      <td>08:00 - 16:00</td>
+      <td>08:00 - 16:00</td>
+      <td>08:00 - 16:00</td>
+      <td>Closed</td>
+      <td>Closed</td>
+    </tr>
+    <tr>
+      <td>Old Town</td>
+      <td>Closed</td>
+      <td>10:00 - 18:00</td>
+      <td>10:00 - 18:00</td>
+      <td>Closed</td>
+      <td>10:00 - 18:00</td>
+      <td>10:00 - 18:00</td>
+      <td>10:00 - 18:00</td>
+    </tr>
+    <tr>
+      <td>Harbour</td>
+      <td>07:00 - 15:00</td>
+      <td>07:00 - 15:00</td>
+      <td>07:00 - 15:00</td>
+      <td>07:00 - 15:00</td>
+      <td>07:00 - 15:00</td>
+      <td>07:00 - 15:00</td>
+      <td>07:00 - 15:00</td>
+    </tr>
+    <tr>
+      <td>Hilltop</td>
+      <td>09:30 - 17:30</td>
+      <td>09:30 - 17:30</td>
+      <td>09:30 - 17:30</td>
+      <td>09:30 - 17:30</td>
+      <td>09:30 - 17:30</td>
+      <td>09:30 - 17:30</td>
+      <td>09:30 - 17:30</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

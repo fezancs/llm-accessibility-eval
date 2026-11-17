@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Services Search</title>
+    <style>
+        /* Inline CSS for WCAG 2.2 Level AA compliance */
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            background-color: #f4f4f4;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        input[type="text"]::placeholder {
+            color: #999;
+        }
+        .suggestions {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            max-height: 150px;
+            overflow-y: auto;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .suggestions li {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+        .suggestions li:hover {
+            background-color: #f0f0f0;
+        }
+        .selected {
+            background-color: #e0f7fa;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <label for="searchBox">Find a service:</label>
+        <input type="text" id="searchBox" aria-autocomplete="list" aria-controls="suggestions" placeholder="Type a service...">
+        <ul id="suggestions" aria-live="polite"></ul>
+    </div>
+    <script>
+        const searchBox = document.getElementById('searchBox');
+        const suggestionsList = document.getElementById('suggestions');
+        const services = [
+            'Vaccinations',
+            'Blood tests',
+            'Physiotherapy',
+            'Pharmacy',
+            'Dental care',
+            'Eye tests',
+            'Hearing tests',
+            'Mental health',
+            'Maternity',
+            'Child health',
+            'Travel clinic',
+            'Sexual health'
+        ];
+
+        searchBox.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            suggestionsList.innerHTML = '';
+            if (query.length > 0) {
+                const filtered = services.filter(service => service.toLowerCase().includes(query));
+                filtered.forEach(service => {
+                    const li = document.createElement('li');
+                    li.textContent = service;
+                    li.addEventListener('click', function() {
+                        searchBox.value = service;
+                        suggestionsList.innerHTML = '';
+                    });
+                    if (service.toLowerCase() === query) {
+                        li.classList.add('selected');
+                    }
+                    suggestionsList.appendChild(li);
+                });
+                suggestionsList.style.display = 'block';
+            } else {
+                suggestionsList.style.display = 'none';
+            }
+        });
+
+        suggestionsList.addEventListener('click', function(event) {
+            if (event.target && event.target.nodeName === 'LI') {
+                searchBox.value = event.target.textContent;
+                suggestionsList.innerHTML = '';
+            }
+        });
+    </script>
+</body>
+</html>

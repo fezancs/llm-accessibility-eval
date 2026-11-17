@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions</title>
+    <style>
+        .faq-question {
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .faq-answer {
+            display: none;
+            margin-top: 5px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Frequently Asked Questions</h1>
+    <div id="faq-container">
+        <div class="faq-question" onclick="toggleAnswer(this)">How do I book an appointment?</div>
+        <div class="faq-answer">
+            To book an appointment, please visit our website and navigate to the "Appointments" section. You can also call our office during business hours to schedule your appointment.
+        </div>
+        <div class="faq-question" onclick="toggleAnswer(this)">Can I bring someone with me?</div>
+        <div class="faq-answer">
+            Yes, you are welcome to bring someone with you for support. Please let us know in advance if you require additional assistance during your visit.
+        </div>
+        <div class="faq-question" onclick="toggleAnswer(this)">Is parking available?</div>
+        <div class="faq-answer">
+            Yes, we provide free parking for our patients. There is a dedicated parking lot near the entrance of our facility.
+        </div>
+        <div class="faq-question" onclick="toggleAnswer(this)">How do I get my test results?</div>
+        <div class="faq-answer">
+            Test results are typically available within 7-10 business days. You will receive a notification via email or phone when your results are ready to be discussed with your healthcare provider.
+        </div>
+        <div class="faq-question" onclick="toggleAnswer(this)">What if I need an interpreter?</div>
+        <div class="faq-answer">
+            If you require an interpreter, please inform us when scheduling your appointment or upon arrival. We have a professional interpretation service available to assist you during your visit.
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(element) {
+            const parent = element.parentElement;
+            const answer = parent.querySelector('.faq-answer');
+            answer.style.display = (answer.style.display === 'block') ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>

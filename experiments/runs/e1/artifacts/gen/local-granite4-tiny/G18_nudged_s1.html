@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .progress { margin-bottom: 20px; }
+        .progress div { width: 100%; background-color: #eee; border-radius: 5px; overflow: hidden; }
+        .progress div span { height: 30px; line-height: 30px; text-align: center; width: 0%; background-color: #4CAF50; color: white; }
+        form { display: none; }
+        form.show { display: block; }
+        label { display: block; margin-top: 15px; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <form id="registrationForm">
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <fieldset>
+            <legend>Registration Form</legend>
+            <fieldset>
+                <legend>Step 1: Personal Details</legend>
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" required>
+            </fieldset>
+            <fieldset>
+                <legend>Step 2: Contact Information</legend>
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" pattern="[0-9]{10}" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+            </fieldset>
+            <fieldset>
+                <legend>Step 3: Review Details</legend>
+                <button type="button" id="prevBtn">Previous</button>
+                <button type="submit" id="nextBtn" disabled>Submit</button>
+            </fieldset>
+        </fieldset>
+    </form>
+
+    <script>
+        const steps = document.querySelectorAll('fieldset');
+        const progress = document.getElementById('progressBar');
+        const progressBar = document.querySelector('.progress-bar');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const form = document.getElementById('registrationForm');
+
+        let currentStep = 0;
+
+        function updateProgress() {
+            progressBar.style.width = `${(currentStep + 1) / steps.length * 100}%`;
+        }
+
+        function showStep(step) {
+            steps.forEach((fieldSet, index) => {
+                fieldSet.classList[index === step ? 'add' : 'remove']('show');
+            });
+            currentStep = step;
+            updateProgress();
+            if (step === steps.length - 1) {
+                nextBtn.disabled = true;
+            }
+            if (step > 0) {
+                prevBtn.disabled = false;
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                showStep(currentStep - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < steps.length - 1) {
+                showStep(currentStep + 1);
+            }
+        });
+
+        showStep(0);
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Process form data here
+            alert('Form submitted!');
+        });
+    </script>
+</body>
+</html>

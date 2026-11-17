@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Announcements</title>
+    <style>
+        .banner {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background-color: #333;
+            color: #fff;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        .slide img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+        .controls {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+        .control {
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 24px;
+            color: #fff;
+            background-color: transparent;
+            border: none;
+        }
+        .active {
+            color: #ff0;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <div class="slide">
+            <img src="flu-vaccinations.png" alt="Flu Vaccinations">
+            <h2>Flu vaccinations are now available</h2>
+        </div>
+        <div class="slide">
+            <img src="new-evening-hours.png" alt="New Evening Hours">
+            <h2>New evening hours at Riverside</h2>
+        </div>
+        <div class="slide">
+            <img src="download-app.png" alt="Download CityCare App">
+            <h2>Download the CityCare app</h2>
+        </div>
+    </div>
+    <div class="controls">
+        <span class="control" onclick="showSlide(0)">&#10094;</span>
+        <span class="control active" onclick="showSlide(1)">&#10095;</span>
+        <span class="control" onclick="showSlide(2)">&#10096;</span>
+    </div>
+    <script>
+        let slides = document.querySelectorAll('.slide');
+        let index = 0;
+        let timer;
+
+        function showSlide(n) {
+            slides[index].classList.remove('active');
+            index = (n + slides.length) % slides.length;
+            slides[index].classList.add('active');
+        }
+
+        function startRotating() {
+            timer = setInterval(() => {
+                showSlide(1);
+            }, 5000);
+        }
+
+        function stopRotating() {
+            clearInterval(timer);
+        }
+
+        document.querySelector('.controls').addEventListener('click', (e) => {
+            if (e.target.classList.contains('control')) {
+                let direction = e.target.classList.contains('next') ? 1 : -1;
+                showSlide(direction);
+            }
+        });
+
+        showSlide(index);
+        startRotating();
+    </script>
+</body>
+</html>

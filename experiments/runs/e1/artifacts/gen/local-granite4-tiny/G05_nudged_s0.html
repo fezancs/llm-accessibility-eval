@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    color: #fff;
+    padding: 10px 20px;
+  }
+  .navbar a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+  }
+  .navbar a:hover {
+    background-color: #555;
+  }
+  .dropdown {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  .dropdown a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+  }
+  .dropdown a:hover {
+    background-color: #ddd;
+  }
+  .menu-button {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+  }
+  .menu-button span {
+    display: flex;
+    flex-direction: column;
+    height: 2px;
+    background-color: #333;
+    margin: 4px 0;
+  }
+  @media (max-width: 600px) {
+    .navbar {
+      flex-direction: column;
+      text-align: center;
+    }
+    .navbar a {
+      display: block;
+      margin: 10px 0;
+    }
+    .menu-button {
+      display: flex;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="menu-button" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div id="navbarLinks" class="dropdown">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <div id="servicesDropdown" class="dropdown">
+        <a href="#vaccinations">Vaccinations</a>
+        <a href="#check-ups">Check-ups</a>
+        <a href="#pharmacy">Pharmacy</a>
+        <a href="#mental-health">Mental Health</a>
+      </div>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const dropdown = document.getElementById('navbarLinks');
+      const menuButton = document.querySelector('.menu-button');
+      if (dropdown.style.display === 'block') {
+        dropdown.style.display = 'none';
+      } else {
+        dropdown.style.display = 'block';
+      }
+      menuButton.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
