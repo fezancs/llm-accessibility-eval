@@ -279,4 +279,4 @@ Kendall tau between dimension rankings (tau, n models): S1-S2: (0.64285714285714
 
 ## Outputs
 
-values.tex keys written: 4934. Figures: /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/results/local-run-2026-11/figures/fig_drift.pdf, /mnt/data/paper-review-llm/llm-accessibility-eval/experiments/results/local-run-2026-11/figures/fig_toolstrip.pdf.
+values.tex keys written: 4954. Figures: results/local-run-2026-11/figures/fig_drift.pdf, results/local-run-2026-11/figures/fig_toolstrip.pdf.

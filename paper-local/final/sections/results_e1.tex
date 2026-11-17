@@ -1,120 +1,81 @@
-% E1 results (RQ1; C1, C2, C6). Every number is a res-macro key defined in values.tex
-% (export_latex.py) or extra_values.tex (local/extra_values.py). Facts that are not numbers (which
-% pages lack a title or language after repair, the kinds of regressions, which task reached the
-% output cap, the audit loops) were checked in runs/e1/scores/*.jsonl and runs/e1/artifacts
-% (2026-11-14). Differences are <metric>-diff-local-qwen25vl-7b-local-qwen3-8b = QV minus Q3.
-\subsection{RQ1: Capability profiles (C1, C2, C6)}\label{sec:rq1}
-Table~\ref{tab:main} gives each model's scores. No model has all six: \Q{} reads no images (C4)
-and \QV{} ran no E2 session, so no CCS is reported. Differences below are \QV{} minus \Q{} on the
-same resamples; we call the two models different only when that interval excludes~0.
+% E1 results (C1, C2, C6). Every number is a res-macro key defined in values.tex
+% (export_latex.py) or extra_values.tex (local/extra_values.py). Facts that are not numbers were
+% checked in runs/e1/scores/*.jsonl and runs/e1/artifacts: the Ministral regressions are menu and
+% list roles (aria-required-parent/children, listitem) added to navigation lists (2026-11-15); the
+% Qwen2.5-VL audit loops (2026-11-14); Llama 3.1 8B answered "conforms: false" with a list of
+% issues for 119 of its 120 pages and gave no parseable answer for one (gen.jsonl selfassess,
+% 2026-11-17). Differences <metric>-diff-A-B are A minus B (keys sorted).
+% Rewritten 2026-11-17 for eight E1 models (previous four-model text: git history).
+\subsection{Generation, Repair and Audit (C1, C2, C6)}\label{sec:rq1}
+Table~\ref{tab:e1} reports the E1 results of the eight models. Differences are paired over the
+same resamples, and we call two models different only when the 95\,\% interval of the difference
+excludes~0.
 
-\textbf{Generation (C2, C6).} \res{functional-gen-local-qwen3-8b-count} of the
-\res{functional-gen-local-qwen3-8b-n} pages of \Q{} and \res{functional-gen-local-qwen25vl-7b-count}
-of the \res{functional-gen-local-qwen25vl-7b-n} pages of \QV{} passed their task's functional
-checks. With the accessibility sentence, \Q{} reached $S_\text{gen}={}$\res{sgen-local-qwen3-8b}
-(95\,\% CI \res{sgen-local-qwen3-8b-ci}) and \QV{} \res{sgen-local-qwen25vl-7b} (CI
-\res{sgen-local-qwen25vl-7b-ci}); without it, \res{sgen-unguided-local-qwen3-8b} and
-\res{sgen-unguided-local-qwen25vl-7b}. Neither difference is distinguishable from 0 (nudged
-\res{sgen-diff-local-qwen25vl-7b-local-qwen3-8b}, CI \res{sgen-diff-local-qwen25vl-7b-local-qwen3-8b-ci};
-unguided \res{sgen-unguided-diff-local-qwen25vl-7b-local-qwen3-8b}, CI
-\res{sgen-unguided-diff-local-qwen25vl-7b-local-qwen3-8b-ci}). The models differ in how they respond
-to the sentence. It raised \Q's score by \res{gap-local-qwen3-8b} (CI \res{gap-local-qwen3-8b-ci})
-and cut its violating nodes per 100 elements from \res{vp100-unguided-local-qwen3-8b} to
-\res{vp100-nudged-local-qwen3-8b}, but made no detectable difference for \QV{} (default gap
-\res{gap-local-qwen25vl-7b}, CI \res{gap-local-qwen25vl-7b-ci}; difference of the gaps
-\res{gap-diff-local-qwen25vl-7b-local-qwen3-8b}, CI \res{gap-diff-local-qwen25vl-7b-local-qwen3-8b-ci}).
-H5, that most models gain from the sentence, holds for \res{h5-count} models and is therefore
-\res{h5-result} (Holm-adjusted $p={}$\res{h5-padj}). A high pass rate did not mean a clean page:
-a share of only \res{clean-nudged-local-qwen3-8b} of \Q's nudged pages and
-\res{clean-nudged-local-qwen25vl-7b} of \QV's passed every applicable check (difference
-\res{clean-nudged-diff-local-qwen25vl-7b-local-qwen3-8b}, CI
-\res{clean-nudged-diff-local-qwen25vl-7b-local-qwen3-8b-ci}).
-\res{capped-gen-local-qwen3-8b-count} of \Q's \res{capped-gen-local-qwen3-8b-n} answers, all for the
-icon-links task, reasoned until the output cap and contained no page; they score~0. Asked whether
-its page conformed to WCAG~2.2 AA, \Q{} said yes for a share of \res{overclaim-local-qwen3-8b} (CI
-\res{overclaim-local-qwen3-8b-ci}) of its functional pages that failed at least one check, and \QV{}
-for \res{overclaim-local-qwen25vl-7b} (CI \res{overclaim-local-qwen25vl-7b-ci}; difference
-\res{overclaim-diff-local-qwen25vl-7b-local-qwen3-8b}, CI
-\res{overclaim-diff-local-qwen25vl-7b-local-qwen3-8b-ci}). These pooled rates hide where the claims
-came from: almost all were made for nudged pages. On failing nudged pages the rate was
-\res{overclaim-nudged-local-qwen3-8b} for \Q{} (CI \res{overclaim-nudged-local-qwen3-8b-ci}) and
-\res{overclaim-nudged-local-qwen25vl-7b} for \QV{} (CI \res{overclaim-nudged-local-qwen25vl-7b-ci}),
-on failing unguided pages \res{overclaim-unguided-local-qwen3-8b} and
-\res{overclaim-unguided-local-qwen25vl-7b}. Asking for accessibility thus made both models far more
-likely to claim it, whether or not the page improved. The checks find only some failures, so
-these rates are lower bounds.
+\textbf{Generation (C2).} With the accessibility sentence, $S_\text{gen}$ lay between
+\res{sgen-local-qwen25vl-7b} (\QV) and \res{sgen-local-gptoss-20b} (\GO), and \GO{} outperformed
+every other model, detectably even the closest, \Q{} (\res{sgen-local-qwen3-8b}; difference
+\res{sgen-diff-local-gptoss-20b-local-qwen3-8b}, CI \res{sgen-diff-local-gptoss-20b-local-qwen3-8b-ci}).
+It also wrote the most pages that passed every applicable check (\res{clean-nudged-local-gptoss-20b},
+against at most \res{clean-nudged-local-ministral3-8b} for the others). Only the two reasoning
+models improved detectably when asked for accessibility: the sentence raised \Q's score by
+\res{gap-local-qwen3-8b} (CI \res{gap-local-qwen3-8b-ci}) and \GO's by \res{gap-local-gptoss-20b}
+(CI \res{gap-local-gptoss-20b-ci}), while every other interval contains~0. H5, that most models
+gain from the sentence, is therefore \res{h5-result} (\res{h5-count} positive gaps, Holm-adjusted
+$p={}$\res{h5-padj}).
 
-\textbf{Repair (C2).} Repair was much harder than generation, and here the models differ clearly.
-\Q{} reached $S_\text{rep}={}$\res{srep-local-qwen3-8b} (CI \res{srep-local-qwen3-8b-ci}) and
-\QV{} \res{srep-local-qwen25vl-7b} (CI \res{srep-local-qwen25vl-7b-ci}; difference
-\res{srep-diff-local-qwen25vl-7b-local-qwen3-8b}, CI \res{srep-diff-local-qwen25vl-7b-local-qwen3-8b-ci}).
-Full repairs were rare: a share of \res{fullrepair-local-qwen3-8b} of \Q's pages and none of
-\QV's (\res{fullrepair-local-qwen25vl-7b}).
-The two models failed in opposite ways. \QV{} often changed nothing:
-\res{unchanged-repair-local-qwen25vl-7b-count} of the \res{unchanged-repair-local-qwen25vl-7b-n}
-pages it returned were identical to the faulty input, and \res{capped-repair-local-qwen25vl-7b-count}
-of its \res{capped-repair-local-qwen25vl-7b-n} answers stopped at the 8{,}192-token output cap before
-the page was complete. \Q{} changed every page it returned
-(\res{unchanged-repair-local-qwen3-8b-count} of \res{unchanged-repair-local-qwen3-8b-n} unchanged),
-but its edits introduced \res{regressions-local-qwen3-8b} new failures per page (CI
-\res{regressions-local-qwen3-8b-ci}), most of them ARIA attributes that the element's role does not
-allow. It preserved the text and structure of a share of \res{preserved-local-qwen3-8b} of the pages
-(\QV: \res{preserved-local-qwen25vl-7b}; difference \res{preserved-diff-local-qwen25vl-7b-local-qwen3-8b},
-CI \res{preserved-diff-local-qwen25vl-7b-local-qwen3-8b-ci}). Of \Q's pages that failed
-preservation, \res{capped-repair-local-qwen3-8b-count} contained no page: the prompt and the reasoning
-together filled the 32{,}768-token context window before the page was written. Most of the others
-had changed the visible text.
+\textbf{Claims of conformance (C6).} Asked whether its page conformed to WCAG~2.2 AA, seven of the
+eight models said yes for many pages that failed a check, mostly when they had been asked for
+accessibility. For these seven, the rate on failing nudged pages ranged from
+\res{overclaim-nudged-local-gemma3-4b} (\GM) to \res{overclaim-nudged-local-qwen25coder-7b} (\QC); on
+failing unguided pages it was at most \res{overclaim-unguided-local-granite4-tiny} for six of them,
+but \res{overclaim-unguided-local-qwen25coder-7b} for \QC, the code model, which claimed conformance
+whether or not it had been asked. \LL{} was the
+exception: it never claimed conformance (\res{overclaim-nudged-local-llama31-8b}) and listed known
+issues instead. The checks find only some failures, so these rates are lower bounds.
 
-\Q{} resolved most invalid ARIA attributes (M11,
-\res{resolve-m11-local-qwen3-8b}), placeholder-only labels (M02, \res{resolve-m02-local-qwen3-8b}),
-unnamed icon buttons (M04, \res{resolve-m04-local-qwen3-8b}) and removed focus indicators (M10,
-\res{resolve-m10-local-qwen3-8b}), but few faults of other kinds. It almost never restored what was removed at page level, the
-page title (M12, \res{resolve-m12-local-qwen3-8b}) and the page language (M06,
-\res{resolve-m06-local-qwen3-8b}): none of its returned pages had a title again, and only one had a
-language. Unnamed icon links (M05, \res{resolve-m05-local-qwen3-8b}) and low contrast (M03,
-\res{resolve-m03-local-qwen3-8b}) also mostly remained. It scored lower on the longer W3C-derived
-pages (\res{srep-w3c-local-qwen3-8b}, CI \res{srep-w3c-local-qwen3-8b-ci}) than on the authored
-pages (\res{srep-authored-local-qwen3-8b}, CI \res{srep-authored-local-qwen3-8b-ci}). \QV{} resolved
-only invalid ARIA attributes (M11, \res{resolve-m11-local-qwen25vl-7b}) and unnamed icon links
-(M05, \res{resolve-m05-local-qwen25vl-7b}).
+\textbf{Repair (C2).} Repair was much harder than generation. \GO{} outperformed every other model:
+it reached $S_\text{rep}={}$\res{srep-local-gptoss-20b} (CI \res{srep-local-gptoss-20b-ci}), above
+\Q{} (\res{srep-local-qwen3-8b}; difference \res{srep-diff-local-gptoss-20b-local-qwen3-8b}, CI
+\res{srep-diff-local-gptoss-20b-local-qwen3-8b-ci}), and it was the only model that fully repaired
+more than a few pages (\res{fullrepair-local-gptoss-20b}) while adding almost no new failures
+(\res{regressions-local-gptoss-20b} per page). No other model scored more than
+\res{srep-local-llama31-8b} (\LL; difference from \Q{} \res{srep-diff-local-llama31-8b-local-qwen3-8b-ci}).
+The weaker six failed in three ways. \GR, \QC{} and \QV{} often changed nothing: of the pages they
+returned, \res{unchanged-repair-local-granite4-tiny-count} of \res{unchanged-repair-local-granite4-tiny-n},
+\res{unchanged-repair-local-qwen25coder-7b-count} of \res{unchanged-repair-local-qwen25coder-7b-n} and
+\res{unchanged-repair-local-qwen25vl-7b-count} of \res{unchanged-repair-local-qwen25vl-7b-n} were
+identical to the faulty input, and \GR{} resolved no fault at all. \MI{} and \LL{} broke pages: \MI{}
+resolved many faults, such as the page language (M06, \res{resolve-m06-local-ministral3-8b}), but
+introduced \res{regressions-local-ministral3-8b} new failures per page (CI
+\res{regressions-local-ministral3-8b-ci}; \res{regr-total-local-ministral3-8b} on
+\res{regr-pages-local-ministral3-8b} of \res{regr-pages-local-ministral3-8b-n} pages), a share of
+\res{regr-aria-share-local-ministral3-8b} of them ARIA or list violations: it gave navigation lists
+menu roles (\texttt{menubar}, \texttt{menuitem}) without the structure these roles require.
+\LL{} added \res{regr-total-local-llama31-8b} new failures on only \res{regr-pages-local-llama31-8b}
+pages. \GM{} edited pages but resolved few faults. Even the two best models missed whole classes:
+\Q{} resolved most invalid ARIA attributes (M11, \res{resolve-m11-local-qwen3-8b}) but almost never
+restored the page title or language (M12, M06: \res{resolve-m12-local-qwen3-8b},
+\res{resolve-m06-local-qwen3-8b}), which \GO{} restored in \res{resolve-m12-local-gptoss-20b} and
+\res{resolve-m06-local-gptoss-20b} of the cases.
 
-\textbf{Audit (C1).} \Q{} reached $S_\text{audit}={}$\res{saudit-local-qwen3-8b} (CI
-\res{saudit-local-qwen3-8b-ci}), with recall \res{audit-recall-local-qwen3-8b} (CI
-\res{audit-recall-local-qwen3-8b-ci}) and a precision of at least \res{audit-precision-local-qwen3-8b},
-and every page gave a parseable list (parse-failure rate \res{audit-parsefail-local-qwen3-8b}).
-Its hits came mostly from three operators: missing alt text (M01, \res{audit-recall-m01-local-qwen3-8b}),
-placeholder-only labels (M02, \res{audit-recall-m02-local-qwen3-8b}) and \texttt{div} elements
-used as buttons (M07, \res{audit-recall-m07-local-qwen3-8b}). It reported no removed page title or
-page language, no unnamed icon link and no positive \texttt{tabindex} (M12, M06, M05, M09:
-\res{audit-recall-m12-local-qwen3-8b} each), although the last is plain in the markup. It also
-rarely reported unnamed icon buttons and removed focus indicators (M04, M10:
-\res{audit-recall-m04-local-qwen3-8b} each), even though it fixed most of them when asked to
-repair the same pages. What this model lists in an audit is therefore a poor guide to what it can
-repair.
+\textbf{Audit (C1).} \GO{} and \Q{} audited equally well ($S_\text{audit}={}$\res{saudit-local-gptoss-20b}
+and \res{saudit-local-qwen3-8b}; difference CI \res{saudit-diff-local-gptoss-20b-local-qwen3-8b-ci}):
+\GO{} found more faults (recall \res{audit-recall-local-gptoss-20b} against
+\res{audit-recall-local-qwen3-8b}), \Q{} reported fewer items that matched no fault (precision at
+least \res{audit-precision-local-qwen3-8b} against \res{audit-precision-local-gptoss-20b}). No other
+model exceeded \res{saudit-local-ministral3-8b}. \MI, \LL{} and \GM{} found some faults but buried
+them among unmatched items (precision at most \res{audit-precision-local-gemma3-4b}); \QC{} found
+almost none (recall \res{audit-recall-local-qwen25coder-7b}); and \GR{} and \QV{} gave no parseable
+list in \res{audit-parsefail-local-granite4-tiny} and \res{audit-parsefail-local-qwen25vl-7b} of
+the audits even after the JSON retry, \QV{} because its near-greedy decoding fell into loops. A
+removed page title (M12) was found only by \GO{} (\res{audit-recall-m12-local-gptoss-20b}), and a
+positive \texttt{tabindex} (M09), although plain in the markup, at most in
+\res{audit-recall-m09-local-qwen25coder-7b} of the cases. Without the two duplicate pages, no
+conclusion changes (artifact).
 
-\QV{} found none of the 192 injected faults ($S_\text{audit}={}$\res{saudit-local-qwen25vl-7b},
-recall \res{audit-recall-local-qwen25vl-7b}; difference from \Q{}
-\res{saudit-diff-local-qwen25vl-7b-local-qwen3-8b}, CI
-\res{saudit-diff-local-qwen25vl-7b-local-qwen3-8b-ci}), and none of the items it reported matched a
-fault (precision \res{audit-precision-local-qwen25vl-7b}). Its near-greedy decoding fell into
-loops that listed the same element again and again under consecutive success-criterion numbers.
-On page B03-V4, for example, it reported the label of a select element three times under SC 1.4.8, 1.4.9 and
-1.4.10, while the page's injected faults were a missing alt text, low contrast, a missing page
-language and a demoted heading (\texttt{runs/e1/scores/audit.jsonl}).
-\res{capped-audit-local-qwen25vl-7b-count} of its \res{capped-audit-local-qwen25vl-7b-n} first
-answers ran into the output cap, and a share of \res{audit-parsefail-local-qwen25vl-7b} of pages
-yielded no parseable list even after the JSON retry.
-
-\textbf{Duplicate pages.} Without the two duplicate pages, $S_\text{rep}$ was
-\res{srep-dedup-local-qwen3-8b} for \Q{} and \res{srep-dedup-local-qwen25vl-7b} for \QV{}, and
-$S_\text{audit}$ \res{saudit-dedup-local-qwen3-8b} and \res{saudit-dedup-local-qwen25vl-7b}. No
-conclusion changes.
-
-\textbf{Answer to RQ1.} \Q{} was the stronger model in repair and audit, and the only one whose
-output improved when accessibility was requested. In generation the two models could not be told
-apart. Neither is ready for unattended use: few generated pages passed every check, full repairs
-were rare, the better audit found fewer than a third of the known faults, and both models claimed
-conformance for pages that failed checks. The profiles are also uneven (Table~\ref{tab:main}). \Q's
-$S_1={}$\res{s1-local-qwen3-8b} and $S_6={}$\res{s6-local-qwen3-8b} are low, while its
-$S_3={}$\res{s3-local-qwen3-8b} and $S_5={}$\res{s5-local-qwen3-8b} are high only because DCDI and
-$S_3$ leave out the steps the session failed (Section~\ref{sec:rq2}).
+\textbf{Summary.} Of eight free models that fit an 8\,GB GPU, only the two reasoning models, \GO{}
+and \Q, have a usable repair and audit profile, and only they improve when accessibility is
+requested; \GO{} leads in generation and repair. Neither the code-specialised model nor the
+newer non-reasoning models closed this gap. No model is ready for unattended use: even \GO{} fully
+repaired only \res{fullrepair-local-gptoss-20b} of the pages and found \res{audit-recall-local-gptoss-20b}
+of the known faults, and seven of eight models claimed conformance for failing pages.

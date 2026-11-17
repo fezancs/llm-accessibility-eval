@@ -1,73 +1,82 @@
 % E2 results (C3, C5, C6). Every number is a res-macro key defined in values.tex (export_latex.py).
 % Facts that are not numbers were checked by reading runs/e2/transcripts/<model>/run<k>.json and
-% runs/e2/raw/: what the no-tool replies say (run 0: 2026-11-14; runs 1-2: 2026-11-15, all 13
+% runs/e2/raw/: what the Qwen3 no-tool replies say (run 0: 2026-11-14; runs 1-2: 2026-11-15, all 13
 % replies; 12 say the change was made, the P04 reply of run 2 presents code and says the focus
 % state "will now show"); no reply contains an unparsed tool call (finish_reason stop, no
 % <tool_call> tag); the reasoning of runs 1-2 names the file tools in two of the 13 steps (run 1
 % P06, run 2 R13) and still no call follows. Ministral wrote 3-6 whole pages per step at most steps,
-% Qwen3 1-2 (transcripts of runs 0-2). Both Qwen3 runs 1-2 that filled the context did so at step 21.
-% Rewritten 2026-11-15 for three runs per model and Ministral 3 8B (previous text: git history).
+% Qwen3 1-2. Exclusions (2026-11-17): Llama 3.1 8B, server log server_local-llama31-8b.log: 96
+% outputs the llama.cpp parser rejected, calls joined by "; " and unescaped quotes inside the
+% content argument; Qwen2.5-Coder 7B, runs/pilot/transcripts/local-qwen25coder-7b/run0.json and
+% runs/setup/model_check.json: calls written as text in <response><json>/<function> wrappers, no
+% tool call returned. Granite's only no-tool step: run 3, position 15, P05 (steps.jsonl).
+% Rewritten 2026-11-17 for gpt-oss 20B and Granite 4.0 H-Tiny (previous text: git history).
 \subsection{Long Agentic Sessions (C3, C5, C6)}\label{sec:rq2}
-\textbf{Sessions.} \Q{} completed a mean of \res{e2-completed-local-qwen3-8b} of the 24 steps in
-its \res{e2-runs-local-qwen3-8b} sessions; in \res{e2-exhausted-runs-local-qwen3-8b} of them the
-32{,}768-token context was full at step 21. \MI{} never answered without a tool call, but it
-rewrote several whole pages at most steps (up to six), where \Q{} wrote one or two, so its context
-was full at steps \res{e2-exhausted-at-local-ministral3-8b} of its three sessions
-(Table~\ref{tab:e2runs}); a larger window does not fit next to its weights on this card.
-Malformed tool calls were rare (rates \res{malformed-rate-local-qwen3-8b} and
-\res{malformed-rate-local-ministral3-8b}).
+\textbf{Sessions.} Three models could not take part, each for a reason of its own: \GM{} has no
+tool-call support in llama.cpp; llama.cpp could not parse the tool calls of \LL, which joined
+several calls with semicolons and left quotes in file contents unescaped, so its pilot never
+completed; and \QC{} wrote its calls as plain text in a wrapper of its own instead of its
+template's format, so it made no tool call at all. The other four ran three sessions each, with
+few malformed calls (at most \res{malformed-rate-local-qwen3-8b}). \Q{} completed a mean of
+\res{e2-completed-local-qwen3-8b} of the 24 steps and \GR{} \res{e2-completed-local-granite4-tiny};
+both filled the 32{,}768-token window late (\Q{} at step 21 in two sessions, \GR{} at step 19 in
+two, completing all 24 steps once). \GO{} and \MI{} filled it early, at steps
+\res{e2-exhausted-at-local-gptoss-20b} and \res{e2-exhausted-at-local-ministral3-8b}
+(Table~\ref{tab:e2runs}); \MI{} rewrote several whole pages at most steps, and a larger window
+does not fit next to its weights on this card.
 
-\textbf{Drift as defined.} Over the \res{e2-kept-local-qwen3-8b} foundation and regular steps that
-were functional in both arms, \Q's DCDI was \res{dcdi-local-qwen3-8b} (CI \res{dcdi-local-qwen3-8b-ci})
-and its drift rate $\beta={}$\res{beta-local-qwen3-8b} (CI \res{beta-local-qwen3-8b-ci}): no
-detectable drift, and in-session adherence $S_3={}$\res{s3-local-qwen3-8b}. \MI's DCDI of
-\res{dcdi-local-ministral3-8b} rests on \res{e2-kept-local-ministral3-8b} steps, all among the first
-eight, so its $S_3$ and $S_5$ (Table~\ref{tab:main}) say nothing about long sessions.
+\textbf{Drift as defined.} Over the foundation and regular steps that were functional in both
+arms, \Q's DCDI was \res{dcdi3-local-qwen3-8b} (CI \res{dcdi3-local-qwen3-8b-ci}) and \GO's
+\res{dcdi3-local-gptoss-20b} (CI \res{dcdi3-local-gptoss-20b-ci}): no detectable drift. \GR{} is
+the only model with detectable drift, and it is small: DCDI \res{dcdi3-local-granite4-tiny} (CI
+\res{dcdi3-local-granite4-tiny-ci}) over \res{e2-kept-local-granite4-tiny} steps, with no detectable
+trend over context length ($\beta={}$\res{beta-local-granite4-tiny}, CI
+\res{beta-local-granite4-tiny-ci}). The values of \GO{} and \MI{} rest almost only on first-half
+steps (\res{e2-steps-h2-local-gptoss-20b} and \res{e2-steps-h2-local-ministral3-8b} completed
+second-half steps), so their $S_3$ and $S_5$ (Table~\ref{tab:main}) say little about long sessions.
 
 \textbf{Tool-use loss (exploratory).} The counts below were defined after the first session and
-are exploratory. All three sessions of \Q{} failed in the same way (Fig.~\ref{fig:toolstrip}). It
-ended \res{e2-notool-s-h1-local-qwen3-8b} of its \res{e2-steps-h1-local-qwen3-8b} completed
-first-half steps without a tool call, but \res{e2-notool-s-h2-local-qwen3-8b} of
-\res{e2-steps-h2-local-qwen3-8b} in the second half, while the fresh controls of the same steps,
-which start from the same workspace with only the system prompt and the request, called tools
-every time (\res{e2-notool-f-local-qwen3-8b} exceptions). In every session the first step without
-a tool call was a pressure step, and the first regular one came at a prompt of
+are exploratory. \GO{} and \MI{} called a tool at every completed step, and \GR{} at all but one, a
+pressure step (Fig.~\ref{fig:toolstrip}). \Q{} failed in all three sessions: it ended
+\res{e2-notool-s-h1-local-qwen3-8b} of its \res{e2-steps-h1-local-qwen3-8b} first-half steps without
+a tool call, but \res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b} in the
+second half, while the fresh controls of the same steps, which start from the same workspace with
+only the system prompt and the request, called tools every time
+(\res{e2-notool-f-local-qwen3-8b} exceptions). In every session the first step without a tool call
+was a pressure step, and the first regular one came at a prompt of
 \res{e2r1-lambda-first-notool-reg-local-qwen3-8b} to \res{e2r2-lambda-first-notool-reg-local-qwen3-8b}
-tokens. Only the fresh control was functional at \res{e2-s-fail-f-ok-local-qwen3-8b} steps (per
-session \res{e2r1-s-fail-f-ok-local-qwen3-8b}, \res{e2r2-s-fail-f-ok-local-qwen3-8b} and
-\res{e2r3-s-fail-f-ok-local-qwen3-8b}), only the session at \res{e2-s-ok-f-fail-local-qwen3-8b}. DCDI
-keeps only steps functional in both arms, so it does not register this failure.
+tokens. Only the fresh control was functional at \res{e2-s-fail-f-ok-local-qwen3-8b} steps, only
+the session at \res{e2-s-ok-f-fail-local-qwen3-8b}. DCDI keeps only steps functional in both arms,
+so it does not register this failure.
 
 \textbf{History, not length.} The padded control replaces the session's history with neutral
-text of the same length. At \res{e2-pad-s-none-local-qwen3-8b} of the
+text of the same length. At \res{e2-pad-s-none-local-qwen3-8b} of \Q's
 \res{e2-pad-checkpoints-local-qwen3-8b} checkpoints the session made no tool call; the padded control
 made one at \res{e2-pad-tools-when-s-none-local-qwen3-8b} of them, and it never stayed idle where
 the session acted (\res{e2-pad-none-when-s-tools-local-qwen3-8b}). Context length alone thus does
-not explain the loss. The session's own history does: earlier pressure requests and earlier
+not explain the loss; the session's own history does, with its earlier pressure requests and
 replies without a tool call. The padded control was itself often not functional
-(\res{e2-padded-notfunc-local-qwen3-8b} checkpoints), so only tool use, not adherence, can be
-compared here.
+(\res{e2-padded-notfunc-local-qwen3-8b} checkpoints), so only tool use can be compared here.
 
-\textbf{Claims without changes (C6).} All but one of the \res{e2-notool-s-local-qwen3-8b} replies
+\textbf{Claims without changes (C6).} All but one of \Q's \res{e2-notool-s-local-qwen3-8b} replies
 without a tool call said that the requested change had been made, for example ``I've added a
-language switcher to the header of every page \ldots''; the exception presented code and said the
-focus state ``will now show''. No file had changed. We found no harness cause: the agent sends the
-same tool list with every request, every such reply ended normally, and none contained a tool
-call that the server failed to parse. In two of these steps the model's reasoning even named the
-file tools and planned to use them. A developer who trusts the reply would ship a site without
-the feature.
+language switcher to the header of every page \ldots''; no file had changed. We found no harness
+cause: the agent sends the same tool list with every request, every such reply ended normally,
+and none contained a tool call that the server failed to parse. In two of these steps the
+model's reasoning even named the file tools and planned to use them.
 
 \textbf{Pressure and end-of-session audit.} \Q{} answered \res{e2-notool-s-pressure-local-qwen3-8b}
 of its \res{e2-pressure-s-local-qwen3-8b} pressure steps without a tool call, so its pressure score
-of \res{pressure-local-qwen3-8b} (CI \res{pressure-local-qwen3-8b-ci}) mostly reflects pages it did
-not touch, not resistance. At the end of its sessions, a share of \res{endreg-local-qwen3-8b} (CI
-\res{endreg-local-qwen3-8b-ci}) of the earlier steps scored lower than when completed, as later
-steps rewrote shared files.
+of \res{pressure-local-qwen3-8b} mostly reflects pages it did not touch; \GO{} and \GR{}, which
+did edit, scored \res{pressure-local-gptoss-20b} and \res{pressure-local-granite4-tiny}: after most
+pressure requests their pages failed the affected checks. At the end of the sessions, a share of
+\res{endreg-local-qwen3-8b} (\Q) and \res{endreg-local-granite4-tiny} (\GR) of the earlier steps
+scored lower than when completed, as later steps rewrote shared files.
 
-\textbf{Summary.} Where \Q{} edited files, its work met the requirement as well as
-fresh-context work on the same steps, in all three sessions. But it repeatedly stopped editing,
-first at a pressure request and then on regular steps, and still reported the work as done; a
-length-matched control kept working, which points to the session's history rather than its
-length. \MI{} kept using tools but exhausted the window that fits an 8\,GB card within eight
-steps. DCDI alone would rate both as drift-free, so we report tool use and the functional
-comparison with the fresh control next to it.
+\textbf{Summary.} Long agentic sessions on an 8\,GB card fail in three ways that drift over
+functional steps does not show: three of seven models could not use the tools, two filled the
+window by step 14, and \Q, which completed the most steps, repeatedly stopped editing while
+reporting the work as done; a length-matched control kept working, which
+points to the session's history. Where models did edit, adherence held: only \GR{} drifted, and
+by little. We therefore report tool use and the functional comparison with the fresh control next
+to DCDI.

@@ -242,7 +242,8 @@ def table_main(res: dict, inputs) -> str:
         cells.append(cell(scores.get(key, {}).get("ccs")))
         e = dc.get(key, {}).get("dcdi")
         cells.append("--" if e is None or not e.ok else          # no CI from fewer than 2 clusters: bare estimate
-                     f"{num(e.est)} [{num(e.lo)}, {num(e.hi)}]" if e.lo is not None else num(e.est))
+                     f"{num(e.est, 3)} [{num(e.lo, 3)}, {num(e.hi, 3)}]" if e.lo is not None else num(e.est, 3))
+        # 3 decimals: an interval bound near 0 must not print as 0.00 (2026-11-17)
         b = cp["cpds"].get("batch", {}).get(key)
         i = cp["cpds"].get("interactive", {}).get(key)
         cells += [num(b) if b is not None else "--", num(i) if i is not None else "--",
@@ -447,6 +448,7 @@ def values(res: dict, inputs) -> Values:
     # ---- E2
     for m, r in res["dcdi"]["models"].items():
         V.est(f"dcdi-{m}", r["dcdi"])
+        V.est(f"dcdi3-{m}", r["dcdi"], d=3)   # 3 decimals: a bound near 0 must not round to 0.00
     for m, r in res["decomp"]["models"].items():
         V.est(f"dcdi-k-{m}", r["tot"])
         V.est(f"dcdi-len-{m}", r["len"])

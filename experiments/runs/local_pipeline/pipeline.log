@@ -302,3 +302,6 @@
 2026-11-17T08:04:26+05:00 pushed to origin/se4all-2027
 2026-11-17T08:04:31+05:00 failed steps this pass: check_ll e2pilot_ll e2pilot_ll e2pilot_qc
 2026-11-17T08:04:31+05:00 milestone: partial extension (failed: check_ll e2pilot_ll e2pilot_ll e2pilot_qc; see runs/local_pipeline/pipeline.log)
+2026-11-17T08:05:05+05:00 committed: partial extension (failed: check_ll e2pilot_ll e2pilot_ll e2pilot_qc; see runs/local_pipeline/pipeline.log)
+2026-11-17T08:05:09+05:00 pushed to origin/se4all-2027
+2026-11-17T08:05:09+05:00 pipeline end

@@ -132,10 +132,16 @@ def main(argv=None):
     keys = ([k.strip() for k in args.models.split(",")] if args.models else
             [m["key"] for m in config.models_config()["models"] if args.optional or m.get("tier") == "core"])
     client = llm.LLM("setup", budget_key="contingency")
-    results = [check_model(client, k) for k in keys]
+    checked = [check_model(client, k) for k in keys]
     out_dir = config.RUNS / "setup"
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "model_check.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    # Merge into the existing record: a run for some models keeps the other models' entries
+    # (until 2026-11-17 each run overwrote the file).
+    prev_path = out_dir / "model_check.json"
+    prev = json.loads(prev_path.read_text(encoding="utf-8")) if prev_path.exists() else []
+    done = {r["key"] for r in checked}
+    results = [r for r in prev if r.get("key") not in done] + checked
+    prev_path.write_text(json.dumps(results, indent=1), encoding="utf-8")
     lines = ["# Model check", "", "| Model | Result | Returned model | Notes |", "|---|---|---|---|"]
     for r in results:
         if "skipped" in r:

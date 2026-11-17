@@ -181,7 +181,7 @@ def test_one_cluster_dcdi_prints_bare_estimate_and_no_ci_keys():
     e = no_ci(Est.from_reps(0.25, [0.25] * 20, n=1), 1)
     res = {"dims": {"m": {}}, "ccs": {}, "dcdi": {"models": {"m": {"dcdi": e}}}, "cpds": {"cpds": {}, "pi": {}}}
     row = [r for r in export_latex.table_main(res, inputs).splitlines() if r.startswith("M ")][0]
-    assert row.split("&")[8].strip() == "0.25"                       # no "[0.25, 0.25]"
+    assert row.split("&")[8].strip() == "0.250"                      # no "[0.250, 0.250]"; DCDI has 3 decimals
     V = export_latex.Values()
     V.est("dcdi-m", e)
     assert V.v == {"dcdi-m": "0.25", "dcdi-m-n": "1"}
