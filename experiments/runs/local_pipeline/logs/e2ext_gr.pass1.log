@@ -1,0 +1,22 @@
+E2: models=['local-granite4-tiny'] runs=3 positions=24 padded=[8, 12, 16, 20, 24] -> runs/e2
+scoring 116 workspace evaluations
+  evaluated 10/116
+  evaluated 20/116
+  evaluated 30/116
+  evaluated 40/116
+  evaluated 50/116
+  evaluated 60/116
+  evaluated 70/116
+  evaluated 80/116
+  evaluated 90/116
+  evaluated 100/116
+  evaluated 110/116
+  evaluated 116/116
+  local-granite4-tiny run1 (seed 202): 18/24 steps, 41 tool calls, $0.0000, context exhausted at 19, stopped: context_exhausted
+  local-granite4-tiny run2 (seed 303): 18/24 steps, 39 tool calls, $0.0000, context exhausted at 19, stopped: context_exhausted
+malformed tool-call rate per model (SPEC 12: > 20 % in the pilot -> exclude; decision is the author's):
+  local-gptoss-20b: 0/416 = 0.0% (sandbox rejections 0)
+  local-granite4-tiny: 1/315 = 0.3% (sandbox rejections 0)
+  local-ministral3-8b: 0/219 = 0.0% (sandbox rejections 0)
+  local-qwen3-8b: 6/363 = 1.7% (sandbox rejections 0)
+wrote 82 step rows and 2 session rows to runs/e2/scores

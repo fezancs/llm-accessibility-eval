@@ -27,25 +27,25 @@
  },
  "local-granite4-tiny": {
   "all": {
-   "tool_calls": 113,
-   "malformed": 0,
+   "tool_calls": 315,
+   "malformed": 1,
    "rejected": 0,
-   "rate": 0.0
+   "rate": 0.0031746031746031746
   },
   "fresh": {
-   "tool_calls": 84,
-   "malformed": 0,
+   "tool_calls": 200,
+   "malformed": 1,
    "rejected": 0,
-   "rate": 0.0
+   "rate": 0.005
   },
   "padded": {
-   "tool_calls": 4,
+   "tool_calls": 10,
    "malformed": 0,
    "rejected": 0,
    "rate": 0.0
   },
   "session": {
-   "tool_calls": 25,
+   "tool_calls": 105,
    "malformed": 0,
    "rejected": 0,
    "rate": 0.0
