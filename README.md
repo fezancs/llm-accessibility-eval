@@ -11,9 +11,37 @@ judge its own output, and rarely report cost. This project measures accessibilit
 matters in practice: with real browser checks, over long sessions, with bias-controlled
 judging, and per dollar and second.
 
-> **Status:** the harness, task corpora and analysis code are complete and tested offline
-> against a scripted fake model. No model has been run yet, so this repository contains no
-> results. Every result will come only from logged API responses.
+> **Status:** the evaluation has been run locally at $0 in November 2026. It used eight free
+> open-weight models (4–21B parameters, six families), served by llama.cpp on one 8 GB consumer
+> GPU. The results, the run data and the paper are in this repository; see
+> [Paper and results](#paper-and-results). The hosted run with frontier models, which the
+> harness also supports, has not been made, because it needs an API budget.
+
+## Paper and results
+
+The paper is *Accessible Software with Free, Self-Hosted LLMs: A Drift-, Bias- and Cost-Aware
+Evaluation on an 8 GB Consumer GPU*, by Fezan Rasool, Ali Faheem and Murtaza Taj (LUMS). It is
+our submission to SE4All 2027, a workshop of ICSE 2027. The tag `se4all-2027-submission` marks
+the submitted version.
+
+| What | Where |
+|---|---|
+| Paper | `paper-local/main.pdf`; self-contained LaTeX in `paper-local/final-latex.zip` |
+| Tables, figures and every number in the paper | `experiments/results/local-run-2026-11/` (`summary.md`, `results/`, `figures/`) |
+| Run data: call log, generated and repaired pages, E2 transcripts, E3 judgments, scores | `experiments/runs/` |
+| Every raw request and response: 14,656 answered calls, the paper's 14,628 plus 28 setup checks | `raw_responses_local-run-2026-11.tar.gz` in the [`se4all-2027-submission` release](https://github.com/fezancs/llm-accessibility-eval/releases/tag/se4all-2027-submission); extract it inside `experiments/` |
+| Models, sampling settings and GGUF hashes | `experiments/config/models.yaml`, `experiments/local/serve_llamacpp.sh` |
+| Every change from the plan | `experiments/DEVIATIONS.md` |
+| Setup of the local run | `docs/LOCAL_SETUP.md` (section 6b covers llama.cpp) |
+
+To rebuild the tables, figures and paper from the run data (no model needed):
+
+```bash
+cd experiments
+.venv/bin/python -m analysis.run_all --paper results/local-run-2026-11 --summary results/local-run-2026-11/summary.md
+.venv/bin/python local/extra_values.py
+cd ../paper-local && python3 check_keys.py && ./build.sh      # needs Tectonic
+```
 
 ## What the framework measures
 
@@ -113,6 +141,11 @@ experiments/
   SPEC.md       full method: metrics, procedures, statistics
   RUNBOOK.md    step-by-step commands from API keys to results
   DEVIATIONS.md changes made after the plan was frozen
+  local/        llama.cpp server profiles, the unattended local pipeline, GPU monitor
+  runs/         run data of the 2026-11 local run (raw responses: see the release)
+  results/      analysis output: tables, figures and the values used in the paper
+paper-local/    the SE4All 2027 paper (LaTeX source and PDF)
+docs/           local setup guide
 ```
 
 ## Quick start
@@ -141,6 +174,7 @@ No API budget? You can run a smaller version entirely on your own hardware at ze
 cost, using self-hosted open-weight models through [Ollama](https://ollama.com). An 8 GB
 NVIDIA GPU runs 7–8B models that cover E1 (generation/repair/audit) and E3 (alt text), and
 E2 (agentic sessions) more slowly. See **`docs/LOCAL_SETUP.md`** for the full Ubuntu setup.
+The 2026-11 run used llama.cpp's Vulkan build instead of Ollama (section 6b of that guide).
 This evaluates small open-weight models, not the frontier models, and is recorded as a
 deviation in `experiments/DEVIATIONS.md`.
 
