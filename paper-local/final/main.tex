@@ -49,14 +49,20 @@
 \begin{document}
 
 \title{Accessible Software Engineering with\\
-Self-Hosted LLMs: Measuring Drift, Bias\\
-and Cost on an 8\,GB Consumer GPU}
+Self-Hosted LLMs: Measuring Drift, Bias and Cost}
 
 % Single-blind review: author names and affiliations are shown.
-\author{\IEEEauthorblockN{Fezan Rasool and Ali Faheem}
-\IEEEauthorblockA{\textit{Department of Computer Science, Lahore University of Management Sciences}\\
-Lahore, Pakistan\\
-\{fezan.rasool, ali.faheem\}@lums.edu.pk}}
+\author{\IEEEauthorblockN{Fezan Rasool\IEEEauthorrefmark{1},
+Talha Hanif Butt\IEEEauthorrefmark{2},
+Muhammad Zeeshan\IEEEauthorrefmark{1},
+Ali Faheem\IEEEauthorrefmark{1} and
+Faizad Ullah\IEEEauthorrefmark{3}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{Department of Computer Science, Lahore University of Management Sciences}, Lahore, Pakistan\\
+\{fezan.rasool, 23030011, ali.faheem\}@lums.edu.pk}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}\textit{University of Udine}, Udine, Italy\\
+butt.talhahanif@spes.uniud.it}
+\IEEEauthorblockA{\IEEEauthorrefmark{3}\textit{Department of Computer Science, Forman Christian College (A Chartered University)}, Lahore, Pakistan\\
+faizadullah@fccollege.edu.pk}}
 
 \maketitle
 
@@ -77,8 +83,8 @@ once asked for accessibility. In long agentic sessions, three models cannot use 
 Qwen3~8B stops calling them in \res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b}
 second-half steps while reporting the work as done; a length-matched control keeps working, which
 indicates that the session history, not the context length, causes a failure that drift measured
-over functional steps alone misses. The CMBPE jury outperforms single judges on known-answer pairs
-but tracks blind and low-vision readers no better than description length, and Qwen3 delivers the
+over functional steps alone misses. The CMBPE jury is slightly more accurate than single judges on known-answer pairs
+(\res{acc-known-cmbpe} vs.\ \res{acc-known-local-gemma3-4b}--\res{acc-known-local-ministral3-8b}) but tracks blind and low-vision readers no better than description length, and Qwen3 delivers the
 most repair work per GPU hour. Our code, data and all \res{total-calls-answered} logged
 responses are publicly available at \url{https://github.com/fezancs/llm-accessibility-eval}.
 %ABSTRACT-END
@@ -155,11 +161,12 @@ and on alt-text judging, and we measure what each task costs in GPU time
   our knowledge, no prior study has compared an agent's in-session accessibility with such controls.
 \item We introduce Cross-Model Blind Peer Evaluation (CMBPE), a family-recused jury with an explicit
   Bradley--Terry model of position and length bias, calibrated against blind and low-vision (BLV)
-  readers, and Capability-per-Dollar-Second (CPDS), a scenario-weighted efficiency score.
+  readers.
 \item We conduct a fully logged \$0 study of eight self-hosted models from six families on one
   8\,GB GPU, which shows that only the two reasoning models repair usefully, that asking for
   accessibility makes seven of the eight claim it, and that long sessions make one model stop
-  acting while reporting success, and we release all code and data.
+  acting while reporting success. We also report Capability-per-Dollar-Second (CPDS), a
+  scenario-weighted efficiency score, and release all code and data.
 \end{itemize}
 
 % ======================================================================================
@@ -280,8 +287,10 @@ llama.cpp b12004 \cite{llamacpp} (Vulkan, open Mesa NVK driver) on one NVIDIA RT
 with an Intel i7-9700K and 32\,GB RAM. One model is resident at a time and requests are serialised.
 \GO{} keeps the expert weights of 13 of its 24 layers in system RAM, everything else on the GPU.
 E1 and E2 use a 32{,}768-token window; the two reasoning models may emit up to 32{,}768 tokens,
-the others 8{,}192. The harness sends no sampling parameters; the server applies each model's
-Ollama-library defaults, Ollama's global defaults where the library sets none (\GO: OpenAI's
+the others 8{,}192. The harness sends no sampling parameters. Our internal study plan (\texttt{experiments/SPEC.md} in
+the artifact) served the models with Ollama, and llama.cpp's own defaults differ, so we set Ollama's
+default sampling settings on the llama.cpp server: each model's Ollama-library defaults, Ollama's
+global defaults where the library sets none (\GO: OpenAI's
 recommended temperature 1.0, top-$p$ 1.0), so \QV{} is near-greedy. A prompt longer than the window is recorded as context exhaustion, never truncated.
 
 \begin{table}[t]
@@ -344,7 +353,8 @@ positions 8, 12, 16, 20 and 24, and an end-of-session audit re-scores every earl
 
 \textbf{E3: alt text and judges (C4).} D\textsubscript{BLV}: 68 descriptions in article context,
 each rated by four BLV participants \cite{kreiss2022context}. D\textsubscript{CR}: 204 descriptions
-in Wikipedia context with crowd ratings \cite{kreiss2024contextref}. The three vision models
+in Wikipedia context with crowd ratings \cite{kreiss2024contextref}. We reuse these published
+ratings and ran no human-subjects study. The three vision models
 judge every item on a 5-point scale and compare pairs in both orders: E3a, 23 pairs of
 D\textsubscript{BLV} descriptions of one image whose BLV ratings differ by $\geq 0.5$; E3b, 1{,}058
 known-answer pairs of an original and a degraded version (another item's sentence appended,
@@ -358,11 +368,12 @@ image (E3) \cite{efron1993bootstrap}. All models share the resamples, so differe
 we call two models different only when the interval of the difference excludes 0. Hypotheses
 are tested one-sided with Holm correction \cite{holm1979simple}: H4, (a) some single judge
 prefers its own family and (b) CMBPE beats the median single judge on known-answer pairs; H5,
-for most models nudged generation beats unguided generation. The plan's H1 and H2 compare vendor
-sizes and closed with open models and cannot be tested with local open-weight models; H3, that
-some open-weight model is likely Pareto-efficient, is vacuous here.
+for most models nudged generation beats unguided generation. Both come from the study plan, which also
+states H1--H3: H1 and H2 compare vendor sizes and closed with open models and cannot be tested with
+local open-weight models; H3, that some open-weight model is likely Pareto-efficient, is vacuous
+here because every model is open-weight.
 
-\textbf{Changes from the plan.} The plan targeted hosted frontier models; without an API budget
+\textbf{Changes from the study plan.} The plan targeted hosted frontier models; without an API budget
 we ran its documented local profile. Every change is dated and motivated in
 \texttt{experiments/DEVIATIONS.md} before the affected calls (llama.cpp instead of Ollama, a third
 judge family, the output budgets, an image-token cap, a padding transcript written by \Q). The
@@ -371,7 +382,7 @@ the two remaining pre-specified E2 orders, \MI, \GM, \GO, \LL, \QC{} and \GR{} i
 and \GR{} in E2 (\LL{} and \QC{} were tried in E2 but could not use the tools);
 the per-run E2 counts, the per-condition overclaim rates and the per-operator audit recall were
 added after seeing data and are exploratory. Two repair pages are duplicates (results without
-them are in the artifact; no conclusion changes). No public pre-registration was made.
+them are in the artifact; no conclusion changes). The study plan was not publicly pre-registered.
 
 \textbf{Implementation details.} The harness, prompts, corpus and configuration, together with
 every call record, score file and E2 transcript, are publicly available at
@@ -393,8 +404,8 @@ attempts (\res{total-calls-answered} answered, token cost \res{total-cost}).
 %RESULTS-END
 
 \begin{table*}[t]
-\caption{Capability profile, drift and efficiency (generated). $S_1$--$S_6$: Table~\ref{tab:taxonomy};
-CCS only with all six scores; CPDS-batch on repair, CPDS-inter on nudged generation; $\pi$:
+\caption{Capability profile, drift and efficiency. $S_1$--$S_6$: Table~\ref{tab:taxonomy};
+CCS needs all six scores, which only \MI{} has ($S_4$ needs a vision model; $S_3$, $S_5$, $S_6$ an E2 run); CPDS-batch on repair, CPDS-inter on nudged generation; $\pi$:
 Pareto-membership probability on the batch frontier. ``--'': not measured for this model.}
 \label{tab:main}
 \centering\footnotesize
@@ -444,7 +455,7 @@ Model & Run (seed) & Steps & No tool & First & First reg. & Later & Func. & DCDI
 \end{table}
 
 \begin{table}[t]
-\caption{Judge reliability (E3, generated). $r$: Pearson correlation of pointwise scores with the
+\caption{Judge reliability (E3). $r$: Pearson correlation of pointwise scores with the
 mean human rating (BLV readers; crowd); Acc: accuracy on known-answer pairs; PC: position
 consistency; $\gamma$: length bias; $\eta$: self-preference.}
 \label{tab:cmbpe}
@@ -463,7 +474,7 @@ Method & $r_\text{BLV}$ & $r_\text{crowd}$ & Acc$_\text{known}$ & PC & $\gamma$ 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{\resdir/figures/fig_toolstrip.pdf}
-\caption{E2, one row per session (model and run; generated). Filled: the in-session step made at
+\caption{E2, one row per session (model and run). Filled: the in-session step made at
 least one tool call; empty: it answered without one; cross: the 32K context was full and the
 session ended. The fresh controls of the same steps are not shown. Dashed line: half of the session.}
 \label{fig:toolstrip}
