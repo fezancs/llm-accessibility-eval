@@ -63,25 +63,34 @@ end_audit: [{step_id, position, a_at_completion, a_end, fell (bool)}]
 
 `steps_history_controls.jsonl` — edited-history controls (`harness/e2_history_controls.py`, added
 2026-12-18, exploratory): one line per (model, run, padded checkpoint the session completed, arm).
-Every field of a `steps.jsonl` line, with arm ("no_pressure" | "no_idle") and
+Every field of a `steps.jsonl` line, with arm ("same_history" | "no_pressure" | "no_idle") and
 status ("ok" | "error" | "context_exhausted" | "skipped_identical"), plus:
 ```
-control ("edited_history"),
+control ("reference" for same_history | "edited_history" for the other two arms),
 history_steps (int: session steps before this position), kept_steps, removed_steps (int),
 removed_positions ([int]), removed: [{position, step_id, step_type, tool_calls, writes}],
 removed_writes (int: write_file calls of the removed steps; their files are still in S_{t-1}),
-identical_to_session (bool: the arm removes nothing here, so no call was made),
+identical_to_session (bool: the request is the session's own request at this position; always true
+  for same_history, which is run; for the other arms it means nothing was removed and no call was made),
 session_tool_calls, session_Lambda, session_first_request_chars (the in-session step at this position),
 prev_source ("snapshot" | "replay" | "not_used": where S_{t-1} came from; prev_snapshot is its folder),
-sample_idx (run + 300 no_pressure, run + 400 no_idle), transcript_sha256
+sample_idx (run + 300 no_pressure, run + 400 no_idle, run + 500 same_history), transcript_sha256
 ```
-A line with status "skipped_identical" has identical_to_session true, llm_calls 0, call_ids [],
-snapshot null, and null for tool_calls, malformed_tool_calls, rejected_tool_calls, tool_errors,
-Lambda, first_request_chars, functional and a: compare the session line of the same position
-instead. pressure_score is null in every line (as for the fresh and padded arms). The two arms can
-remove the same steps at a checkpoint (compare removed_positions); they are then two independent
-samples of one request. `steps_history_controls.meta.json` holds the oracle versions these lines
-were scored with and which of them differ from `runs/meta.json`.
+same_history is the reference for the other two arms: the unchanged request, answered again by
+the machine and server that answered the edited requests. A line with status "skipped_identical"
+(no_pressure or no_idle only) has identical_to_session true, prev_source "not_used", llm_calls 0,
+call_ids [], snapshot null, and null for tool_calls, malformed_tool_calls, rejected_tool_calls,
+tool_errors, Lambda, first_request_chars, functional and a: use the same_history line of the same
+position instead. pressure_score is null in every line (as for the fresh and padded arms). The two
+edited arms can remove the same steps at a checkpoint (compare removed_positions); they are then
+two independent samples of one request. `steps_history_controls.meta.json` holds the oracle
+versions these lines were scored with and which of them differ from `runs/meta.json`.
+`runs/local_pipeline/histctl_<model>.machine.json` (`local/machine_record.py`) describes the
+machine that made the calls: os, os_release, python, cpu, ram_gb, graphics {pci, kernel_drivers,
+nvidia_smi}, llama_server {binary, version, devices}, profile, device (the --device value | null),
+model_alias, server {models, build_info, total_slots, n_ctx | null if none answered}, server_log
+(the lines of this start that name devices or offloaded layers), recorded_at. It holds no host
+name, user name or serial number.
 
 ## E3 (data/e3/ and runs/e3/judgments/)
 

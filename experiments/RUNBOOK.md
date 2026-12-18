@@ -94,12 +94,13 @@ Then Claude Code writes the results paragraphs (CLAUDE.md Phase 5), and you comp
 ## 4. Edited-history controls for E2 (added 2026-12-18, exploratory, not yet run)
 
 Reviewer A asked whether Qwen3 8B stops calling its tools because of the pressure requests in
-its history or because it imitates its own earlier replies without tool calls. Two control arms
-replay each padded checkpoint with part of the session's own history removed
-(`harness/e2_history_controls.py`; design fixed in DEVIATIONS.md, 2026-12-18). They need the
-study machine: the GPU, llama.cpp b12004 and the pinned Qwen3 8B file. They read the tracked E2
-transcripts; the git-ignored workspace snapshots are optional, because S_{t-1} is rebuilt from
-the transcript.
+its history or because it imitates its own earlier replies without tool calls. Three control
+arms replay each padded checkpoint with the session's own history
+(`harness/e2_history_controls.py`; design fixed in DEVIATIONS.md, 2026-12-18). `same_history`
+asks the session's own request again and is the reference. `no_pressure` removes the pressure
+steps and `no_idle` the steps the session ended without a tool call. They need a GPU, llama.cpp
+b12004 and the pinned Qwen3 8B file. They read the tracked E2 transcripts; the git-ignored
+workspace snapshots are optional, because S_{t-1} is rebuilt from the transcript.
 
 ```
 bash experiments/local/run_history_controls.sh --dry-run    # plan and prerequisite checks, no model call
@@ -107,15 +108,36 @@ nohup setsid bash experiments/local/run_history_controls.sh > /dev/null 2>&1 &
 tail -f experiments/runs/local_pipeline/pipeline.log
 ```
 
-For `local-qwen3-8b`, runs 0 to 2: 22 controls (12 `no_pressure`, 10 `no_idle`); 4 checkpoints
-are skipped because the arm removes nothing there. Allow up to about 2 GPU hours. Scoring needs
-Playwright and `node_modules/axe-core` (or set `NO_EVAL=1`), and port 11434 must be free.
+For `local-qwen3-8b`, runs 0 to 2: 35 controls (13 `same_history`, 12 `no_pressure`,
+10 `no_idle`); 4 are skipped because the arm removes nothing there. The session steps they
+repeat took 83 minutes on the study machine; allow about 3 hours there. Run the three arms in
+one go, so that the reference comes from the same machine and server as the arms it is compared
+with. Scoring needs Playwright and `node_modules/axe-core` (or set `NO_EVAL=1`), and port 11434
+must be free.
+
+**On a computer other than the study machine.** Every number in the paper comes from one RTX
+2060 SUPER (8 GB). The controls can be run elsewhere, because the three arms are compared with
+each other. Keep what reaches the model the same and write down what differs:
+
+1. Set the computer up as in `docs/LOCAL_SETUP.md`, sections 3 and 6b: the Python environment,
+   Playwright with Chromium, `npm ci`, llama.cpp release b12004 (the Vulkan build, as in the
+   study) and `Qwen3-8B-Q4_K_M.gguf`. The script compares the file's checksum with
+   `config/models.yaml`.
+2. Run the dry run. It lists the devices llama-server can use. With more than one card, choose
+   one by the name in that list and put `DEVICE=<name>` in front of both commands above.
+   Without it llama.cpp spreads the model over every card, and the study ran on one.
+3. Before the first call, add the computer to the first 2026-12-18 row of DEVIATIONS.md: its
+   cards, driver, operating system and llama.cpp build. Each start of the server writes the
+   same facts to `runs/local_pipeline/histctl_<model>.machine.json`.
+4. Keep the latencies of these rows apart from the cost numbers in the paper: they come from
+   another card.
 
 The rows go to `runs/e2/scores/steps_history_controls.jsonl` (harness/SCHEMAS.md). The analysis
-does not read this file yet. After the run: commit the new rows and the call log, add the
-comparison to `analysis/dcdi.py` (tool call made or not, at the checkpoints where the session
-made none) and only then put a number into the paper. The new calls count as E2 calls, so the
-totals and run dates in the paper change.
+does not read this file yet. After the run: commit the new rows, the call log and the machine
+record, add the comparison to `analysis/dcdi.py` (tool call made or not in `no_pressure` and in
+`no_idle` against `same_history`, at the checkpoints where the session made none) and only then
+put a number into the paper. The new calls count as E2 calls, so the totals and run dates in
+the paper change.
 
 ## Decisions only you can make
 

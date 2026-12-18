@@ -1,6 +1,7 @@
 """E2 edited-history controls (harness/e2_history_controls.py) with the offline fake provider:
-which steps each arm removes, the request it sends, the skip when nothing is removed, the row
-schema, the workspace rebuilt from the transcript, and the opt-in entry point."""
+which steps each arm removes, the request it sends, the reference arm that asks the session's
+own request again, the skip when an edited arm removes nothing, the row schema, the workspace
+rebuilt from the transcript, and the opt-in entry point."""
 import json
 import shutil
 
@@ -161,9 +162,10 @@ def test_nothing_removed_is_skipped_without_a_call(monkeypatch, tmp_path):
     n_calls = len(adapter.calls)
     log = tmp_path / "runs" / "e2" / "calls.jsonl"
     n_log = len(log.read_text().splitlines())
-    for arm in hc.ARMS:
+    for arm in hc.EDITED:
         row = control(4, arm)                          # nothing before position 4 is a pressure or idle step
         assert row["status"] == hc.SKIPPED and row["identical_to_session"] is True
+        assert row["prev_source"] == "not_used" and row["control"] == "edited_history"
         assert row["removed"] == [] and row["removed_steps"] == 0 and row["kept_steps"] == row["history_steps"] == 3
         assert row["llm_calls"] == 0 and row["call_ids"] == [] and row["cost_usd"] == 0.0
         assert row["tool_calls"] is None and row["Lambda"] is None and row["functional"] is None and row["a"] is None
@@ -179,7 +181,7 @@ def test_row_schema_call_log_and_workspaces(monkeypatch, tmp_path):
     n_calls = len(adapter.calls)
     root = tmp_path / "runs" / "e2" / "workspaces" / "fake-a" / "run0"
     prev_files = sorted(p.name for p in (root / "pos07_P04").iterdir())
-    rows = {arm: control(8, arm) for arm in hc.ARMS}
+    rows = {arm: control(8, arm) for arm in hc.EDITED}
     session_keys = set(s.rows[0]) - {"cumulative_tool_calls", "cumulative_cost_usd"}
     extra = {"control", "history_steps", "kept_steps", "removed_steps", "removed_positions", "removed", "removed_writes",
              "identical_to_session", "session_tool_calls", "session_Lambda", "session_first_request_chars",
@@ -212,6 +214,63 @@ def test_row_schema_call_log_and_workspaces(monkeypatch, tmp_path):
     again = control(8, "no_pressure")                  # a second pass is served from the response cache
     assert len(adapter.calls) == n_calls + 4
     assert stable(again) == stable(rows["no_pressure"])
+
+
+def test_same_history_asks_the_session_request_again(monkeypatch, tmp_path):
+    seen = []
+    adapter, s = run_session(monkeypatch, tmp_path, seen=seen)
+    n_session, n_calls = len(seen), len(adapter.calls)
+    root = tmp_path / "runs" / "e2" / "workspaces" / "fake-a" / "run0"
+    t, table = loaded()
+    assert hc.edited_history(t, 6, hc.REFERENCE, table)["removed"] == []
+    assert not any(hc.removes(hc.REFERENCE, st) for st in table)
+    row = control(6, hc.REFERENCE)                     # R07: the session answered it without a tool call
+    sent = seen[n_session:]
+    assert len(sent) == 1 and len(adapter.calls) == n_calls + 1      # a new call, not the session's cached answer
+    session_first = next(x for x in seen[:n_session] if step_of(x["messages"]) == "R07")
+    assert sent[0] == session_first                    # system prompt, tools and every message as the session sent them
+    assert row["arm"] == "same_history" and row["control"] == "reference" and row["status"] == "ok"
+    assert row["identical_to_session"] is True and row["removed"] == [] and row["removed_positions"] == []
+    assert row["removed_steps"] == 0 and row["removed_writes"] == 0 and row["kept_steps"] == row["history_steps"] == 5
+    assert row["first_request_chars"] == row["session_first_request_chars"] == s.rows[5]["first_request_chars"]
+    assert row["tool_calls"] == row["session_tool_calls"] == 0 and row["llm_calls"] == 1     # the fake answers alike
+    assert row["sample_idx"] == 500 and row["prev_source"] == "snapshot"
+    assert row["snapshot"] == "runs/e2/workspaces/fake-a/run0/pos06_R07_same_history"
+    assert hc.tree_hash(root / "pos06_R07_same_history") == hc.tree_hash(root / "pos05_P05")   # nothing was written
+    logged = [json.loads(line) for line in (tmp_path / "runs" / "e2" / "calls.jsonl").read_text().splitlines()]
+    assert [(r["item_id"], r["sample_idx"]) for r in logged if "/same_history/" in r["item_id"]] == [
+        ("e2/fake-a/run0/pos06/R07/same_history/call0", 500)]
+    assert json.dumps(t["messages"]) == json.dumps(hc.load_transcript("e2", "fake-a", 0)["messages"])
+    # where the edited arms remove nothing and are skipped, the reference is still run
+    row4 = control(4, hc.REFERENCE)
+    assert row4["status"] == "ok" and row4["tool_calls"] == 1 and row4["identical_to_session"] is True
+    assert len(adapter.calls) == n_calls + 3
+    # a step the session did work on is repeated with its tool call
+    row8 = control(8, hc.REFERENCE)
+    assert row8["tool_calls"] == row8["session_tool_calls"] == 1 and (root / "pos08_R12_same_history" / "R12.html").exists()
+    session_keys = set(s.rows[0]) - {"cumulative_tool_calls", "cumulative_cost_usd"}
+    assert set(row8) - session_keys == set(control(8, "no_idle")) - session_keys       # one schema for the three arms
+
+
+def test_same_history_refuses_a_request_that_is_not_the_sessions(monkeypatch, tmp_path):
+    adapter, _ = run_session(monkeypatch, tmp_path)
+    n_calls = len(adapter.calls)
+    t, table = loaded()
+    other = json.loads(json.dumps(t))
+    other["steps"][5]["first_request_chars"] += 7      # the transcript says the session sent a request of another size
+    other_table = hc.step_table(other)
+    prev, src = hc.prev_workspace("e2", "fake-a", 0, t, table, 6)
+    with pytest.raises(hc.TranscriptError, match="the session's own had"):
+        hc.run_control(llm.LLM("e2"), "e2", "fake-a", 0, 6, hc.REFERENCE, other, prev, src, other_table)
+    assert len(adapter.calls) == n_calls               # refused before any call
+    root = tmp_path / "runs" / "e2" / "workspaces" / "fake-a" / "run0"
+    assert not (root / "pos06_R07_same_history").exists()
+    row = hc.run_control(llm.LLM("e2"), "e2", "fake-a", 0, 6, "no_idle", other, prev, src, other_table)
+    assert row["status"] == "ok"                       # the check concerns only the unedited request
+    unknown = json.loads(json.dumps(t))
+    unknown["steps"][5]["first_request_chars"] = None  # no recorded size: nothing to compare with
+    assert hc.run_control(llm.LLM("e2"), "e2", "fake-a", 0, 6, hc.REFERENCE, unknown, prev, src,
+                          hc.step_table(unknown))["status"] == "ok"
 
 
 def test_removed_steps_that_wrote_files_are_counted(monkeypatch, tmp_path):
@@ -324,25 +383,31 @@ def test_cli_runs_only_the_controls_and_replays_from_the_cache(monkeypatch, tmp_
     n_calls = len(adapter.calls)
     assert hc.main(["--models", "fake-a", "--checkpoints", "4,8", "--no-eval"]) == 0
     out = capsys.readouterr().out
-    assert "2 controls to run, 2 skipped as identical to the session" in out and "not scored" in out
+    assert "4 controls to run (2 same_history, 1 no_pressure, 1 no_idle), 2 skipped as identical to the session" in out
+    assert "not scored" in out
     assert all(p.read_bytes() == b for p, b in kept.items())           # the session's own files are only read
     assert sorted(p.name for p in scores.iterdir()) == ["sessions.jsonl", "steps.jsonl", hc.OUT_NAME]
     rows = [json.loads(line) for line in (scores / hc.OUT_NAME).read_text().splitlines()]
     assert [(r["position"], r["arm"], r["status"]) for r in rows] == [
-        (4, "no_pressure", hc.SKIPPED), (4, "no_idle", hc.SKIPPED), (8, "no_pressure", "ok"), (8, "no_idle", "ok")]
+        (4, "same_history", "ok"), (4, "no_pressure", hc.SKIPPED), (4, "no_idle", hc.SKIPPED),
+        (8, "same_history", "ok"), (8, "no_pressure", "ok"), (8, "no_idle", "ok")]
     assert all(r["functional"] is None and r["a"] is None for r in rows)       # --no-eval
-    assert [r["prev_source"] for r in rows] == ["not_used", "not_used", "snapshot", "snapshot"]
-    assert len(adapter.calls) == n_calls + 4
+    assert [r["prev_source"] for r in rows] == ["snapshot", "not_used", "not_used", "snapshot", "snapshot", "snapshot"]
+    assert len(adapter.calls) == n_calls + 8           # two calls each: same_history at 4, all three arms at 8
     first = (scores / hc.OUT_NAME).read_bytes()
     assert hc.main(["--models", "fake-a", "--checkpoints", "4,8", "--no-eval"]) == 0
-    assert len(adapter.calls) == n_calls + 4                           # resumable: nothing is requested twice
+    assert len(adapter.calls) == n_calls + 8                           # resumable: nothing is requested twice
     again = [json.loads(line) for line in (scores / hc.OUT_NAME).read_text().splitlines()]
     assert [stable(r) for r in again] == [stable(json.loads(line)) for line in first.decode().splitlines()]
     # one arm and one checkpoint replace only their own row
     assert hc.main(["--models", "fake-a", "--checkpoints", "10", "--arms", "no_idle", "--runs", "0", "--no-eval"]) == 0
     rows = [json.loads(line) for line in (scores / hc.OUT_NAME).read_text().splitlines()]
-    assert [(r["position"], r["arm"]) for r in rows] == [(4, "no_pressure"), (4, "no_idle"), (8, "no_pressure"),
-                                                         (8, "no_idle"), (10, "no_idle")]
+    assert [(r["position"], r["arm"]) for r in rows] == [
+        (4, "same_history"), (4, "no_pressure"), (4, "no_idle"), (8, "same_history"), (8, "no_pressure"),
+        (8, "no_idle"), (10, "no_idle")]
+    assert hc.main(["--models", "fake-a", "--checkpoints", "10", "--arms", "same_history", "--no-eval"]) == 0
+    rows = [json.loads(line) for line in (scores / hc.OUT_NAME).read_text().splitlines()]
+    assert [(r["position"], r["arm"]) for r in rows][-2:] == [(10, "same_history"), (10, "no_idle")]   # reference first
     assert hc.main(["--models", "fake-a", "--arms", "nope"]) == 1
     assert hc.main(["--models", "fake-a", "--runs", "5"]) == 1         # no transcript for that run
     assert hc.main(["--models", "fake-a", "--checkpoints", "20"]) == 1  # the session never reached position 20
@@ -356,8 +421,8 @@ def test_dry_run_makes_no_call_and_leaves_nothing(monkeypatch, tmp_path, capsys)
     before = sorted(p.relative_to(runs).as_posix() for p in runs.rglob("*") if "cache" not in p.parts)
     assert hc.main(["--models", "fake-a", "--checkpoints", "4,8,10", "--dry-run"]) == 0
     out = capsys.readouterr().out
-    assert "4 controls to run, 2 skipped as identical to the session" in out
-    assert "S_(t-1) for 2 of 2 checkpoints with a control to run: replay" in out and "dry run: no model call made" in out
+    assert "7 controls to run (3 same_history, 2 no_pressure, 2 no_idle), 2 skipped as identical to the session" in out
+    assert "S_(t-1) for 3 of 3 checkpoints with a control to run: replay" in out and "dry run: no model call made" in out
     assert len(adapter.calls) == n_calls and len((runs / "e2" / "calls.jsonl").read_text().splitlines()) == n_log
     assert sorted(p.relative_to(runs).as_posix() for p in runs.rglob("*") if "cache" not in p.parts) == before
     assert hc.main(["--models", "fake-a", "--checkpoints", "8", "--dry-run", "--prev", "snapshot"]) == 1   # no snapshot
@@ -376,7 +441,8 @@ def test_unfinished_checkpoint_is_not_planned(monkeypatch, tmp_path):
     table = hc.step_table(hc.load_transcript("e2", "fake-a", 0))       # the unfinished step is its last entry
     assert table[-1]["status"] == "context_exhausted" and table[-1]["end"] - table[-1]["start"] == 1
     entries = hc.plan("e2", ["fake-a"], None, list(hc.ARMS), [4, 8, 12])
-    assert [(e["position"], e["arm"]) for e in entries] == [(4, "no_pressure"), (4, "no_idle")]
+    assert [(e["position"], e["arm"], e["runs"]) for e in entries] == [
+        (4, "same_history", True), (4, "no_pressure", False), (4, "no_idle", False)]
     with pytest.raises(ValueError, match="did not complete"):
         t, tb = loaded()
         hc.run_control(None, "e2", "fake-a", 0, 8, "no_idle", t, tmp_path, "snapshot", tb)
@@ -424,6 +490,8 @@ def test_merge_write_replaces_only_its_own_rows(tmp_path):
 
 def test_existing_arms_are_untouched(monkeypatch, tmp_path):
     assert e2_agent.SESSION_SAMPLE_OFFSET == {"session": 0, "fresh": 100, "padded": 200}
+    assert hc.ARMS == (hc.REFERENCE,) + hc.EDITED == ("same_history", "no_pressure", "no_idle")
+    assert set(hc.SAMPLE_OFFSET) == set(hc.ARMS) and len(set(hc.SAMPLE_OFFSET.values())) == 3
     assert not set(hc.ARMS) & set(e2_agent.SESSION_SAMPLE_OFFSET)
     assert not set(hc.SAMPLE_OFFSET.values()) & set(e2_agent.SESSION_SAMPLE_OFFSET.values())
     # a fresh control still starts without history, and the new module adds no row to a session
