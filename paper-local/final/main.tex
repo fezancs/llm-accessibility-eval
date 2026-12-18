@@ -89,7 +89,7 @@ pairs (\res{acc-known-cmbpe} vs.\ \res{acc-known-local-gemma3-4b}--\res{acc-know
 but no more than a plain majority over both presentation orders, and it tracks blind and
 low-vision readers no better than description length. Qwen3~8B delivers more repair work per GPU
 hour than gpt-oss~20B, whose repairs are better but slower. Our code, data and all
-\res{total-calls-answered} logged responses are publicly available at
+\res{total-calls-answered-without-hc} logged responses are publicly available at
 \url{https://github.com/fezancs/llm-accessibility-eval}.
 %ABSTRACT-END
 \end{abstract}
@@ -481,8 +481,8 @@ the two remaining pre-specified E2 orders, \MI, \GM, \GO, \LL, \QC{} and \GR{} i
 and \GR{} in E2 (\LL{} and \QC{} were tried in E2 but could not use the tools).
 Added after seeing data, and exploratory, are the per-run E2 counts, the per-condition overclaim
 rates, the per-operator audit recall and, in response to the reviews, the repair yield with
-intervals, DCDI with failures counted, the steps completed, the both-orders majority and the
-claims on passing pages; the plan's composite and cost scores moved to the artifact. Two repair
+intervals, DCDI with failures counted, the steps completed, the both-orders majority, the
+claims on passing pages and the history control; the plan's composite and cost scores moved to the artifact. Two repair
 pages are duplicates (the corpus lists them; no conclusion changes without them). The study plan
 was not publicly pre-registered.
 
@@ -490,8 +490,9 @@ was not publicly pre-registered.
 every call record, score file and E2 transcript, are publicly available at
 \url{https://github.com/fezancs/llm-accessibility-eval} (branch \texttt{se4all-2027}).
 \texttt{experiments/local/run\_local.sh} reruns the whole study, and \texttt{analysis.run\_all}
-regenerates every table, figure and value in this paper from the \res{total-calls} logged call
-attempts (\res{total-calls-answered} answered, token cost \res{total-cost}).
+regenerates every table, figure and value from the \res{total-calls-without-hc} logged call
+attempts (\res{total-calls-answered-without-hc} answered, token cost \res{total-cost}) and the
+\res{e2-hc-calls} history-control calls.
 
 % ======================================================================================
 \section{Results and Evaluation}
@@ -589,19 +590,17 @@ Our study has limitations. Automated checks find only some WCAG failures, so pas
 overclaim rates and audit precision are bounds, and the functional checks are lenient. The agentic
 results are thin: three sessions per model in a 32{,}768-token window, the largest that fits the
 8B models on this card; only \Q{} and \GR{} completed more than one second-half step; and the
-padded comparison rests on \res{e2-pad-s-none-local-qwen3-8b} checkpoints of one model. We cannot
-yet say which part of the history stops \Q: the pressure requests or its own earlier replies
-without tool calls. Tool calling depends on the serving stack, so \LL{} and \QC{} might complete
+padded and history controls rest on \res{e2-pad-s-none-local-qwen3-8b} checkpoints of one model and
+do not show which part of the history stops \Q. Tool calling depends on the serving stack, so \LL{} and \QC{} might complete
 the sessions under another server, and the provider sampling defaults that we set add variance
 and make \QV{} near-greedy. In E3c one non-recused judge remains per pair, and the agreement with
 BLV readers rests on 68 descriptions. Electricity was not metered, because NVIDIA's monitoring
 tools do not run on the open driver. The results describe these exact 4-bit model files on this
 machine, and the extension runs were decided after the first results. Two serving incidents (a
 wrong server profile and an out-of-memory vision encoder) caused most of the
-\res{total-calls-failed} failed attempts among the \res{total-calls} logged; the affected steps
+\res{total-calls-failed} failed attempts among the \res{total-calls-without-hc} logged; the affected steps
 were re-run on a verified server, and failed attempts are never scored. In future work, we will
-run the control that removes the pressure turns or the replies without tool calls from the history
-(prepared in the artifact), use larger context windows, test grammar-constrained JSON output and
+use larger context windows, test grammar-constrained JSON output and
 agents that check their own changes, meter energy, and have BLV participants rate the panel's
 outputs.
 %CONCLUSION-END
