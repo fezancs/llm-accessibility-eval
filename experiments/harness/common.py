@@ -10,6 +10,7 @@ import json
 import os
 import pathlib
 import re
+import uuid
 
 from . import config
 
@@ -116,7 +117,7 @@ def _run_job(job):
     import importlib
     mod, name = fn.rsplit(".", 1)
     out = getattr(importlib.import_module(mod), name)(_RENDERER, *args)
-    tmp = pathlib.Path(str(cache_path) + ".tmp")
+    tmp = pathlib.Path(f"{cache_path}.{uuid.uuid4().hex}.tmp")     # its own name: another process may write this key
     tmp.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, cache_path)
     return out
@@ -132,10 +133,11 @@ def cache_key(*parts) -> str:
 
 def evaluate_all(jobs: list[tuple[str, str, tuple]], cache_dir: pathlib.Path, workers: int) -> dict[str, dict]:
     """jobs: (key, "module.function", args). The function is called as f(renderer, *args)
-    in a worker process; results are cached under cache_dir/<key>.json."""
+    in a worker process; results are cached under cache_dir/<key>.json. Jobs with the same key
+    (artifacts with the same content) are evaluated once and share the result."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     results, todo = {}, []
-    for key, fn, args in jobs:
+    for key, fn, args in {job[0]: job for job in jobs}.values():
         p = cache_dir / f"{key}.json"
         if p.exists():
             results[key] = json.loads(p.read_text(encoding="utf-8"))
