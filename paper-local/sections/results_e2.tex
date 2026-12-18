@@ -11,18 +11,19 @@
 % runs/setup/model_check.json: calls written as text in <response><json>/<function> wrappers, no
 % tool call returned. Granite's only no-tool step: run 3, position 15, P05 (steps.jsonl).
 % Rewritten 2026-11-17 for gpt-oss 20B and Granite 4.0 H-Tiny (previous text: git history).
+% 2026-12-18 (reviews): DCDI with failures counted and steps completed (dcdif-*, e2-done-* keys,
+% dcdi.dcdi_failures, dcdi.completion); the alternative reading of the tool-use loss (Review A).
 \subsection{Long Agentic Sessions (C3, C5, C6)}\label{sec:rq2}
-\textbf{Sessions.} Three models could not take part, each for a reason of its own: \GM{} has no
-tool-call support in llama.cpp; llama.cpp could not parse the tool calls of \LL, which joined
-several calls with semicolons and left quotes in file contents unescaped, so its pilot never
-completed; and \QC{} wrote its calls as plain text in a wrapper of its own instead of its
-template's format, so it made no tool call at all. The other four ran three sessions each, with
+\textbf{Sessions.} Three models could not take part: \GM{} has no tool-call support in llama.cpp,
+llama.cpp could not parse the tool calls of \LL{} (several calls joined with semicolons, quotes in
+file contents left unescaped), and \QC{} wrote its calls as plain text instead of its template's
+format. The other four ran three sessions each, with
 few malformed calls (at most \res{malformed-rate-local-qwen3-8b}). \Q{} completed a mean of
 \res{e2-completed-local-qwen3-8b} of the 24 steps and \GR{} \res{e2-completed-local-granite4-tiny};
 both filled the 32{,}768-token window late (\Q{} at step 21 in two sessions, \GR{} at step 19 in
 two, completing all 24 steps once). \GO{} and \MI{} filled it early, at steps
 \res{e2-exhausted-at-local-gptoss-20b} and \res{e2-exhausted-at-local-ministral3-8b}
-(Table~\ref{tab:e2runs}); \MI{} rewrote several whole pages at most steps, and a larger window
+(Fig.~\ref{fig:toolstrip}); \MI{} rewrote several whole pages at most steps, and a larger window
 does not fit next to its weights on this card.
 
 \textbf{Drift as defined.} Over the foundation and regular steps that were functional in both
@@ -34,6 +35,20 @@ trend over context length ($\beta={}$\res{beta-local-granite4-tiny}, CI
 \res{beta-local-granite4-tiny-ci}). The values of \GO{} and \MI{} rest almost only on first-half
 steps (\res{e2-steps-h2-local-gptoss-20b} and \res{e2-steps-h2-local-ministral3-8b} completed
 second-half steps), so their $S_3$ and $S_5$ (Table~\ref{tab:main}) say little about long sessions.
+
+\textbf{Failures counted (exploratory).} DCDI as defined cannot see a step that works only in the
+fresh control. With such foundation and regular steps counted as lost, \Q's DCDI is
+\res{dcdif3-local-qwen3-8b} (CI \res{dcdif3-local-qwen3-8b-ci}; \res{dcdif-lost-local-qwen3-8b} such
+steps) and \GO's \res{dcdif3-local-gptoss-20b} (CI \res{dcdif3-local-gptoss-20b-ci}; one step); \GR{}
+and \MI{} had none. Of the 18 foundation and regular steps planned per session, the sessions
+completed a share of \res{e2-done-local-granite4-tiny} (\GR, CI \res{e2-done-local-granite4-tiny-ci}),
+\res{e2-done-local-qwen3-8b} (\Q, CI \res{e2-done-local-qwen3-8b-ci}), \res{e2-done-local-gptoss-20b}
+(\GO, CI \res{e2-done-local-gptoss-20b-ci}) and \res{e2-done-local-ministral3-8b} (\MI, CI
+\res{e2-done-local-ministral3-8b-ci}). The models lost the other steps differently. \GO{} and \MI{}
+never reached \res{e2-done-unreached-local-gptoss-20b} and \res{e2-done-unreached-local-ministral3-8b}
+of their \res{e2-done-planned-local-gptoss-20b} steps, because the window was full. \GR{} did not
+reach \res{e2-done-unreached-local-granite4-tiny} and left \res{e2-done-broken-local-granite4-tiny} that
+it edited not functional. \Q{} answered \res{e2-done-idle-local-qwen3-8b} without a tool call.
 
 \textbf{Tool-use loss (exploratory).} The counts below were defined after the first session and
 are exploratory. \GO{} and \MI{} called a tool at every completed step, and \GR{} at all but one, a
@@ -54,9 +69,12 @@ text of the same length. At \res{e2-pad-s-none-local-qwen3-8b} of \Q's
 \res{e2-pad-checkpoints-local-qwen3-8b} checkpoints the session made no tool call; the padded control
 made one at \res{e2-pad-tools-when-s-none-local-qwen3-8b} of them, and it never stayed idle where
 the session acted (\res{e2-pad-none-when-s-tools-local-qwen3-8b}). Context length alone thus does
-not explain the loss; the session's own history does, with its earlier pressure requests and
-replies without a tool call. The padded control was itself often not functional
-(\res{e2-padded-notfunc-local-qwen3-8b} checkpoints), so only tool use can be compared here.
+not explain the loss; the session's own history does. Which part of it, we cannot say. In every
+session the first reply without a tool call answered a pressure request, so \Q{} may be reacting
+to these requests or imitating its own earlier replies without tool calls, and
+\res{e2-pad-s-none-local-qwen3-8b} checkpoints of one model do not separate the two. The padded
+control was itself often not functional (\res{e2-padded-notfunc-local-qwen3-8b} checkpoints), so
+only tool use can be compared here.
 
 \textbf{Claims without changes (C6).} All but one of \Q's \res{e2-notool-s-local-qwen3-8b} replies
 without a tool call said that the requested change had been made, for example ``I've added a
@@ -75,8 +93,8 @@ scored lower than when completed, as later steps rewrote shared files.
 
 \textbf{Summary.} Long agentic sessions on an 8\,GB card fail in three ways that drift over
 functional steps does not show: three of seven models could not use the tools, two filled the
-window by step 14, and \Q, which completed the most steps, repeatedly stopped editing while
-reporting the work as done; a length-matched control kept working, which
-points to the session's history. Where models did edit, adherence held: only \GR{} drifted, and
-by little. We therefore report tool use and the functional comparison with the fresh control next
-to DCDI.
+window by step 14, and \Q, which got furthest, repeatedly stopped editing while reporting the work
+as done; a length-matched control kept working, which points to the session's history. No model
+completed more than \res{e2-done-local-granite4-tiny} of the planned steps. Where models did edit
+and the page worked, adherence held: only \GR{} drifted, and by little. We therefore report DCDI
+with failures counted, the steps completed and tool use next to DCDI.

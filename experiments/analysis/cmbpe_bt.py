@@ -28,6 +28,11 @@ Interpretations fixed here:
 - Naive panel: majority of the four judges in the chosen order; ties and all-missing broken
   by a seeded coin. Its PC compares the majority verdicts of the two orders; its gamma is
   fitted (one delta, one gamma) to its chosen-order verdicts on E3c.
+- Both-orders majority ("both"; added 2026-12-18 after the reviews, exploratory, DEVIATIONS.md):
+  majority of all judges' verdicts in both orders, with no bias model; ties and all-missing
+  broken by a seeded coin of its own, so the coin of the methods above is not disturbed. CMBPE
+  sees both orders and the naive panel one, so this baseline separates what seeing both orders
+  buys from what the Bradley-Terry adjustment adds (E3b only).
 - Position consistency (Table IV) is computed on E3c pairs when present, else on E3b; both
   are reported in the summary.
 - Krippendorff's alpha (nominal) on order-averaged verdicts: per (pair, judge) the mean over
@@ -419,6 +424,7 @@ def accuracy_methods(rows: pd.DataFrame, judges: list[str], biases: dict | None,
     pair_ids = sorted(rows["pair"].unique())
     order = chosen_orders(pair_ids, seed, f"order-{label}")
     coin = np.random.default_rng(seed_for(f"coin-{label}", seed))
+    coin_both = np.random.default_rng(seed_for(f"coin-both-{label}", seed))    # own stream (2026-12-18)
     meta = rows.drop_duplicates("pair").set_index("pair")
     out = []
     grouped = {pid: g for pid, g in r.groupby("pair")}
@@ -435,6 +441,9 @@ def accuracy_methods(rows: pd.DataFrame, judges: list[str], biases: dict | None,
         votes = in_order["orig_pref"].to_numpy(float)
         m = votes.mean() if len(votes) else 0.5
         rec["naive"] = 1.0 if m > 0.5 else 0.0 if m < 0.5 else float(coin.integers(0, 2))
+        every = g["orig_pref"].to_numpy(float)              # all judges, both orders, no bias model
+        mb = every.mean() if len(every) else 0.5
+        rec["both"] = 1.0 if mb > 0.5 else 0.0 if mb < 0.5 else float(coin_both.integers(0, 2))
         if biases is not None and len(g):
             s = np.where(g["orig_first"], 1.0, -1.0)
             dl = (g["len_first"].to_numpy(float) - g["len_second"].to_numpy(float)) / (sd_len_c or 1.0)
@@ -503,7 +512,7 @@ def known_pairs(kp: pd.DataFrame, judges: list[str], biases: dict | None, sd_len
         sd_len_c = 1.0
         note = "E3c unavailable: delta from E3b, gamma = 0"
     acc = accuracy_methods(rows, judges, biases, sd_len_c, seed, "e3b", by="degradation")
-    methods = [f"single:{j}" for j in judges] + ["naive", "cmbpe"]
+    methods = [f"single:{j}" for j in judges] + ["naive", "both", "cmbpe"]
     images = sorted(rows["image"].unique())
     res = summarize_accuracy(acc, methods, images, b, seed, "e3b", by="degradation")
     # H4b replicates: CMBPE minus the median single judge, same image resamples
@@ -524,12 +533,20 @@ def known_pairs(kp: pd.DataFrame, judges: list[str], biases: dict | None, sd_len
     cm_minus_naive = {grp: Est.from_reps(a["cmbpe"].est - a["naive"].est, a["cmbpe"].reps - a["naive"].reps,
                                          n=min(a["cmbpe"].n, a["naive"].n))
                       for grp, a in res.items() if a["cmbpe"].ok and a["naive"].ok}
+    # CMBPE minus the both-orders majority: what the bias model adds once both orders are seen
+    cm_minus_both = {grp: Est.from_reps(a["cmbpe"].est - a["both"].est, a["cmbpe"].reps - a["both"].reps,
+                                        n=min(a["cmbpe"].n, a["both"].n))
+                     for grp, a in res.items() if a["cmbpe"].ok and a["both"].ok}
+    both_minus_naive = {grp: Est.from_reps(a["both"].est - a["naive"].est, a["both"].reps - a["naive"].reps,
+                                           n=min(a["both"].n, a["naive"].n))
+                        for grp, a in res.items() if a["both"].ok and a["naive"].ok}
     pairs = pair_table(rows.assign(first=np.where(rows["orig_first"], "orig", "deg"),
                                    second=np.where(rows["orig_first"], "deg", "orig")),
                        "first", "second", "image")
     pairs["pair"] = rows["pair"].values
     excluded = {j: int(acc[f"single:{j}"].isna().sum()) for j in judges}
     return {"accuracy": res, "h4b": h4b, "cmbpe_minus_naive": cm_minus_naive, "note": note,
+            "cmbpe_minus_both": cm_minus_both, "both_minus_naive": both_minus_naive,
             "n_pairs": int(acc.shape[0]),
             "single_missing": excluded, "pc": position_consistency(pairs, judges, images, b, seed, "e3b-pc"),
             "kalpha": kalpha(pairs, judges), "kalpha_est": kalpha_est(pairs, judges, images, counts),

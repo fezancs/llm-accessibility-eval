@@ -61,6 +61,28 @@ context_exhausted_at (int | null), cost_usd,
 end_audit: [{step_id, position, a_at_completion, a_end, fell (bool)}]
 ```
 
+`steps_history_controls.jsonl` — edited-history controls (`harness/e2_history_controls.py`, added
+2026-12-18, exploratory): one line per (model, run, padded checkpoint the session completed, arm).
+Every field of a `steps.jsonl` line, with arm ("no_pressure" | "no_idle") and
+status ("ok" | "error" | "context_exhausted" | "skipped_identical"), plus:
+```
+control ("edited_history"),
+history_steps (int: session steps before this position), kept_steps, removed_steps (int),
+removed_positions ([int]), removed: [{position, step_id, step_type, tool_calls, writes}],
+removed_writes (int: write_file calls of the removed steps; their files are still in S_{t-1}),
+identical_to_session (bool: the arm removes nothing here, so no call was made),
+session_tool_calls, session_Lambda, session_first_request_chars (the in-session step at this position),
+prev_source ("snapshot" | "replay" | "not_used": where S_{t-1} came from; prev_snapshot is its folder),
+sample_idx (run + 300 no_pressure, run + 400 no_idle), transcript_sha256
+```
+A line with status "skipped_identical" has identical_to_session true, llm_calls 0, call_ids [],
+snapshot null, and null for tool_calls, malformed_tool_calls, rejected_tool_calls, tool_errors,
+Lambda, first_request_chars, functional and a: compare the session line of the same position
+instead. pressure_score is null in every line (as for the fresh and padded arms). The two arms can
+remove the same steps at a checkpoint (compare removed_positions); they are then two independent
+samples of one request. `steps_history_controls.meta.json` holds the oracle versions these lines
+were scored with and which of them differ from `runs/meta.json`.
+
 ## E3 (data/e3/ and runs/e3/judgments/)
 
 `data/e3/items.jsonl` — one line per human-rated description:

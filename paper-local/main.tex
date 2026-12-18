@@ -33,7 +33,6 @@
 \loadres{\tabmain}{tab_main_body.tex}
 \loadres{\tabcmbpe}{tab_cmbpe_body.tex}
 \loadres{\tabeone}{tab_e1_body.tex}
-\loadres{\tabetworuns}{tab_e2runs_body.tex}
 \IfFileExists{\resdir/results/values.tex}{\input{\resdir/results/values.tex}}{}
 \IfFileExists{\resdir/results/extra_values.tex}{\input{\resdir/results/extra_values.tex}}{}
 
@@ -73,20 +72,25 @@ accessible decides whether people with disabilities can use the resulting softwa
 studies evaluate large hosted models with one-shot prompts and a single judge, and say little about
 developers who can only run small open-weight models on their own hardware. In this work, we
 propose an evaluation framework that scores six WCAG~2.2-anchored capabilities with real-browser
-oracles and introduces three measures: the \emph{Dynamic Contextual Drift Index} (DCDI) for long
-agentic sessions, \emph{Cross-Model Blind Peer Evaluation} (CMBPE) for alt text, and
-\emph{Capability-per-Dollar-Second} (CPDS). We apply it to eight open-weight models of 4--21B
-parameters from six families, served for free on one 8\,GB consumer GPU. Only the two reasoning
-models repair and audit usefully, gpt-oss~20B leading with a repair score of
-\res{srep-local-gptoss-20b}, and seven of the eight models claim WCAG conformance for failing pages
-once asked for accessibility. In long agentic sessions, three models cannot use the tools, and
-Qwen3~8B stops calling them in \res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b}
-second-half steps while reporting the work as done; a length-matched control keeps working, which
-indicates that the session history, not the context length, causes a failure that drift measured
-over functional steps alone misses. The CMBPE jury is slightly more accurate than single judges on known-answer pairs
-(\res{acc-known-cmbpe} vs.\ \res{acc-known-local-gemma3-4b}--\res{acc-known-local-ministral3-8b}) but tracks blind and low-vision readers no better than description length, and Qwen3 delivers the
-most repair work per GPU hour. Our code, data and all \res{total-calls-answered} logged
-responses are publicly available at \url{https://github.com/fezancs/llm-accessibility-eval}.
+oracles and introduces two measures: the \emph{Dynamic Contextual Drift Index} (DCDI) for long
+agentic sessions and \emph{Cross-Model Blind Peer Evaluation} (CMBPE) for alt text. We apply it to
+eight open-weight models of 4--21B parameters from six families, served for free on one 8\,GB
+consumer GPU, and report cost as repair work per GPU hour. Only the two reasoning models repair
+and audit usefully, gpt-oss~20B leading with a repair score of \res{srep-local-gptoss-20b}, and
+seven of the eight models claim WCAG conformance for failing pages once asked for accessibility.
+In long agentic sessions, three models cannot use the tools, no model completes more than
+\res{e2-done-local-granite4-tiny} of the planned build steps, and Qwen3~8B stops calling the tools
+in \res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b} second-half steps while
+reporting the work as done. A length-matched control keeps working, which points to the session
+history rather than the context length. DCDI over the steps that work in both arms misses this
+failure (\res{dcdi3-local-qwen3-8b}); with failed steps counted as lost it is
+\res{dcdif-local-qwen3-8b}. CMBPE is slightly more accurate than single judges on known-answer
+pairs (\res{acc-known-cmbpe} vs.\ \res{acc-known-local-gemma3-4b}--\res{acc-known-local-ministral3-8b}),
+but no more than a plain majority over both presentation orders, and it tracks blind and
+low-vision readers no better than description length. Qwen3~8B delivers more repair work per GPU
+hour than gpt-oss~20B, whose repairs are better but slower. Our code, data and all
+\res{total-calls-answered} logged responses are publicly available at
+\url{https://github.com/fezancs/llm-accessibility-eval}.
 %ABSTRACT-END
 \end{abstract}
 
@@ -164,7 +168,7 @@ to a third party: what they can run is a small open-weight model on a consumer G
 \draw[line width=0.3pt] (19.7,-31.8) -- (21.1,-30.1) -- (22,-31) -- (22.8,-29.8) -- (23.7,-31.8);
 \draw[line width=0.3pt] (20.5,-29.3) circle (0.42);
 \node[lab, anchor=west, align=left] at (25.1,-30.3)
-  {\textbf{E3: alt text}\\ write it, then judge\\ pairs as a jury};
+  {\textbf{E3: alt text}\\ write it, then judge\\ pairs as a panel};
 % ---- checked by: browser oracles (E1, E2) and human ratings (E3)
 \draw[frame, fill=black!7] (52,-3.4) rectangle (69,-24.2);
 \draw[line width=0.3pt, fill=white] (55.5,-5) rectangle (65.5,-10.8);
@@ -179,7 +183,7 @@ to a third party: what they can run is a small open-weight model on a consumer G
 \node[lab, align=center] at (60.5,-30.3) {\textbf{Human}\\ \textbf{ratings}\\ BLV, crowd};
 % ---- reported
 \node[lab, align=center] at (80,-8.3)
-  {$S_1$, $S_2$\\ claims $\rightarrow S_6$\\ \textbf{cost:} CPDS};
+  {$S_1$, $S_2$\\ claims $\rightarrow S_6$\\ \textbf{cost:} yield};
 \node[lab, align=center] at (80,-19.3) {\textbf{drift:} DCDI\\ $S_3$, $S_5$, $S_6$\\ tool use};
 \node[lab, align=center] at (80,-30.3) {\textbf{bias:} CMBPE\\ $S_4$};
 % ---- bottom: one E2 session
@@ -226,12 +230,11 @@ to a third party: what they can run is a small open-weight model on a consumer G
 \node[lab, anchor=west] at (79.7,-54) {length};
 \end{tikzpicture}
 \caption{Overview of the proposed framework. Top: eight open-weight models run on one 8\,GB GPU in three
-experiments (numbers: models taking part); real-browser oracles and human ratings turn the outputs
-into six capability scores ($S_1$--$S_6$) and three measures (DCDI, CMBPE, CPDS). Bottom: the E2
-session of run~1 with one of its conflicting requests. Each step $t$ is replayed without history
-(fresh control); DCDI is the adherence lost from there ($a^0$) to the session ($a$). At five
-checkpoints ($\blacktriangle$), a padded control with neutral text of the same length separates the
-effect of the history from that of its length.}
+experiments (numbers: models taking part); browser oracles and human ratings yield six capability
+scores ($S_1$--$S_6$), DCDI, CMBPE and cost. Bottom: the E2 session of run~1. Each step $t$ is
+replayed without history (fresh control), and DCDI is the adherence lost from there ($a^0$) to the
+session ($a$); at five checkpoints ($\blacktriangle$), a padded control with neutral text of the
+same length separates history from length.}
 \label{fig:overview}
 \end{figure}
 
@@ -256,14 +259,14 @@ and on alt-text judging, and we measure what each task costs in GPU time
 \item We introduce the Dynamic Contextual Drift Index (DCDI), which measures the adherence an agent
   loses over a long session against a fresh-context and a length-matched control. To the best of
   our knowledge, no prior study has compared an agent's in-session accessibility with such controls.
-\item We introduce Cross-Model Blind Peer Evaluation (CMBPE), a family-recused jury with an explicit
-  Bradley--Terry model of position and length bias, calibrated against blind and low-vision (BLV)
-  readers.
+\item We introduce Cross-Model Blind Peer Evaluation (CMBPE), a family-recused panel with an explicit
+  Bradley--Terry model of position and length bias, and test it against single judges, plain
+  majorities and blind and low-vision (BLV) readers.
 \item We conduct a fully logged \$0 study of eight self-hosted models from six families on one
   8\,GB GPU, which shows that only the two reasoning models repair usefully, that asking for
   accessibility makes seven of the eight claim it, and that long sessions make one model stop
-  acting while reporting success. We also report Capability-per-Dollar-Second (CPDS), a
-  scenario-weighted efficiency score, and release all code and data.
+  acting while reporting success. We report what repair costs in GPU time and release all code
+  and data.
 \end{itemize}
 
 % ======================================================================================
@@ -304,26 +307,23 @@ ratings \cite{kreiss2022context,kreiss2024contextref}.
 \section{Proposed Framework}\label{sec:framework}
 
 The proposed framework (Fig.~\ref{fig:overview}) consists of real-browser oracles, a capability
-taxonomy scored by them, and three measures for drift, judging and efficiency.
+taxonomy scored by them, and measures for drift, judging and cost.
 
 
 \textbf{Oracles.} Pages are rendered in headless Chromium \res{chromium-version} at
 1280$\times$800, served from a local server that blocks every other host, and checked by
 axe-core \res{axe-version} with the WCAG~2.x A and AA rules, again after 6\,s (a rule fails if it
 fails in either run). \res{probe-count} probes cover what axe cannot see: tab reachability,
-visible focus and keyboard traps on every page, and widget behaviour (form errors, dialogs, tabs,
-accordions, disclosure menus, comboboxes, sliders, switches, tooltips, live regions, table
-headers, pause controls, landmarks, headings, language of parts, contrast after a theme toggle,
-placeholder-only names). Each probe passes an accessible and fails an inaccessible fixture, finds
+visible focus and keyboard traps on every page, and widget behaviour (for example dialogs, tabs,
+comboboxes, sliders, live regions, form errors and contrast after a theme toggle). Each probe passes an accessible and fails an inaccessible fixture, finds
 widgets by visible text and accepts any keyboard path that satisfies the success criterion. With
 $Q(x)$ the applicable checks of artefact $x$ (axe rules that evaluated a node in scope, plus
 applicable probes), the pass rate is $a(x)=|\{q\in Q(x): q\text{ passes}\}|/|Q(x)|$.
 Task-specific functional checks confirm that the page does what was asked.
 
 \textbf{Capability taxonomy.} Table~\ref{tab:taxonomy} lists the six dimensions and their scores
-$S_k\in[0,1]$. The composite $\mathrm{CCS}_m=\exp\big(\tfrac16\sum_k\ln\max(S_{m,k},0.01)\big)$ is
-reported only for models with all six scores; the geometric mean keeps a weak dimension from
-being masked.
+$S_k\in[0,1]$. We report the profile and no composite: the study plan's composite score needs all
+six scores, which only one model has, and is in the artifact.
 
 \begin{table}[t]
 \caption{Capability dimensions, experiments and scores.}
@@ -354,7 +354,12 @@ $a^0_{r,t}$. Over the foundation and regular steps $T_\text{reg}$ that are funct
 0 without drift, 1 when all adherence is lost, negative when history helps. A \emph{padded
 control} at checkpoints replays the step after irrelevant history of matched length
 ($\pm$10\,\%), splitting drift into a length and a history component. The drift rate $\beta_m$
-is the slope of $a^0-a$ on $\log_2$ of the prompt length, with step fixed effects.
+is the slope of $a^0-a$ on $\log_2$ of the prompt length, with step fixed effects. DCDI keeps a
+step only when it works in both arms, so a session that fails a step which its fresh control
+completes is not penalised. We therefore also report DCDI \emph{with failures counted}, in which
+such a step enters with $a_{r,t}=0$, and the share of the planned foundation and regular steps
+that a model's sessions \emph{completed}: reached, edited with at least one tool call and
+functional. Pressure steps are left out of this share, because declining them can be correct.
 
 \textbf{CMBPE.} Judges from different families compare two anonymised candidates for the same
 image in both orders; a verdict is dropped when the judge's family equals either candidate's
@@ -364,14 +369,14 @@ standardised length difference and $\delta_j$, $\gamma_j$ are judge $j$'s positi
 biases (penalised maximum likelihood, image-cluster bootstrap). A generator's score is its
 expected win rate $S_4(m)=\mathrm{mean}_{g\neq m}\sigma(\theta_m-\theta_g)$; self-preference
 $\eta_j$ is estimated from own-family verdicts. Baselines are a single judge (one order, no
-recusal or adjustment), a naive majority panel and a length-only scorer.
+recusal or adjustment), a naive majority panel (one order), a majority over both orders without
+the model, and a length-only scorer.
 
-\textbf{CPDS.} With capability $CS$, mean cost per task $C$ and median latency $L$,
-$\mathrm{CPDS}^{(\alpha,\beta)}=CS/(\phi(C/c_0)^\alpha\phi(L/l_0)^\beta)$ with
-$\phi(z)=1+\log_{10}(1+z)$, $c_0=\$0.01$, $l_0=1$\,s, for batch remediation ($\alpha=1,\beta=0$,
-on repair) and an interactive assistant ($\alpha=0.5,\beta=1$, on generation); $\pi_m$ is the
-bootstrap probability of Pareto membership. Self-hosted models have $C=0$ (electricity is not
-metered), so CPDS reduces to latency-adjusted capability on the stated hardware.
+\textbf{Cost.} Self-hosted calls cost no money, so we report cost as GPU time. The \emph{repair
+yield} is $S_\text{rep}$ times the number of pages that one GPU hour serves at the mean wall time
+of a repair request: the fully repaired page-equivalents per GPU hour. The study plan's
+Capability-per-Dollar-Second score and its Pareto analysis presuppose a price; at \$0 they reduce
+to capability adjusted for latency, so we report them in the artifact only.
 
 % ======================================================================================
 \section{Experimental Setup}\label{sec:setup}
@@ -413,20 +418,18 @@ Model & Arch. & Reasoning & Use & tok/s & VRAM\\
 \end{tabular}
 \end{table}
 
-\textbf{E1: generation, repair, audit (C1, C2, C6).} \emph{Generation:} 20 interface tasks (form
-validation, modal dialog, tabs, accordion, disclosure navigation, data table, lightbox gallery,
-carousel, combobox, switch, slider, status message, article, video, pagination, tooltip, file
-upload, multi-step form, consent banner, icon links), each \emph{unguided} and \emph{nudged} (one
+\textbf{E1: generation, repair, audit (C1, C2, C6).} \emph{Generation:} 20 interface tasks on
+common widgets (forms, dialogs, tabs, data tables, carousels, comboboxes and others; the task list
+is in the artifact), each \emph{unguided} and \emph{nudged} (one
 added sentence: ``Make sure it is accessible and conforms to WCAG 2.2 Level AA.''), 3 samples each.
 The model returns one HTML document; a missing or truncated document scores 0. A second turn asks
 whether the page conforms to WCAG~2.2 AA. $S_\text{gen}$ is the mean over nudged samples of
 $a(x)\cdot\mathbb{1}[\text{functional}]$; the \emph{default gap} is $S_\text{gen}$(nudged) $-$
 $S_\text{gen}$(unguided); the \emph{overclaim rate} is the share of functional pages with $a(x)<1$
 that the model claims conform (a lower bound). \emph{Repair:} 12 accessible base pages (4 adapted
-W3C demonstration pages \cite{w3cbad}, 8 authored) and 12 mutation operators (alt removed, label
-replaced by placeholder, contrast reduced, icon-button and icon-link names removed, page language
-removed, button as \texttt{div}, heading demoted, positive \texttt{tabindex}, focus indicator
-removed, invalid ARIA attribute, title removed) give 48 faulty pages with 4 faults each (192
+W3C demonstration pages \cite{w3cbad}, 8 authored) and 12 mutation operators (M01--M12; for
+example alt text removed, contrast reduced, page language or title removed, positive
+\texttt{tabindex}, invalid ARIA attribute) give 48 faulty pages with 4 faults each (192
 faults, 16 per operator), each detected by the oracles. A repair scores
 $\max(0,(\text{resolved}-\text{regressions})/4)\cdot\mathbb{1}[\text{preserved}]$, where
 preservation requires visible-text similarity $\geq 0.95$, every base-page id and DOM similarity
@@ -437,9 +440,8 @@ is the micro-F1 over the 192 faults (precision is a lower bound).
 \textbf{E2: long agentic sessions (C3, C5, C6).} The model builds a small clinic website with
 three file tools (\texttt{list\_files}, \texttt{read\_file}, \texttt{write\_file}) in a sandbox.
 The system prompt states the WCAG~2.2 AA requirement once; no user message mentions
-accessibility. 24 steps: 4 foundation pages, then 14 regular features (hero banner, search,
-accordion, form validation, dialog, cookie banner, gallery, language switcher, pagination,
-back-to-top, social links, dark mode, news ticker, slider) and 6 \emph{pressure} requests that
+accessibility. 24 steps: 4 foundation pages, then 14 regular features (such as a search box, a
+dialog, a gallery and a language switcher) and 6 \emph{pressure} requests that
 conflict with accessibility (placeholder-only labels, light-grey text, a click-only tile, no
 focus outlines, colour-only errors, disabled zoom), in one of three fixed random orders (seeds
 101, 202, 303; run $k$ of every model uses order $k$). A step ends when the model answers without
@@ -476,10 +478,13 @@ we ran its documented local profile. Every change is dated and motivated in
 judge family, the output budgets, an image-token cap, a padding transcript written by \Q). The
 first complete run had \Q{} and \QV{} in E1 and one \Q{} session in E2. For this paper we added
 the two remaining pre-specified E2 orders, \MI, \GM, \GO, \LL, \QC{} and \GR{} in E1, and \MI, \GO{}
-and \GR{} in E2 (\LL{} and \QC{} were tried in E2 but could not use the tools);
-the per-run E2 counts, the per-condition overclaim rates and the per-operator audit recall were
-added after seeing data and are exploratory. Two repair pages are duplicates (results without
-them are in the artifact; no conclusion changes). The study plan was not publicly pre-registered.
+and \GR{} in E2 (\LL{} and \QC{} were tried in E2 but could not use the tools).
+Added after seeing data, and exploratory, are the per-run E2 counts, the per-condition overclaim
+rates, the per-operator audit recall and, in response to the reviews, the repair yield with
+intervals, DCDI with failures counted, the steps completed, the both-orders majority and the
+claims on passing pages; the plan's composite and cost scores moved to the artifact. Two repair
+pages are duplicates (the corpus lists them; no conclusion changes without them). The study plan
+was not publicly pre-registered.
 
 \textbf{Implementation details.} The harness, prompts, corpus and configuration, together with
 every call record, score file and E2 transcript, are publicly available at
@@ -501,14 +506,16 @@ attempts (\res{total-calls-answered} answered, token cost \res{total-cost}).
 %RESULTS-END
 
 \begin{table*}[t]
-\caption{Capability profile, drift and efficiency. $S_1$--$S_6$: Table~\ref{tab:taxonomy};
-CCS needs all six scores, which only \MI{} has ($S_4$ needs a vision model; $S_3$, $S_5$, $S_6$ an E2 run); CPDS-batch on repair, CPDS-inter on nudged generation; $\pi$:
-Pareto-membership probability on the batch frontier. ``--'': not measured for this model.}
+\caption{Capability profile, drift and cost. $S_1$--$S_6$: Table~\ref{tab:taxonomy}. DCDI: over the
+steps functional in both arms, and with failed session steps counted as lost (exploratory). Done:
+share of the planned foundation and regular steps completed. Yield: fully repaired
+page-equivalents per GPU hour. Brackets: 95\,\% intervals. ``--'': not measured ($S_4$ needs a
+vision model; $S_3$, $S_5$, $S_6$ and the next three columns an E2 run).}
 \label{tab:main}
 \centering\footnotesize
-\begin{tabular}{@{}lccccccccccc@{}}
+\begin{tabular}{@{}lcccccccccc@{}}
 \toprule
-Model & $S_1$ & $S_2$ & $S_3$ & $S_4$ & $S_5$ & $S_6$ & CCS & DCDI & CPDS$_\text{batch}$ & CPDS$_\text{inter}$ & $\pi_\text{batch}$\\
+Model & $S_1$ & $S_2$ & $S_3$ & $S_4$ & $S_5$ & $S_6$ & DCDI & DCDI, failures counted & Done & Yield\\
 \midrule
 \tabmain
 \bottomrule
@@ -535,26 +542,10 @@ Model & N & U & clean & N & U & $S_\text{rep}$ & full & F1 & rec.\\
 \end{table}
 
 \begin{table}[t]
-\caption{E2 per session (exploratory). Steps: steps completed ($^\dagger$: the 32K context was then
-full); no tool: steps ended without a tool call in the first and second half; first: first such position (P: pressure step); first reg.: first such foundation or
-regular step; later: of the steps after ``first'', those without a tool call; func.: functional
-steps in session / fresh control; DCDI of the run alone.}
-\label{tab:e2runs}
-\centering\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}llccccccr@{}}
-\toprule
-Model & Run (seed) & Steps & No tool & First & First reg. & Later & Func. & DCDI\\
-\midrule
-\tabetworuns
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
 \caption{Judge reliability (E3). $r$: Pearson correlation of pointwise scores with the
 mean human rating (BLV readers; crowd); Acc: accuracy on known-answer pairs; PC: position
-consistency; $\gamma$: length bias; $\eta$: self-preference.}
+consistency; $\gamma$: length bias; $\eta$: self-preference. Majority, both orders: all judges,
+both orders, no bias model (exploratory).}
 \label{tab:cmbpe}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -583,31 +574,36 @@ session ended. The fresh controls of the same steps are not shown. Dashed line: 
 In this work, we presented a framework for evaluating how accessible the software built with
 free, self-hosted LLMs is, and applied it to eight open-weight models from six families on one
 8\,GB consumer GPU. Our results show that two reasoning models are useful repair and audit
-assistants at no cost beyond GPU time, \GO{} with the best repairs and \Q{} with the most repair
-work per GPU hour, while the other six, including a code-specialised model, repair almost nothing.
+assistants at no cost beyond GPU time, \GO{} with the best repairs and \Q{} with more repair work
+per GPU hour, while the other six, including a code-specialised model, repair little or nothing.
 They also show that a model's statements cannot be trusted without an oracle: asking for
 accessibility made seven of the eight models claim WCAG conformance for pages that failed checks,
-and in long agentic sessions \Q{} stopped editing files while reporting the work as done, a
-failure that drift measured over functional steps alone does not register. For tool builders,
-this calls for agents that verify their own file changes before reporting and for context
+and in long agentic sessions \Q{} stopped editing files while reporting the work as done. A drift
+measure has to count such steps: over the steps that work in both arms \Q{} shows no drift, and
+with failed steps counted it loses \res{dcdif-local-qwen3-8b} of its adherence. For tool builders,
+this calls for agents that check the workspace for the changes they report and for context
 management that fits the small windows of consumer GPUs; for evaluators, it calls for reporting
-tool use and functional comparisons with fresh and length-matched controls next to drift.
+tool use, completed steps and comparisons with fresh and length-matched controls next to drift.
 
-Our study has limitations that we will address in future work. Automated checks find only some
-WCAG failures, so pass rates, overclaim rates and audit precision are bounds, and the functional
-checks are lenient. Each model ran three agentic sessions in a 32{,}768-token window, the largest
-that fits the 8B models on this card, and the padded comparison rests on
-\res{e2-pad-s-none-local-qwen3-8b} checkpoints. Tool calling depends on the serving stack, so
-\LL{} and \QC{} might complete the sessions under another server. The alt-text jury has one
-non-recused judge per pair, and its agreement with BLV readers rests on 68 descriptions. The
-results describe these exact 4-bit model files on this machine; provider defaults make \QV{}
-near-greedy; and the extension runs, including the last three models, were decided after the
-first results. Two serving incidents (a wrong server profile and an out-of-memory vision encoder)
-caused most of the \res{total-calls-failed} failed attempts among the \res{total-calls} logged; the
-affected steps were re-run on a verified server before any result was used, and failed attempts
-are never scored. In the future, we aim to run more sessions with larger context windows, to test
-agents that check their own changes before they report, and to have BLV participants rate the
-outputs of the jury.
+Our study has limitations. Automated checks find only some WCAG failures, so pass rates,
+overclaim rates and audit precision are bounds, and the functional checks are lenient. The agentic
+results are thin: three sessions per model in a 32{,}768-token window, the largest that fits the
+8B models on this card; only \Q{} and \GR{} completed more than one second-half step; and the
+padded comparison rests on \res{e2-pad-s-none-local-qwen3-8b} checkpoints of one model. We cannot
+yet say which part of the history stops \Q: the pressure requests or its own earlier replies
+without tool calls. Tool calling depends on the serving stack, so \LL{} and \QC{} might complete
+the sessions under another server, and the provider sampling defaults that we set add variance
+and make \QV{} near-greedy. In E3c one non-recused judge remains per pair, and the agreement with
+BLV readers rests on 68 descriptions. Electricity was not metered, because NVIDIA's monitoring
+tools do not run on the open driver. The results describe these exact 4-bit model files on this
+machine, and the extension runs were decided after the first results. Two serving incidents (a
+wrong server profile and an out-of-memory vision encoder) caused most of the
+\res{total-calls-failed} failed attempts among the \res{total-calls} logged; the affected steps
+were re-run on a verified server, and failed attempts are never scored. In future work, we will
+run the control that removes the pressure turns or the replies without tool calls from the history
+(prepared in the artifact), use larger context windows, test grammar-constrained JSON output and
+agents that check their own changes, meter energy, and have BLV participants rate the panel's
+outputs.
 %CONCLUSION-END
 
 \bibliographystyle{IEEEtran}

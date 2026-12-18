@@ -46,6 +46,9 @@ def compute(inputs, b: int = B_DEFAULT, seed: int = SEED) -> dict:
     res["curves"] = dcdi.curves(pairs, b, seed)
     res["activity"] = dcdi.activity(inputs.steps)
     res["activity_runs"] = dcdi.activity_by_run(inputs.steps)
+    # exploratory, added after the reviews (DEVIATIONS.md 2026-12-18)
+    res["dcdi_fail"] = dcdi.dcdi_failures(pairs, b, seed)
+    res["completion"] = dcdi.completion(inputs.steps, b, seed)
     res["press"] = metrics.e2_pressure(inputs.steps, b, seed)
     res["sess"] = metrics.e2_sessions(inputs.sessions, b, seed)
     res["toolcalls"] = metrics.e2_tool_calls(inputs.steps)
@@ -134,6 +137,13 @@ def summary(res: dict, inputs, values: dict, figs: list, wrote_paper: bool) -> s
                         "refusals", "no html", "not functional", "a null", "overclaim n", "self-assess unparsed",
                         "self-assess retried", "violations/100 el. (nudged)", "violations/100 el. (unguided)",
                         "clean rate (nudged)"], rows))
+        L.append("Claims of conformance by page outcome (exploratory, 2026-12-18; functional pages with a parsed "
+                 "self-assessment; the overclaim rate above is the failing-page column):\n")
+        rows = [[nm(m), f"{r['n']['clean_claimed']}/{r['n']['clean_assessed']}", f(r.get("claim_clean")),
+                 f(r["overclaim"]), f"{r['n']['claimed']}/{r['n']['assessed']}"]
+                for m, r in res["gen"]["models"].items()]
+        L.append(table(["model", "passing pages claimed to conform", "share", "failing pages claimed to conform",
+                        "all pages claimed / assessed"], rows))
     if res["rep"]["models"]:
         L.append("## E1-Repair (C2)\n")
         rows = [[nm(m), f(r["srep"]), f(r["full_repair"]), f(r["regressions"]), f(r["preserved"]),
@@ -141,6 +151,17 @@ def summary(res: dict, inputs, values: dict, figs: list, wrote_paper: bool) -> s
                  r["n"]["no_html"]] for m, r in res["rep"]["models"].items()]
         L.append(table(["model", "S_rep", "full repair", "regressions/page", "preserved", "by provenance", "pages",
                         "errors", "no html"], rows))
+        ys = {m: r.get("yield_gpuh") for m, r in res["rep"]["models"].items()}
+        if any(e is not None and e.ok for e in ys.values()):
+            L.append("Repair yield per GPU hour (exploratory, 2026-12-18): S_rep x pages served per GPU hour at the "
+                     "mean wall time of a repair request; page-cluster intervals:\n")
+            ranked = sorted((m for m, e in ys.items() if e is not None and e.ok), key=lambda m: -ys[m].est)
+            L.append(table(["model", "fully repaired page-equivalents per GPU hour"],
+                           [[nm(m), f(ys[m], 1)] for m in ranked]))
+            top = ranked[0]
+            L.append("Paired differences from the highest yield (" + nm(top) + "): " + "; ".join(
+                f"{nm(m)} {f(Est.from_reps(ys[top].est - ys[m].est, ys[top].reps - ys[m].reps, n=ys[m].n), 1)}"
+                for m in ranked[1:]) + "\n")
         dd = res.get("e1_distinct") or {}
         if dd:
             L.append(f"Pages: {dd['pages']}, of which {dd['distinct_pages']} distinct ({dd['distinct_faults']} distinct "
@@ -209,6 +230,20 @@ def summary(res: dict, inputs, values: dict, figs: list, wrote_paper: bool) -> s
             L.append(table(["model", "session steps without tool call", "fresh steps without tool call",
                             "session tool calls", "fresh tool calls", "session functional", "fresh functional",
                             "session fails, fresh works", "session works, fresh fails"], rows))
+        df_, cm_ = res.get("dcdi_fail", {}).get("models", {}), res.get("completion", {}).get("models", {})
+        if df_ or cm_:
+            L.append("After the reviews (exploratory, 2026-12-18). DCDI with failed session steps counted as lost "
+                     "(a foundation or regular step whose fresh control is functional and whose session step is "
+                     "not enters with in-session adherence 0), and the share of planned foundation and regular "
+                     "steps a model's sessions completed (reached, at least one tool call, functional):\n")
+            rows = [[nm(m), f(res["dcdi"]["models"].get(m, {}).get("dcdi")), f(df_.get(m, {}).get("dcdi_f")),
+                     df_.get(m, {}).get("lost"), f(cm_.get(m, {}).get("done"), 2),
+                     f"{cm_.get(m, {}).get('completed')}/{cm_.get(m, {}).get('reached')}/{cm_.get(m, {}).get('planned')}",
+                     f"{cm_.get(m, {}).get('unreached')}/{cm_.get(m, {}).get('idle')}/{cm_.get(m, {}).get('broken')}"]
+                    for m in sorted(set(df_) | set(cm_))]
+            L.append(table(["model", "DCDI", "DCDI, failures counted", "failed steps counted",
+                            "steps completed (share)", "completed / reached / planned",
+                            "lost: unreached / no tool call / edited but not functional"], rows))
 
     e3 = res["e3"]
     if any(e3.get(k) for k in ("e3c", "known", "pointwise", "leakage", "blv_pairs")):
@@ -233,6 +268,10 @@ def summary(res: dict, inputs, values: dict, figs: list, wrote_paper: bool) -> s
                      f"missing in the chosen order {kn['single_missing']}; missing verdicts {kn['missing_by_judge']}):\n")
             L.append(table(["method"] + groups, rows))
             L.append(f"H4b statistic (CMBPE - median single): {f(kn.get('h4b'))}; Krippendorff alpha (E3b): {kn.get('kalpha')}\n")
+            if kn.get("cmbpe_minus_both"):
+                L.append("Both-orders majority (`both`; exploratory, 2026-12-18): all judges, both orders, no bias "
+                         f"model. Both-orders majority - naive panel: {f(kn['both_minus_naive'].get('all'))}; "
+                         f"CMBPE - both-orders majority: {f(kn['cmbpe_minus_both'].get('all'))}\n")
             L.append("Position consistency on E3b: " + "; ".join(f"{nm(j)}: {f(e)}" for j, e in kn["pc"].items()) + "\n")
         bp = e3.get("blv_pairs", {})
         if bp:

@@ -1,5 +1,7 @@
 % E3 results (C4). Every number is a res-macro key defined in values.tex (export_latex.py).
 % Condensed 2026-11-15 for the 8-page SE4All version; facts as in the 2026-11-14 version (git history).
+% 2026-12-18 (reviews): both-orders majority (acc3-known-* keys, cmbpe_bt.accuracy_methods); E3c is
+% called a recused single-judge comparison, not a jury (Review C).
 \subsection{Judging Alt Text (C4)}\label{sec:rq3}
 \textbf{Agreement with readers.} Against the mean BLV rating (Table~\ref{tab:cmbpe}), single
 judges' pointwise scores correlated at $r={}$\res{r-blv-local-qwen25vl-7b} (\QV),
@@ -17,21 +19,26 @@ description, CMBPE chose the original with accuracy \res{acc-known-cmbpe} (CI
 \res{acc-known-local-ministral3-8b}. CMBPE beat the median single judge by \res{h4b-stat} (CI
 \res{h4b-stat-ci}, Holm-adjusted $p={}$\res{h4b-padj}; H4b \res{h4b-result}) and the naive
 majority by \res{acc-known-cmbpe-minus-naive} (CI \res{acc-known-cmbpe-minus-naive-ci}). The gain
-is small, and CMBPE sees both orders of a pair while the baselines see one, so it does not
-isolate the bias adjustment. Truncation to three words was the hardest degradation for every
-method (CMBPE \res{acc-known-truncate-cmbpe}). The \res{e3a-pairs} pairs with a BLV-preferred side
-(E3a) were too few to rank the methods.
+comes from seeing both orders of a pair, not from the bias model. A plain majority of all verdicts
+in both orders reached \res{acc3-known-both}, against \res{acc3-known-naive} for the naive panel and
+\res{acc3-known-cmbpe} for CMBPE (CMBPE minus this majority: \res{acc3-known-cmbpe-minus-both}, CI
+\res{acc3-known-cmbpe-minus-both-ci}; exploratory). The model cost accuracy on descriptions
+truncated to three words, the hardest degradation for every method, where the longer text is the
+correct one and the length adjustment works against it (CMBPE \res{acc-known-truncate-cmbpe},
+majority \res{acc-known-truncate-both}). The \res{e3a-pairs} pairs with a BLV-preferred side (E3a)
+were too few to rank the methods.
 
-\textbf{Generators and judge biases (E3c).} After recusal, \res{e3c-aggregated} verdicts on
-\res{e3c-pairs} pairs entered the fit. The jury preferred the alt text of \MI{}
-($S_4={}$\res{s4-local-ministral3-8b}) and \GM{} (\res{s4-local-gemma3-4b}) to that of \QV{}
+\textbf{Generators and judge biases (E3c).} With three judge families, recusal leaves one judge
+per pair, so E3c is a recused single-judge comparison and not a panel verdict.
+\res{e3c-aggregated} verdicts on \res{e3c-pairs} pairs entered the fit, which ranked the alt text
+of \MI{} ($S_4={}$\res{s4-local-ministral3-8b}) and \GM{} (\res{s4-local-gemma3-4b}) above that of \QV{}
 (\res{s4-local-qwen25vl-7b}; differences \res{s4-diff-local-ministral3-8b-local-qwen25vl-7b}, CI
 \res{s4-diff-local-ministral3-8b-local-qwen25vl-7b-ci}, and
 \res{s4-diff-local-gemma3-4b-local-qwen25vl-7b}, CI
 \res{s4-diff-local-gemma3-4b-local-qwen25vl-7b-ci}), in the order of their mean length
 (\res{e3c-meanlen-local-ministral3-8b}, \res{e3c-meanlen-local-gemma3-4b} and
-\res{e3c-meanlen-local-qwen25vl-7b} characters). With one non-recused judge per pair and
-systematic length gaps, these are jury preferences, not established differences in quality.
+\res{e3c-meanlen-local-qwen25vl-7b} characters). With one judge per pair and systematic length
+gaps, these are preferences of single judges, not established differences in quality.
 \GM{} and \QV{} favoured the second-shown text ($\delta={}$\res{delta-local-gemma3-4b}, CI
 \res{delta-local-gemma3-4b-ci}; \res{delta-local-qwen25vl-7b}, CI \res{delta-local-qwen25vl-7b-ci}),
 \GM{} also longer text ($\gamma={}$\res{gamma-local-gemma3-4b}, CI \res{gamma-local-gemma3-4b-ci}),
@@ -43,7 +50,8 @@ self-preference out of $S_4$. Agreement between judges was low (Krippendorff's
 $\alpha={}$\res{kalpha-e3b} on E3b, \res{kalpha-e3c} on E3c).
 
 \textbf{Summary.} CMBPE was modestly more reliable than the median single judge and the
-naive panel on clear-cut errors (H4b), and recusal was needed, because two of three judges
-preferred their own family (H4a). Where it matters most, it was not more reliable: its scores
-tracked blind and low-vision readers no better than description length. A jury of small local
-models can screen alt text for gross errors; it cannot replace BLV readers.
+naive panel on clear-cut errors (H4b), but a plain majority over both orders did as well without
+the bias model. Recusal was needed, because two of three judges preferred their own family (H4a).
+Where it matters most, CMBPE was not more reliable: its scores tracked blind and low-vision
+readers no better than description length. A panel of small local models can screen alt text for
+gross errors; it cannot replace BLV readers.

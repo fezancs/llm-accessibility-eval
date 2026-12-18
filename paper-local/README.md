@@ -1,6 +1,6 @@
 # Paper: local 8 GB GPU run
 
-`main.tex` is the paper for the local run (four self-hosted open-weight models on one 8 GB GPU).
+`main.tex` is the paper for the local run (eight self-hosted open-weight models on one 8 GB GPU).
 `main.pdf` is the latest build.
 
 Every number in the paper is a `\res{key}` macro. The keys are defined in
