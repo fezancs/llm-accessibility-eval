@@ -91,7 +91,7 @@ cd ../paper && python3 check_placeholders.py
 Then Claude Code writes the results paragraphs (CLAUDE.md Phase 5), and you compile with
 `\finaltrue` (Overleaf works if LaTeX is not installed locally).
 
-## 4. Edited-history controls for E2 (added 2026-12-18, exploratory, not yet run)
+## 4. Edited-history controls for E2 (added and run 2026-12-18, exploratory)
 
 Reviewer A asked whether Qwen3 8B stops calling its tools because of the pressure requests in
 its history or because it imitates its own earlier replies without tool calls. Three control
