@@ -227,11 +227,26 @@ def table_models(inputs) -> str:
 
 # ------------------------------------------------------------------ Table III
 
+def interval_cell(e: Est | None, d: int) -> str:
+    """'est [lo, hi]', the bare estimate when the CI is withheld (fewer than 2 clusters), or '--'."""
+    if e is None or not e.ok:
+        return "--"
+    return f"{num(e.est, d)} [{num(e.lo, d)}, {num(e.hi, d)}]" if e.lo is not None else num(e.est, d)
+
+
 def table_main(res: dict, inputs) -> str:
-    dims, scores = res["dims"], res["ccs"]
+    """Capability profile, drift, steps completed and repair yield per GPU hour.
+
+    Since 2026-12-18 (reviews; DEVIATIONS.md) the table carries, after S1-S6 and DCDI, the DCDI
+    with failed session steps counted, the share of planned steps completed and the repair
+    yield per GPU hour, in place of CCS, the two CPDS scenarios and the Pareto-membership
+    probability. Those are still computed and written to values.tex and summary.md."""
+    dims = res["dims"]
     dc = res["dcdi"]["models"]
+    dcf = res.get("dcdi_fail", {}).get("models", {})
+    done = res.get("completion", {}).get("models", {})
+    rep = res.get("rep", {}).get("models", {})
     cp = res["cpds"]
-    pi_b = cp["pi"].get("rep", {})
     rows = []
     for key, m in inputs.models.items():
         if key not in dims and key not in cp["cpds"].get("batch", {}) and key not in cp["cpds"].get("interactive", {}):
@@ -239,17 +254,14 @@ def table_main(res: dict, inputs) -> str:
         name = tex_escape(m.get("display", key)) + ("$^{\\dagger}$" if optional_hosted(m) else "")
         d = dims.get(key, {})
         cells = [cell(d.get(k)) for k in ("S1", "S2", "S3", "S4", "S5", "S6")]
-        cells.append(cell(scores.get(key, {}).get("ccs")))
-        e = dc.get(key, {}).get("dcdi")
-        cells.append("--" if e is None or not e.ok else          # no CI from fewer than 2 clusters: bare estimate
-                     f"{num(e.est, 3)} [{num(e.lo, 3)}, {num(e.hi, 3)}]" if e.lo is not None else num(e.est, 3))
         # 3 decimals: an interval bound near 0 must not print as 0.00 (2026-11-17)
-        b = cp["cpds"].get("batch", {}).get(key)
-        i = cp["cpds"].get("interactive", {}).get(key)
-        cells += [num(b) if b is not None else "--", num(i) if i is not None else "--",
-                  num(pi_b[key]) if key in pi_b else "--"]
+        cells.append(interval_cell(dc.get(key, {}).get("dcdi"), 3))
+        cells.append(interval_cell(dcf.get(key, {}).get("dcdi_f"), 3))
+        cells.append(cell(done.get(key, {}).get("done")))
+        cells.append(interval_cell(rep.get(key, {}).get("yield_gpuh"), 1))
         rows.append(" & ".join([name] + cells) + "\\\\")
-    return HEADER + "% Table III: capability profile, drift and efficiency.\n" + "\n".join(rows) + "\n"
+    return HEADER + "% Table III: capability profile, drift, steps completed and repair yield.\n" + \
+        "\n".join(rows) + "\n"
 
 
 # ------------------------------------------------------------------ Table IV
@@ -278,6 +290,8 @@ def table_cmbpe(res: dict, inputs) -> str:
     nv = c.get("naive", {}) if c else {}
     rows.append(" & ".join(["Naive panel", r_of("blv", "naive"), r_of("cr", "naive"), acc_of("naive"),
                             num(nv.get("pc")) or "--", num(nv.get("gamma")) or "--", "--"]) + "\\\\")
+    if kn and kn.get("accuracy", {}).get("all", {}).get("both") is not None:      # 2026-12-18
+        rows.append(" & ".join(["Majority, both orders", "--", "--", acc_of("both"), "--", "--", "--"]) + "\\\\")
     rows.append(" & ".join(["CMBPE", r_of("blv", "cmbpe"), r_of("cr", "cmbpe"), acc_of("cmbpe"),
                             "--", "--", "--"]) + "\\\\")
     rows.append(" & ".join(["Length only (baseline)", r_of("blv", "length"), r_of("cr", "length"),
@@ -401,8 +415,16 @@ def values(res: dict, inputs) -> Values:
         V.add(f"vp100-nudged-{m}", num(r["vp100_nudged"], 1))
         V.add(f"vp100-unguided-{m}", num(r["vp100_unguided"], 1))
         V.add(f"selfassess-unparsed-{m}", str(r["n"]["selfassess_unparsed"]))
+        # claims of conformance on passing pages and overall (exploratory, 2026-12-18)
+        V.est(f"claim-clean-{m}", r.get("claim_clean"))
+        if "clean_assessed" in r["n"]:
+            V.add(f"claim-clean-count-{m}", str(r["n"]["clean_claimed"]))
+            V.add(f"claim-clean-pages-{m}", str(r["n"]["clean_assessed"]))
+            V.add(f"claim-count-{m}", str(r["n"]["claimed"]))
+            V.add(f"claim-pages-{m}", str(r["n"]["assessed"]))
     for m, r in res["rep"]["models"].items():
         V.est(f"srep-{m}", r["srep"])
+        V.est(f"repyield-{m}", r.get("yield_gpuh"), d=1)       # per GPU hour, with interval (2026-12-18)
         V.est(f"fullrepair-{m}", r["full_repair"])
         V.est(f"regressions-{m}", r["regressions"])
         V.est(f"preserved-{m}", r["preserved"])
@@ -444,11 +466,32 @@ def values(res: dict, inputs) -> Values:
                         continue
                     V.est(f"{E1_DIFF_NAME.get(k, k)}-diff-{a}-{b_}",
                           Est.from_reps(ea.est - eb.est, ea.reps - eb.reps, n=min(ea.n, eb.n)))
+    # repair yield per GPU hour: paired differences, same key order (a < b alphabetically: a - b)
+    ms = sorted(res["rep"]["models"])
+    for i, a in enumerate(ms):
+        for b_ in ms[i + 1:]:
+            ea, eb = res["rep"]["models"][a].get("yield_gpuh"), res["rep"]["models"][b_].get("yield_gpuh")
+            if ea is None or eb is None or not (ea.ok and eb.ok) or ea.reps is None or eb.reps is None:
+                continue
+            V.est(f"repyield-diff-{a}-{b_}", Est.from_reps(ea.est - eb.est, ea.reps - eb.reps, n=min(ea.n, eb.n)),
+                  d=1)
 
     # ---- E2
     for m, r in res["dcdi"]["models"].items():
         V.est(f"dcdi-{m}", r["dcdi"])
         V.est(f"dcdi3-{m}", r["dcdi"], d=3)   # 3 decimals: a bound near 0 must not round to 0.00
+    # after the reviews (exploratory, 2026-12-18): drift with failed steps counted, steps completed
+    for m, r in res.get("dcdi_fail", {}).get("models", {}).items():
+        V.est(f"dcdif-{m}", r["dcdi_f"])
+        V.est(f"dcdif3-{m}", r["dcdi_f"], d=3)
+        V.add(f"dcdif-lost-{m}", str(r["lost"]))
+    for m, r in res.get("completion", {}).get("models", {}).items():
+        V.est(f"e2-done-{m}", r["done"])
+        V.add(f"e2-done-count-{m}", str(r["completed"]))
+        V.add(f"e2-done-reached-{m}", str(r["reached"]))
+        V.add(f"e2-done-planned-{m}", str(r["planned"]))
+        for part in ("unreached", "idle", "broken"):
+            V.add(f"e2-done-{part}-{m}", str(r[part]))
     for m, r in res["decomp"]["models"].items():
         V.est(f"dcdi-k-{m}", r["tot"])
         V.est(f"dcdi-len-{m}", r["len"])
@@ -622,6 +665,15 @@ def values(res: dict, inputs) -> Values:
         V.est("h4b-diff", kn.get("h4b"))
         for grp, e in kn.get("cmbpe_minus_naive", {}).items():
             V.est("acc-known-cmbpe-minus-naive" if grp == "all" else f"acc-known-{grp}-cmbpe-minus-naive", e)
+        for name in ("cmbpe_minus_both", "both_minus_naive"):       # both-orders majority (2026-12-18)
+            for grp, e in kn.get(name, {}).items():
+                stem = name.replace("_", "-")
+                V.est(f"acc-known-{stem}" if grp == "all" else f"acc-known-{grp}-{stem}", e)
+        # 3 decimals for the panel methods and their differences: a bound near 0 must not print as 0.00
+        for mth in ("naive", "both", "cmbpe"):
+            V.est(f"acc3-known-{mth}", kn["accuracy"].get("all", {}).get(mth), d=3)
+        V.est("acc3-known-cmbpe-minus-both", kn.get("cmbpe_minus_both", {}).get("all"), d=3)
+        V.est("acc3-known-both-minus-naive", kn.get("both_minus_naive", {}).get("all"), d=3)
         V.add("kalpha-e3b", num(kn.get("kalpha")))
         V.est("kalpha-e3b", kn.get("kalpha_est"))
         V.add("e3b-pairs", integer(kn["n_pairs"]))

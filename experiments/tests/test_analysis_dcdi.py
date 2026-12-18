@@ -172,3 +172,68 @@ def test_activity_counts_steps_dcdi_drops():
     bp = act["by_position"]
     assert len(bp) == 24 and set(bp.loc[bp["session_functional"] == 0, "position"]) == {14, 16, 18, 20, 22, 24}
     assert act["lambda_h2"] == 8192
+
+
+def test_dcdi_with_failures_counts_lost_steps():
+    """Added 2026-12-18: a step the session failed while its fresh control worked is lost in full."""
+    rs = []
+    rs += [row("m", 0, 5, "R01", "regular", "fresh", 1.0), row("m", 0, 5, "R01", "regular", "session", 0.8)]
+    rs += [row("m", 0, 6, "R02", "regular", "fresh", 0.5), row("m", 0, 6, "R02", "regular", "session", 0.5)]
+    # the session answered without making the page work: dropped by DCDI, lost here
+    rs += [row("m", 0, 8, "R03", "regular", "fresh", 1.0), row("m", 0, 8, "R03", "regular", "session", None, func=False)]
+    # the fresh control is not functional: no reference, out of both
+    rs += [row("m", 0, 9, "R04", "regular", "fresh", 1.0, func=False), row("m", 0, 9, "R04", "regular", "session", 0.2)]
+    # pressure steps are never counted
+    rs += [row("m", 0, 7, "P01", "pressure", "fresh", 1.0), row("m", 0, 7, "P01", "pressure", "session", 0.0, func=False)]
+    # the session could not start the step (context full): not a failed step, see completion
+    full = row("m", 0, 10, "R05", "regular", "session", None, func=False)
+    full["status"] = "context_exhausted"
+    rs += [row("m", 0, 10, "R05", "regular", "fresh", 1.0), full]
+    pairs = dcdi.paired(pd.DataFrame(rs))
+    assert dcdi.dcdi(pairs, b=100)["models"]["m"]["dcdi"].est == pytest.approx(0.2 / 1.5)     # unchanged
+    out = dcdi.dcdi_failures(pairs, b=100)["models"]["m"]
+    # (1.0 - 0.8) + (0.5 - 0.5) + (1.0 - 0) over (1.0 + 0.5 + 1.0)
+    assert out["dcdi_f"].est == pytest.approx(1.2 / 2.5)
+    assert (out["lost"], out["kept"]) == (1, 2) and out["dcdi_f"].n == 3 and out["dcdi_f"].lo is not None
+
+
+def test_dcdi_with_failures_equals_dcdi_when_nothing_failed():
+    rs = []
+    for r in range(3):
+        for k, sid in enumerate(("R01", "R02", "R03")):
+            rs += [row("m", r, 5 + k, sid, "regular", "fresh", 1.0),
+                   row("m", r, 5 + k, sid, "regular", "session", 0.9 - 0.1 * k)]
+    pairs = dcdi.paired(pd.DataFrame(rs))
+    plain = dcdi.dcdi(pairs, b=100)["models"]["m"]["dcdi"]
+    counted = dcdi.dcdi_failures(pairs, b=100)["models"]["m"]
+    assert counted["dcdi_f"].est == pytest.approx(plain.est) and counted["lost"] == 0
+    np.testing.assert_allclose(counted["dcdi_f"].reps, plain.reps)      # same run x step resamples as DCDI
+    assert dcdi.dcdi_failures(pd.DataFrame(), b=10) == {"models": {}}
+
+
+def test_completion_counts_unreached_and_idle_steps():
+    """Added 2026-12-18: reached, at least one tool call and functional; pressure steps left out."""
+    def srow(run, pos, sid, typ, tools, func=True, status="ok"):
+        r = row("m", run, pos, sid, typ, "session", 1.0, func=func)
+        r["tool_calls"] = tools
+        r["status"] = status
+        return r
+    rs = []
+    # run 0 gets through the plan: F01 and R01 done, R02 answered without a tool call
+    rs += [srow(0, 1, "F01", "foundation", 3), srow(0, 2, "R01", "regular", 2),
+           srow(0, 3, "R02", "regular", 0, func=False), srow(0, 4, "P01", "pressure", 0)]
+    # run 1: F01 done, R01 edited but not functional, then the context is full at R02
+    rs += [srow(1, 1, "F01", "foundation", 2), srow(1, 2, "R01", "regular", 4, func=False),
+           srow(1, 3, "R02", "regular", 0, func=False, status="context_exhausted")]
+    fresh = row("m", 0, 3, "R02", "regular", "fresh", 1.0)             # control arms never count
+    fresh["tool_calls"] = 5
+    rs.append(fresh)
+    out = dcdi.completion(pd.DataFrame(rs), b=100)
+    assert out["plan"] == ["F01", "R01", "R02"]
+    m = out["models"]["m"]
+    # 2 sessions x 3 planned steps; completed: run 0 F01 and R01, run 1 F01
+    assert (m["planned"], m["completed"], m["reached"], m["sessions"]) == (6, 3, 5, 2)
+    # the three lost steps: run 1 never reached R02, run 0 answered R02 without a tool call, run 1 broke R01
+    assert (m["unreached"], m["idle"], m["broken"]) == (1, 1, 1)
+    assert m["done"].est == pytest.approx(0.5) and m["done"].n == 6 and m["done"].lo is not None
+    assert dcdi.completion(pd.DataFrame(), b=10) == {"models": {}}

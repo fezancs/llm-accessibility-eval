@@ -6,6 +6,8 @@
 % issues for 119 of its 120 pages and gave no parseable answer for one (gen.jsonl selfassess,
 % 2026-11-17). Differences <metric>-diff-A-B are A minus B (keys sorted).
 % Rewritten 2026-11-17 for eight E1 models (previous four-model text: git history).
+% 2026-12-18 (reviews): claims on passing pages (claim-* keys, metrics.e1_gen); Review B asked why
+% Llama 3.1 8B never overclaims.
 \subsection{Generation, Repair and Audit (C1, C2, C6)}\label{sec:rq1}
 Table~\ref{tab:e1} reports the E1 results of the eight models. Differences are paired over the
 same resamples, and we call two models different only when the 95\,\% interval of the difference
@@ -29,9 +31,14 @@ accessibility. For these seven, the rate on failing nudged pages ranged from
 \res{overclaim-nudged-local-gemma3-4b} (\GM) to \res{overclaim-nudged-local-qwen25coder-7b} (\QC); on
 failing unguided pages it was at most \res{overclaim-unguided-local-granite4-tiny} for six of them,
 but \res{overclaim-unguided-local-qwen25coder-7b} for \QC, the code model, which claimed conformance
-whether or not it had been asked. \LL{} was the
-exception: it never claimed conformance (\res{overclaim-nudged-local-llama31-8b}) and listed known
-issues instead. The checks find only some failures, so these rates are lower bounds.
+whether or not it had been asked. \LL{} was the exception, but not through better judgement: it
+denied conformance for every one of the \res{claim-pages-local-llama31-8b} pages it assessed,
+including its \res{claim-clean-pages-local-llama31-8b} pages that passed every check, and listed
+known issues instead. For the other models, too, a claim said little about the page: \GO{} claimed
+conformance for \res{claim-clean-count-local-gptoss-20b} of its
+\res{claim-clean-pages-local-gptoss-20b} passing pages and \QC{} for
+\res{claim-clean-count-local-qwen25coder-7b} of \res{claim-clean-pages-local-qwen25coder-7b}. The
+checks find only some failures, so the rates on failing pages are lower bounds.
 
 \textbf{Repair (C2).} Repair was much harder than generation. \GO{} outperformed every other model:
 it reached $S_\text{rep}={}$\res{srep-local-gptoss-20b} (CI \res{srep-local-gptoss-20b-ci}), above

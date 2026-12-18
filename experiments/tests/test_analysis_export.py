@@ -181,7 +181,8 @@ def test_one_cluster_dcdi_prints_bare_estimate_and_no_ci_keys():
     e = no_ci(Est.from_reps(0.25, [0.25] * 20, n=1), 1)
     res = {"dims": {"m": {}}, "ccs": {}, "dcdi": {"models": {"m": {"dcdi": e}}}, "cpds": {"cpds": {}, "pi": {}}}
     row = [r for r in export_latex.table_main(res, inputs).splitlines() if r.startswith("M ")][0]
-    assert row.split("&")[8].strip() == "0.250"                      # no "[0.250, 0.250]"; DCDI has 3 decimals
+    assert row.split("&")[7].strip() == "0.250"                      # no "[0.250, 0.250]"; DCDI has 3 decimals
+    assert [c.strip() for c in row.rstrip("\\").split("&")[8:]] == ["--", "--", "--"]   # nothing else measured
     V = export_latex.Values()
     V.est("dcdi-m", e)
     assert V.v == {"dcdi-m": "0.25", "dcdi-m-n": "1"}
@@ -240,7 +241,8 @@ def test_table_layouts(run):
     _, paper, _ = run
     res = paper / "results"
     main_rows = _rows(res / "tab_main_body.tex")
-    assert len(main_rows) == 10 and all(r.count("&") == 11 for r in main_rows)
+    # name, S1-S6, DCDI, DCDI with failures counted, steps completed, repair yield per GPU hour (2026-12-18)
+    assert len(main_rows) == 10 and all(r.count("&") == 10 for r in main_rows)
     # models measured on only part of the dimensions show "--" (e.g. Sonnet: E1 only)
     sonnet = next(r for r in main_rows if r.startswith("Claude Sonnet 5.5"))
     assert sonnet.split("&")[3].strip() == "--"
@@ -249,7 +251,8 @@ def test_table_layouts(run):
     assert len(model_rows) == 10                                    # models actually run
     assert "multicolumn{7}" in (res / "tab_models_body.tex").read_text()
     cm_rows = _rows(res / "tab_cmbpe_body.tex")
-    assert len(cm_rows) == 7 and all(r.count("&") == 6 for r in cm_rows)
+    assert len(cm_rows) == 8 and all(r.count("&") == 6 for r in cm_rows)       # + both-orders majority
+    assert any(r.startswith("Majority, both orders") for r in cm_rows)
     assert cm_rows[0].startswith("Claude Sonnet 5.5 (single)")     # panel order follows models.yaml
     assert "\\tbd" not in (res / "tab_main_body.tex").read_text()
 

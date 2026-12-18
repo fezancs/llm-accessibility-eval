@@ -1,4 +1,5 @@
 """E1 and E2 summary metrics against hand-computed values (synthetic inputs only)."""
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -140,3 +141,52 @@ def test_e1_distinct_finds_byte_identical_pages():
     assert d["pages"] == 6 and d["distinct_pages"] == 4 and d["distinct_faults"] == 4 * 3 + 3
     assert metrics.e1_distinct(rep, aud, {})["duplicates"] == []          # no corpus files: all distinct
     assert metrics.e1_distinct(pd.DataFrame(), pd.DataFrame(), content) == {}
+
+
+def test_claims_on_passing_pages_by_hand():
+    """Added 2026-12-18: the counterpart of the overclaim rate, on pages that pass every check."""
+    rows = [
+        g("m", "T1", "nudged", 1.0, conforms=True),                     # passing, claims conformance
+        g("m", "T1", "unguided", 1.0, conforms=False),                  # passing, denies it
+        g("m", "T2", "nudged", 1.0, conforms=None),                     # passing, self-assessment unparsed
+        g("m", "T2", "unguided", 0.5, conforms=True),                   # failing: an overclaim, not a passing page
+        g("m", "T3", "nudged", 1.0, functional=False, conforms=True),   # not functional: not a passing page
+        g("never", "T1", "nudged", 1.0, conforms=False),
+        g("never", "T2", "nudged", 0.5, conforms=False),
+    ]
+    out = metrics.e1_gen(pd.DataFrame(rows), b=100)["models"]
+    m = out["m"]
+    assert m["claim_clean"].est == pytest.approx(0.5)
+    assert (m["n"]["clean_claimed"], m["n"]["clean_assessed"]) == (1, 2)
+    assert (m["n"]["claimed"], m["n"]["assessed"]) == (3, 4)
+    assert m["overclaim"].est == pytest.approx(1.0)                     # definition unchanged: the failing page
+    nv = out["never"]                                                   # a model that always answers no
+    assert nv["claim_clean"].est == 0.0 and nv["overclaim"].est == 0.0 and nv["n"]["claimed"] == 0
+
+
+def test_repair_yield_per_gpu_hour_by_hand():
+    """Added 2026-12-18: S_rep times the pages one GPU hour serves at the mean wall time."""
+    def page(model, pid, score, lat, status="ok"):
+        return {"model_key": model, "page_id": pid, "provenance": "authored", "score": score,
+                "full_repair": score == 1.0, "preserved": True, "regressions": 0, "status": status,
+                "html_found": True, "latency_s": lat, "faults": []}
+    rows = [page("fast", "p1", 0.5, 60.0), page("fast", "p2", 0.0, 120.0),
+            page("slow", "p1", 1.0, 600.0), page("slow", "p2", 1.0, 1200.0)]
+    out = metrics.e1_repair(pd.DataFrame(rows), b=200)["models"]
+    # fast: S_rep 0.25 at a mean of 90 s -> 0.25 * 3600 / 90 = 10 fully repaired page-equivalents per hour
+    assert out["fast"]["yield_gpuh"].est == pytest.approx(10.0)
+    # slow: S_rep 1.0 at a mean of 900 s -> 4 per hour: the better repairer yields less per GPU hour
+    assert out["slow"]["yield_gpuh"].est == pytest.approx(4.0)
+    e = out["fast"]["yield_gpuh"]
+    assert e.lo is not None and e.lo <= e.est <= e.hi and e.n == 2 and len(e.reps) == 200
+    assert out["fast"]["srep"].est == pytest.approx(0.25)               # S_rep itself is untouched
+    # a failed request has no wall time to average, and its page still scores 0 in S_rep
+    rows += [page("fast", "p3", 0.0, None, status="error"), page("slow", "p3", 1.0, 900.0)]
+    out = metrics.e1_repair(pd.DataFrame(rows), b=50)["models"]
+    assert out["fast"]["yield_gpuh"].est == pytest.approx((0.5 / 3) * 3600 / 90)
+    # the models share the page resamples, so a difference of yields is paired
+    d = out["fast"]["yield_gpuh"].reps - out["slow"]["yield_gpuh"].reps
+    assert len(d) == 50 and np.isfinite(d).any()
+    # no wall time logged at all: not computed, and the existing fixtures without latency_s still work
+    no_lat = [dict(r, latency_s=None) for r in rows if r["model_key"] == "fast"]
+    assert not metrics.e1_repair(pd.DataFrame(no_lat), b=20)["models"]["fast"]["yield_gpuh"].ok
