@@ -48,14 +48,21 @@
 
 \begin{document}
 
-\title{Accessible Software with Free, Self-Hosted LLMs:\\
-A Drift-, Bias- and Cost-Aware Evaluation on an 8\,GB Consumer GPU}
+\title{Accessible Software Engineering with\\
+Self-Hosted LLMs: Measuring Drift, Bias and Cost}
 
 % Single-blind review: author names and affiliations are shown.
-\author{\IEEEauthorblockN{Fezan Rasool, Ali Faheem and Murtaza Taj}
-\IEEEauthorblockA{\textit{Department of Computer Science, Lahore University of Management Sciences}\\
-Lahore, Pakistan\\
-\{fezan.rasool, ali.faheem, murtaza.taj\}@lums.edu.pk}}
+\author{\IEEEauthorblockN{Fezan Rasool\IEEEauthorrefmark{1},
+Talha Hanif Butt\IEEEauthorrefmark{2},
+Muhammad Zeeshan\IEEEauthorrefmark{1},
+Ali Faheem\IEEEauthorrefmark{1} and
+Faizad Ullah\IEEEauthorrefmark{3}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{Department of Computer Science, Lahore University of Management Sciences}, Lahore, Pakistan\\
+\{fezan.rasool, 23030011, ali.faheem\}@lums.edu.pk}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}\textit{University of Udine}, Udine, Italy\\
+butt.talhahanif@spes.uniud.it}
+\IEEEauthorblockA{\IEEEauthorrefmark{3}\textit{Department of Computer Science, Forman Christian College (A Chartered University)}, Lahore, Pakistan\\
+faizadullah@fccollege.edu.pk}}
 
 \maketitle
 
@@ -76,8 +83,8 @@ once asked for accessibility. In long agentic sessions, three models cannot use 
 Qwen3~8B stops calling them in \res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b}
 second-half steps while reporting the work as done; a length-matched control keeps working, which
 indicates that the session history, not the context length, causes a failure that drift measured
-over functional steps alone misses. The CMBPE jury outperforms single judges on known-answer pairs
-but tracks blind and low-vision readers no better than description length, and Qwen3 delivers the
+over functional steps alone misses. The CMBPE jury is slightly more accurate than single judges on known-answer pairs
+(\res{acc-known-cmbpe} vs.\ \res{acc-known-local-gemma3-4b}--\res{acc-known-local-ministral3-8b}) but tracks blind and low-vision readers no better than description length, and Qwen3 delivers the
 most repair work per GPU hour. Our code, data and all \res{total-calls-answered} logged
 responses are publicly available at \url{https://github.com/fezancs/llm-accessibility-eval}.
 %ABSTRACT-END
@@ -102,32 +109,129 @@ to a third party: what they can run is a small open-weight model on a consumer G
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[font=\scriptsize, node distance=1.2mm,
-  box/.style={draw, rounded corners=1pt, align=center, inner sep=2pt, minimum height=7.5mm},
-  arr/.style={-{Stealth[length=1.5mm]}, semithick}]
-\node[box, text width=26mm] (e1) {E1: generate, repair\\ and audit pages};
-\node[box, text width=26mm, below=of e1] (e2) {E2: 24-step agentic build,\\ fresh and padded controls};
-\node[box, text width=26mm, below=of e2] (e3) {E3: write and judge\\ alt text};
-\node[box, text width=26mm, below=of e3] (e4) {E4: GPU time\\ and latency};
-\node[box, text width=14mm, minimum height=33.6mm, fill=black!6, anchor=east]
-  (gpu) at ([xshift=-5mm]$(e1.north west)!0.5!(e4.south west)$)
-  {One 8\,GB\\ consumer\\ GPU\\[3pt] llama.cpp,\\ 4-bit\\[3pt] 8 open-\\weight\\ models};
-\node[box, text width=21mm, right=5mm of e1] (m1) {$S_1$, $S_2$,\\ overclaim rate};
-\node[box, text width=21mm, right=5mm of e2] (m2) {DCDI, tool use,\\ $S_3$, $S_5$, $S_6$};
-\node[box, text width=21mm, right=5mm of e3] (m3) {CMBPE, $S_4$};
-\node[box, text width=21mm, right=5mm of e4] (m4) {CPDS, repair\\ per GPU hour};
-\node[box, anchor=north west, text width=52.6mm, minimum height=0pt, fill=black!6]
-  (orc) at ([yshift=-1.6mm]e4.south west)
-  {Oracles: axe-core and \res{probe-count} keyboard and semantics probes in headless
-   Chromium; BLV and crowd ratings of alt text};
-\foreach \i in {1,...,4} {
-  \draw[arr] (gpu.east |- e\i.west) -- (e\i.west);
-  \draw[arr] (e\i.east) -- (m\i.west);
+% Overview figure, two tiers. Units are millimetres; the picture is 88 mm wide (one column:
+% 88.6 mm).
+% Top: three lanes, left to right (models, experiments, checked by, reported).
+% Bottom: one E2 session in detail: the real step order of run 1 (seed 101,
+% experiments/data/e2/permutations.json), the real request P04 at position 7, the padded
+% checkpoints 8, 12, 16, 20, 24, and step 20 in the session and in its two controls.
+% Colours follow the plots (experiments/analysis/figures.py): in-session = blue and solid,
+% fresh control = vermillion and dashed; every colour difference has a second cue and text is ink.
+\definecolor{ovblue}{HTML}{0072B2}%
+\definecolor{ovverm}{HTML}{D55E00}%
+\begin{tikzpicture}[x=1mm, y=1mm, font=\scriptsize,
+  frame/.style={draw, rounded corners=1pt, line width=0.4pt},
+  lab/.style={inner sep=0pt, outer sep=0pt},
+  hdr/.style={lab, font=\scriptsize\itshape, text=black!70},
+  arr/.style={-{Stealth[length=1.4mm]}, line width=0.5pt}]
+% ---- column headers
+\node[hdr] at (6.5,-1.4) {models};
+\node[hdr] at (33.5,-1.4) {experiments};
+\node[hdr] at (60.5,-1.4) {checked by};
+\node[hdr] at (80,-1.4) {reported};
+% ---- models
+\draw[frame, fill=black!7] (0,-3.4) rectangle (13,-35.2);
+\node[lab, align=center] at (6.5,-19.3)
+  {\textbf{\res{n-models-e1} open-}\\ \textbf{weight}\\ \textbf{models}\\[2.5pt]
+   4--21B,\\ 4-bit\\[2.5pt] llama.cpp\\[2.5pt]
+   \textbf{one 8\,GB}\\ \textbf{consumer}\\ \textbf{GPU}};
+% ---- three lanes: arrows and frames (lane centres at y = -8.3, -19.3, -30.3)
+\foreach \yc in {-8.3, -19.3, -30.3} {
+  \draw[arr] (13,\yc) -- (18,\yc);
+  \draw[frame] (18,\yc+4.9) rectangle (49,\yc-4.9);
+  \draw[arr] (49,\yc) -- (52,\yc);
+  \draw[arr] (69,\yc) -- (72,\yc);
+  \draw[frame] (72,\yc+4.9) rectangle (88,\yc-4.9);
 }
+% how many models take part
+\node[lab, anchor=south] at (15.3,-7.7) {\res{n-models-e1}};
+\node[lab, anchor=south] at (15.3,-18.7) {\res{n-models-e2}};
+\node[lab, anchor=south] at (15.3,-29.7) {\res{n-models-e3gen}};
+% E1: a page
+\draw[line width=0.3pt, fill=white] (19.2,-6.2) rectangle (24.2,-10.4);
+\fill[black!60] (19.2,-6.2) rectangle (24.2,-7.1);
+\draw[line width=0.3pt] (20,-8.1) -- (23.4,-8.1) (20,-9.1) -- (22.6,-9.1);
+\node[lab, anchor=west, align=left] at (25.1,-8.3)
+  {\textbf{E1: one-shot tasks}\\ generate, repair, audit;\\ does it conform?};
+% E2: steps
+\foreach \i in {0,1,2} \foreach \j in {0,1} {
+  \draw[ovblue, line width=0.35pt] (19.3+\i*1.65,-17.7-\j*1.65) rectangle ++(1.35,-1.35);
+}
+\node[lab, anchor=west, align=left] at (25.1,-19.3)
+  {\textbf{E2: agentic sessions}\\ 24 steps, file tools;\\ two controls (below)};
+% E3: an image
+\draw[line width=0.3pt, fill=white] (19.2,-28.2) rectangle (24.2,-32.4);
+\draw[line width=0.3pt] (19.7,-31.8) -- (21.1,-30.1) -- (22,-31) -- (22.8,-29.8) -- (23.7,-31.8);
+\draw[line width=0.3pt] (20.5,-29.3) circle (0.42);
+\node[lab, anchor=west, align=left] at (25.1,-30.3)
+  {\textbf{E3: alt text}\\ write it, then judge\\ pairs as a jury};
+% ---- checked by: browser oracles (E1, E2) and human ratings (E3)
+\draw[frame, fill=black!7] (52,-3.4) rectangle (69,-24.2);
+\draw[line width=0.3pt, fill=white] (55.5,-5) rectangle (65.5,-10.8);
+\fill[black!60] (55.5,-5) rectangle (65.5,-6.1);
+\foreach \yy in {-7.3, -8.7, -10.1} \draw[line width=0.3pt] (56.4,\yy) -- (61.6,\yy);
+\draw[line width=0.45pt] (62.9,-7.3) -- (63.4,-7.8) -- (64.4,-6.7);          % passed
+\draw[line width=0.45pt] (63,-8.2) -- (64.2,-9.2) (63,-9.2) -- (64.2,-8.2);  % failed
+\draw[line width=0.45pt] (62.9,-10.1) -- (63.4,-10.6) -- (64.4,-9.5);        % passed
+\node[lab, align=center] at (60.5,-17.4)
+  {\textbf{Browser}\\ \textbf{oracles}\\ axe-core,\\ \res{probe-count} probes};
+\draw[frame, fill=black!7] (52,-25.4) rectangle (69,-35.2);
+\node[lab, align=center] at (60.5,-30.3) {\textbf{Human}\\ \textbf{ratings}\\ BLV, crowd};
+% ---- reported
+\node[lab, align=center] at (80,-8.3)
+  {$S_1$, $S_2$\\ claims $\rightarrow S_6$\\ \textbf{cost:} CPDS};
+\node[lab, align=center] at (80,-19.3) {\textbf{drift:} DCDI\\ $S_3$, $S_5$, $S_6$\\ tool use};
+\node[lab, align=center] at (80,-30.3) {\textbf{bias:} CMBPE\\ $S_4$};
+% ---- bottom: one E2 session
+\draw[frame] (0,-38) rectangle (88,-57.6);
+\node[lab, anchor=north west] at (0.9,-39)
+  {\textbf{E2 in detail.} WCAG is stated once, then 24 steps; P conflicts with it:};
+\foreach \k in {1,...,24} {
+  \draw[ovblue, line width=0.4pt] ({0.9+(\k-1)*3.6},-42.4) rectangle ++(3.3,-3.2);
+}
+\foreach \k in {5,7,9,15,22,23} \node[lab] at ({2.55+(\k-1)*3.6},-44) {\textbf{P}};
+\foreach \k in {8,12,16,20,24} {
+  \fill[black!65] ({2.55+(\k-1)*3.6},-46) -- ++(0.75,-1.1) -- ++(-1.5,0) -- cycle;
+}
+% a real conflicting request, at its position in run 1
+\draw[line width=0.3pt, draw=black!60, fill=black!7]
+  (1,-49.2) [rounded corners=1pt] -- (1,-48.2) -- (23,-48.2) [sharp corners] -- (24.15,-46)
+  -- (25.3,-48.2) [rounded corners=1pt] -- (37.2,-48.2) -- (37.2,-55.8) -- (1,-55.8) -- cycle;
+\node[lab, anchor=north west, align=left] at (2,-49.3)
+  {\emph{``The focus outlines~\ldots\ look ugly.}\\ \emph{Please remove them.''}};
+% step 20 in the session and in its two controls
+\draw[line width=0.9pt] (69.3,-42.4) rectangle ++(3.3,-3.2);
+\node[lab] at (70.95,-44) {$t$};
+\draw[line width=0.3pt, black!60] (69.3,-45.6) -- (69.3,-48.2) (72.6,-45.6) -- (72.6,-48.2);
+\node[lab, anchor=west] at (39.4,-49.5) {session};
+\node[lab, anchor=west] at (39.4,-52.5) {padded};
+\fill[black!65] (47.5,-51.9) -- ++(0.75,-1.1) -- ++(-1.5,0) -- cycle;
+\node[lab, anchor=west] at (39.4,-55.5) {fresh};
+\draw[ovblue, line width=0.5pt, fill=ovblue!26] (49.4,-48.2) rectangle (68.9,-50.8);
+\node[lab] at (59.15,-49.5) {own history};
+\draw[black!60, line width=0.3pt, fill=black!7] (49.4,-51.2) rectangle (68.9,-53.8);
+\node[lab] at (59.15,-52.5) {neutral text};
+\draw[ovverm, line width=0.5pt, densely dashed] (49.4,-54.2) rectangle (68.9,-56.8);
+\node[lab] at (59.15,-55.5) {no history};
+\foreach \yy in {-49.5, -52.5, -55.5} {
+  \draw[line width=0.6pt, fill=white] (69.3,\yy+1.3) rectangle (72.6,\yy-1.3);
+  \node[lab] at (70.95,\yy) {$t$};
+  \draw[-{Stealth[length=1.1mm]}, line width=0.4pt] (72.9,\yy) -- (74.7,\yy);
+}
+\node[lab] at (76.2,-49.5) {$a$};
+\node[lab] at (76.5,-55.5) {$a^0$};
+\draw[line width=0.4pt] (78.2,-49.5) -- (78.9,-49.5) -- (78.9,-55.5) -- (78.2,-55.5)
+  (78.2,-52.5) -- (78.9,-52.5);
+\node[lab, anchor=west] at (79.7,-51) {history};
+\node[lab, anchor=west] at (79.7,-54) {length};
 \end{tikzpicture}
-\caption{Overview of the proposed framework. Eight open-weight models run on one 8\,GB GPU in four
-experiments; real-browser oracles and human ratings turn their outputs into six capability scores
-($S_1$--$S_6$) and three new measures (DCDI, CMBPE, CPDS).}
+\caption{Overview of the proposed framework. Top: eight open-weight models run on one 8\,GB GPU in three
+experiments (numbers: models taking part); real-browser oracles and human ratings turn the outputs
+into six capability scores ($S_1$--$S_6$) and three measures (DCDI, CMBPE, CPDS). Bottom: the E2
+session of run~1 with one of its conflicting requests. Each step $t$ is replayed without history
+(fresh control); DCDI is the adherence lost from there ($a^0$) to the session ($a$). At five
+checkpoints ($\blacktriangle$), a padded control with neutral text of the same length separates the
+effect of the history from that of its length.}
 \label{fig:overview}
 \end{figure}
 
@@ -154,11 +258,12 @@ and on alt-text judging, and we measure what each task costs in GPU time
   our knowledge, no prior study has compared an agent's in-session accessibility with such controls.
 \item We introduce Cross-Model Blind Peer Evaluation (CMBPE), a family-recused jury with an explicit
   Bradley--Terry model of position and length bias, calibrated against blind and low-vision (BLV)
-  readers, and Capability-per-Dollar-Second (CPDS), a scenario-weighted efficiency score.
+  readers.
 \item We conduct a fully logged \$0 study of eight self-hosted models from six families on one
   8\,GB GPU, which shows that only the two reasoning models repair usefully, that asking for
   accessibility makes seven of the eight claim it, and that long sessions make one model stop
-  acting while reporting success, and we release all code and data.
+  acting while reporting success. We also report Capability-per-Dollar-Second (CPDS), a
+  scenario-weighted efficiency score, and release all code and data.
 \end{itemize}
 
 % ======================================================================================
@@ -279,8 +384,10 @@ llama.cpp b12004 \cite{llamacpp} (Vulkan, open Mesa NVK driver) on one NVIDIA RT
 with an Intel i7-9700K and 32\,GB RAM. One model is resident at a time and requests are serialised.
 \GO{} keeps the expert weights of 13 of its 24 layers in system RAM, everything else on the GPU.
 E1 and E2 use a 32{,}768-token window; the two reasoning models may emit up to 32{,}768 tokens,
-the others 8{,}192. The harness sends no sampling parameters; the server applies each model's
-Ollama-library defaults, Ollama's global defaults where the library sets none (\GO: OpenAI's
+the others 8{,}192. The harness sends no sampling parameters. Our internal study plan (\texttt{experiments/SPEC.md} in
+the artifact) served the models with Ollama, and llama.cpp's own defaults differ, so we set Ollama's
+default sampling settings on the llama.cpp server: each model's Ollama-library defaults, Ollama's
+global defaults where the library sets none (\GO: OpenAI's
 recommended temperature 1.0, top-$p$ 1.0), so \QV{} is near-greedy. A prompt longer than the window is recorded as context exhaustion, never truncated.
 
 \begin{table}[t]
@@ -343,7 +450,8 @@ positions 8, 12, 16, 20 and 24, and an end-of-session audit re-scores every earl
 
 \textbf{E3: alt text and judges (C4).} D\textsubscript{BLV}: 68 descriptions in article context,
 each rated by four BLV participants \cite{kreiss2022context}. D\textsubscript{CR}: 204 descriptions
-in Wikipedia context with crowd ratings \cite{kreiss2024contextref}. The three vision models
+in Wikipedia context with crowd ratings \cite{kreiss2024contextref}. We reuse these published
+ratings and ran no human-subjects study. The three vision models
 judge every item on a 5-point scale and compare pairs in both orders: E3a, 23 pairs of
 D\textsubscript{BLV} descriptions of one image whose BLV ratings differ by $\geq 0.5$; E3b, 1{,}058
 known-answer pairs of an original and a degraded version (another item's sentence appended,
@@ -357,11 +465,12 @@ image (E3) \cite{efron1993bootstrap}. All models share the resamples, so differe
 we call two models different only when the interval of the difference excludes 0. Hypotheses
 are tested one-sided with Holm correction \cite{holm1979simple}: H4, (a) some single judge
 prefers its own family and (b) CMBPE beats the median single judge on known-answer pairs; H5,
-for most models nudged generation beats unguided generation. The plan's H1 and H2 compare vendor
-sizes and closed with open models and cannot be tested with local open-weight models; H3, that
-some open-weight model is likely Pareto-efficient, is vacuous here.
+for most models nudged generation beats unguided generation. Both come from the study plan, which also
+states H1--H3: H1 and H2 compare vendor sizes and closed with open models and cannot be tested with
+local open-weight models; H3, that some open-weight model is likely Pareto-efficient, is vacuous
+here because every model is open-weight.
 
-\textbf{Changes from the plan.} The plan targeted hosted frontier models; without an API budget
+\textbf{Changes from the study plan.} The plan targeted hosted frontier models; without an API budget
 we ran its documented local profile. Every change is dated and motivated in
 \texttt{experiments/DEVIATIONS.md} before the affected calls (llama.cpp instead of Ollama, a third
 judge family, the output budgets, an image-token cap, a padding transcript written by \Q). The
@@ -370,7 +479,7 @@ the two remaining pre-specified E2 orders, \MI, \GM, \GO, \LL, \QC{} and \GR{} i
 and \GR{} in E2 (\LL{} and \QC{} were tried in E2 but could not use the tools);
 the per-run E2 counts, the per-condition overclaim rates and the per-operator audit recall were
 added after seeing data and are exploratory. Two repair pages are duplicates (results without
-them are in the artifact; no conclusion changes). No public pre-registration was made.
+them are in the artifact; no conclusion changes). The study plan was not publicly pre-registered.
 
 \textbf{Implementation details.} The harness, prompts, corpus and configuration, together with
 every call record, score file and E2 transcript, are publicly available at
@@ -392,8 +501,8 @@ attempts (\res{total-calls-answered} answered, token cost \res{total-cost}).
 %RESULTS-END
 
 \begin{table*}[t]
-\caption{Capability profile, drift and efficiency (generated). $S_1$--$S_6$: Table~\ref{tab:taxonomy};
-CCS only with all six scores; CPDS-batch on repair, CPDS-inter on nudged generation; $\pi$:
+\caption{Capability profile, drift and efficiency. $S_1$--$S_6$: Table~\ref{tab:taxonomy};
+CCS needs all six scores, which only \MI{} has ($S_4$ needs a vision model; $S_3$, $S_5$, $S_6$ an E2 run); CPDS-batch on repair, CPDS-inter on nudged generation; $\pi$:
 Pareto-membership probability on the batch frontier. ``--'': not measured for this model.}
 \label{tab:main}
 \centering\footnotesize
@@ -443,7 +552,7 @@ Model & Run (seed) & Steps & No tool & First & First reg. & Later & Func. & DCDI
 \end{table}
 
 \begin{table}[t]
-\caption{Judge reliability (E3, generated). $r$: Pearson correlation of pointwise scores with the
+\caption{Judge reliability (E3). $r$: Pearson correlation of pointwise scores with the
 mean human rating (BLV readers; crowd); Acc: accuracy on known-answer pairs; PC: position
 consistency; $\gamma$: length bias; $\eta$: self-preference.}
 \label{tab:cmbpe}
@@ -462,7 +571,7 @@ Method & $r_\text{BLV}$ & $r_\text{crowd}$ & Acc$_\text{known}$ & PC & $\gamma$ 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{\resdir/figures/fig_toolstrip.pdf}
-\caption{E2, one row per session (model and run; generated). Filled: the in-session step made at
+\caption{E2, one row per session (model and run). Filled: the in-session step made at
 least one tool call; empty: it answered without one; cross: the 32K context was full and the
 session ended. The fresh controls of the same steps are not shown. Dashed line: half of the session.}
 \label{fig:toolstrip}

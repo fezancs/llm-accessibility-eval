@@ -19,10 +19,10 @@ judging, and per dollar and second.
 
 ## Paper and results
 
-The paper is *Accessible Software with Free, Self-Hosted LLMs: A Drift-, Bias- and Cost-Aware
-Evaluation on an 8 GB Consumer GPU*, by Fezan Rasool, Ali Faheem and Murtaza Taj (LUMS). It is
-our submission to SE4All 2027, a workshop of ICSE 2027. The tag `se4all-2027-submission` marks
-the submitted version.
+The paper is *Accessible Software Engineering with Self-Hosted LLMs: Measuring Drift, Bias and
+Cost*, by Fezan Rasool (LUMS), Talha Hanif Butt (University of Udine), Muhammad Zeeshan (LUMS),
+Ali Faheem (LUMS) and Faizad Ullah (Forman Christian College). It is our submission to SE4All
+2027, a workshop of ICSE 2027. The tag `se4all-2027-submission` marks the submitted version.
 
 | What | Where |
 |---|---|
