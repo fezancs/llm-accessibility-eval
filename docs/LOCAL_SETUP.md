@@ -142,6 +142,12 @@ experiments/local/serve_llamacpp.sh local-qwen3-8b            # serves on 127.0.
 
 The server listens on Ollama's port, so the harness default `LOCAL_BASE_URL` works unchanged.
 
+**More than one GPU.** llama.cpp spreads a model over every device it finds; the study ran on
+one card. `llama-server --list-devices` prints the device names, and
+`experiments/local/serve_llamacpp.sh <profile> --device <name>` limits the server to one of them
+(`DEVICE=<name>` for `experiments/local/run_history_controls.sh`). A run on a machine other than
+the study's is a deviation to record: see `experiments/RUNBOOK.md`, section 4.
+
 **Watching the GPU.** `nvidia-smi` and NVIDIA's monitoring tools ship with NVIDIA's proprietary
 driver. They do not work on the open NVK/nouveau driver, even though the GPU does all the work.
 Use the bundled monitor instead:

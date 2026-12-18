@@ -1,17 +1,27 @@
 #!/usr/bin/env bash
-# Edited-history controls for E2 on the study machine (added 2026-12-18 after the SE4ALL reviews;
-# exploratory). For every padded checkpoint a session completed, the step is replayed from S_{t-1}
-# with the session's own history minus its pressure steps (arm no_pressure) or minus the steps it
-# ended without a tool call (arm no_idle). Method and outputs: harness/e2_history_controls.py.
+# Edited-history controls for E2 (added 2026-12-18 after the SE4ALL reviews; exploratory). For
+# every padded checkpoint a session completed, the step is replayed from S_{t-1} with the
+# session's own history: whole (arm same_history, the reference), minus its pressure steps (arm
+# no_pressure) or minus the steps it ended without a tool call (arm no_idle). Method and outputs:
+# harness/e2_history_controls.py. Run the three arms in one go: the reference has to come from
+# the same machine and server as the arms it is compared with.
 #
-#   bash experiments/local/run_history_controls.sh --dry-run    # plan and checks; starts and writes nothing
+#   bash experiments/local/run_history_controls.sh --dry-run    # plan and checks; loads no model, writes nothing
 #   nohup setsid bash experiments/local/run_history_controls.sh > /dev/null 2>&1 &
 #   tail -f experiments/runs/local_pipeline/pipeline.log
 #
-# Defaults (override in the environment): MODEL=local-qwen3-8b  RUNS=0,1,2  ARMS=no_pressure,no_idle
+# Defaults (override in the environment): MODEL=local-qwen3-8b  RUNS=0,1,2
+#   ARMS=same_history,no_pressure,no_idle
 #   PROFILE      server profile of local/serve_llamacpp.sh (default: the E2 profile of MODEL)
+#   DEVICE       the device the server may use (llama-server --device), by its name in the device
+#                list the dry run prints. Unset, llama.cpp spreads the model over every device it
+#                finds. The study ran on one card: set DEVICE on a machine with more than one.
 #   LLAMA_SERVER, MODELS_DIR   as in local/serve_llamacpp.sh
 #   LOCAL_LOG_DIR ($HOME/opt/logs)   SKIP_SHA=1 skips the GGUF checksum   NO_EVAL=1 leaves rows unscored
+#
+# The machine need not be the study's (RUNBOOK.md, section 4): every start of the server writes
+# runs/local_pipeline/histctl_<model>.machine.json (local/machine_record.py) with the cards, the
+# driver and the llama.cpp build that make the calls.
 #
 # A run stops any llama-server on port 11434, loads MODEL, makes the calls and scores the rows
 # (the server stays up while scoring, as in local/run_local.sh), then stops the server. Like
@@ -27,7 +37,8 @@ STATE="$EXP/runs/local_pipeline"
 LOGS=${LOCAL_LOG_DIR:-$HOME/opt/logs}
 MODEL=${MODEL:-local-qwen3-8b}
 RUNS=${RUNS:-0,1,2}
-ARMS=${ARMS:-no_pressure,no_idle}
+ARMS=${ARMS:-same_history,no_pressure,no_idle}
+DEVICE=${DEVICE:-}
 LLAMA_SERVER=${LLAMA_SERVER:-$HOME/opt/llama.cpp/llama-b12004/llama-server}
 MODELS_DIR=${MODELS_DIR:-$HOME/models}
 case "$MODEL" in                        # E2 ran these two on their text-only 32K profiles
@@ -39,6 +50,7 @@ PROFILE=${PROFILE:-$DEFAULT_PROFILE}
 DONE="$STATE/histctl_$MODEL.done"
 NAME="histctl_$MODEL"
 SERVER_PID=
+LOG_FROM=0
 DRY=0
 case "${1:-}" in
   --dry-run) DRY=1 ;;
@@ -113,9 +125,11 @@ kill_server() {  # the server this script started, and any other llama-server on
   sleep 5
 }
 
-launch() {    # start PROFILE and wait until it serves ALIAS (up to 6 minutes)
+launch() {    # start PROFILE (on DEVICE, if set) and wait until it serves ALIAS (up to 6 minutes)
   kill_server
-  nohup bash "$SERVE" "$PROFILE" >> "$LOGS/server_$PROFILE.log" 2>&1 &
+  LOG_FROM=0                                    # where this start begins in the server log
+  [ -f "$LOGS/server_$PROFILE.log" ] && LOG_FROM=$(wc -l < "$LOGS/server_$PROFILE.log")
+  nohup bash "$SERVE" "$PROFILE" ${DEVICE:+--device "$DEVICE"} >> "$LOGS/server_$PROFILE.log" 2>&1 &
   SERVER_PID=$!                                 # the serve script execs llama-server: same pid
   for _ in $(seq 1 120); do
     healthy "$ALIAS" && return 0
@@ -123,6 +137,18 @@ launch() {    # start PROFILE and wait until it serves ALIAS (up to 6 minutes)
     sleep 3
   done
   return 1
+}
+
+record_machine() {   # which cards, driver and llama.cpp build serve this start; never stops the run
+  if "$PY" "$EXP/local/machine_record.py" --out "$STATE/$NAME.machine.json" --llama-server "$LLAMA_SERVER" \
+       --profile "$PROFILE" ${DEVICE:+--device "$DEVICE"} --alias "$ALIAS" \
+       --server-log "$LOGS/server_$PROFILE.log" --server-log-from "$LOG_FROM" >> "$LOGS/$NAME.log" 2>&1
+  then log "machine record: runs/local_pipeline/$NAME.machine.json"
+  else log "machine record: not written (see $LOGS/$NAME.log)"; fi
+}
+
+device_names() {   # names in the output of llama-server --list-devices, one per line ("Vulkan0", "CUDA1", ...)
+  "$LLAMA_SERVER" --list-devices 2>/dev/null | sed -n 's/^[[:space:]]*\([A-Za-z_][A-Za-z_]*[0-9][0-9]*\):.*/\1/p'
 }
 
 # ------------------------------------------------------------------ checks (no model call)
@@ -144,7 +170,25 @@ checks() {
   else ok "no other local pipeline is running"; fi
   if grep -q "^  $PROFILE)" "$SERVE" 2>/dev/null; then ok "server profile $PROFILE in local/serve_llamacpp.sh"
   else bad "server profile $PROFILE in local/serve_llamacpp.sh (set PROFILE)"; fi
-  if [ -x "$LLAMA_SERVER" ]; then ok "llama-server $LLAMA_SERVER"; else bad "llama-server at $LLAMA_SERVER (set LLAMA_SERVER)"; fi
+  if [ -x "$LLAMA_SERVER" ]; then
+    ok "llama-server $LLAMA_SERVER"
+    local names n d
+    names=$(device_names)
+    n=$(printf '%s' "$names" | grep -c . || true)
+    if [ "$n" -gt 0 ]; then
+      note "devices llama-server can use ($n):"
+      "$LLAMA_SERVER" --list-devices 2>/dev/null | grep -E '^[[:space:]]*[A-Za-z_]+[0-9]+:' | sed 's/^[[:space:]]*/             /'
+    else note "no device name read from 'llama-server --list-devices'; run it by hand to see what the server can use"; fi
+    if [ -n "$DEVICE" ]; then
+      for d in ${DEVICE//,/ }; do
+        if [ "$n" -eq 0 ]; then note "DEVICE=$d could not be checked against the device list"
+        elif printf '%s\n' "$names" | grep -qxF -- "$d"; then ok "the server will be limited to $d (--device)"
+        else bad "DEVICE=$d is not in the device list above"; fi
+      done
+    elif [ "$n" -gt 1 ]; then
+      note "DEVICE is not set: llama.cpp will spread the model over these $n devices. The study ran on one card; set DEVICE=<name>"
+    fi
+  else bad "llama-server at $LLAMA_SERVER (set LLAMA_SERVER)"; fi
   if [ -n "$GGUF" ] && [ -f "$MODELS_DIR/$GGUF" ]; then
     if [ "${SKIP_SHA:-0}" = 1 ] || [ -z "$SHA" ]; then ok "model file $MODELS_DIR/$GGUF (checksum not checked)"
     elif [ "$(sha256sum "$MODELS_DIR/$GGUF" | cut -d' ' -f1)" = "$SHA" ]; then ok "model file $MODELS_DIR/$GGUF (sha256 as pinned)"
@@ -176,12 +220,13 @@ if [ -e "$DONE" ]; then echo "$(basename "$DONE") exists: already done (delete i
 # ------------------------------------------------------------------ run
 mkdir -p "$STATE" "$LOGS"
 trap 'kill_server' EXIT
-log "history controls start (pid $$): $MODEL runs $RUNS arms $ARMS"
+log "history controls start (pid $$): $MODEL runs $RUNS arms $ARMS device ${DEVICE:-not set}"
 RC=1
 for k in 1 2 3 4; do
   if ! healthy "$ALIAS" || [ $k -eq 1 ]; then
     log "server: start $PROFILE"
     if ! launch; then log "server: $PROFILE failed to start (see $LOGS/server_$PROFILE.log)"; sleep 60; continue; fi
+    record_machine
   fi
   since=$(date -u +%Y-%m-%dT%H:%M:%S)
   t0=$(date +%s)
@@ -197,8 +242,9 @@ done
 if [ $RC -eq 0 ]; then
   log "history controls done: runs/e2/scores/steps_history_controls.jsonl"
   echo "Result files: experiments/runs/e2/scores/steps_history_controls.jsonl (+ .meta.json when scored),"
-  echo "the new lines of experiments/runs/e2/calls.jsonl and experiments/runs/local_pipeline/. Raw responses"
-  echo "are under experiments/runs/e2/raw/ (not in git). Commit and push them yourself; this script does not."
+  echo "the new lines of experiments/runs/e2/calls.jsonl and experiments/runs/local_pipeline/, which holds"
+  echo "$NAME.machine.json (the machine that made the calls). Raw responses are under"
+  echo "experiments/runs/e2/raw/ (not in git). Commit and push them yourself; this script does not."
 else
   log "history controls: not done after 4 passes (see $LOGS/$NAME.log)"
 fi
