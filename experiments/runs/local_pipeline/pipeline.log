@@ -305,3 +305,9 @@
 2026-11-17T08:05:05+05:00 committed: partial extension (failed: check_ll e2pilot_ll e2pilot_ll e2pilot_qc; see runs/local_pipeline/pipeline.log)
 2026-11-17T08:05:09+05:00 pushed to origin/se4all-2027
 2026-11-17T08:05:09+05:00 pipeline end
+2026-12-18T20:11:24+05:00 history controls start (pid 207484): local-qwen3-8b runs 0,1,2 arms same_history,no_pressure,no_idle device Vulkan1
+2026-12-18T20:11:24+05:00 server: start local-qwen3-8b
+2026-12-18T20:11:32+05:00 machine record: runs/local_pipeline/histctl_local-qwen3-8b.machine.json
+2026-12-18T20:11:32+05:00 start histctl_local-qwen3-8b.pass1: -m harness.e2_history_controls --models local-qwen3-8b --runs 0,1,2 --arms same_history,no_pressure,no_idle
+2026-12-18T20:52:35+05:00 end   histctl_local-qwen3-8b.pass1 rc=0 (41 min); step_errors since 2026-12-18T15:11:32: 59 requests, 0 failed
+2026-12-18T20:52:35+05:00 history controls done: runs/e2/scores/steps_history_controls.jsonl
