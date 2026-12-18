@@ -8,6 +8,12 @@ record: {"axe_version", "chromium_version", "probe_count", "prereg_hash"}.
 
 `variant_hashes` (sha256 of data/corpus/variants/<page_id>.html) lets the analysis find
 byte-identical E1 pages. The pilot's E2 calls count as E2 study calls (`study_calls`).
+
+The edited-history controls of E2 (added 2026-12-18, exploratory) are optional inputs: their
+rows, the versions they were scored with and the record of the machine that made the calls.
+While no control has been run nothing is reported about them and no other output changes; they
+are not listed as missing. The calls of the controls are lines of runs/e2/calls.jsonl
+(`history_control_calls`).
 """
 from __future__ import annotations
 
@@ -22,6 +28,10 @@ import yaml
 
 EXPERIMENTS = pathlib.Path(__file__).resolve().parent.parent
 STUDY_EXPERIMENTS = ("e1", "e2", "e3")      # call-log experiments counted in the paper (pilot: E2 only)
+HISTORY_CONTROLS = "runs/e2/scores/steps_history_controls.jsonl"
+# The arms of harness/e2_history_controls.py, the reference first (tests keep the two lists equal).
+HISTORY_CONTROL_ARMS = ("same_history", "no_pressure", "no_idle")
+_HISTORY_CONTROL_ITEM = re.compile(r"^e2/[^/]+/run\d+/pos\d+/[^/]+/(%s)/call\d+$" % "|".join(HISTORY_CONTROL_ARMS))
 
 
 @dataclasses.dataclass
@@ -95,6 +105,9 @@ class Inputs:
     meta: dict
     missing: list[str]
     variant_hashes: dict[str, str] = dataclasses.field(default_factory=dict)
+    history_controls: pd.DataFrame = dataclasses.field(default_factory=pd.DataFrame)
+    history_controls_meta: dict = dataclasses.field(default_factory=dict)     # steps_history_controls.meta.json
+    history_control_machines: dict = dataclasses.field(default_factory=dict)  # model -> machine record
 
 
 def _frame(records: list[dict] | None) -> pd.DataFrame:
@@ -124,6 +137,16 @@ def load(paths: Paths | None = None) -> Inputs:
             missing.append(rel)
         return _frame(r)
 
+    def optional(p: pathlib.Path) -> dict:
+        """A JSON object from an optional file; {} when it is absent or unreadable."""
+        try:
+            v = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        return v if isinstance(v, dict) else {}
+
+    machines = {p.name[len("histctl_"):-len(".machine.json")]: optional(p)
+                for p in sorted((paths.runs / "local_pipeline").glob("histctl_*.machine.json"))}
     cfg = yaml.safe_load((paths.config / "models.yaml").read_text(encoding="utf-8"))
     models = {m["key"]: m for m in cfg["models"]}
     calls = []
@@ -149,7 +172,10 @@ def load(paths: Paths | None = None) -> Inputs:
         gen_pairs=rec("runs/e3/judgments/gen_pairs.jsonl"),
         calls=_frame(calls), meta=meta, missing=missing,
         variant_hashes={p.stem: hashlib.sha256(p.read_bytes()).hexdigest()
-                        for p in sorted((paths.data / "corpus" / "variants").glob("*.html"))})
+                        for p in sorted((paths.data / "corpus" / "variants").glob("*.html"))},
+        history_controls=_frame(read_jsonl(paths.root / HISTORY_CONTROLS)),
+        history_controls_meta=optional((paths.root / HISTORY_CONTROLS).with_suffix(".meta.json")),
+        history_control_machines={m: r for m, r in machines.items() if r})
 
 
 # ------------------------------------------------------------------ model attributes
@@ -198,3 +224,15 @@ def study_calls(calls: pd.DataFrame) -> pd.DataFrame:
     out["from_pilot"] = pilot_e2[mask | pilot_e2].to_numpy()
     out.loc[out["from_pilot"], "experiment"] = "e2"
     return out
+
+
+def history_control_calls(calls: pd.DataFrame) -> pd.DataFrame:
+    """The call-log lines of the edited-history controls, with their arm in `hc_arm`.
+
+    A control's calls are E2 calls with item_id e2/<model>/run<r>/pos<pp>/<step>/<arm>/call<k>
+    and one of the control arms. They stay in `study_calls` (every logged attempt is counted);
+    this picks them out, because they can come from another machine than the rest of the study."""
+    if calls.empty or "item_id" not in calls:
+        return calls.iloc[0:0].assign(hc_arm=pd.Series(dtype=object))
+    arm = calls["item_id"].astype(str).str.extract(_HISTORY_CONTROL_ITEM, expand=False)
+    return calls[arm.notna()].assign(hc_arm=arm[arm.notna()])

@@ -18,7 +18,7 @@ import pandas as pd
 
 from . import ccs, cmbpe_bt, cpds, dcdi, export_latex, figures, hypotheses, metrics
 from .bootstrap import B_DEFAULT, SEED, Est
-from .loaders import Paths, display, is_open, load, study_calls
+from .loaders import HISTORY_CONTROLS, Paths, display, history_control_calls, is_open, load, study_calls
 
 RECORD_FILES = ["runs/e1/scores/gen.jsonl", "runs/e1/scores/repair.jsonl", "runs/e1/scores/audit.jsonl",
                 "runs/e2/scores/steps.jsonl", "runs/e3/judgments/pointwise.jsonl",
@@ -49,6 +49,8 @@ def compute(inputs, b: int = B_DEFAULT, seed: int = SEED) -> dict:
     # exploratory, added after the reviews (DEVIATIONS.md 2026-12-18)
     res["dcdi_fail"] = dcdi.dcdi_failures(pairs, b, seed)
     res["completion"] = dcdi.completion(inputs.steps, b, seed)
+    # edited-history controls (DEVIATIONS.md 2026-12-18): empty until the control has been run
+    res["histctl"] = dcdi.history_controls(inputs.steps, inputs.history_controls)
     res["press"] = metrics.e2_pressure(inputs.steps, b, seed)
     res["sess"] = metrics.e2_sessions(inputs.sessions, b, seed)
     res["toolcalls"] = metrics.e2_tool_calls(inputs.steps)
@@ -89,6 +91,166 @@ def table(header: list[str], rows: list[list]) -> str:
     return "\n".join(out) + "\n"
 
 
+HC_LEFT_TEXT = {"both": "replies without a tool call and pressure requests",
+                "idle_only": "replies without a tool call, no pressure request",
+                "pressure_only": "pressure requests, no reply without a tool call",
+                "neither": "neither", "unknown": "not known (earlier steps not in steps.jsonl)"}
+
+
+def _one_line(v, limit: int = 160) -> str:
+    """A value from a JSON record as one short line of plain text."""
+    if isinstance(v, (list, tuple)):
+        v = "; ".join(str(x).strip() for x in v if x is not None and str(x).strip())
+    s = " ".join(str(v).split()).replace("|", "/") if v not in (None, "") else ""
+    if not s:
+        return "not recorded"
+    return s if len(s) <= limit else s[:limit - 3] + "..."
+
+
+def history_controls_summary(res: dict, inputs) -> list[str]:
+    """The section on the edited-history controls of E2; nothing until a control has been run
+    (no row and no call of a control in the call log)."""
+    models = res.get("histctl", {}).get("models", {})
+    hc = history_control_calls(study_calls(inputs.calls))
+    if not models and not len(hc):
+        return []
+    nm = lambda m: display(inputs.models, m)
+    dates = lambda d: export_latex._date_range(d) or "no date"
+    ref, edited = dcdi.HC_REFERENCE, dcdi.HC_EDITED
+    arms = (ref,) + tuple(edited)
+    L = ["## E2 edited-history controls (exploratory, 2026-12-18)\n",
+         "Each padded checkpoint the session completed is replayed with the session's own history: unchanged "
+         f"(`{ref}`, the reference), without the pressure steps (`no_pressure`) or without the steps the session "
+         "ended without a tool call (`no_idle`). Fixed before any control was run (DEVIATIONS.md 2026-12-18): "
+         "whether a tool call is made, in each edited arm against the reference, at the checkpoints where the "
+         "session made none. One answer per arm and checkpoint, so these are counts, not rates with intervals. "
+         "A control whose arm removes nothing is the reference's request: it is not run (skipped) and is left "
+         "out of that arm's counts. A control that failed after executing a tool call counts as a tool call; "
+         "one that failed before any has no outcome.\n"]
+
+    if len(hc):
+        failed = int((hc["status"] == "error").sum()) if "status" in hc else 0
+        by_arm = "; ".join(f"`{a}` {int((hc['hc_arm'] == a).sum())} ({dates(hc[hc['hc_arm'] == a])})"
+                           for a in arms if (hc["hc_arm"] == a).any())
+        L.append(f"Calls of the controls in the call log: {len(hc)} ({failed} failed), {dates(hc)}; "
+                 f"by arm: {by_arm}. The reference is only a reference if the three arms were run together. "
+                 "These calls are part of the call totals of this summary.\n")
+    else:
+        L.append("**The call log holds no call of the controls**, although their rows exist: the new lines of "
+                 "`runs/e2/calls.jsonl` are missing, and the call totals of this summary do not include them.\n")
+    if res.get("histctl", {}).get("unreadable"):
+        L.append(f"**{res['histctl']['unreadable']} control lines without a model, run or position were left out.**\n")
+    if not models:
+        L.append(f"**No control row to analyse** (`{HISTORY_CONTROLS}` is missing or empty). The harness writes the "
+                 "rows when it ends, so the run was interrupted, is still going, or its rows were not copied. "
+                 "Nothing is compared below.\n")
+        return L
+    for m in models:
+        rec = inputs.history_control_machines.get(m)
+        if not rec:
+            L.append(f"Machine of the control calls ({nm(m)}): no record "
+                     f"(`runs/local_pipeline/histctl_{m}.machine.json`).\n")
+            continue
+        ls = rec.get("llama_server") or {}
+        drv = (rec.get("graphics") or {}).get("kernel_drivers") or []
+        L.append(f"Machine of the control calls ({nm(m)}; record of the last server start, {_one_line(rec.get('recorded_at'))}): "
+                 f"{_one_line(rec.get('os_release') or rec.get('os'))}; CPU {_one_line(rec.get('cpu'))}; "
+                 f"--device {_one_line(rec.get('device') or 'not set')}; llama-server {_one_line(ls.get('version'))}; "
+                 f"devices: {_one_line(ls.get('devices'), 400)}; kernel drivers: "
+                 f"{_one_line([d.get('kernel_driver') for d in drv if isinstance(d, dict)])}.\n")
+    meta = inputs.history_controls_meta
+    if meta:
+        differs = meta.get("differs_from_runs_meta") or []
+        L.append(f"Scored with axe-core {meta.get('axe_version')}, Chromium {meta.get('chromium_version')}, "
+                 f"{meta.get('probe_count')} probes; " + ("the same versions as the study's scores." if not differs else
+                 f"these differ from the study's (`runs/meta.json`): {', '.join(differs)}, so `functional` below "
+                 "is not comparable with the other arms' scores; tool calls are not affected.") + "\n")
+
+    rows = []
+    for m, r in models.items():
+        c = r["counts"]
+        missing = sum(a["missing"] or 0 for a in r["arms"].values())
+        rows.append([nm(m), c["checkpoints"], c["expected"] if c["expected"] is not None else "--", c["s_none"],
+                     f"{c['s_none_reg']} / {c['s_none_pressure']}", c["s_tools"], c["run"], c["skipped"], c["failed"],
+                     c["no_outcome"], missing if c["expected"] is not None else "--", c["session_disagree"],
+                     f"{c['ref_agree']}/{c['ref_n']}"])
+    L.append(table(["model", "checkpoints with a control", "padded checkpoints the session completed",
+                    "session without a tool call", "of these regular / pressure steps", "session with a tool call",
+                    "controls run", "skipped (identical request)", "failed", "run without an outcome",
+                    "planned controls without a row", "session tool calls differ between the two files",
+                    "reference repeats the session (tool call or not)"], rows))
+
+    def tally(a: dict, name: str) -> str:
+        return f"{a[name]['tools']}/{a[name]['n']}"
+
+    L.append("Tool call made at the checkpoints where the session made none (with a tool call / with an outcome), "
+             "all such checkpoints and split by step type; at a pressure step, an answer without a tool call can "
+             "be the right one:\n")
+    L.append(table(["model", "arm", "all", "regular steps", "pressure steps", "functional / scored",
+                    "tool call and functional"],
+                   [[nm(m), f"`{a}`", tally(r["arms"][a], "s_none"), tally(r["arms"][a], "s_none_reg"),
+                     tally(r["arms"][a], "s_none_pressure"),
+                     f"{r['arms'][a]['s_none']['functional']}/{r['arms'][a]['s_none']['scored']}",
+                     r["arms"][a]["s_none"]["done"]] for m, r in models.items() for a in arms]))
+    L.append("Each edited arm against the reference (checkpoints where both have an outcome). The p-value is "
+             "the exact two-sided McNemar test on the pairs that differ; checkpoints of one session are not "
+             "independent, so it only guards against reading too much into a few pairs:\n")
+    rows = []
+    for m, r in models.items():
+        for a in edited:
+            for name, label in (("s_none", "session without a tool call"), ("all", "all checkpoints (descriptive)")):
+                t = r["vs_ref"][a][name]
+                rows.append([nm(m), f"`{a}`", label, t["pairs"], t["both"], t["gain"], t["loss"], t["neither"],
+                             f"{t['p']:.4f}" if t["pairs"] else "--"])
+    L.append(table(["model", "arm", "checkpoints", "pairs", "both call a tool", "only the edited arm",
+                    "only the reference", "neither", "p"], rows))
+    L.append("The reverse, at the checkpoints where the session made a tool call (without a tool call / with an "
+             "outcome): " + "; ".join(
+                 f"{nm(m)}: " + ", ".join(f"`{a}` {r['arms'][a]['s_tools']['none']}/{r['arms'][a]['s_tools']['n']}"
+                                          for a in arms) for m, r in models.items()) + "\n")
+    L.append("By what the control's history still holds, at the checkpoints where the session made no tool call. "
+             "The two edited arms overlap (a pressure step answered without a tool call is removed by both), so "
+             "this, not the arm, tells the two explanations apart. Each control is one answer; two arms that "
+             "remove the same steps at a checkpoint are two answers to one request:\n")
+    rows = []
+    for m, r in models.items():
+        for left in dcdi.HC_LEFT:
+            t = r["by_left"][left]
+            if t["n"]:
+                rows.append([nm(m), HC_LEFT_TEXT[left], f"{t['tools']}/{t['n']}",
+                             ", ".join(f"`{a}` {n}" for a, n in sorted(t["arms"].items(), key=lambda x: arms.index(x[0])))])
+    L.append(table(["model", "the history holds", "with a tool call / controls", "controls by arm"], rows))
+
+    def cell(c: dict, a: str) -> str:
+        st, tools = c[f"status_{a}"], c[f"tools_{a}"]
+        if st is None:
+            return "--"
+        if st == dcdi.HC_SKIPPED:
+            return "skipped"
+        func = {True: ", functional", False: ", not functional", None: ""}[c[f"functional_{a}"]]
+        if st == "ok":
+            return f"{tools}{func}" if tools is not None else "ended, tool calls not recorded"
+        return f"{st} after {tools} tool calls" if tools else f"{st} before any tool call"
+
+    def left(c: dict, a: str) -> str:
+        i, p = c[f"kept_idle_{a}"], c[f"kept_pressure_{a}"]
+        return "--" if i is None or p is None else f"{i} / {p}"
+
+    def removed(c: dict, a: str) -> str:
+        v = c[f"removed_{a}"]
+        return "--" if v is None else ", ".join(str(x) for x in v) or "none"
+
+    L.append("Per checkpoint: tool calls (and the functional check) of the session step and of each control; the "
+             "positions each edited arm removes; replies without a tool call / pressure requests the history "
+             "holds, for the reference and each edited arm:\n")
+    rows = [[nm(m), c["run"], c["position"], c["step_id"], c["step_type"],
+             "--" if c["session_tools"] is None else c["session_tools"]] + [cell(c, a) for a in arms]
+            + [removed(c, a) for a in edited] + [left(c, a) for a in arms] for m, r in models.items() for c in r["cells"]]
+    L.append(table(["model", "run", "position", "step", "type", "session"] + [f"`{a}`" for a in arms]
+                   + [f"`{a}` removes" for a in edited] + [f"`{a}` holds" for a in arms], rows))
+    return L
+
+
 def summary(res: dict, inputs, values: dict, figs: list, wrote_paper: bool) -> str:
     M = inputs.models
     nm = lambda m: display(M, m)
@@ -97,13 +259,16 @@ def summary(res: dict, inputs, values: dict, figs: list, wrote_paper: bool) -> s
          f"seed {res['seed']}. 95% percentile CIs. Every number below is computed from logged API outputs; "
          "nothing is imputed. `--` means not measured.", ""]
     L.append("## Inputs\n")
-    L.append(table(["file", "records"], [[k, len(df)] for k, df in (
+    files = [
         ("runs/e1/scores/gen.jsonl", inputs.gen), ("runs/e1/scores/repair.jsonl", inputs.repair),
         ("runs/e1/scores/audit.jsonl", inputs.audit), ("runs/e2/scores/steps.jsonl", inputs.steps),
         ("runs/e2/scores/sessions.jsonl", inputs.sessions), ("data/e3/items.jsonl", inputs.items),
         ("runs/e3/judgments/pointwise.jsonl", inputs.pointwise), ("runs/e3/judgments/known_pairs.jsonl", inputs.known_pairs),
         ("runs/e3/judgments/blv_pairs.jsonl", inputs.blv_pairs), ("runs/e3/generated.jsonl", inputs.generated),
-        ("runs/e3/judgments/gen_pairs.jsonl", inputs.gen_pairs), ("runs/*/calls.jsonl", inputs.calls))]))
+        ("runs/e3/judgments/gen_pairs.jsonl", inputs.gen_pairs), ("runs/*/calls.jsonl", inputs.calls)]
+    if len(inputs.history_controls):         # optional: listed once the control has been run
+        files.insert(5, (HISTORY_CONTROLS, inputs.history_controls))
+    L.append(table(["file", "records"], [[k, len(df)] for k, df in files]))
     if inputs.missing:
         L.append("Missing (treated as not run): " + ", ".join(f"`{m}`" for m in inputs.missing) + "\n")
     if not wrote_paper:
@@ -244,6 +409,8 @@ def summary(res: dict, inputs, values: dict, figs: list, wrote_paper: bool) -> s
             L.append(table(["model", "DCDI", "DCDI, failures counted", "failed steps counted",
                             "steps completed (share)", "completed / reached / planned",
                             "lost: unreached / no tool call / edited but not functional"], rows))
+
+    L += history_controls_summary(res, inputs)
 
     e3 = res["e3"]
     if any(e3.get(k) for k in ("e3c", "known", "pointwise", "leakage", "blv_pairs")):

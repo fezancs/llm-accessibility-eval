@@ -18,6 +18,8 @@ Hardware (study experiments e1, e2, e3; successful calls of the local models):
 - decode-tps-e1-<m>, prompt-tps-e1-<m>, vram-mib-e1-<m>: the same over E1 calls (VRAM: samples
   of E1 pipeline steps) only, so that all E1 models are compared on text prompts at the same
   32,768-token window (added 2026-11-15).
+- The calls of the E2 edited-history controls (harness/e2_history_controls.py) are left out of
+  these speeds: they may come from another machine than the study's (DEVIATIONS.md 2026-12-18).
 E1 diagnostics (first attempt of each request; JSON retries excluded):
 - capped-<family>-<m>: share of requests whose answer stopped at the output-token cap
   (families: gen, selfassess, repair, audit);
@@ -51,6 +53,8 @@ EXP = pathlib.Path(__file__).resolve().parent.parent
 RUNS = EXP / "runs"
 STUDY = ("e1", "e2", "e3")
 FAMILIES = ("gen", "selfassess", "repair", "audit")
+# a call of an edited-history control: the pattern of analysis/loaders.py (tests keep the two equal)
+HISTORY_CONTROL_ITEM = re.compile(r"^e2/[^/]+/run\d+/pos\d+/[^/]+/(same_history|no_pressure|no_idle)/call\d+$")
 
 
 def norm(html: str) -> str:
@@ -75,6 +79,8 @@ def main() -> int:
             r = json.loads(line)
             if r.get("provider") != "local" or r.get("status") != "ok":
                 continue
+            if HISTORY_CONTROL_ITEM.match(str(r.get("item_id"))):
+                continue                                # not served by the study machine: no speed from it
             m = r["model_key"]
             out, total, ttft = r.get("output_tokens") or 0, r.get("total_s"), r.get("ttft_s")
             if out >= 64 and total and ttft is not None and total - ttft > 0:

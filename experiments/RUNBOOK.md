@@ -126,21 +126,59 @@ each other. Keep what reaches the model the same and write down what differs:
 2. Run the dry run. It lists the devices llama-server can use. With more than one card, choose
    one by the name in that list and put `DEVICE=<name>` in front of both commands above.
    Without it llama.cpp spreads the model over every card, and the study ran on one.
-3. Before the first call, add the computer to the first 2026-12-18 row of DEVIATIONS.md: its
-   cards, driver, operating system and llama.cpp build. Each start of the server writes the
-   same facts to `runs/local_pipeline/histctl_<model>.machine.json`.
+3. Before the first call, add the computer to DEVIATIONS.md, in the 2026-12-18 row "Edited-history
+   controls: a reference arm added and a second machine allowed": its cards, driver, operating
+   system and llama.cpp build. Each start of the server writes the same facts to
+   `runs/local_pipeline/histctl_<model>.machine.json`.
 4. Keep the latencies of these rows apart from the cost numbers in the paper: they come from
    another card.
 
-The rows go to `runs/e2/scores/steps_history_controls.jsonl` (harness/SCHEMAS.md). The analysis
-does not read this file yet. After the run: commit the new rows, the call log and the machine
-record, add the comparison to `analysis/dcdi.py` (tool call made or not in `no_pressure` and in
-`no_idle` against `same_history`, at the checkpoints where the session made none) and only then
-put a number into the paper. The new calls count as E2 calls, so the totals and run dates in
-the paper change.
+The rows go to `runs/e2/scores/steps_history_controls.jsonl` (harness/SCHEMAS.md).
+
+**After the run.** The comparison was written before any control was run
+(`analysis/dcdi.py`, `history_controls`; DEVIATIONS.md, 2026-12-18). Until a control has been
+run (no row and no call of a control in the call log) the analysis reports nothing about the
+controls and every other output stays as it is.
+
+1. Commit the new rows, their `.meta.json`, the new lines of `runs/e2/calls.jsonl` and
+   `runs/local_pipeline/histctl_<model>.machine.json`.
+2. Regenerate the results as in the README (`analysis.run_all`, then `local/extra_values.py`).
+3. Read the section "E2 edited-history controls" of `results/local-run-2026-11/summary.md`
+   first. It says which machine made the calls, whether all three arms were run on the same
+   day, how many controls were run, skipped or failed, and, per checkpoint, what every arm did.
+4. The fixed comparison is the table "Each edited arm against the reference", rows "session
+   without a tool call". The two edited arms overlap, so read it together with the table "By
+   what the control's history still holds": only `no_pressure` controls that still hold replies
+   without a tool call, and `no_idle` controls that still hold pressure requests, separate the
+   two explanations (5 and 3 controls in the plan for `local-qwen3-8b`).
+5. Numbers for the paper are the `e2-hc-...` keys of `values.tex` (counts; listed in
+   `analysis/export_latex.py`). These are counts over 8 checkpoints in 3 sessions with one
+   answer each: no rate and no interval is exported.
+
+What else changes: the totals of the call log count the control calls like every logged
+attempt (`total-calls`, `total-calls-answered`, `total-calls-failed` if a call failed,
+`total-cost` only for a model that is billed), and `run-dates` extends to the day of the
+control run. This happens as soon as the call log holds a call of a control, also after an
+interrupted run that wrote no rows; the summary then says that there is no row to analyse.
+`total-calls-without-hc` (and `-answered-`, `-failed-`, `total-cost-without-hc`) give the totals
+without them, and `e2-hc-calls` and `e2-hc-run-dates` describe the control calls alone. The
+serving speeds of `local/extra_values.py` leave the control calls out, because they may come
+from another card. Nothing else moves; `tests/test_analysis_history_controls.py` checks this on
+synthetic data.
 
 ## Decisions only you can make
 
+- **How to word the result of the edited-history controls (section 4).** The analysis exports
+  counts and an exact two-sided McNemar p-value for each edited arm against `same_history`. With
+  8 checkpoints that p-value is below 0.05 only if the arm differs from the reference at 6 or
+  more of them and always in the same direction (6 gives 0.031, 5 gives 0.063), and checkpoints
+  of one session are not independent. Decide before looking at the answers whether the paper
+  will call a difference a difference only in that case, and what it will say if `same_history`
+  itself makes tool calls where the session made none (the session's replies without a tool
+  call would then not repeat on that machine). Every control is asked once (`SAMPLE_OFFSET` in
+  `harness/e2_history_controls.py`). If one answer per control is too thin for what you want to
+  claim, the harness and the analysis have to be changed to ask each control several times, and
+  that has to happen before the first call.
 - Budget profile (full, about $250-450, or lean, about $120) after the pilot projection.
 - Which Sol model to run: `gpt-6-sol` (registered, matches the paper) or the newer
   `gpt-6.1-sol` (no "none" effort, so its judge setting would be effort low); whether to run
