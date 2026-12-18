@@ -91,6 +91,9 @@ nvidia_smi}, llama_server {binary, version, devices}, profile, device (the --dev
 model_alias, server {models, build_info, total_slots, n_ctx | null if none answered}, server_log
 (the lines of this start that name devices or offloaded layers), recorded_at. It holds no host
 name, user name or serial number.
+The analysis reads these three files when they exist (`analysis/dcdi.py`, `history_controls`;
+`analysis/loaders.py`). It uses arm, status, tool_calls, functional, session_tool_calls and
+removed of each line, and takes the last line of a (model, run, position, arm).
 
 ## E3 (data/e3/ and runs/e3/judgments/)
 

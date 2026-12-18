@@ -245,6 +245,7 @@ if [ $RC -eq 0 ]; then
   echo "the new lines of experiments/runs/e2/calls.jsonl and experiments/runs/local_pipeline/, which holds"
   echo "$NAME.machine.json (the machine that made the calls). Raw responses are under"
   echo "experiments/runs/e2/raw/ (not in git). Commit and push them yourself; this script does not."
+  echo "Then: experiments/RUNBOOK.md, section 4, \"After the run\" (the analysis reads these files)."
 else
   log "history controls: not done after 4 passes (see $LOGS/$NAME.log)"
 fi

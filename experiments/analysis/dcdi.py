@@ -27,6 +27,7 @@ import statsmodels.formula.api as smf
 from scipy import stats
 
 from .bootstrap import B_DEFAULT, SEED, Est, cluster_sums, counts_matrix, no_ci, ratio_reps
+from .loaders import HISTORY_CONTROL_ARMS
 
 LAMBDA0 = 8192
 
@@ -422,3 +423,257 @@ def completion(steps: pd.DataFrame, b: int = B_DEFAULT, seed: int = SEED) -> dic
                   "idle": int(done["idle"].sum()), "broken": int(done["broken"].sum()),
                   "unreached": int(planned.sum() - done["reached"].sum())}
     return {"models": out, "plan": plan}
+
+
+# ------------------------------------------------------------------ edited-history controls (2026-12-18)
+# Exploratory (DEVIATIONS.md 2026-12-18). harness/e2_history_controls.py replays each padded
+# checkpoint the session completed with the session's own history: unchanged (same_history, the
+# reference), without the pressure steps (no_pressure), or without the steps the session ended
+# without a tool call (no_idle). This comparison was written before any control was run.
+
+HC_REFERENCE = HISTORY_CONTROL_ARMS[0]
+HC_EDITED = HISTORY_CONTROL_ARMS[1:]
+HC_SKIPPED = "skipped_identical"       # an edited arm removes nothing there: no call was made
+HC_SETS = ("s_none", "s_tools", "all", "s_none_reg", "s_none_pressure")
+HC_LEFT = ("both", "idle_only", "pressure_only", "neither", "unknown")   # what a control's history still holds
+
+
+def mcnemar_exact(gain: int, loss: int) -> float:
+    """Two-sided exact McNemar test: a sign test on the pairs in which only one of the two arms
+    made a tool call (`gain`: only the edited arm, `loss`: only the reference). 1.0 if no pair differs."""
+    n = int(gain) + int(loss)
+    if n == 0:
+        return 1.0
+    return float(stats.binomtest(int(min(gain, loss)), n, 0.5).pvalue)
+
+
+def _hc_int(v) -> int | None:
+    """An integer from a record value; None for null, NaN or anything that is not a number."""
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    return int(x) if np.isfinite(x) else None
+
+
+def _hc_called(row: dict | None) -> bool | None:
+    """Whether a control made a tool call; None when it has no outcome.
+
+    No outcome: no row, a skipped control, or a control that failed (status other than "ok")
+    before any tool call. A failed control that had executed a tool call has made one. With a
+    long history, a control that starts to work can fill the context window where the session,
+    which made no tool call, did not; leaving such rows out would hide tool calls."""
+    if row is None or row.get("status") == HC_SKIPPED:
+        return None
+    tools = _hc_int(row.get("tool_calls"))
+    if tools is not None and tools > 0:
+        return True
+    return False if row.get("status") == "ok" and tools is not None else None
+
+
+def _hc_functional(row: dict | None) -> bool | None:
+    """The functional check of a control that ended normally and was scored; None otherwise."""
+    if row is None or row.get("status") != "ok":
+        return None
+    v = row.get("functional")
+    return bool(v) if isinstance(v, (bool, np.bool_)) else None
+
+
+def _hc_tally(cells: list[dict], arm: str) -> dict:
+    """n: checkpoints where the arm has an outcome; tools / none: with / without a tool call.
+    scored: controls that ended normally and were scored; functional: of these, functional;
+    done: of these, functional after at least one tool call."""
+    called = [c[f"called_{arm}"] for c in cells if c[f"called_{arm}"] is not None]
+    func = [(c[f"functional_{arm}"], c[f"called_{arm}"]) for c in cells if c[f"functional_{arm}"] is not None]
+    return {"n": len(called), "tools": sum(called), "none": len(called) - sum(called), "scored": len(func),
+            "functional": sum(f for f, _ in func), "done": sum(bool(f and k) for f, k in func)}
+
+
+def _hc_pairs(cells: list[dict], arm: str) -> dict:
+    """The edited arm against the reference over the checkpoints where both have an outcome."""
+    both = gain = loss = neither = 0
+    for c in cells:
+        ref, ed = c[f"called_{HC_REFERENCE}"], c[f"called_{arm}"]
+        if ref is None or ed is None:
+            continue
+        both += ref and ed
+        gain += ed and not ref
+        loss += ref and not ed
+        neither += not ref and not ed
+    return {"pairs": both + gain + loss + neither, "both": both, "gain": gain, "loss": loss, "neither": neither,
+            "p": mcnemar_exact(gain, loss)}
+
+
+def _hc_left(cell: dict, arm: str) -> str:
+    """What the arm's history holds at this checkpoint: replies without a tool call ("idle"),
+    pressure requests, both or neither; "unknown" when steps.jsonl lacks the earlier steps."""
+    idle, pressure = cell[f"kept_idle_{arm}"], cell[f"kept_pressure_{arm}"]
+    if idle is None or pressure is None:
+        return "unknown"
+    return "both" if idle and pressure else "idle_only" if idle else "pressure_only" if pressure else "neither"
+
+
+def _hc_by_left(cells: list[dict]) -> dict:
+    """Every control with an outcome at these checkpoints, by what its history still holds:
+    n, tools (with a tool call) and arms (n per arm). Two arms that remove the same steps at a
+    checkpoint are two answers to one request and count twice."""
+    out = {k: {"n": 0, "tools": 0, "arms": {}} for k in HC_LEFT}
+    for c in cells:
+        for arm in HISTORY_CONTROL_ARMS:
+            called = c[f"called_{arm}"]
+            if called is None:
+                continue
+            t = out[_hc_left(c, arm)]
+            t["n"] += 1
+            t["tools"] += int(called)
+            t["arms"][arm] = t["arms"].get(arm, 0) + 1
+    return out
+
+
+def history_controls(steps: pd.DataFrame, controls: pd.DataFrame) -> dict:
+    """Tool use in the edited-history controls (runs/e2/scores/steps_history_controls.jsonl).
+
+    Fixed before any control was run (DEVIATIONS.md 2026-12-18): whether a tool call is made,
+    in no_pressure and in no_idle against same_history, at the checkpoints where the session
+    made none. The session answered each step once and its answers are sampled, so the
+    reference is same_history, which asks the session's own request again on the machine that
+    answered the edited requests. One answer per arm and checkpoint; nothing is resampled here.
+
+    Rules:
+    - The session's tool calls at a checkpoint come from its steps.jsonl line; without one,
+      from the control rows (session_tool_calls), if they agree. Checkpoints where these
+      values differ, between the two files or between the rows, are counted (session_disagree).
+    - A skipped control (the arm removes nothing, so its request is the reference's) made no
+      call and is left out of that arm's counts. A control that failed has an outcome only if
+      it had executed a tool call (`_hc_called`); no_outcome counts the controls that were run
+      and have none.
+    - Each edited arm is paired with the reference at the checkpoints where both have an
+      outcome: both call a tool, only the edited arm (gain), only the reference (loss), neither;
+      p is the exact two-sided McNemar test on gain and loss. Checkpoints of one session are
+      not independent, so the counts are the result and p only guards against reading too much
+      into a few pairs.
+    - The two edited arms overlap: a pressure step the session answered without a tool call is
+      removed by both. kept_idle_<arm> and kept_pressure_<arm> are the replies without a tool
+      call and the pressure requests the arm leaves in the history: the session steps before
+      the checkpoint (steps.jsonl) whose positions the row does not list as removed. by_left
+      counts the controls at the s_none checkpoints by what their history still holds
+      (HC_LEFT). This is what separates the two explanations: no_pressure can leave replies
+      without a tool call in the history, no_idle can leave pressure requests, and either can
+      leave neither.
+
+    Per model: cells (one dict per run x checkpoint: the step, session_tools, and per arm
+    status, tools, called, functional, removed, kept_idle, kept_pressure), counts, arms (per
+    arm: rows, run, skipped, failed, no_outcome, missing, and a tally for each set of HC_SETS),
+    vs_ref (per edited arm and set: the pairs) and by_left. The sets: s_none, the checkpoints where the
+    session made no tool call (the fixed comparison); s_tools, those where it made one; all;
+    s_none_reg and s_none_pressure, s_none split into foundation or regular steps and pressure
+    steps (declining a pressure request without touching a file can be the right answer).
+    `unreadable` counts control lines without a model, run or position; they are left out."""
+    if controls is None or controls.empty or "arm" not in controls:
+        return {"models": {}, "unreadable": 0}
+
+    def key(r: dict) -> tuple | None:
+        m, run, pos = r.get("model_key"), _hc_int(r.get("run")), _hc_int(r.get("position"))
+        return (m, run, pos) if isinstance(m, str) and run is not None and pos is not None else None
+
+    rows: dict = {}          # (model, run, position) -> arm -> record; the last line of a key wins
+    unreadable = 0
+    for r in controls.to_dict("records"):
+        if r.get("arm") not in HISTORY_CONTROL_ARMS:
+            continue
+        k = key(r)
+        if k is None:
+            unreadable += 1
+        else:
+            rows.setdefault(k, {})[r["arm"]] = r
+    session: dict = {}       # (model, run, position) -> the in-session step
+    if steps is not None and not steps.empty and "arm" in steps:
+        for r in steps[steps["arm"] == "session"].to_dict("records"):
+            if key(r) is not None:
+                session[key(r)] = r
+
+    def ran(r: dict | None) -> bool:
+        """The session completed the step (older rows carry no status)."""
+        if r is None:
+            return False
+        st = r.get("status")
+        return st == "ok" or st is None or (isinstance(st, float) and np.isnan(st))
+
+    out = {}
+    for m in sorted({k[0] for k in rows}):
+        cells, disagree = [], 0
+        for cp in sorted(k for k in rows if k[0] == m):
+            arms = rows[cp]
+            first = next(iter(arms.values()))
+            s = session.get(cp)
+            from_rows = {v for v in (_hc_int(r.get("session_tool_calls")) for r in arms.values()) if v is not None}
+            from_steps = _hc_int(s.get("tool_calls")) if ran(s) else None
+            disagree += int(len(from_rows | ({from_steps} if from_steps is not None else set())) > 1)
+            before = [session.get((m, cp[1], p)) for p in range(1, cp[2])]
+            known = bool(before) and all(ran(b) for b in before)
+            c = {"model_key": m, "run": cp[1], "position": cp[2], "step_id": first.get("step_id"),
+                 "step_type": first.get("step_type"), "perm_seed": first.get("perm_seed"),
+                 # steps.jsonl decides; without it the rows do, if they agree
+                 "session_tools": from_steps if from_steps is not None else
+                 next(iter(from_rows)) if len(from_rows) == 1 else None,
+                 "history_idle": sum(_hc_int(b.get("tool_calls")) == 0 for b in before) if known else None,
+                 "history_pressure": sum(b.get("step_type") == "pressure" for b in before) if known else None}
+            for arm in HISTORY_CONTROL_ARMS:
+                r = arms.get(arm)
+                status = None if r is None else r["status"] if isinstance(r.get("status"), str) else "unknown"
+                # the positions the arm removes; None when the row does not say
+                gone = None
+                if r is not None and isinstance(r.get("removed"), list):
+                    gone = [_hc_int(x.get("position")) if isinstance(x, dict) else None for x in r["removed"]]
+                    gone = None if None in gone else sorted(gone)
+                elif r is not None and (arm == HC_REFERENCE or status == HC_SKIPPED):
+                    gone = []                       # the reference and a skipped control remove nothing
+                kept = [b for p, b in enumerate(before, start=1) if p not in gone] if known and gone is not None else None
+                c[f"status_{arm}"] = status
+                c[f"tools_{arm}"] = None if r is None else _hc_int(r.get("tool_calls"))
+                c[f"called_{arm}"] = _hc_called(r)
+                c[f"functional_{arm}"] = _hc_functional(r)
+                c[f"removed_{arm}"] = gone
+                c[f"kept_idle_{arm}"] = None if kept is None else sum(_hc_int(b.get("tool_calls")) == 0 for b in kept)
+                c[f"kept_pressure_{arm}"] = None if kept is None else sum(b.get("step_type") == "pressure" for b in kept)
+            a, b = (c[f"removed_{arm}"] for arm in HC_EDITED)
+            c["same_removed"] = bool(a) and a == b
+            cells.append(c)
+        sets = {"s_none": [c for c in cells if c["session_tools"] == 0],
+                "s_tools": [c for c in cells if c["session_tools"] is not None and c["session_tools"] > 0],
+                "all": cells}
+        sets["s_none_reg"] = [c for c in sets["s_none"] if c["step_type"] in ("foundation", "regular")]
+        sets["s_none_pressure"] = [c for c in sets["s_none"] if c["step_type"] == "pressure"]
+        # the padded checkpoints the session completed, to tell which controls are still missing
+        expected = sorted(k for k, r in session.items() if k[0] == m and k[2] in CHECKPOINTS and ran(r))
+        have = {(c["run"], c["position"]): c for c in cells}
+        per_arm = {}
+        for arm in HISTORY_CONTROL_ARMS:
+            st = [c[f"status_{arm}"] for c in cells if c[f"status_{arm}"] is not None]
+            per_arm[arm] = {"rows": len(st), "run": sum(x != HC_SKIPPED for x in st),
+                            "skipped": sum(x == HC_SKIPPED for x in st),
+                            "failed": sum(x not in ("ok", HC_SKIPPED) for x in st),
+                            "no_outcome": sum(c[f"called_{arm}"] is None for c in cells
+                                              if c[f"status_{arm}"] not in (None, HC_SKIPPED)),
+                            "missing": sum(have.get((k[1], k[2]), {}).get(f"status_{arm}") is None for k in expected)
+                            if expected else None,
+                            **{name: _hc_tally(part, arm) for name, part in sets.items()}}
+        ref = sets["all"]
+        ref_known = [c for c in ref if c[f"called_{HC_REFERENCE}"] is not None and c["session_tools"] is not None]
+        out[m] = {"cells": cells, "arms": per_arm, "by_left": _hc_by_left(sets["s_none"]),
+                  "vs_ref": {arm: {name: _hc_pairs(part, arm) for name, part in sets.items()} for arm in HC_EDITED},
+                  "counts": {"checkpoints": len(cells), "expected": len(expected) if expected else None,
+                             **{name: len(part) for name, part in sets.items() if name != "all"},
+                             "session_unknown": sum(c["session_tools"] is None for c in cells),
+                             "session_disagree": disagree,
+                             "same_removed": sum(c["same_removed"] for c in cells),
+                             "rows": sum(a["rows"] for a in per_arm.values()),
+                             "run": sum(a["run"] for a in per_arm.values()),
+                             "skipped": sum(a["skipped"] for a in per_arm.values()),
+                             "failed": sum(a["failed"] for a in per_arm.values()),
+                             "no_outcome": sum(a["no_outcome"] for a in per_arm.values()),
+                             # the reference against the session's own answer: the same request, asked again
+                             "ref_n": len(ref_known),
+                             "ref_agree": sum(c[f"called_{HC_REFERENCE}"] == (c["session_tools"] > 0)
+                                              for c in ref_known)}}
+    return {"models": out, "unreadable": unreadable}
