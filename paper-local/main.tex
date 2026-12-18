@@ -490,8 +490,8 @@ was not publicly pre-registered.
 every call record, score file and E2 transcript, are publicly available at
 \url{https://github.com/fezancs/llm-accessibility-eval} (branch \texttt{se4all-2027}).
 \texttt{experiments/local/run\_local.sh} reruns the whole study, and \texttt{analysis.run\_all}
-regenerates every table, figure and value in this paper from the \res{total-calls} logged call
-attempts (\res{total-calls-answered} answered, token cost \res{total-cost}).
+regenerates every table, figure and value in this paper from the \res{total-calls-without-hc} logged call
+attempts (\res{total-calls-answered-without-hc} answered, token cost \res{total-cost}).
 
 % ======================================================================================
 \section{Results and Evaluation}
@@ -598,7 +598,7 @@ BLV readers rests on 68 descriptions. Electricity was not metered, because NVIDI
 tools do not run on the open driver. The results describe these exact 4-bit model files on this
 machine, and the extension runs were decided after the first results. Two serving incidents (a
 wrong server profile and an out-of-memory vision encoder) caused most of the
-\res{total-calls-failed} failed attempts among the \res{total-calls} logged; the affected steps
+\res{total-calls-failed} failed attempts among the \res{total-calls-without-hc} logged; the affected steps
 were re-run on a verified server, and failed attempts are never scored. In future work, we will
 run the control that removes the pressure turns or the replies without tool calls from the history
 (prepared in the artifact), use larger context windows, test grammar-constrained JSON output and
