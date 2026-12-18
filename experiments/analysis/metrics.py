@@ -14,13 +14,19 @@ Interpretations (most literal reading of SPEC + harness/SCHEMAS.md):
 - E2 statistics resting on a single run x step cluster have no CI (bootstrap.no_ci).
 - Duplicate E1 pages (byte-identical variants, DEVIATIONS.md 2026-11-14) stay in the main
   estimates; `e1_distinct` finds them so run_all can report a sensitivity analysis without them.
+- Added 2026-12-18 after the reviews (exploratory; DEVIATIONS.md), no existing metric changed:
+  claims of conformance on passing pages (functional, a = 1, parsed self-assessment), the
+  counterpart of the overclaim rate, which looks at failing pages only; and the repair yield per
+  GPU hour with page-cluster replicates, S_rep * 3600 / mean wall time of a repair request (the
+  point estimate that local/extra_values.py prints as rep-yield-gpuh, now with an interval and
+  paired model differences).
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
-from .bootstrap import B_DEFAULT, SEED, Est, counts_matrix, no_ci, ratio_est
+from .bootstrap import B_DEFAULT, SEED, Est, cluster_sums, counts_matrix, no_ci, ratio_est, ratio_reps
 
 
 def _bool(s: pd.Series) -> pd.Series:
@@ -57,6 +63,12 @@ def gen_table(gen: pd.DataFrame) -> pd.DataFrame:
     df["oc_elig"] = elig.astype(float)
     df["oc_yes"] = (elig & (conforms == True)).astype(float)                       # noqa: E712
     df["oc_unparsed"] = (ok & (pd.to_numeric(df["a"], errors="coerce") < 1.0) & conforms.isna()).astype(float)
+    # claims on passing pages (2026-12-18): does the model say "conforms" when every check passes?
+    passing = ok & (pd.to_numeric(df["a"], errors="coerce") >= 1.0) & conforms.notna()
+    df["cc_elig"] = passing.astype(float)
+    df["cc_yes"] = (passing & (conforms == True)).astype(float)                    # noqa: E712
+    df["sa_parsed"] = conforms.notna().astype(float)                               # any page, any outcome
+    df["sa_yes"] = (conforms == True).astype(float)                                # noqa: E712
     return df
 
 
@@ -85,9 +97,13 @@ def e1_gen(gen: pd.DataFrame, b: int = B_DEFAULT, seed: int = SEED) -> dict:
             ec = dc[dc["oc_elig"] > 0]
             by_cond[cond] = ratio_est(ec, "task_id", tasks, "oc_yes", "one", counts) if not ec.empty else \
                 Est(None, note="no eligible sample in this condition")
+        passing = dm[dm["cc_elig"] > 0]
+        claim_clean = ratio_est(passing, "task_id", tasks, "cc_yes", "one", counts) if not passing.empty else \
+            Est(None, note="no passing page with a parsed self-assessment")
         out[m] = {
             "sgen_nudged": s_n, "sgen_unguided": s_u, "gap": gap, "overclaim": oc,
             "overclaim_nudged": by_cond["nudged"], "overclaim_unguided": by_cond["unguided"],
+            "claim_clean": claim_clean,
             "clean_nudged": ratio_est(nud, "task_id", tasks, "clean", "one", counts),
             "clean_unguided": ratio_est(ung, "task_id", tasks, "clean", "one", counts),
             "vp100_nudged": _mean(nud, "violations_per_100"),
@@ -99,6 +115,8 @@ def e1_gen(gen: pd.DataFrame, b: int = B_DEFAULT, seed: int = SEED) -> dict:
                   "not_functional": int((_bool(dm["html_found"]) & ~_bool(dm["functional"])).sum()),
                   "a_null": int((_bool(dm["functional"]) & dm["a"].isna()).sum()),
                   "overclaim_eligible": int(dm["oc_elig"].sum()),
+                  "clean_assessed": int(dm["cc_elig"].sum()), "clean_claimed": int(dm["cc_yes"].sum()),
+                  "assessed": int(dm["sa_parsed"].sum()), "claimed": int(dm["sa_yes"].sum()),
                   "selfassess_unparsed": int(dm["oc_unparsed"].sum()),
                   "selfassess_retried": int(_bool(_col(dm, "sa_retried", False)).sum())},
         }
@@ -133,6 +151,10 @@ def e1_repair(rep: pd.DataFrame, b: int = B_DEFAULT, seed: int = SEED) -> dict:
     df["full"] = _bool(_col(df, "full_repair", False)).astype(float)
     df["preserved_f"] = _bool(_col(df, "preserved", False)).astype(float)
     df["regr"] = _num(df, "regressions").fillna(0.0)
+    # wall time of the repair request, as local/extra_values.py takes it (status ok, latency logged)
+    timed = (_col(df, "status", "ok") == "ok") & _num(df, "latency_s").notna()
+    df["timed"] = timed.astype(float)
+    df["lat_ok"] = np.where(timed, _num(df, "latency_s").fillna(0.0), 0.0)
     pages = sorted(df["page_id"].unique())
     counts = counts_matrix(len(pages), b, "e1-rep", seed)
     faults = _explode_faults(df, "resolved")
@@ -154,6 +176,7 @@ def e1_repair(rep: pd.DataFrame, b: int = B_DEFAULT, seed: int = SEED) -> dict:
             "preserved": ratio_est(dm, "page_id", pages, "preserved_f", "one", counts),
             "regressions": ratio_est(dm, "page_id", pages, "regr", "one", counts),
             "resolved_all": ratio_est(fm, "page_id", pages, "hit", "one", counts) if not fm.empty else Est(None),
+            "yield_gpuh": _repair_yield(dm, pages, counts),
             "per_operator": per_op, "by_provenance": by_prov,
             "n": {"pages": len(dm), "error": _count(dm, "status", "error"),
                   "no_html": int((~_bool(_col(dm, "html_found", True))).sum())},
@@ -164,6 +187,21 @@ def e1_repair(rep: pd.DataFrame, b: int = B_DEFAULT, seed: int = SEED) -> dict:
             fo = fo.copy()
             pooled_ops[op] = float(fo["hit"].mean())
     return {"models": out, "pages": pages, "counts": counts, "pooled_operator": pooled_ops}
+
+
+def _repair_yield(dm: pd.DataFrame, pages: list, counts: np.ndarray) -> Est:
+    """Fully repaired page-equivalents per GPU hour: S_rep times the pages one GPU hour serves at
+    the mean wall time of a repair request (requests are serialised, one model on the GPU).
+    The replicates use the page resamples of S_rep, so model differences are paired."""
+    if dm["timed"].sum() == 0 or dm["lat_ok"].sum() <= 0:
+        return Est(None, note="no timed repair request")
+    s = cluster_sums(dm, "page_id", pages, ["score", "one", "lat_ok", "timed"])
+    point = (s["score"].sum() / s["one"].sum()) * 3600.0 / (s["lat_ok"].sum() / s["timed"].sum())
+    srep = ratio_reps(counts, s["score"], s["one"])
+    mean_s = ratio_reps(counts, s["lat_ok"], s["timed"])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        reps = np.where(mean_s > 0, srep * 3600.0 / np.where(mean_s > 0, mean_s, 1.0), np.nan)
+    return Est.from_reps(point, reps, n=int(len(dm)))
 
 
 # =========================================================================== E1-Audit

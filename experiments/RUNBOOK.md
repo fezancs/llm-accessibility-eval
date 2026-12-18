@@ -91,6 +91,32 @@ cd ../paper && python3 check_placeholders.py
 Then Claude Code writes the results paragraphs (CLAUDE.md Phase 5), and you compile with
 `\finaltrue` (Overleaf works if LaTeX is not installed locally).
 
+## 4. Edited-history controls for E2 (added 2026-12-18, exploratory, not yet run)
+
+Reviewer A asked whether Qwen3 8B stops calling its tools because of the pressure requests in
+its history or because it imitates its own earlier replies without tool calls. Two control arms
+replay each padded checkpoint with part of the session's own history removed
+(`harness/e2_history_controls.py`; design fixed in DEVIATIONS.md, 2026-12-18). They need the
+study machine: the GPU, llama.cpp b12004 and the pinned Qwen3 8B file. They read the tracked E2
+transcripts; the git-ignored workspace snapshots are optional, because S_{t-1} is rebuilt from
+the transcript.
+
+```
+bash experiments/local/run_history_controls.sh --dry-run    # plan and prerequisite checks, no model call
+nohup setsid bash experiments/local/run_history_controls.sh > /dev/null 2>&1 &
+tail -f experiments/runs/local_pipeline/pipeline.log
+```
+
+For `local-qwen3-8b`, runs 0 to 2: 22 controls (12 `no_pressure`, 10 `no_idle`); 4 checkpoints
+are skipped because the arm removes nothing there. Allow up to about 2 GPU hours. Scoring needs
+Playwright and `node_modules/axe-core` (or set `NO_EVAL=1`), and port 11434 must be free.
+
+The rows go to `runs/e2/scores/steps_history_controls.jsonl` (harness/SCHEMAS.md). The analysis
+does not read this file yet. After the run: commit the new rows and the call log, add the
+comparison to `analysis/dcdi.py` (tool call made or not, at the checkpoints where the session
+made none) and only then put a number into the paper. The new calls count as E2 calls, so the
+totals and run dates in the paper change.
+
 ## Decisions only you can make
 
 - Budget profile (full, about $250-450, or lean, about $120) after the pilot projection.

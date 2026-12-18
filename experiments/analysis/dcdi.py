@@ -331,3 +331,94 @@ def activity_by_run(steps: pd.DataFrame) -> dict:
         c["kept"] = int(ok.sum())
         out.setdefault(m, {})[int(r)] = c
     return out
+
+
+# ------------------------------------------------------------------ after the reviews (2026-12-18)
+# Exploratory additions (DEVIATIONS.md 2026-12-18). DCDI itself, S_C3 and S_C5 are unchanged.
+
+def _session_ran(d: pd.DataFrame) -> pd.Series:
+    """The session produced a record for the step: status ok, or (older rows) no status but values."""
+    st = d["status_s"]
+    return (st == "ok") | (st.isna() & (d["a_s"].notna() | d["func_s"].notna()))
+
+
+def dcdi_failures(pairs: pd.DataFrame, b: int = B_DEFAULT, seed: int = SEED) -> dict:
+    """DCDI with failed session steps counted as lost.
+
+    DCDI keeps a foundation or regular step only when it is functional in both arms, so a step
+    that the session failed while its fresh control succeeded drops out instead of lowering the
+    index. Here such a step stays in with in-session adherence 0:
+        sum(a0 - a') / sum(a0),  a' = a if the session step is functional, else 0,
+    over the steps the session ran and whose fresh control is functional with defined adherence.
+    Steps functional in both arms contribute exactly as in DCDI; steps the session could not
+    start (context full) are not counted here (see `completion`); steps whose fresh control is
+    not functional have no reference and stay out. Same run x step resamples as DCDI ("e2-reg"),
+    so the two are paired. Per model: dcdi_f (Est), lost (failed steps counted), kept (T_reg)."""
+    if pairs.empty or not (pairs["reg"] & pairs["ok_f"]).any():
+        return {"models": {}}
+    d = pairs[pairs["reg"] & pairs["ok_f"]].copy()
+    failed = _session_ran(d) & ~_truth(d["func_s"])
+    d = d[d["treg"] | failed].copy()
+    d["lost"] = (~d["treg"]).astype(float)
+    d["num"] = d["a_f"] - np.where(d["treg"], d["a_s"].fillna(0.0), 0.0)
+    d["den"] = d["a_f"]
+    keys = sorted(pairs.loc[pairs["reg"], "key"].unique())
+    counts = counts_matrix(len(keys), b, "e2-reg", seed)
+    out = {}
+    for m, dm in d.groupby("model_key"):
+        s = cluster_sums(dm, "key", keys, ["num", "den"])
+        if s["den"].sum() <= 0:
+            out[m] = {"dcdi_f": Est(None, note="fresh-control adherence sums to 0"), "lost": 0, "kept": 0}
+            continue
+        e = Est.from_reps(s["num"].sum() / s["den"].sum(), ratio_reps(counts, s["num"], s["den"]), n=len(dm))
+        out[m] = {"dcdi_f": no_ci(e, dm["key"].nunique()), "lost": int(dm["lost"].sum()),
+                  "kept": int((dm["lost"] == 0).sum())}
+    return {"models": out}
+
+
+def completion(steps: pd.DataFrame, b: int = B_DEFAULT, seed: int = SEED) -> dict:
+    """Share of the planned foundation and regular steps that a model's sessions completed.
+
+    A step is completed when the session reached it, made at least one tool call in it and left
+    it functional. A planned step the session never reached (its context was full, the session
+    stopped) counts as not completed, so context exhaustion and steps answered without a tool
+    call lower the same number. Pressure steps are left out: declining such a request without
+    touching a file can be the correct response. The planned steps are the foundation and
+    regular step ids seen anywhere in the records (every session shares one step list; its
+    order differs by seed), and the units are run x step (perm_seed:step_id) over every planned
+    step of every session of the model. Per model: done (Est), completed, reached, planned, and
+    how the others were lost: unreached, idle (reached, no tool call), broken (reached, edited,
+    not functional); completed + unreached + idle + broken = planned."""
+    if steps.empty or "tool_calls" not in steps:
+        return {"models": {}}
+    reg = steps[steps["step_type"].isin(["foundation", "regular"])]
+    plan = sorted(reg["step_id"].astype(str).unique())
+    s = reg[reg["arm"] == "session"].drop_duplicates(subset=ID_COLS, keep="last").copy()
+    if s.empty or not plan:
+        return {"models": {}}
+    ran = ((s["status"] == "ok") | s["status"].isna()) if "status" in s else pd.Series(True, index=s.index)
+    tools = pd.to_numeric(s["tool_calls"], errors="coerce").fillna(0)
+    s["reached"] = ran.astype(float)
+    s["done"] = (ran & (tools > 0) & _truth(s["functional"])).astype(float)
+    s["idle"] = (ran & (tools == 0)).astype(float)                       # answered without a tool call
+    s["broken"] = (ran & (tools > 0) & ~_truth(s["functional"])).astype(float)   # edited, not functional
+    s["key"] = s["perm_seed"].astype(str) + ":" + s["step_id"].astype(str)
+    sessions = steps[steps["arm"] == "session"][["model_key", "perm_seed"]].drop_duplicates()
+    keys = sorted({f"{ps}:{sid}" for ps in sessions["perm_seed"].astype(str).unique() for sid in plan})
+    counts = counts_matrix(len(keys), b, "e2-plan", seed)
+    index = {k: i for i, k in enumerate(keys)}
+    out = {}
+    for m, sm in sessions.groupby("model_key"):
+        planned = np.zeros(len(keys))
+        for ps in sm["perm_seed"].astype(str):
+            for sid in plan:
+                planned[index[f"{ps}:{sid}"]] += 1.0
+        dm = s[s["model_key"] == m]
+        done = cluster_sums(dm, "key", keys, ["done", "reached", "idle", "broken"])
+        e = Est.from_reps(done["done"].sum() / planned.sum(), ratio_reps(counts, done["done"], planned),
+                          n=int(planned.sum()))
+        out[m] = {"done": no_ci(e, int((planned > 0).sum())), "completed": int(done["done"].sum()),
+                  "reached": int(done["reached"].sum()), "planned": int(planned.sum()), "sessions": int(len(sm)),
+                  "idle": int(done["idle"].sum()), "broken": int(done["broken"].sum()),
+                  "unreached": int(planned.sum() - done["reached"].sum())}
+    return {"models": out, "plan": plan}

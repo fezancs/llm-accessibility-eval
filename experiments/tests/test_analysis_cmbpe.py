@@ -253,6 +253,25 @@ def test_known_pairs_cmbpe_minus_naive_uses_the_accuracy_resamples():
     assert out["kalpha_est"].est == out["kalpha"]
 
 
+def test_both_orders_majority_separates_order_averaging_from_the_bias_model():
+    """Added 2026-12-18. j3 and j4 always pick the first shown. With one order per pair the
+    majority ties whenever the original is second; over both orders their votes cancel, so a
+    plain majority is already right without any bias model."""
+    rule = lambda j, of, rng: 1 if j in ("j3", "j4") else int(of)
+    out = cb.known_pairs(known_rows(rule, n_items=40, seed=2), ["j1", "j2", "j3", "j4"], None, None, b=50, seed=0)
+    acc = out["accuracy"]["all"]
+    assert acc["both"].est == 1.0 and acc["naive"].est < 1.0 and acc["cmbpe"].est >= 0.95
+    assert set(out["accuracy"]["append"]) >= {"naive", "both", "cmbpe"}
+    for name, hi, lo in (("cmbpe_minus_both", "cmbpe", "both"), ("both_minus_naive", "both", "naive")):
+        d = out[name]
+        assert set(d) == {"all", "append", "truncate"}
+        for grp, e in d.items():
+            a, b = out["accuracy"][grp][hi], out["accuracy"][grp][lo]
+            assert e.est == pytest.approx(a.est - b.est) and e.n == min(a.n, b.n)
+            np.testing.assert_allclose(e.reps, a.reps - b.reps)
+    assert out["both_minus_naive"]["all"].est > 0
+
+
 def test_pointwise_length_minus_panel_and_common_items():
     from scipy import stats
     rng = np.random.default_rng(2)

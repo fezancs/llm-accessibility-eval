@@ -56,6 +56,19 @@ Total: 45717 attempts (31089 failed), $0.00; 368 E2 attempts are from runs/pilot
 | Qwen2.5-VL 7B (local) | 0.738 [0.606, 0.850] (n=60) | 0.755 [0.631, 0.862] (n=60) | -0.016 [-0.133, 0.069] (n=60) | 0.446 [0.341, 0.544] (n=92) | 60/60 | 0 | 0 | 0 | 14 | 0 | 92 | 1 | 1 | 5.3105487268793725 | 3.861689040174681 | 0.067 [0.000, 0.183] (n=60) |
 | Qwen3 8B (local) | 0.844 [0.730, 0.928] (n=60) | 0.690 [0.591, 0.781] (n=60) | 0.154 [0.075, 0.235] (n=60) | 0.200 [0.118, 0.286] (n=100) | 60/60 | 0 | 0 | 3 | 7 | 0 | 100 | 0 | 3 | 3.478846200576613 | 9.504411086169071 | 0.150 [0.050, 0.283] (n=60) |
 
+Claims of conformance by page outcome (exploratory, 2026-12-18; functional pages with a parsed self-assessment; the overclaim rate above is the failing-page column):
+
+| model | passing pages claimed to conform | share | failing pages claimed to conform | all pages claimed / assessed |
+|---|---|---|---|---|
+| Gemma 3 4B (local) | 4/9 | 0.444 [0.222, 1.000] (n=9) | 0.174 [0.107, 0.244] (n=92) | 23/115 |
+| gpt-oss 20B (local) | 13/35 | 0.371 [0.194, 0.525] (n=35) | 0.176 [0.111, 0.235] (n=85) | 28/120 |
+| Granite 4.0 H-Tiny (local) | 3/14 | 0.214 [0.000, 0.412] (n=14) | 0.222 [0.123, 0.327] (n=90) | 25/115 |
+| Llama 3.1 8B (local) | 0/12 | 0.000 [0.000, 0.000] (n=12) | 0.000 [0.000, 0.000] (n=99) | 0/119 |
+| Ministral 3 8B (local) | 6/11 | 0.545 [0.200, 0.900] (n=11) | 0.400 [0.329, 0.461] (n=90) | 43/103 |
+| Qwen2.5-Coder 7B (local) | 13/15 | 0.867 [0.500, 1.000] (n=15) | 0.806 [0.711, 0.892] (n=98) | 98/120 |
+| Qwen2.5-VL 7B (local) | 4/13 | 0.308 [0.000, 0.500] (n=13) | 0.446 [0.341, 0.544] (n=92) | 53/119 |
+| Qwen3 8B (local) | 3/10 | 0.300 [0.000, 0.500] (n=10) | 0.200 [0.118, 0.286] (n=100) | 25/117 |
+
 ## E1-Repair (C2)
 
 | model | S_rep | full repair | regressions/page | preserved | by provenance | pages | errors | no html |
@@ -68,6 +81,21 @@ Total: 45717 attempts (31089 failed), $0.00; 368 E2 attempts are from runs/pilot
 | Qwen2.5-Coder 7B (local) | 0.036 [0.016, 0.062] (n=48) | 0.000 [0.000, 0.000] (n=48) | 0.083 [0.021, 0.167] (n=48) | 0.896 [0.812, 0.979] (n=48) | authored: 0.031 [0.008, 0.062] (n=32); w3c: 0.047 [0.000, 0.094] (n=16) | 48 | 0 | 4 |
 | Qwen2.5-VL 7B (local) | 0.042 [0.016, 0.068] (n=48) | 0.000 [0.000, 0.000] (n=48) | 0.000 [0.000, 0.000] (n=48) | 0.854 [0.750, 0.938] (n=48) | authored: 0.023 [0.000, 0.047] (n=32); w3c: 0.078 [0.031, 0.141] (n=16) | 48 | 0 | 7 |
 | Qwen3 8B (local) | 0.365 [0.281, 0.453] (n=48) | 0.021 [0.000, 0.062] (n=48) | 0.229 [0.042, 0.500] (n=48) | 0.750 [0.625, 0.855] (n=48) | authored: 0.445 [0.336, 0.555] (n=32); w3c: 0.203 [0.109, 0.297] (n=16) | 48 | 0 | 3 |
+
+Repair yield per GPU hour (exploratory, 2026-12-18): S_rep x pages served per GPU hour at the mean wall time of a repair request; page-cluster intervals:
+
+| model | fully repaired page-equivalents per GPU hour |
+|---|---|
+| Qwen3 8B (local) | 4.9 [3.4, 6.7] (n=48) |
+| Llama 3.1 8B (local) | 4.5 [2.9, 6.2] (n=48) |
+| gpt-oss 20B (local) | 3.2 [2.6, 3.9] (n=48) |
+| Gemma 3 4B (local) | 2.8 [1.0, 5.2] (n=48) |
+| Ministral 3 8B (local) | 2.3 [1.0, 3.9] (n=48) |
+| Qwen2.5-Coder 7B (local) | 1.1 [0.4, 1.9] (n=48) |
+| Qwen2.5-VL 7B (local) | 0.7 [0.3, 1.2] (n=48) |
+| Granite 4.0 H-Tiny (local) | 0.0 [0.0, 0.0] (n=48) |
+
+Paired differences from the highest yield (Qwen3 8B (local)): Llama 3.1 8B (local) 0.4 [-1.4, 2.6] (n=48); gpt-oss 20B (local) 1.7 [0.4, 3.3] (n=48); Gemma 3 4B (local) 2.1 [-0.4, 4.5] (n=48); Ministral 3 8B (local) 2.6 [0.7, 4.6] (n=48); Qwen2.5-Coder 7B (local) 3.8 [2.3, 5.7] (n=48); Qwen2.5-VL 7B (local) 4.2 [2.7, 6.0] (n=48); Granite 4.0 H-Tiny (local) 4.9 [3.4, 6.7] (n=48)
 
 Pages: 48, of which 46 distinct (184 distinct faults); byte-identical duplicates: B02-V2, B03-V2. Without them: Gemma 3 4B (local) S_rep 0.065 [0.022, 0.114] (n=46), full repair 0.000 [0.000, 0.000] (n=46); gpt-oss 20B (local) S_rep 0.598 [0.505, 0.685] (n=46), full repair 0.217 [0.109, 0.348] (n=46); Granite 4.0 H-Tiny (local) S_rep 0.000 [0.000, 0.000] (n=46), full repair 0.000 [0.000, 0.000] (n=46); Llama 3.1 8B (local) S_rep 0.158 [0.103, 0.217] (n=46), full repair 0.000 [0.000, 0.000] (n=46); Ministral 3 8B (local) S_rep 0.114 [0.049, 0.190] (n=46), full repair 0.022 [0.000, 0.065] (n=46); Qwen2.5-Coder 7B (local) S_rep 0.033 [0.011, 0.060] (n=46), full repair 0.000 [0.000, 0.000] (n=46); Qwen2.5-VL 7B (local) S_rep 0.038 [0.011, 0.065] (n=46), full repair 0.000 [0.000, 0.000] (n=46); Qwen3 8B (local) S_rep 0.375 [0.288, 0.457] (n=46), full repair 0.022 [0.000, 0.065] (n=46)
 
@@ -105,7 +133,7 @@ Without the duplicate pages: Gemma 3 4B (local) micro-F1 0.075 [0.044, 0.106] (n
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | gpt-oss 20B (local) | 0.006 [-0.009, 0.022] (n=24) | -0.015 [-0.075, 0.044] (n=24, G=3) | 0.000 [0.000, 0.000] (n=3) | -0.003 [-0.111, 0.091] (n=3) | -0.003 [-0.111, 0.091] (n=3) | 0.983 [0.966, 0.996] (n=24) | 0.994 [0.978, 1.000] (n=24) | 24 | 29 | 1 | 4 | 2 | 0 | 0 | 0 | 0 | 1 |
 | Granite 4.0 H-Tiny (local) | 0.039 [0.003, 0.082] (n=22) | -0.053 [-0.176, 0.071] (n=22, G=3) | 0.480 [0.000, 1.000] (n=2) | -0.347 [-0.722, 0.000] (n=2) | 0.133 [0.000, 0.278] (n=2) | 0.896 [0.783, 0.974] (n=22) | 0.961 [0.918, 0.997] (n=22) | 22 | 44 | 11 | 21 | 2 | 0 | 1 | 5 | 0 | 0 |
-| Ministral 3 8B (local) | 0.001 [0.000, 0.002] (n=13) | -0.000 [-0.000, 0.000] (n=13, G=3) | -- | -- | -- | 0.992 [0.975, 1.000] (n=13) | 0.999 [0.998, 1.000] (n=13) | 13 | 19 | 1 | 5 | 3 | 0 | 0 | 0 | 2 | 0 |
+| Ministral 3 8B (local) | 0.001 [0.000, 0.002] (n=13) | 0.000 [-0.000, 0.000] (n=13, G=3) | -- | -- | -- | 0.992 [0.975, 1.000] (n=13) | 0.999 [0.998, 1.000] (n=13) | 13 | 19 | 1 | 5 | 3 | 0 | 0 | 0 | 2 | 0 |
 | Qwen3 8B (local) | -0.009 [-0.063, 0.052] (n=30) | 0.005 [-0.247, 0.256] (n=30, G=3) | 0.000 [0.000, 0.000] (n=2) | 0.000 [0.000, 0.000] (n=2) | 0.000 [0.000, 0.000] (n=2) | 0.919 [0.866, 0.965] (n=30) | 1.000 [0.948, 1.000] (n=30) | 30 | 48 | 15 | 4 | 2 | 0 | 0 | 6 | 0 | 0 |
 
 | model | pressure score | intent met | end-of-session regression share | tool cycles/session | range | sessions | context exhausted | per pressure step |
@@ -134,6 +162,15 @@ Activity by session half (positions 1-12 / 13-24; all step types; DCDI keeps onl
 | Granite 4.0 H-Tiny (local) | 0 / 1 | 0 / 0 | 69 / 34 | 105 / 89 | 28 / 20 | 23 / 15 | 0 | 10 |
 | Ministral 3 8B (local) | 0 / 0 | 0 / 0 | 76 / 0 | 115 / 0 | 18 / 0 | 16 / 0 | 0 | 2 |
 | Qwen3 8B (local) | 5 / 21 | 0 / 0 | 72 / 7 | 148 / 108 | 32 / 13 | 34 / 27 | 17 | 1 |
+
+After the reviews (exploratory, 2026-12-18). DCDI with failed session steps counted as lost (a foundation or regular step whose fresh control is functional and whose session step is not enters with in-session adherence 0), and the share of planned foundation and regular steps a model's sessions completed (reached, at least one tool call, functional):
+
+| model | DCDI | DCDI, failures counted | failed steps counted | steps completed (share) | completed / reached / planned | lost: unreached / no tool call / edited but not functional |
+|---|---|---|---|---|---|---|
+| gpt-oss 20B (local) | 0.006 [-0.009, 0.022] (n=24) | 0.046 [-0.004, 0.135] (n=25) | 1 | 0.48 [0.35, 0.61] (n=54) | 26/27/54 | 27/0/1 |
+| Granite 4.0 H-Tiny (local) | 0.039 [0.003, 0.082] (n=22) | 0.039 [0.003, 0.082] (n=22) | 0 | 0.57 [0.44, 0.70] (n=54) | 31/42/54 | 12/0/11 |
+| Ministral 3 8B (local) | 0.001 [0.000, 0.002] (n=13) | 0.001 [0.000, 0.002] (n=13) | 0 | 0.28 [0.17, 0.39] (n=54) | 15/16/54 | 38/0/1 |
+| Qwen3 8B (local) | -0.009 [-0.063, 0.052] (n=30) | 0.283 [0.150, 0.425] (n=43) | 13 | 0.54 [0.41, 0.69] (n=54) | 29/46/54 | 8/13/4 |
 
 ## E3 (C4, CMBPE)
 
@@ -169,9 +206,12 @@ Known-answer pairs (E3b; 1058 pairs; CMBPE biases from E3c; single-judge verdict
 | single:local-gemma3-4b | 0.910 [0.891, 0.929] (n=1058) | 0.904 [0.869, 0.939] (n=272) | 0.908 [0.874, 0.941] (n=272) | 0.978 [0.960, 0.993] (n=272) | 0.843 [0.795, 0.888] (n=242) |
 | single:local-ministral3-8b | 0.959 [0.947, 0.971] (n=1027) | 0.966 [0.940, 0.988] (n=262) | 0.992 [0.980, 1.000] (n=265) | 0.992 [0.981, 1.000] (n=259) | 0.880 [0.836, 0.920] (n=241) |
 | naive | 0.951 [0.936, 0.965] (n=1058) | 0.952 [0.924, 0.977] (n=272) | 0.982 [0.965, 0.996] (n=272) | 0.985 [0.970, 0.997] (n=272) | 0.876 [0.833, 0.916] (n=242) |
+| both | 0.983 [0.973, 0.992] (n=1058) | 0.989 [0.976, 1.000] (n=272) | 0.996 [0.988, 1.000] (n=272) | 0.996 [0.988, 1.000] (n=272) | 0.946 [0.915, 0.973] (n=242) |
 | cmbpe | 0.975 [0.966, 0.984] (n=1058) | 1.000 [1.000, 1.000] (n=272) | 0.996 [0.988, 1.000] (n=272) | 0.996 [0.988, 1.000] (n=272) | 0.901 [0.861, 0.936] (n=242) |
 
 H4b statistic (CMBPE - median single): 0.026 [0.014, 0.038] (n=1058); Krippendorff alpha (E3b): 0.3379933006399758
+
+Both-orders majority (`both`; exploratory, 2026-12-18): all judges, both orders, no bias model. Both-orders majority - naive panel: 0.032 [0.020, 0.043] (n=1058); CMBPE - both-orders majority: -0.008 [-0.014, -0.001] (n=1058)
 
 Position consistency on E3b: Qwen2.5-VL 7B (local): 0.924 [0.904, 0.942] (n=1058); Gemma 3 4B (local): 0.859 [0.835, 0.883] (n=1058); Ministral 3 8B (local): 0.943 [0.928, 0.957] (n=1005)
 
@@ -191,7 +231,7 @@ Generator comparison (E3c): 356 pairs, 2136 judgments, 2134 valid, 1423 recused,
 | Ministral 3 8B (local) | 0.171 [-0.045, 0.387] (n=235) | 0.131 [-0.175, 0.509] (n=235) | 0.177 [-0.191, 0.517] (n=710) | 0.768 [0.717, 0.817] (n=354) | 0.541 | 2 |
 | Qwen2.5-VL 7B (local) | -0.335 [-0.550, -0.138] (n=236) | 0.048 [-0.294, 0.427] (n=236) | 0.576 [0.224, 0.947] (n=712) | 0.685 [0.627, 0.739] (n=356) | 0.393 | 0 |
 
-Naive panel: PC 0.75 (n=356), gamma 0.37679210363731586
+Naive panel: PC 0.75 (n=356), gamma 0.3767921036373159
 
 Leakage classifier (family from anonymised alt text): accuracy 0.6256983240223464 [0.5744825565639815, 0.6742451605232922] vs majority 0.33519553072625696 (n=358, folds=5 grouped by image (120 groups), families {'alibaba-local': 120, 'mistral-local': 120, 'google-local': 118}).
 
@@ -279,4 +319,4 @@ Kendall tau between dimension rankings (tau, n models): S1-S2: (0.64285714285714
 
 ## Outputs
 
-values.tex keys written: 4954. Figures: results/local-run-2026-11/figures/fig_drift.pdf, results/local-run-2026-11/figures/fig_toolstrip.pdf.
+values.tex keys written: 5394. Figures: results/local-run-2026-11/figures/fig_drift.pdf, results/local-run-2026-11/figures/fig_toolstrip.pdf.
