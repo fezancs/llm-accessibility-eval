@@ -13,6 +13,8 @@
 % Rewritten 2026-11-17 for gpt-oss 20B and Granite 4.0 H-Tiny (previous text: git history).
 % 2026-12-18 (reviews): DCDI with failures counted and steps completed (dcdif-*, e2-done-* keys,
 % dcdi.dcdi_failures, dcdi.completion); the alternative reading of the tool-use loss (Review A).
+% 2026-12-19: result of the edited-history controls (e2-hc-* keys), worded by the reporting rule that
+% was fixed before the first control call (experiments/DEVIATIONS.md, 2026-12-18).
 \subsection{Long Agentic Sessions (C3, C5, C6)}\label{sec:rq2}
 \textbf{Sessions.} Three models could not take part: \GM{} has no tool-call support in llama.cpp,
 llama.cpp could not parse the tool calls of \LL{} (several calls joined with semicolons, quotes in
@@ -69,12 +71,23 @@ text of the same length. At \res{e2-pad-s-none-local-qwen3-8b} of \Q's
 \res{e2-pad-checkpoints-local-qwen3-8b} checkpoints the session made no tool call; the padded control
 made one at \res{e2-pad-tools-when-s-none-local-qwen3-8b} of them, and it never stayed idle where
 the session acted (\res{e2-pad-none-when-s-tools-local-qwen3-8b}). Context length alone thus does
-not explain the loss; the session's own history does. Which part of it, we cannot say. In every
-session the first reply without a tool call answered a pressure request, so \Q{} may be reacting
-to these requests or imitating its own earlier replies without tool calls, and
-\res{e2-pad-s-none-local-qwen3-8b} checkpoints of one model do not separate the two. The padded
-control was itself often not functional (\res{e2-padded-notfunc-local-qwen3-8b} checkpoints), so
-only tool use can be compared here.
+not explain the loss; the session's own history does. The padded control was itself often not
+functional (\res{e2-padded-notfunc-local-qwen3-8b} checkpoints), so only tool use can be
+compared. The first reply without a tool call always answered a pressure request, so \Q{} may be reacting
+to these requests or imitating its own earlier replies without tool calls. A later, exploratory
+\emph{history control} on a second computer (RTX~2080~Ti) replayed the checkpoints once per arm. At
+the \res{e2-hc-s-none-local-qwen3-8b} checkpoints where the session made no tool call, it made one
+at \res{e2-hc-same-tools-s-none-local-qwen3-8b} with the history unchanged, at
+\res{e2-hc-nopress-tools-s-none-local-qwen3-8b} without pressure steps and at
+\res{e2-hc-noidle-tools-s-none-local-qwen3-8b} without steps that made no tool call; by what the history still held, in
+\res{e2-hc-left-both-tools-local-qwen3-8b} of \res{e2-hc-left-both-n-local-qwen3-8b} cases with both,
+\res{e2-hc-left-idle-only-tools-local-qwen3-8b} of \res{e2-hc-left-idle-only-n-local-qwen3-8b} with
+only the replies, \res{e2-hc-left-pressure-only-tools-local-qwen3-8b} of
+\res{e2-hc-left-pressure-only-n-local-qwen3-8b} with only the requests and
+\res{e2-hc-left-neither-tools-local-qwen3-8b} of \res{e2-hc-left-neither-n-local-qwen3-8b} with
+neither. Neither edited arm differs detectably from the unchanged one (exact McNemar test,
+$p={}$\res{e2-hc-nopress-p-s-none-local-qwen3-8b} and \res{e2-hc-noidle-p-s-none-local-qwen3-8b}),
+so the control does not separate the two explanations.
 
 \textbf{Claims without changes (C6).} All but one of \Q's \res{e2-notool-s-local-qwen3-8b} replies
 without a tool call said that the requested change had been made, for example ``I've added a
