@@ -29,10 +29,11 @@ Ali Faheem (LUMS) and Faizad Ullah (Forman Christian College). It is our submiss
 | Paper | `paper-local/main.pdf`; self-contained LaTeX in `paper-local/final-latex.zip` |
 | Tables, figures and every number in the paper | `experiments/results/local-run-2026-11/` (`summary.md`, `results/`, `figures/`) |
 | Run data: call log, generated and repaired pages, E2 transcripts, E3 judgments, scores | `experiments/runs/` |
-| Every raw response: 14,656 answered calls, the paper's 14,628 plus 28 setup checks. The files also hold the request, except for the 1,500 E2 and 276 pilot calls | `raw_responses_local-run-2026-11.tar.gz` in the [`se4all-2027-submission` release](https://github.com/fezancs/llm-accessibility-eval/releases/tag/se4all-2027-submission); extract it inside `experiments/` |
+| Raw responses of the study machine: 14,656 answered calls, of which 14,628 are study calls and 28 setup checks. The files also hold the request, except for the 1,500 E2 and 276 pilot calls | `raw_responses_local-run-2026-11.tar.gz` in the [`se4all-2027-submission` release](https://github.com/fezancs/llm-accessibility-eval/releases/tag/se4all-2027-submission); extract it inside `experiments/` |
 | Raw responses of the 59 E2 history-control calls (2026-12-18). Their requests are not stored: `experiments/harness/e2_history_controls.py` builds each one from the E2 transcripts | `raw_responses_e2-history-controls-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
+| Raw responses of the 12 calls of the E2 pilot of Qwen2.5-VL 7B (2026-12-19). The paper counts them as study calls: 14,640 answered in all. Their requests are not stored; the session is in `experiments/runs/pilot/transcripts/local-qwen25vl-7b/run0.json` | `raw_responses_e2-pilot-qwen25vl-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
 | Models, sampling settings and GGUF hashes | `experiments/config/models.yaml`, `experiments/local/serve_llamacpp.sh` |
-| Scripts that ran the study | `experiments/local/run_local.sh` (all models; it skips every step marked done in `experiments/runs/local_pipeline/` and commits and pushes its results) and `experiments/local/run_history_controls.sh` (the E2 history control) |
+| Scripts that ran the study | `experiments/local/run_local.sh` (all models; it skips every step marked done in `experiments/runs/local_pipeline/` and commits and pushes its results) and `experiments/local/run_history_controls.sh` (the E2 history control). The E2 pilot of Qwen2.5-VL 7B was started by hand; its command and server settings are in `experiments/DEVIATIONS.md` (2026-12-19) |
 | Every change from the plan | `experiments/DEVIATIONS.md` |
 | Setup of the local run | `docs/LOCAL_SETUP.md` (section 6b covers llama.cpp) |
 

@@ -1,0 +1,55 @@
+{
+ "recorded_at": "2026-12-19T11:06:45+00:00",
+ "os": "Linux-6.5.0-44-generic-x86_64-with-glibc2.38",
+ "os_release": "Ubuntu 23.10",
+ "python": "3.12.12",
+ "cpu": "Intel(R) Core(TM) i7-9700K CPU @ 3.60GHz",
+ "ram_gb": 62.6,
+ "graphics": {
+  "pci": [
+   "01:00.0 VGA compatible controller: NVIDIA Corporation TU102 [GeForce RTX 2080 Ti Rev. A] (rev a1)",
+   "03:00.0 VGA compatible controller: NVIDIA Corporation TU102 [GeForce RTX 2080 Ti Rev. A] (rev a1)"
+  ],
+  "kernel_drivers": [
+   {
+    "card": "card0",
+    "pci_id": "10de:1e07",
+    "kernel_driver": "nvidia"
+   },
+   {
+    "card": "card1",
+    "pci_id": "10de:1e07",
+    "kernel_driver": "nvidia"
+   }
+  ],
+  "nvidia_smi": [
+   "0, NVIDIA GeForce RTX 2080 Ti, 11264 MiB, 550.67",
+   "1, NVIDIA GeForce RTX 2080 Ti, 11264 MiB, 550.67"
+  ]
+ },
+ "llama_server": {
+  "binary": "llama-b12004/llama-server",
+  "version": [
+   "version: 0.8.0-dev (build 12004, commit 3c809f443)",
+   "built with GNU 11.4.0 for Linux x86_64"
+  ],
+  "devices": [
+   "Available devices:",
+   "  Vulkan0: NVIDIA GeForce RTX 2080 Ti (11510 MiB, 10929 MiB free)",
+   "  Vulkan1: NVIDIA GeForce RTX 2080 Ti (11510 MiB, 4849 MiB free)"
+  ]
+ },
+ "profile": "local-qwen25vl-7b-text",
+ "device": "Vulkan1",
+ "model_alias": "Qwen2.5-VL-7B-Instruct-Q4_K_M",
+ "server": {
+  "models": [
+   "Qwen2.5-VL-7B-Instruct-Q4_K_M"
+  ],
+  "build_info": "b12004-3c809f443",
+  "total_slots": 1,
+  "model_alias": "Qwen2.5-VL-7B-Instruct-Q4_K_M",
+  "n_ctx": 32768
+ },
+ "server_log": []
+}

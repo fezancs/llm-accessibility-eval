@@ -311,3 +311,9 @@
 2026-12-18T20:11:32+05:00 start histctl_local-qwen3-8b.pass1: -m harness.e2_history_controls --models local-qwen3-8b --runs 0,1,2 --arms same_history,no_pressure,no_idle
 2026-12-18T20:52:35+05:00 end   histctl_local-qwen3-8b.pass1 rc=0 (41 min); step_errors since 2026-12-18T15:11:32: 59 requests, 0 failed
 2026-12-18T20:52:35+05:00 history controls done: runs/e2/scores/steps_history_controls.jsonl
+2026-12-19T16:06:41+05:00 E2 pilot of local-qwen25vl-7b start: device Vulkan1
+2026-12-19T16:06:41+05:00 server: start local-qwen25vl-7b-text
+2026-12-19T16:06:45+05:00 machine record: runs/local_pipeline/e2_local-qwen25vl-7b.machine.json
+2026-12-19T16:06:45+05:00 start e2pilot_qv.pass1: -m harness.e2_run --pilot --models local-qwen25vl-7b
+2026-12-19T16:10:04+05:00 end   e2pilot_qv.pass1 rc=0 (3 min); step_errors since 2026-12-19T11:06:45: 12 requests, 0 failed
+2026-12-19T16:10:04+05:00 E2 pilot malformed tool-call rate for local-qwen25vl-7b: none (SPEC 12 exclusion above 0.20); pilot finished: yes
