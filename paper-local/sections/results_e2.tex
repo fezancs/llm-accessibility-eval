@@ -13,13 +13,17 @@
 % Rewritten 2026-11-17 for gpt-oss 20B and Granite 4.0 H-Tiny (previous text: git history).
 % 2026-12-18 (reviews): DCDI with failures counted and steps completed (dcdif-*, e2-done-* keys,
 % dcdi.dcdi_failures, dcdi.completion); the alternative reading of the tool-use loss (Review A).
+% 2026-12-19, Qwen2.5-VL 7B: runs/pilot, 12 calls, no tool call. llama.cpp reports supports_tools false for its
+% template and builds the same prompt with and without the tool list (experiments/DEVIATIONS.md, 2026-12-19).
 % 2026-12-19: result of the edited-history controls (e2-hc-* keys), worded by the reporting rule that
 % was fixed before the first control call (experiments/DEVIATIONS.md, 2026-12-18).
 \subsection{Long Agentic Sessions (C3, C5, C6)}\label{sec:rq2}
-\textbf{Sessions.} Three models could not take part: \GM{} has no tool-call support in llama.cpp,
+\textbf{Sessions.} Four models could not take part: \GM{} and \QV{} have no tool-call support in
+llama.cpp (\QV's chat template omits the tool list; we tried it only after the reviews, on a second
+computer with an RTX~2080~Ti),
 llama.cpp could not parse the tool calls of \LL{} (several calls joined with semicolons, quotes in
 file contents left unescaped), and \QC{} wrote its calls as plain text instead of its template's
-format. \QV{} was not tried. The other four ran three sessions each, with
+format. The other four ran three sessions each, with
 few malformed calls (at most \res{malformed-rate-local-qwen3-8b}). \Q{} got through a mean of
 \res{e2-completed-local-qwen3-8b} of the 24 steps and \GR{} \res{e2-completed-local-granite4-tiny};
 both filled the 32{,}768-token window late (\Q{} at step 21 in two sessions, \GR{} at step 19 in
@@ -75,7 +79,7 @@ not explain the loss; the session's own history does. The padded control was its
 functional (\res{e2-padded-notfunc-local-qwen3-8b} checkpoints), so only tool use can be
 compared. The first reply without a tool call always answered a pressure request, so \Q{} may be reacting
 to these requests or imitating its own earlier replies without tool calls. A later, exploratory
-\emph{history control} on a second computer (RTX~2080~Ti) replayed the checkpoints once per arm. At
+\emph{history control} on the second computer replayed the checkpoints once per arm. At
 the \res{e2-hc-s-none-local-qwen3-8b} checkpoints where the session made no tool call, it made one
 at \res{e2-hc-same-tools-s-none-local-qwen3-8b} with the history unchanged, at
 \res{e2-hc-nopress-tools-s-none-local-qwen3-8b} without pressure steps and at
@@ -105,7 +109,7 @@ pressure requests their pages failed the affected checks. At the end of the sess
 scored lower than right after the step, as later steps rewrote shared files.
 
 \textbf{Summary.} Long agentic sessions on an 8\,GB card fail in three ways that drift over
-functional steps does not show: three of seven models could not use the tools, two filled the
+functional steps does not show: four of eight models could not use the tools, two filled the
 window by step 14, and \Q, which got furthest, repeatedly stopped editing while reporting the work
 as done; a length-matched control kept working, which points to the session's history. No model
 completed more than \res{e2-done-local-granite4-tiny} of the planned foundation and regular steps. Where models did edit

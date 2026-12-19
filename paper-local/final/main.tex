@@ -75,7 +75,7 @@ the \emph{Dynamic Contextual Drift Index} (DCDI) for long agentic sessions and \
 Blind Peer Evaluation} (CMBPE) for alt text. Of eight open-weight models (4--21B parameters, six
 families) served for free on one 8\,GB consumer GPU, only the two reasoning models repair and audit
 usefully, and seven claim WCAG conformance for failing pages once asked for accessibility. In long
-agentic sessions, three models cannot use the tools, no model completes more than
+agentic sessions, tool calling fails for four models, no model completes more than
 \res{e2-done-local-granite4-tiny} of the planned build steps, and Qwen3~8B stops calling tools in
 \res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b} second-half steps while
 reporting success. A length-matched control keeps working, which points to the session's history
@@ -475,7 +475,8 @@ we ran its documented local profile. Every change is dated and motivated in
 judge family, the output budgets, an image-token cap, a padding transcript written by \Q). The
 first complete run had \Q{} and \QV{} in E1 and one \Q{} session in E2. For this paper we added
 the two remaining pre-specified E2 orders, \MI, \GM, \GO, \LL, \QC{} and \GR{} in E1, and \MI, \GO{}
-and \GR{} in E2 (\LL{} and \QC{} were tried in E2 but could not use the tools).
+and \GR{} in E2 (\LL{}, \QC{} and, after the reviews, \QV{} were tried in E2
+but could not use the tools).
 Added after seeing data, and exploratory, are the per-run E2 counts, the per-condition overclaim
 rates, the per-operator audit recall and, in response to the reviews, the repair yield with
 intervals, DCDI with failures counted, the steps completed, the both-orders majority, the
@@ -587,8 +588,8 @@ overclaim rates and audit precision are bounds, and the functional checks are le
 results are thin: three sessions per model in a 32{,}768-token window, the largest that fits the
 8B models on this card; only \Q{} and \GR{} got through more than one second-half step; and the
 padded and history controls rest on \res{e2-pad-s-none-local-qwen3-8b} checkpoints of one model and
-do not show which part of the history stops \Q. Tool calling depends on the serving stack, so \LL{} and \QC{} might complete
-the sessions under another server, and the provider sampling defaults that we set add variance
+do not show which part of the history stops \Q. Tool calling depends on the serving stack, so the four models
+left out might take part under another server, and the provider sampling defaults that we set add variance
 and make \QV{} near-greedy. In E3c one non-recused judge remains per pair, and the agreement with
 BLV readers rests on 68 descriptions. Electricity was not metered, because NVIDIA's monitoring
 tools do not run on the open driver. The results describe these exact 4-bit model files on this
