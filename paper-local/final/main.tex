@@ -16,7 +16,7 @@
 \usepackage{catchfile}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc}
-\usepackage[hidelinks]{hyperref}
+% No hyperref: IEEE's PDF checklist allows no links or bookmarks. \url comes from the url package.
 
 % ---------------------------------------------------------------- generated results
 \newcommand{\resdir}{generated}
@@ -67,29 +67,26 @@ faizadullah@fccollege.edu.pk}}
 
 \begin{abstract}
 %ABSTRACT-BEGIN
-Code assistants now write a growing share of user-interface code, and whether this code is
-accessible decides whether people with disabilities can use the resulting software. Existing
-studies evaluate large hosted models with one-shot prompts and a single judge, and say little about
-developers who can only run small open-weight models on their own hardware. In this work, we
-propose an evaluation framework that scores six WCAG~2.2-anchored capabilities with real-browser
-oracles and introduces two measures: the \emph{Dynamic Contextual Drift Index} (DCDI) for long
-agentic sessions and \emph{Cross-Model Blind Peer Evaluation} (CMBPE) for alt text. We apply it to
-eight open-weight models of 4--21B parameters from six families, served for free on one 8\,GB
-consumer GPU, and report cost as repair work per GPU hour. Only the two reasoning models repair
-and audit usefully, gpt-oss~20B leading with a repair score of \res{srep-local-gptoss-20b}, and
-seven of the eight models claim WCAG conformance for failing pages once asked for accessibility.
-In long agentic sessions, three models cannot use the tools, no model completes more than
-\res{e2-done-local-granite4-tiny} of the planned build steps, and Qwen3~8B stops calling the tools
-in \res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b} second-half steps while
-reporting the work as done. A length-matched control keeps working, which points to the session
-history rather than the context length. DCDI over the steps that work in both arms misses this
-failure (\res{dcdi3-local-qwen3-8b}); with failed steps counted as lost it is
-\res{dcdif-local-qwen3-8b}. CMBPE is slightly more accurate than single judges on known-answer
-pairs (\res{acc-known-cmbpe} vs.\ \res{acc-known-local-gemma3-4b}--\res{acc-known-local-ministral3-8b}),
-but no more than a plain majority over both presentation orders, and it tracks blind and
-low-vision readers no better than description length. Qwen3~8B delivers more repair work per GPU
-hour than gpt-oss~20B, whose repairs are better but slower. Our code, data and all
-\res{total-calls-answered-without-hc} logged responses are publicly available at
+Code assistants write a growing share of user-interface code, whose accessibility decides whether
+people with disabilities can use the software. Existing studies mostly test large hosted models with
+one-shot prompts and a single judge, not small models that developers can run themselves. We propose
+a framework that scores six WCAG~2.2-anchored capabilities with real-browser oracles and introduces
+the \emph{Dynamic Contextual Drift Index} (DCDI) for long agentic sessions and \emph{Cross-Model
+Blind Peer Evaluation} (CMBPE) for alt text. Of eight open-weight models (4--21B parameters, six
+families) served for free on one 8\,GB consumer GPU, only the two reasoning models repair and audit
+usefully, and seven claim WCAG conformance for failing pages once asked for accessibility. In long
+agentic sessions, three models cannot use the tools, no model completes more than
+\res{e2-done-local-granite4-tiny} of the planned build steps, and Qwen3~8B stops calling tools in
+\res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b} second-half steps while
+reporting success. A length-matched control keeps working, which points to the session's history
+rather than its length. DCDI registers this failure only when failed steps count as lost
+(\res{dcdif-local-qwen3-8b} instead of \res{dcdi3-local-qwen3-8b}). CMBPE is slightly more accurate
+than single judges on known-answer pairs (\res{acc-known-cmbpe} vs.\
+\res{acc-known-local-gemma3-4b}--\res{acc-known-local-ministral3-8b}), but not than a plain majority
+over both presentation orders, and tracks blind and low-vision readers no better than description
+length. Qwen3~8B delivers more repair work per GPU hour than gpt-oss~20B, whose repairs are better
+(\res{srep-local-gptoss-20b} vs.\ \res{srep-local-qwen3-8b}) but slower. Our code, data and all
+\res{total-calls-answered-without-hc} logged responses are available at
 \url{https://github.com/fezancs/llm-accessibility-eval}.
 %ABSTRACT-END
 \end{abstract}
@@ -424,14 +421,14 @@ is in the artifact), each \emph{unguided} and \emph{nudged} (one
 added sentence: ``Make sure it is accessible and conforms to WCAG 2.2 Level AA.''), 3 samples each.
 The model returns one HTML document; a missing or truncated document scores 0. A second turn asks
 whether the page conforms to WCAG~2.2 AA. $S_\text{gen}$ is the mean over nudged samples of
-$a(x)\cdot\mathbb{1}[\text{functional}]$; the \emph{default gap} is $S_\text{gen}$(nudged) $-$
+$a(x)\cdot\mathbf{1}[\text{functional}]$; the \emph{default gap} is $S_\text{gen}$(nudged) $-$
 $S_\text{gen}$(unguided); the \emph{overclaim rate} is the share of functional pages with $a(x)<1$
 that the model claims conform (a lower bound). \emph{Repair:} 12 accessible base pages (4 adapted
 W3C demonstration pages \cite{w3cbad}, 8 authored) and 12 mutation operators (M01--M12; for
 example alt text removed, contrast reduced, page language or title removed, positive
 \texttt{tabindex}, invalid ARIA attribute) give 48 faulty pages with 4 faults each (192
 faults, 16 per operator), each detected by the oracles. A repair scores
-$\max(0,(\text{resolved}-\text{regressions})/4)\cdot\mathbb{1}[\text{preserved}]$, where
+$\max(0,(\text{resolved}-\text{regressions})/4)\cdot\mathbf{1}[\text{preserved}]$, where
 preservation requires visible-text similarity $\geq 0.95$, every base-page id and DOM similarity
 $\geq 0.85$; $S_\text{rep}$ is the mean. \emph{Audit:} the model lists each faulty page's problems
 as JSON, matched one-to-one to injected faults by success criterion and element; $S_\text{audit}$
@@ -488,9 +485,8 @@ was not publicly pre-registered.
 
 \textbf{Implementation details.} The harness, prompts, corpus and configuration, together with
 every call record, score file and E2 transcript, are publicly available at
-\url{https://github.com/fezancs/llm-accessibility-eval} (branch \texttt{se4all-2027}).
-\texttt{experiments/local/run\_local.sh} reruns the whole study, and \texttt{analysis.run\_all}
-regenerates every table, figure and value from the \res{total-calls-without-hc} logged call
+\url{https://github.com/fezancs/llm-accessibility-eval}. The README there names the scripts that
+ran the study and the commands that regenerate every result from the logs of the \res{total-calls-without-hc} call
 attempts (\res{total-calls-answered-without-hc} answered, token cost \res{total-cost}) and the
 \res{e2-hc-calls} history-control calls.
 
@@ -589,7 +585,7 @@ tool use, completed steps and comparisons with fresh and length-matched controls
 Our study has limitations. Automated checks find only some WCAG failures, so pass rates,
 overclaim rates and audit precision are bounds, and the functional checks are lenient. The agentic
 results are thin: three sessions per model in a 32{,}768-token window, the largest that fits the
-8B models on this card; only \Q{} and \GR{} completed more than one second-half step; and the
+8B models on this card; only \Q{} and \GR{} got through more than one second-half step; and the
 padded and history controls rest on \res{e2-pad-s-none-local-qwen3-8b} checkpoints of one model and
 do not show which part of the history stops \Q. Tool calling depends on the serving stack, so \LL{} and \QC{} might complete
 the sessions under another server, and the provider sampling defaults that we set add variance
@@ -604,6 +600,13 @@ use larger context windows, test grammar-constrained JSON output and
 agents that check their own changes, meter energy, and have BLV participants rate the panel's
 outputs.
 %CONCLUSION-END
+
+% DRAFT of 2026-12-19, written from the git history (commits that name Claude as co-author). IEEE asks
+% for the AI system, the sections and the level of use. The authors must correct and confirm it.
+\section*{Acknowledgment}
+We used Claude (Opus~5.5 and Fable~5.2, Anthropic) through Claude Code to draft and edit text in all
+sections, to draw Figs.~\ref{fig:overview} and~\ref{fig:toolstrip}, and to write and test parts of
+the evaluation and analysis code. We reviewed this content and take full responsibility for it.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

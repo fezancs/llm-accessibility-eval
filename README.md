@@ -32,6 +32,7 @@ Ali Faheem (LUMS) and Faizad Ullah (Forman Christian College). It is our submiss
 | Every raw response: 14,656 answered calls, the paper's 14,628 plus 28 setup checks. The files also hold the request, except for the 1,500 E2 and 276 pilot calls | `raw_responses_local-run-2026-11.tar.gz` in the [`se4all-2027-submission` release](https://github.com/fezancs/llm-accessibility-eval/releases/tag/se4all-2027-submission); extract it inside `experiments/` |
 | Raw responses of the 59 E2 history-control calls (2026-12-18). Their requests are not stored: `experiments/harness/e2_history_controls.py` builds each one from the E2 transcripts | `raw_responses_e2-history-controls-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
 | Models, sampling settings and GGUF hashes | `experiments/config/models.yaml`, `experiments/local/serve_llamacpp.sh` |
+| Scripts that ran the study | `experiments/local/run_local.sh` (all models; it skips every step marked done in `experiments/runs/local_pipeline/` and commits and pushes its results) and `experiments/local/run_history_controls.sh` (the E2 history control) |
 | Every change from the plan | `experiments/DEVIATIONS.md` |
 | Setup of the local run | `docs/LOCAL_SETUP.md` (section 6b covers llama.cpp) |
 
