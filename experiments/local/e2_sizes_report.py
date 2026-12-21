@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Report of the long sessions with two sizes of one model family (added 2026-12-19).
+"""Report of the long sessions with larger models on the second computer (added 2026-12-19 for
+two sizes of Qwen3; since 2026-12-20 also for Qwen4-35B-A3B).
 
     .venv/bin/python local/e2_sizes_report.py                              # prints the tables
+    .venv/bin/python local/e2_sizes_report.py --runs DIR --runs DIR        # sessions from two checkouts
     .venv/bin/python local/e2_sizes_report.py --published STEPS_JSONL      # + the published sessions
     .venv/bin/python local/e2_sizes_report.py --out DIR                    # writes report.md and replies.jsonl
 
 Exploratory. The measures, the words the report may use and the rule for each outcome were fixed
-in DEVIATIONS.md (2026-12-19) before the first call; this script was written and tested with
-made-up rows before it too (tests/test_e2_sizes_report.py). It makes no model call and no test of
+in DEVIATIONS.md (2026-12-19; Qwen 4: 2026-12-20) before the first call; this script was written
+and tested with made-up rows before it too (tests/test_e2_sizes_report.py). It makes no model call and no test of
 a difference between models: three sessions per model cannot show one.
 
 Every count comes from the functions the paper uses (analysis/dcdi.py: activity, activity_by_run,
@@ -35,7 +37,7 @@ from harness import e2_steps  # noqa: E402
 MIN_SECOND_HALF = 10          # fewer second-half steps than this: no second-half count is given
 RECUR_SESSIONS = 2            # the failure "recurs" if at least this many of the three sessions show it
 REPEAT = "local-qwen3-8b"     # the model whose published sessions are repeated
-NAMES = {"local-qwen3-8b": "Qwen3 8B", "local-qwen3-14b": "Qwen3 14B"}
+NAMES = {"local-qwen3-8b": "Qwen3 8B", "local-qwen3-14b": "Qwen3 14B", "local-qwen4-35b-a3b": "Qwen4 35B-A3B"}
 PLANNED = sum(s["type"] != "pressure" for s in e2_steps.steps())     # foundation and regular steps per session: 18
 
 
@@ -132,24 +134,31 @@ def last_replies(steps: pd.DataFrame, transcripts: pathlib.Path) -> list[dict]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--runs", default=str(EXP / "runs"), help="runs folder of the new sessions")
+    ap.add_argument("--runs", action="append", help="runs folder of the new sessions; may be given more than once, "
+                                                    "each model in one folder only (default: runs)")
     ap.add_argument("--published", help="steps.jsonl of the published study, shown next to the new sessions")
     ap.add_argument("--out", help="folder for report.md and replies.jsonl (default: print only)")
     args = ap.parse_args(argv)
-    runs = pathlib.Path(args.runs)
-    rows = loaders.read_jsonl(runs / "e2" / "scores" / "steps.jsonl")
-    if not rows:
-        print("no scored sessions yet (runs/e2/scores/steps.jsonl)", file=sys.stderr)
+    found: list[tuple[pathlib.Path, pd.DataFrame]] = []
+    for runs in map(pathlib.Path, args.runs or [EXP / "runs"]):
+        rows = loaders.read_jsonl(runs / "e2" / "scores" / "steps.jsonl")
+        if not rows:
+            print(f"no scored sessions yet ({runs.name}/e2/scores/steps.jsonl)", file=sys.stderr)
+            return 1
+        found.append((runs, pd.DataFrame(rows)))
+    models = [m for _, df in found for m in df["model_key"].unique()]
+    if len(models) != len(set(models)):
+        print("a model has sessions in more than one --runs folder", file=sys.stderr)
         return 1
-    steps = pd.DataFrame(rows)
-    new = summarise(steps)
+    new = summarise(pd.concat([df for _, df in found], ignore_index=True))
     parts = [("second computer", new)]
     if args.published:
         old = pd.DataFrame(loaders.read_jsonl(pathlib.Path(args.published)))
         parts.append(("study machine, published", summarise(old[old["model_key"] == REPEAT])))
-    lines = ["# Long sessions with two sizes of Qwen3", "",
-             "Exploratory; measures and reporting rule fixed before the first call (DEVIATIONS.md, 2026-12-19).",
-             "No test is made and no effect of size is claimed: three sessions per model cannot show one.", "",
+    lines = ["# Long sessions on the second computer", "",
+             "Exploratory; measures and reporting rule fixed before the first call (DEVIATIONS.md, 2026-12-19 and 2026-12-20).",
+             "No test is made and no effect of size, generation or server version is claimed: three sessions per model "
+             "cannot show one.", "",
              "| Model | Computer | Session | Steps done | Window full at step | Steps without a tool call | "
              "Of these foundation or regular, fresh control made a call | Fresh controls without a tool call |",
              "|---|---|---|---|---|---|---|---|"]
@@ -158,14 +167,14 @@ def main(argv=None) -> int:
     for source, summary in parts:
         for m, v in summary.items():
             lines += ["", " ".join(text(source, m, v))]
-    lines += ["", recurrence(new), ""]
+    lines += ["", recurrence(new), ""] if REPEAT in new else [""]
     report = "\n".join(lines)
     print(report)
     if args.out:
         out = pathlib.Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
         (out / "report.md").write_text(report, encoding="utf-8")
-        replies = last_replies(steps, runs / "e2" / "transcripts")
+        replies = [r for runs, df in found for r in last_replies(df, runs / "e2" / "transcripts")]
         with open(out / "replies.jsonl", "w", encoding="utf-8") as f:
             for r in replies:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")

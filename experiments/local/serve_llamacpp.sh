@@ -18,6 +18,7 @@
 #   local-qwen25coder-7b    E1 + E2   ctx 32768, KV f16 (2026-11-16)
 #   local-granite4-tiny     E1 + E2   ctx 32768, KV f16, hybrid Mamba-2/attention MoE (2026-11-16)
 #   local-qwen3-14b         E2        ctx 32768, KV q8_0, about 13 GB: second computer, two cards (2026-12-19)
+#   local-qwen4-35b-a3b     E2        ctx 32768, KV f16: second computer, two cards, llama.cpp b13525 (2026-12-20)
 #
 # The image cap (Qwen2.5-VL's documented max_pixels example, 1280*28*28): uncapped, the Ministral
 # server crashed (bus error) on large images and Qwen2.5-VL took ~57 s per large image on NVK.
@@ -80,6 +81,14 @@ case "$PROFILE" in
   local-qwen3-14b)
     ARGS=(-m "$M/Qwen3-14B-Q4_K_M.gguf" --alias Qwen3-14B-Q4_K_M -c 32768 -ctk q8_0 -ctv q8_0
           --temp 0.6 --top-k 20 --top-p 0.95 --min-p 0) ;;
+  # 2026-12-20: extension of E2, second computer only, with the newer server that local/run_e2_sizes.sh
+  # sets. --lazy-mode off holds the 11.5 GB table of n-gram embeddings in system RAM; by default the
+  # server reads its rows from the disk for every token. The experts of the first layers stay in system
+  # RAM too (--n-cpu-moe), so that the rest and the KV cache fit the two 11 GB cards.
+  local-qwen4-35b-a3b)
+    ARGS=(-m "$M/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf" --alias Qwen4-35B-A3B-Q4_K_M -c 32768
+          --lazy-mode off --n-cpu-moe "${QWEN4_CPU_MOE:-4}"
+          --temp 1.0 --top-k 20 --top-p 0.95 --min-p 0) ;;
   *) echo "unknown profile $PROFILE" >&2; exit 1 ;;
 esac
 

@@ -4,6 +4,9 @@
 # fit one card, so it runs on the second computer, split over its two 11 GB cards. Qwen3 8B runs
 # there again, because the published 8B sessions come from the study machine.
 #
+# Since 2026-12-20 the script also runs Qwen4-35B-A3B (plan and reporting rule: DEVIATIONS.md,
+# 2026-12-20), in a checkout of its own: MODELS=local-qwen4-35b-a3b bash experiments/local/run_e2_sizes.sh
+#
 #   bash experiments/local/run_e2_sizes.sh --dry-run    # checks and plan; loads no model, writes nothing
 #   nohup setsid bash experiments/local/run_e2_sizes.sh > /dev/null 2>&1 &
 #   bash experiments/local/run_e2_sizes.sh --status     # how far the sessions are
@@ -25,7 +28,8 @@
 # llama-server this script started is ever stopped. Nothing is committed or pushed.
 #
 # Environment: MODELS ("local-qwen3-14b local-qwen3-8b")  LLAMA_SERVER, MODELS_DIR as in
-#   local/serve_llamacpp.sh  LOCAL_LOG_DIR ($HOME/opt/logs)  SKIP_SHA=1 skips the checksums
+#   local/serve_llamacpp.sh  LLAMA_SERVER_QWEN4 (llama.cpp b13525)  LOCAL_LOG_DIR ($HOME/opt/logs)
+#   SKIP_SHA=1 skips the checksums
 set -uo pipefail
 EXP=$(cd "$(dirname "$0")/.." && pwd)
 PY="$EXP/.venv/bin/python"
@@ -34,8 +38,9 @@ STATE="$EXP/runs/local_pipeline"
 LOGS=${LOCAL_LOG_DIR:-$HOME/opt/logs}
 MODELS=${MODELS:-local-qwen3-14b local-qwen3-8b}
 LLAMA_SERVER=${LLAMA_SERVER:-$HOME/opt/llama.cpp/llama-b12004/llama-server}
+LLAMA_SERVER_QWEN4=${LLAMA_SERVER_QWEN4:-$HOME/opt/llama.cpp/llama-b13525/llama-server}
 MODELS_DIR=${MODELS_DIR:-$HOME/models}
-export LLAMA_SERVER MODELS_DIR
+export MODELS_DIR
 PLAN_TIME=2026-12-19T15:00:00+00:00       # no call of this run can be older
 PIDFILE="$STATE/.e2sizes_server.pid"
 SERVER_PID=
@@ -52,6 +57,7 @@ cd "$EXP" || exit 1
 devices_for() {   # model -> the cards its server may use (names of llama-server --list-devices)
   case "$1" in
     local-qwen3-14b) echo "Vulkan0,Vulkan1" ;;       # 9.0 GB of weights plus the KV cache: both cards
+    local-qwen4-35b-a3b) echo "Vulkan0,Vulkan1" ;;   # about 21 GB of weights: both cards and some system RAM
     *)               echo "Vulkan1" ;;               # one card, as in the study; not the display's card
   esac
 }
@@ -59,6 +65,14 @@ devices_for() {   # model -> the cards its server may use (names of llama-server
 split_for() {     # model -> how the layers are spread, when there is more than one card
   case "$1" in
     local-qwen3-14b) echo "--split-mode layer --tensor-split 1,1" ;;
+    local-qwen4-35b-a3b) echo "--split-mode layer --tensor-split 1,1" ;;
+  esac
+}
+
+server_for() {    # model -> its llama-server: the study's release, except for a model that is newer than it
+  case "$1" in
+    local-qwen4-35b-a3b) echo "$LLAMA_SERVER_QWEN4" ;;
+    *)                   echo "$LLAMA_SERVER" ;;
   esac
 }
 
@@ -72,6 +86,16 @@ v = config.model(sys.argv[1])
 for part in sys.argv[2].split("."):
     v = (v or {}).get(part) if isinstance(v, dict) else None
 print(v if v is not None else "")
+PYEOF
+}
+
+model_files() {   # model -> "sha256 file" for every file of the model (a large GGUF comes in parts)
+  "$PY" - "$1" <<'PYEOF' 2>/dev/null
+import sys
+from harness import config
+g = config.model(sys.argv[1])["gguf"]
+for name, sha in {g["file"]: g["sha256"], **(g.get("parts") or {})}.items():
+    print(sha, name)
 PYEOF
 }
 
@@ -114,7 +138,7 @@ launch() {        # start the server of $MODEL and wait until it answers (up to 
   LOG_FROM=0
   [ -f "$log_file" ] && LOG_FROM=$(wc -l < "$log_file")
   # shellcheck disable=SC2046  # the split options are separate words on purpose
-  nohup bash "$SERVE" "$MODEL" --device "$(devices_for "$MODEL")" $(split_for "$MODEL") >> "$log_file" 2>&1 9>&- &
+  LLAMA_SERVER=$(server_for "$MODEL") nohup bash "$SERVE" "$MODEL" --device "$(devices_for "$MODEL")" $(split_for "$MODEL") >> "$log_file" 2>&1 9>&- &
   SERVER_PID=$!                                   # the serve script execs llama-server: same pid
   echo "$SERVER_PID" > "$PIDFILE"
   for _ in $(seq 1 200); do
@@ -126,7 +150,7 @@ launch() {        # start the server of $MODEL and wait until it answers (up to 
 }
 
 record_start() {  # which machine and cards serve this start, with which options; never stops the run
-  "$PY" local/machine_record.py --out "$STATE/e2sizes_$MODEL.machine.json" --llama-server "$LLAMA_SERVER" \
+  "$PY" local/machine_record.py --out "$STATE/e2sizes_$MODEL.machine.json" --llama-server "$(server_for "$MODEL")" \
      --profile "$MODEL" --device "$(devices_for "$MODEL")" --alias "$ALIAS" \
      --server-log "$LOGS/server_e2sizes_$MODEL.log" --server-log-from "$LOG_FROM" >> "$LOGS/e2sizes_$MODEL.log" 2>&1 \
      || log "machine record: not written (see $LOGS/e2sizes_$MODEL.log)"
@@ -170,7 +194,7 @@ ok()  { echo "  ok       $*"; }
 bad() { echo "  PROBLEM  $*"; PROBLEMS=$((PROBLEMS + 1)); }
 
 checks() {
-  local names m d alias file sha
+  local names m d alias file sha server
   if [ -x "$PY" ]; then ok "python environment"; else bad "python environment $PY (README: Quick start)"; return; fi
   if "$PY" - "$PLAN_TIME" <<'PYEOF'
 import datetime as dt, json, pathlib, sys
@@ -187,21 +211,24 @@ if pathlib.Path("runs/cache").exists() and not list(pathlib.Path("runs").glob("*
 PYEOF
   then ok "runs/ holds nothing made before this plan"
   else bad "runs/ holds calls of the study: use a checkout of its own"; fi
-  if [ -x "$LLAMA_SERVER" ]; then
-    names=$("$LLAMA_SERVER" --list-devices 2>/dev/null | sed -n 's/^[[:space:]]*\([A-Za-z_][A-Za-z_]*[0-9][0-9]*\):.*/\1/p')
-    "$LLAMA_SERVER" --list-devices 2>/dev/null | grep -E '^[[:space:]]*[A-Za-z_]+[0-9]+:' | sed 's/^[[:space:]]*/           /'
-  else bad "llama-server at $LLAMA_SERVER"; return; fi
   for m in $MODELS; do
-    alias=$(model_field "$m" provider_model_id); file=$(model_field "$m" gguf.file); sha=$(model_field "$m" gguf.sha256)
+    alias=$(model_field "$m" provider_model_id); server=$(server_for "$m")
     [ -n "$alias" ] || { bad "$m is not in config/models.yaml"; continue; }
+    [ -x "$server" ] || { bad "$m: no llama-server at $server"; continue; }
+    names=$("$server" --list-devices 2>/dev/null | sed -n 's/^[[:space:]]*\([A-Za-z_][A-Za-z_]*[0-9][0-9]*\):.*/\1/p')
+    ok "$m: llama.cpp $(basename "$(dirname "$server")"), which sees"
+    "$server" --list-devices 2>/dev/null | grep -E '^[[:space:]]*[A-Za-z_]+[0-9]+:' | sed 's/^[[:space:]]*/           /'
     grep -q "^  $m)" "$SERVE" || bad "no server profile $m"
     for d in $(devices_for "$m" | tr , ' '); do
       printf '%s\n' "$names" | grep -qxF -- "$d" || bad "$m: card $d is not in the list above"
     done
-    if [ ! -f "$MODELS_DIR/$file" ]; then bad "$m: no model file $file in MODELS_DIR"
-    elif [ "${SKIP_SHA:-0}" = 1 ]; then ok "$m: $file (checksum not checked)"
-    elif [ "$(sha256sum "$MODELS_DIR/$file" | cut -d' ' -f1)" = "$sha" ]; then ok "$m: $file (sha256 as pinned), on $(devices_for "$m") $(split_for "$m")"
-    else bad "$m: $file has another sha256 than config/models.yaml pins"; fi
+    while read -r sha file; do
+      if [ ! -f "$MODELS_DIR/$file" ]; then bad "$m: no model file $file in MODELS_DIR"
+      elif [ "${SKIP_SHA:-0}" = 1 ]; then ok "$m: $file (checksum not checked)"
+      elif [ "$(sha256sum "$MODELS_DIR/$file" | cut -d' ' -f1)" = "$sha" ]; then ok "$m: $file (sha256 as pinned)"
+      else bad "$m: $file has another sha256 than config/models.yaml pins"; fi
+    done < <(model_files "$m")
+    ok "$m: on $(devices_for "$m") $(split_for "$m")"
   done
   if "$PY" -c "import playwright" 2>/dev/null && [ -f node_modules/axe-core/axe.min.js ]; then ok "browser stack for scoring"
   else bad "browser stack for scoring (Playwright or node_modules/axe-core)"; fi

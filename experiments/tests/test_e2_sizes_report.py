@@ -8,7 +8,7 @@ import pytest
 from harness import e2_steps
 from local import e2_sizes_report as rep
 
-BIG, SMALL = "local-qwen3-14b", "local-qwen3-8b"
+BIG, SMALL, NEWER = "local-qwen3-14b", "local-qwen3-8b", "local-qwen4-35b-a3b"
 CHECKPOINTS = (8, 12, 16, 20, 24)
 
 
@@ -116,6 +116,27 @@ def test_report_files_and_replies(tmp_path, capsys):
     report = (out / "report.md").read_text()
     assert "study machine, published" in report and "In 1 of 3 sessions" in report
     assert report in capsys.readouterr().out
+
+
+def write_rows(folder, rows):
+    (folder / "e2" / "scores").mkdir(parents=True)
+    (folder / "e2" / "scores" / "steps.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return str(folder)
+
+
+def test_sessions_from_two_checkouts(tmp_path, capsys):
+    a = write_rows(tmp_path / "a", [x for m in (BIG, SMALL) for r in range(3) for x in session(m, r)])
+    b = write_rows(tmp_path / "b", [x for r in range(3) for x in session(NEWER, r, idle=regular(r, 13)[:1])])
+    assert rep.main(["--runs", a, "--runs", b]) == 0
+    both = capsys.readouterr().out
+    assert all(f"| {n} | second computer | 3 |" in both for n in ("Qwen3 8B", "Qwen3 14B", "Qwen4 35B-A3B"))
+    assert "**Qwen4 35B-A3B, second computer.** In 3 of 3 sessions" in both
+    assert "**Qwen3 14B, second computer.** In 0 of 3 sessions" in both
+    assert "did not recur on this computer in most sessions (0 of 3)" in both      # the rule of Qwen3 8B, from its rows only
+    assert rep.main(["--runs", b]) == 0                                            # Qwen 4 alone: nothing about the 8B model
+    assert "Repeated sessions" not in capsys.readouterr().out
+    assert rep.main(["--runs", a, "--runs", a]) == 1
+    assert "more than one --runs folder" in capsys.readouterr().err
 
 
 def test_no_rows_yet(tmp_path, capsys):
