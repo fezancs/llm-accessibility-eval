@@ -601,6 +601,33 @@ models:
     roles: [e2]
     local_candidate: true
 
+  # 2026-12 extension (DEVIATIONS.md 2026-12-20, "with a larger window"): the same file as
+  # local-qwen4-35b-a3b, whose 32,768-token window was full after 4 to 6 of 24 steps. A key of its
+  # own keeps the two runs apart in the response cache and in the scores.
+  - key: local-qwen4-35b-a3b-w256k
+    display: "Qwen4 35B-A3B, 262k window (local)"
+    family: alibaba-local
+    access: open                # Apache-2.0
+    tier: optional
+    provider: local
+    provider_model_id: "Qwen4-35B-A3B-Q4_K_M"
+    gguf: {repo: "ggml-org/Qwen4-35B-A3B-GGUF", file: "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+           sha256: "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+           parts: {"Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+                   "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"}}
+    released: "2026-12"
+    vision: false               # reads images too, but is served without its vision projector
+    context_tokens: 262144      # served -c 262144: room for all 24 steps (native 1,048,576)
+    max_output_tokens: 32768    # per answer, as for the other local models
+    architecture: "hybrid linear/sparse-attention MoE, 35B total, 3B active"
+    test_time_compute: "reasoning effort (default high); reasoning not sent by the harness"
+    price: {input: 0, output: 0}
+    price_source: "self-hosted; no per-token cost"
+    # Model card (thinking mode), Ollama qwen4:35b-a3b-q4_K_M and the file itself give the same values.
+    sampling_defaults: {temperature: 1.0, top_k: 20, top_p: 0.95, min_p: 0}
+    roles: [e2]
+    local_candidate: true
+
 # Judge panel for CMBPE (E3): exactly one judge per family.
 # For a cloud run use the four lines below. For a fully local run, comment those out and use
 # the local map instead (needs >= 3 families; local-qwen25vl-7b + local-gemma3-4b give two,

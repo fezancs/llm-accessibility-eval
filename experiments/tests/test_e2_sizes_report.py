@@ -8,12 +8,13 @@ import pytest
 from harness import e2_steps
 from local import e2_sizes_report as rep
 
-BIG, SMALL, NEWER = "local-qwen3-14b", "local-qwen3-8b", "local-qwen4-35b-a3b"
+BIG, SMALL, NEWER, WIDE = "local-qwen3-14b", "local-qwen3-8b", "local-qwen4-35b-a3b", "local-qwen4-35b-a3b-w256k"
 CHECKPOINTS = (8, 12, 16, 20, 24)
 
 
-def session(model, run, idle=(), full_at=None, broken=(), fresh_idle=()):
-    """Rows of one session: `idle` positions end without a tool call, the window fills at `full_at`."""
+def session(model, run, idle=(), full_at=None, broken=(), fresh_idle=(), unmatched=None):
+    """Rows of one session: `idle` positions end without a tool call, the window fills at `full_at`;
+    `unmatched`: {position: tool calls} of padded controls that are too short for the session."""
     seed = e2_steps.seeds()[run]
     rows = []
     for pos, sid in enumerate(e2_steps.frozen_orders()[seed], 1):
@@ -27,7 +28,9 @@ def session(model, run, idle=(), full_at=None, broken=(), fresh_idle=()):
                      "status": "context_exhausted" if full else "ok"})
         rows.append({**base, "arm": "fresh", "tool_calls": 0 if pos in fresh_idle else 3, "functional": True})
         if pos in CHECKPOINTS and not full:
-            rows.append({**base, "arm": "padded", "tool_calls": 1, "functional": True})
+            off = unmatched is not None and pos in unmatched
+            rows.append({**base, "arm": "padded", "tool_calls": unmatched[pos] if off else 1, "functional": True,
+                         **({} if unmatched is None else {"length_matched": not off}), **({"Lambda": 7000 + pos} if off else {})})
     return rows
 
 
@@ -137,6 +140,33 @@ def test_sessions_from_two_checkouts(tmp_path, capsys):
     assert "Repeated sessions" not in capsys.readouterr().out
     assert rep.main(["--runs", a, "--runs", a]) == 1
     assert "more than one --runs folder" in capsys.readouterr().err
+
+
+def test_padded_controls_that_are_too_short_are_listed_apart():
+    a = regular(0, 16)[0]
+    idle = (12, 16, a)
+    rows = session(WIDE, 0, idle=idle, unmatched={16: 0, 20: 2, 24: 3}) + session(WIDE, 1, unmatched={}) + session(WIDE, 2, unmatched={24: 1})
+    v = rep.summarise(pd.DataFrame(rows))[WIDE]
+    words = " ".join(rep.text("here", WIDE, v))
+    assert (v["totals"]["pad_checkpoints"], v["totals"]["pad_s_none"], v["totals"]["pad_tools_when_s_none"]) == (11, 1, 1)
+    assert "At 1 of 11 padded checkpoints the session made no tool call; the padded control made one at 1 of them." in words
+    assert ("Not counted there: 4 padded controls that missed the session's length by more than 10 % "
+            "(7,016 to 7,024 tokens, the sessions 16,000 to 24,000); 3 of them made a tool call.") in words
+    plain = rep.summarise(pd.DataFrame(session(WIDE, 0) + session(WIDE, 1) + session(WIDE, 2)))[WIDE]     # rows without the mark: all count
+    assert plain["totals"]["pad_checkpoints"] == 15 and plain["padded_off"] == []
+
+
+def test_lengths_and_the_rule_for_short_sessions():
+    a = regular(1, 14)[0]
+    rows = session(WIDE, 0, full_at=13) + session(WIDE, 1, idle=(a,)) + session(WIDE, 2, full_at=14)      # 12, 24 and 13 steps done
+    s = rep.summarise(pd.DataFrame(rows))
+    lines = rep.table("here", s)
+    assert lines[0] == "| Qwen4 35B-A3B, 262,144-token window | here | 1 | 12 | 12,000 | 13 | 0 | 0 | 0 |"
+    assert lines[1] == f"| Qwen4 35B-A3B, 262,144-token window | here | 2 | 24 | 24,000 | never | 1 | 1 (first at step {a}, {a},000 tokens) | 0 |"
+    words = " ".join(rep.text("here", WIDE, s[WIDE]))
+    assert "ended before step 13 was finished: 1 of 3 sessions (1)." in words
+    for m, rows in ((BIG, session(BIG, 0, full_at=6)), (WIDE, session(WIDE, 0))):                         # another rule; long enough
+        assert "Too short" not in " ".join(rep.text("here", m, rep.summarise(pd.DataFrame(rows))[m]))
 
 
 def test_no_rows_yet(tmp_path, capsys):

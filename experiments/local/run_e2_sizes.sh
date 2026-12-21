@@ -6,6 +6,7 @@
 #
 # Since 2026-12-20 the script also runs Qwen4-35B-A3B (plan and reporting rule: DEVIATIONS.md,
 # 2026-12-20), in a checkout of its own: MODELS=local-qwen4-35b-a3b bash experiments/local/run_e2_sizes.sh
+# and, in a third checkout, the same model with a larger window (key local-qwen4-35b-a3b-w256k).
 #
 #   bash experiments/local/run_e2_sizes.sh --dry-run    # checks and plan; loads no model, writes nothing
 #   nohup setsid bash experiments/local/run_e2_sizes.sh > /dev/null 2>&1 &
@@ -57,7 +58,7 @@ cd "$EXP" || exit 1
 devices_for() {   # model -> the cards its server may use (names of llama-server --list-devices)
   case "$1" in
     local-qwen3-14b) echo "Vulkan0,Vulkan1" ;;       # 9.0 GB of weights plus the KV cache: both cards
-    local-qwen4-35b-a3b) echo "Vulkan0,Vulkan1" ;;   # about 21 GB of weights: both cards and some system RAM
+    local-qwen4-35b-a3b*) echo "Vulkan0,Vulkan1" ;;  # about 21 GB of weights: both cards and some system RAM
     *)               echo "Vulkan1" ;;               # one card, as in the study; not the display's card
   esac
 }
@@ -66,14 +67,19 @@ split_for() {     # model -> how the layers are spread, when there is more than 
   case "$1" in
     local-qwen3-14b) echo "--split-mode layer --tensor-split 1,1" ;;
     local-qwen4-35b-a3b) echo "--split-mode layer --tensor-split 1,1" ;;
+    local-qwen4-35b-a3b-w256k) echo "--split-mode layer --tensor-split 25,15" ;;   # the first 15 layers keep their experts in RAM
   esac
 }
 
 server_for() {    # model -> its llama-server: the study's release, except for a model that is newer than it
   case "$1" in
-    local-qwen4-35b-a3b) echo "$LLAMA_SERVER_QWEN4" ;;
-    *)                   echo "$LLAMA_SERVER" ;;
+    local-qwen4-35b-a3b*) echo "$LLAMA_SERVER_QWEN4" ;;
+    *)                    echo "$LLAMA_SERVER" ;;
   esac
+}
+
+one_by_one() {    # model -> 0 if its three sessions run one after another instead of side by side
+  case "$1" in local-qwen4-35b-a3b-w256k) return 0 ;; *) return 1 ;; esac
 }
 
 log() { echo "$(date -Is) $*" | tee -a "$STATE/pipeline.log"; }
@@ -305,6 +311,16 @@ for MODEL in $MODELS; do
   if [ "$rate" = missing ]; then log "$MODEL: no pilot record"; FAILED="$FAILED $MODEL"; continue; fi
   if [ "$rate" = none ] || ! "$PY" -c "import sys; sys.exit(0 if float(sys.argv[1]) <= 0.20 else 1)" "$rate"; then
     log "$MODEL: gate closed, no sessions"; touch "$DONE"; continue
+  fi
+  # The harness starts the runs of one invocation side by side and alternates between them. Three
+  # conversations of up to 170,000 tokens would push each other out of the server's prompt cache and be
+  # read again from the start for most requests, so that model gets one invocation per run. The last
+  # invocation finds every answer in the response cache and writes the scores of all three runs.
+  if one_by_one "$MODEL"; then
+    for R in 0 1 2; do
+      stage "e2_${MODEL}_run$R" "$PY" -m harness.e2_run --models "$MODEL" --runs $((R + 1)) --first-run "$R" \
+        || { log "$MODEL: run $R not finished after 4 passes"; FAILED="$FAILED $MODEL"; continue 2; }
+    done
   fi
   stage "e2_$MODEL" "$PY" -m harness.e2_run --models "$MODEL" --runs 3 || { log "$MODEL: sessions not finished after 4 passes"; FAILED="$FAILED $MODEL"; continue; }
   touch "$DONE"
