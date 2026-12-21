@@ -17,6 +17,7 @@
 #   local-llama31-8b        E1 + E2   ctx 32768, KV q8_0 (2026-11-16)
 #   local-qwen25coder-7b    E1 + E2   ctx 32768, KV f16 (2026-11-16)
 #   local-granite4-tiny     E1 + E2   ctx 32768, KV f16, hybrid Mamba-2/attention MoE (2026-11-16)
+#   local-qwen3-14b         E2        ctx 32768, KV q8_0, about 13 GB: second computer, two cards (2026-12-19)
 #
 # The image cap (Qwen2.5-VL's documented max_pixels example, 1280*28*28): uncapped, the Ministral
 # server crashed (bus error) on large images and Qwen2.5-VL took ~57 s per large image on NVK.
@@ -74,6 +75,11 @@ case "$PROFILE" in
   local-granite4-tiny)
     ARGS=(-m "$M/granite-4.0-h-tiny-Q4_K_M.gguf" --alias granite-4.0-h-tiny-Q4_K_M -c 32768
           --temp 0.8 --top-k 40 --top-p 0.9 --min-p 0) ;;
+  # 2026-12-19: extension of E2, second computer only. Same settings as local-qwen3-8b; it does not fit
+  # one card, so local/run_e2_sizes.sh adds --device and --tensor-split for two.
+  local-qwen3-14b)
+    ARGS=(-m "$M/Qwen3-14B-Q4_K_M.gguf" --alias Qwen3-14B-Q4_K_M -c 32768 -ctk q8_0 -ctv q8_0
+          --temp 0.6 --top-k 20 --top-p 0.95 --min-p 0) ;;
   *) echo "unknown profile $PROFILE" >&2; exit 1 ;;
 esac
 

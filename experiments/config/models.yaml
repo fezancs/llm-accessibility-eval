@@ -545,6 +545,32 @@ models:
     roles: [e1, e2]
     local_candidate: true
 
+  # 2026-12 extension (DEVIATIONS.md 2026-12-19): the next larger Qwen3 model, for the long
+  # sessions (E2) only. It is NOT one of the study's eight models: those run on one 8 GB card,
+  # this one needs the two 11 GB cards of the second computer. Its rows never go into runs/e2
+  # of the study (local/run_e2_sizes.sh). Publisher, quantisation, chat template, window and
+  # sampling defaults are those of local-qwen3-8b.
+  - key: local-qwen3-14b
+    display: "Qwen3 14B (local)"
+    family: alibaba-local
+    access: open                # Apache-2.0
+    tier: optional
+    provider: local
+    provider_model_id: "Qwen3-14B-Q4_K_M"
+    gguf: {repo: "Qwen/Qwen3-14B-GGUF", file: "Qwen3-14B-Q4_K_M.gguf",
+           sha256: "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0"}
+    released: "2025-04"
+    vision: false
+    context_tokens: 32768       # served with -c 32768 and a q8_0 KV cache, as local-qwen3-8b
+    max_output_tokens: 32768    # as local-qwen3-8b (the model card gives both the same advice)
+    architecture: "dense 14B"
+    test_time_compute: "thinking toggle (default on); reasoning not sent by the harness"
+    price: {input: 0, output: 0}
+    price_source: "self-hosted; no per-token cost"
+    sampling_defaults: {temperature: 0.6, top_k: 20, top_p: 0.95, min_p: 0}   # Ollama qwen3:14b
+    roles: [e2]
+    local_candidate: true
+
 # Judge panel for CMBPE (E3): exactly one judge per family.
 # For a cloud run use the four lines below. For a fully local run, comment those out and use
 # the local map instead (needs >= 3 families; local-qwen25vl-7b + local-gemma3-4b give two,
