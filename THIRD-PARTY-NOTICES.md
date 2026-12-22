@@ -22,5 +22,8 @@ sources; `LICENSE` and `LICENSE-DATA.md` do not apply to them.
 
 ## Model outputs
 
-`experiments/runs/` holds text and code written by the eight models of the study. It is released
-as research data under `LICENSE-DATA.md`.
+`experiments/runs/` holds text and code written by the eight models of the study. Its folder
+`e2-sizes-2026-12/` holds text and code written by Qwen3 14B, Qwen3 8B and Qwen4-35B-A3B in the
+later long sessions, and `experiments/results/e2-sizes-2026-12*/replies.jsonl` holds replies of
+Qwen3 8B and Qwen4-35B-A3B from those sessions. Qwen3 14B and Qwen4-35B-A3B are not among the
+eight. All of it is released as research data under `LICENSE-DATA.md`.

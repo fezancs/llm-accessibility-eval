@@ -15,7 +15,8 @@ Copyright (c) 2026 Fezan Rasool, Talha Hanif Butt, Muhammad Zeeshan, Ali Faheem 
 - `experiments/data/e2/` and `experiments/data/e2_padding_transcript.json`: the starter project,
   the step orders and the padding transcript.
 - `experiments/runs/`: call logs, model outputs, transcripts, judgments and scores.
-- `experiments/results/`: values, tables, figures and the summary.
+- `experiments/results/`: values, tables, figures and the summary; the reports and sorted replies
+  of the later long sessions (`e2-sizes-2026-12*/`).
 - `docs/` and the other Markdown documentation.
 
 ## Not covered

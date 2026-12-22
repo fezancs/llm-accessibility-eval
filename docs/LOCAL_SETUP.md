@@ -147,6 +147,10 @@ one card. `llama-server --list-devices` prints the device names, and
 `experiments/local/serve_llamacpp.sh <profile> --device <name>` limits the server to one of them
 (`DEVICE=<name>` for `experiments/local/run_history_controls.sh`). A run on a machine other than
 the study's is a deviation to record: see `experiments/RUNBOOK.md`, section 4.
+The later long sessions (2026-12-19 and 2026-12-20) spread Qwen3 14B and Qwen4-35B-A3B over both
+cards of the second computer: `experiments/local/run_e2_sizes.sh` and the profiles
+`local-qwen3-14b`, `local-qwen4-35b-a3b` and `local-qwen4-35b-a3b-w256k` of
+`experiments/local/serve_llamacpp.sh`; see `experiments/RUNBOOK.md`, section 5.
 
 **Watching the GPU.** `nvidia-smi` and NVIDIA's monitoring tools ship with NVIDIA's proprietary
 driver. They do not work on the open NVK/nouveau driver, even though the GPU does all the work.

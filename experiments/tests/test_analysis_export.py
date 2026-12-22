@@ -196,6 +196,7 @@ def _load_check_keys(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, "HERE", tmp_path)
     monkeypatch.setattr(mod, "VALUES", tmp_path / "values.tex")
     monkeypatch.setattr(mod, "HARDWARE", tmp_path / "extra_values.tex")
+    monkeypatch.setattr(mod, "SIZES", tmp_path / "e2_sizes_values.tex")
     return mod
 
 
