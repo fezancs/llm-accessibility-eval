@@ -19,17 +19,19 @@ cd experiments && .venv/bin/python -m analysis.run_all --paper results/local-run
     --summary results/local-run-2026-11/summary.md      # regenerate values, tables, figures
 .venv/bin/python local/extra_values.py                    # serving speed, GPU memory, E1 diagnostics
 .venv/bin/python local/e2_sizes_values.py                 # the later long sessions (keys e2-sizes-...)
-cd ../paper-local && ./build.sh                           # build main.pdf with Tectonic
-python3 check_keys.py                                     # list undefined keys; flag stale extra values
+cd ../paper-local && bash build.sh                        # build main.pdf with Tectonic
+python3 check_keys.py                                     # list undefined or repeated keys; flag stale extra values
 ```
 
 `run_all` does not write `extra_values.tex`; run `local/extra_values.py` after it (from
-`experiments/`). `check_keys.py` exits 1 if a key is missing or if `extra_values.tex` is older
-than `values.tex`. `make_bundle.sh` runs `local/extra_values.py` itself before checking.
+`experiments/`). `check_keys.py` exits 1 if a key is missing, if a key is defined more than once,
+or if `extra_values.tex` is more than two seconds older than `values.tex`. `make_bundle.sh` runs
+`local/extra_values.py` itself and checks the keys before it removes the old bundle.
 `local/e2_sizes_values.py` reads only the later sessions and the published E2 step scores, so it
-needs no new run after `run_all`; it stops without writing if one of its counts for the published
-Qwen3 8B sessions differs from `values.tex`. `experiments/tests/test_e2_sizes_values.py` checks
-that the file in the repository is what the script writes.
+needs no new run after `run_all`; it stops without writing if the rows of a session are not whole
+or if one of its counts for the published Qwen3 8B sessions differs from `values.tex` (the full
+list is at the top of the script). `experiments/tests/test_e2_sizes_values.py` checks that the
+file in the repository is what the script writes.
 
 `build.sh` uses [Tectonic](https://tectonic-typesetting.github.io), which needs no TeX
 installation. Any LaTeX distribution works too: run `pdflatex main && bibtex main`, then

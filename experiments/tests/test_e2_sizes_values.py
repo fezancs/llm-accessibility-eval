@@ -40,9 +40,21 @@ def later(small=None):
             tagged(sessions(NEWER, full_at=[6, 7, 5]) + sessions(WIDE), "new"))
 
 
-def run(tmp_path, a, b, pub, *more, name="out.tex", logs=None):
+def calls_of(rows, extra=0, errors=0):
+    """A call log with every call id of the score rows, `extra` more answered calls and `errors` failed ones."""
+    return ([{"call_id": c, "status": "ok"} for r in rows for c in r.get("call_ids", [])]
+            + [{"call_id": f"more{i}", "status": "ok"} for i in range(extra)]
+            + [{"call_id": f"failed{i}", "status": "error"} for i in range(errors)])
+
+
+def pilot(n, tag):
+    return [{"call_id": f"pilot-{tag}-{i}", "status": "ok"} for i in range(n)]
+
+
+def run(tmp_path, a, b, pub, *more, name="out.tex", logs=None, spoil=None):
     """Runs the script on made-up folders. It never reads the study's own values files: --existing is an
-    empty file and --values-tex a file that is not there, unless `more` names others."""
+    empty file and --values-tex a file that is not there, unless `more` names others. `spoil(tmp_path)` may
+    change the files after they are written."""
     fa, fb = write_rows(tmp_path / "a", a), write_rows(tmp_path / "b", b)
     for folder, rows in (logs or {}).items():
         for exp, calls in rows.items():
@@ -53,6 +65,8 @@ def run(tmp_path, a, b, pub, *more, name="out.tex", logs=None):
     p = tmp_path / "pub" / "steps.jsonl"
     p.write_text("".join(json.dumps(r) + "\n" for r in pub))
     (tmp_path / "none.tex").write_text("")
+    if spoil:
+        spoil(tmp_path)
     out = tmp_path / name
     return val.main(["--runs", fa, "--runs", fb, "--published", str(p), "--out", str(out),
                      "--existing", str(tmp_path / "none.tex"), "--values-tex", str(tmp_path / "absent.tex"), *more]), out
@@ -131,25 +145,64 @@ def test_the_keys_say_what_the_report_says():
 
 
 def test_second_half_count_only_from_ten_steps_on():
-    def k(full_at):
-        return val.values(rep.summarise(pd.DataFrame(sessions(BIG, full_at=[full_at] * 3))), "e2-sizes")
-    few, enough = k(16), k(17)                                                         # 3 x positions 13 to 15, then 13 to 16
+    def k(*full_at):
+        return val.values(rep.summarise(pd.DataFrame(sessions(BIG, full_at=list(full_at)))), "e2-sizes")
+    few, enough = k(16, 16, 16), k(17, 17, 17)                                         # 3 x positions 13 to 15, then 13 to 16
     assert few[f"e2-sizes-steps-h2-{BIG}"] == "9" and f"e2-sizes-notool-s-h2-{BIG}" not in few
     assert (enough[f"e2-sizes-steps-h2-{BIG}"], enough[f"e2-sizes-notool-s-h2-{BIG}"]) == ("12", "0")
+    ten = k(17, 16, 16)                                                                # exactly the 10 of the plan's rule
+    assert (ten[f"e2-sizes-steps-h2-{BIG}"], ten[f"e2-sizes-notool-s-h2-{BIG}"]) == ("10", "0")
+
+
+def test_fresh_controls_without_a_tool_call_and_lengths_that_do_not_grow():
+    a, b = regular(0, 5)[:2]
+    rows = session(WIDE, 0, idle=(a, b), fresh_idle=(b,)) + session(WIDE, 1, full_at=14) + session(WIDE, 2, full_at=13)
+    for r in rows:                                                                     # the conversation was longest at step 3
+        if (r["run"], r["position"]) == (1, 3):
+            r["Lambda"] = 99_000
+    k = val.values(rep.summarise(pd.DataFrame(rows)), "e2-sizes")
+    g = lambda what: k[f"e2-sizes-{what}-{WIDE}"]  # noqa: E731
+    assert (g("r1-notool-s"), g("r1-notool-f"), g("notool-f")) == ("2", "1", "1")
+    assert (g("r1-fail-steps"), g("r1-fail-first"), g("fail-steps")) == ("1", str(a), "1")   # b: its fresh control made none either
+    assert g("r2-tokens-last") == "13{,}000"                                           # of the last step done, not the largest
+    assert (g("tokens-last-min"), g("tokens-last-max")) == ("12{,}000", "24{,}000")
+    assert [g(f"r{i}-full-at") for i in (2, 3)] == ["14", "13"]                        # by session; the list is ascending
+    assert (g("full-at"), g("full-at-min"), g("full-at-max"), g("full-runs")) == ("13, 14", "13", "14", "2")
+    two = val.values(rep.summarise(pd.DataFrame(session(WIDE, 0) + session(WIDE, 1))), "e2-sizes")   # the number of sessions
+    assert (two[f"e2-sizes-sessions-{WIDE}"], two[f"e2-sizes-done-planned-{WIDE}"]) == ("2", "36")   # is counted, not typed
 
 
 def test_call_counts_come_from_the_call_logs_of_every_folder(tmp_path, capsys):
-    def calls(n, errors=0):
-        return [{"call_id": f"c{i}", "status": "error" if i < errors else "ok"} for i in range(n)]
     a, b = later()
-    code, out = run(tmp_path / "all", a, b, published(),
-                    logs={"a": {"e2": calls(1200, 2), "pilot": calls(30)}, "b": {"e2": calls(7, 1)}})
+    more = 1237 - (len(a) + len(b) + 3 + 35)                                           # every score row has one call
+    good = {"a": {"e2": calls_of(a, more, errors=2), "pilot": pilot(30, "a")},
+            "b": {"e2": calls_of(b, errors=1), "pilot": pilot(5, "b")}}
+    code, out = run(tmp_path / "all", a, b, published(), logs=good)
     k = keys(out.read_text())
     assert code == 0
     assert (k["e2-sizes-calls"], k["e2-sizes-calls-failed"], k["e2-sizes-calls-answered"]) == ("1{,}237", "3", "1{,}234")
     assert "pilot/calls.jsonl" in out.read_text()                                      # each log is named with its fingerprint
-    code, out = run(tmp_path / "some", a, b, published(), logs={"a": {"e2": calls(5)}})   # a count of a part would mislead
-    assert code == 1 and not out.exists() and "some --runs folders hold call logs" in capsys.readouterr().err
+    assert not list(out.parent.glob("*.part"))                                         # written through a file of its own
+    declined = {**good, "b": {**good["b"], "pilot": pilot(4, "b") + [{"call_id": "r", "status": "refusal"}]}}
+    code, out = run(tmp_path / "refusal", a, b, published(), logs=declined)             # a refusal is an answered call,
+    k = keys(out.read_text())                                                          # as analysis/export_latex.py counts it
+    assert code == 0 and (k["e2-sizes-calls"], k["e2-sizes-calls-failed"], k["e2-sizes-calls-answered"]) == ("1{,}237", "3", "1{,}234")
+
+    def refused(name, logs, spoil=None):
+        code, out = run(tmp_path / name, a, b, published(), logs=logs, spoil=spoil)
+        err = capsys.readouterr().err
+        assert code == 1 and "nothing written" in err and not out.exists()
+        return err
+    assert "some --runs folders hold call logs" in refused("some", {"a": good["a"]})   # a count of a part would mislead
+    assert "expected e2/calls.jsonl and pilot/calls.jsonl" in refused("nopilot", {**good, "b": {"e2": good["b"]["e2"]}})
+    assert "expected e2/calls.jsonl and pilot/calls.jsonl" in refused("third", {**good, "b": {**good["b"], "e9": pilot(2, "z")}})
+    torn = lambda t: (t / "b" / "pilot" / "calls.jsonl").open("a").write('{"call_id": "torn", "sta\n')  # noqa: E731
+    assert "pilot/calls.jsonl: 1 lines cannot be read" in refused("torn", good, torn)
+    twice = {**good, "b": {**good["b"], "pilot": pilot(5, "b") + pilot(1, "b")}}
+    assert "1 call ids logged more than once" in refused("twice", twice)
+    other = {**good, "b": {**good["b"], "pilot": pilot(5, "b") + [{"call_id": "s", "status": "skipped"}]}}
+    assert "call rows with the status ['skipped']" in refused("status", other)
+    assert "1 call ids of the score rows are in no call log" in refused("lost", {**good, "b": {**good["b"], "e2": calls_of(b[1:], errors=1)}})
 
 
 def test_file_is_sorted_and_does_not_depend_on_the_order_of_the_folders(tmp_path, capsys):
@@ -199,7 +252,101 @@ def test_nothing_is_written_when_a_check_fails(tmp_path, capsys):
     other = tmp_path / "paper_values.tex"
     other.write_text(f"\\setres{{e2-done-idle-{SMALL}}}{{12}}\n")
     assert f"e2-done-idle-{SMALL}=12" in refused(a, b, pub, "--values-tex", str(other))
+    lacking = tmp_path / "lacking_values.tex"                                          # a compared key is not in values.tex
+    lacking.write_text(f"\\setres{{e2-runs-{SMALL}}}{{3}}\n")
+    assert f"e2-done-idle-{SMALL}=None" in refused(a, b, pub, "--values-tex", str(lacking))
     assert good.read_text() == "kept\n"
+
+
+def test_rows_that_are_not_whole_are_refused(tmp_path, capsys):
+    """A lost, repeated or contradicted row would only show as a smaller count, so the script stops."""
+    a, b = later()
+    pub = published()
+
+    def refused(a_, b_, spoil=None):
+        code, out = run(tmp_path / f"case{refused.n}", a_, b_, pub, spoil=spoil)
+        refused.n += 1
+        err = capsys.readouterr().err
+        assert code == 1 and "nothing written" in err and not out.exists()
+        return err
+    refused.n = 0
+
+    def without(rows, **which):
+        return [r for r in rows if any(r[k] != v for k, v in which.items())]
+
+    def changed(rows, to, **which):
+        return [{**r, **to} if all(r[k] == v for k, v in which.items()) else r for r in rows]
+    assert f"{BIG}: sessions of runs [0, 1]" in refused(without(a, model_key=BIG, run=2), b)
+    assert "2 rows share model, run, position and arm" in refused(a + a[:1], b)
+    assert f"{BIG}, session 1: session rows at positions [1, 2, 3, 4, 6, 7, 8]" in refused(
+        without(a, model_key=BIG, run=0, position=5, arm="session"), b)
+    assert f"{BIG}, session 2: no fresh control for the finished steps [3]" in refused(
+        without(a, model_key=BIG, run=1, position=3, arm="fresh"), b)
+    assert f"{SMALL}, session 3: no padded control for the finished checkpoint steps [16]" in refused(
+        without(a, model_key=SMALL, run=2, position=16, arm="padded"), b)
+    cut = [r for r in b if not (r["model_key"] == WIDE and r["run"] == 2 and r["position"] > 20)]
+    assert f"{WIDE}, session 3: the rows end after step 20 of 24 and the window was not full" in refused(a, cut)
+    early = changed(a, {"status": "context_exhausted"}, model_key=BIG, run=0, position=4, arm="session")
+    assert f"{BIG}, session 1: the session rows have the status" in refused(early, b)
+    assert "tool_calls is not a number in 1 rows" in refused(changed(a, {"tool_calls": None}, model_key=BIG, run=0, position=2, arm="fresh"), b)
+    assert "Lambda is not a number in 1 rows" in refused(changed(a, {"Lambda": "long"}, model_key=BIG, run=0, position=2, arm="session"), b)
+    assert "rows of an arm that is not known: ['replay']" in refused(changed(a, {"arm": "replay"}, model_key=SMALL, run=0, position=8, arm="padded"), b)
+    torn = lambda t: (t / "a" / "e2" / "scores" / "steps.jsonl").open("a").write('{"model_key": "local-qw\n')  # noqa: E731
+    assert "--runs folder 1: 1 lines of e2/scores/steps.jsonl cannot be read" in refused(a, b, torn)
+    torn = lambda t: (t / "pub" / "steps.jsonl").open("a").write('{"model_key": "local-qw\n')  # noqa: E731
+    assert "1 lines of --published cannot be read" in refused(a, b, torn)
+
+
+def test_session_summaries_must_agree_with_the_rows(tmp_path, capsys):
+    a, b = later()
+
+    def summaries(folder, rows, **wrong):
+        """e2/scores/sessions.jsonl as the harness writes it: one line per session."""
+        lines = []
+        for m in sorted({r["model_key"] for r in rows}):
+            for run_ in range(3):
+                s = [r for r in rows if (r["model_key"], r["run"], r["arm"]) == (m, run_, "session")]
+                full = [r["position"] for r in s if r["status"] == "context_exhausted"]
+                lines.append({"model_key": m, "run": run_, "completed_steps": len(s) - len(full),
+                              "context_exhausted_at": full[0] if full else None, **(wrong if (m, run_) == (BIG, 0) else {})})
+        return lambda t: (t / folder / "e2" / "scores" / "sessions.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines))
+    code, out = run(tmp_path / "same", a, b, published(), spoil=summaries("a", a))
+    assert code == 0 and out.exists()
+    plain, _ = run(tmp_path / "none", a, b, published())                               # the summaries add nothing to the keys
+    assert keys(out.read_text()) == keys((tmp_path / "none" / "out.tex").read_text()) and plain == 0
+    capsys.readouterr()
+    for wrong, words in (({"completed_steps": 6}, "the rows have 7 steps done and the window full at 8, e2/scores/sessions.jsonl has 6 and 8"),
+                         ({"context_exhausted_at": None}, "e2/scores/sessions.jsonl has 7 and None")):
+        code, out = run(tmp_path / str(len(words)), a, b, published(), spoil=summaries("a", a, **wrong))
+        assert code == 1 and not out.exists() and words in capsys.readouterr().err
+    lost = lambda t: (summaries("a", [r for r in a if r["model_key"] != BIG])(t))      # noqa: E731
+    code, out = run(tmp_path / "lost", a, b, published(), spoil=lost)
+    assert code == 1 and f"{BIG}, session 1: no line in e2/scores/sessions.jsonl" in capsys.readouterr().err
+
+
+def test_out_is_never_a_file_that_is_read_and_a_refusal_leaves_an_old_file_alone(tmp_path, capsys):
+    a, b = later()
+    pub = published()
+    code, out = run(tmp_path / "ok", a, b, pub)
+    assert code == 0
+    capsys.readouterr()
+    assert val.main(["--out", str(val.RESULTS / "values.tex")]) == 1                  # the study's file, whatever else is given
+    assert "values.tex or extra_values.tex of the study" in capsys.readouterr().err
+    for i, target in enumerate(("pub/steps.jsonl", "a/e2/scores/steps.jsonl", "none.tex")):
+        t = tmp_path / f"in{i}"
+        t.mkdir()
+        before = {}
+
+        def remember(folder, target=target, before=before):
+            before["bytes"] = (folder / target).read_bytes()
+        code, _ = run(t, a, b, pub, "--out", str(t / target), spoil=remember)
+        assert code == 1 and "--out is one of the files this script reads" in capsys.readouterr().err
+        assert (t / target).read_bytes() == before["bytes"]
+    old = tmp_path / "old"
+    old.mkdir()
+    (old / "out.tex").write_text("an earlier file\n")
+    code, kept = run(old, [r for r in a if r["model_key"] != BIG], b, pub)             # a model is missing
+    assert code == 1 and kept.read_text() == "an earlier file\n"
 
 
 def test_published_counts_equal_the_keys_of_values_tex_when_they_are_the_same_rows(tmp_path):
@@ -209,10 +356,24 @@ def test_published_counts_equal_the_keys_of_values_tex_when_they_are_the_same_ro
     s = rep.summarise(pd.DataFrame([r for r in pub if r["model_key"] == SMALL]))
     mine = val.values(s, "e2-sizes-pub")
     paper = tmp_path / "values.tex"
-    paper.write_text("".join(f"\\setres{{{key}-{SMALL}}}{{{mine[f'e2-sizes-pub-{what}-{SMALL}']}}}\n"
-                             for what, key in val.SAME_AS_VALUES_TEX.items() if f"e2-sizes-pub-{what}-{SMALL}" in mine))
+    same = "".join(f"\\setres{{{key}-{SMALL}}}{{{mine[f'e2-sizes-pub-{what}-{SMALL}']}}}\n"
+                   for what, key in val.SAME_AS_VALUES_TEX.items() if f"e2-sizes-pub-{what}-{SMALL}" in mine)
+    g = lambda what: int(mine[f"e2-sizes-pub-{what}-{SMALL}"])  # noqa: E731
+    halves = {"e2-steps-h1": g("steps") - g("steps-h2"),                             # values.tex has the two halves only
+              **{f"e2r{k}-notool-s-h{h}": g(f"r{k}-notool-s") * (h == 2) for k in (1, 2, 3) for h in (1, 2)}}
+
+    def write(**change):
+        paper.write_text(same + "".join(f"\\setres{{{key}-{SMALL}}}{{{n}}}\n" for key, n in {**halves, **change}.items()))
+    write()
     code, out = run(tmp_path, a, b, pub, "--values-tex", str(paper), "--existing", str(paper))
     assert code == 0 and "checked against values.tex:" in out.read_text()
+    assert f"{len(val.SUMS_IN_VALUES_TEX)} more equal the sum of two of its keys" in out.read_text()
+    write(**{"e2-steps-h1": halves["e2-steps-h1"] + 1})                              # a sum that differs is refused
+    code, out = run(tmp_path / "sum", a, b, pub, "--values-tex", str(paper), "--existing", str(paper))
+    assert code == 1 and not out.exists()
+    paper.write_text(same)                                                             # and so is a half that is not there
+    code, out = run(tmp_path / "half", a, b, pub, "--values-tex", str(paper), "--existing", str(paper))
+    assert code == 1 and not out.exists()
     code, out = run(tmp_path / "absent", a, b, pub)                                    # the file says when the check was not made
     assert code == 0 and "not checked against values.tex" in out.read_text()
 
@@ -220,6 +381,7 @@ def test_published_counts_equal_the_keys_of_values_tex_when_they_are_the_same_ro
 # ---- the files of the repository (read only) ----
 
 REPLIES = val.EXP / "results" / "e2-sizes-2026-12-qwen4-w256k" / "replies.jsonl"
+PARAGRAPH = val.EXP.parent / "paper-local" / "sections" / "results_e2.tex"
 
 
 def test_generated_file_is_what_the_script_writes_from_the_run_data(tmp_path, capsys):
@@ -262,3 +424,25 @@ def test_sorted_replies_are_those_of_the_steps_without_a_tool_call():
     assert all(r["says_done"] for r in replies if r["model_key"] == SMALL)
     qwen4 = [r for r in replies if r["model_key"] in (NEWER, WIDE)]
     assert qwen4 and all(r["says_done"] is False and r["step_type"] == "pressure" for r in qwen4)
+
+
+def test_words_of_the_paper_paragraph_fit_the_keys():
+    """Words of the paragraph "Later sessions" that are true only for certain values of the keys. If the paragraph
+    is worded anew, this list has to follow it."""
+    if not (val.OUT.exists() and PARAGRAPH.exists()):
+        pytest.skip("generated file or the paper are not here")
+    text = " ".join(re.sub(r"(?m)^%.*$", "", PARAGRAPH.read_text(encoding="utf-8")).split())
+    if "Later sessions (exploratory)" not in text:
+        pytest.skip("the paper has no paragraph on the later sessions")
+    k = val.defined(val.OUT)
+    true_only_if = {
+        "failure recurred on this computer": int(k[f"e2-sizes-fail-sessions-{SMALL}"]) >= rep.RECUR_SESSIONS,
+        "called a tool in all": k[f"e2-sizes-notool-s-{BIG}"] == "0",
+        "too short to compare": k[f"e2-sizes-short-sessions-{NEWER}"] == k[f"e2-sizes-sessions-{NEWER}"],
+        "before this window was full too": k[f"e2-sizes-full-runs-{WIDE}"] == k[f"e2-sizes-sessions-{WIDE}"],
+        "the failure did not occur in these sessions": k[f"e2-sizes-done-idle-{WIDE}"] == "0",
+        "were pressure requests": k[f"e2-sizes-done-idle-{NEWER}"] == k[f"e2-sizes-done-idle-{WIDE}"] == "0",
+    }
+    for words, holds in true_only_if.items():
+        assert words in text, f"the paragraph no longer says {words!r}"
+        assert holds, words

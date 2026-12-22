@@ -15,6 +15,9 @@ OUT=final
 # long sessions of 2026-12, local/e2_sizes_values.py) is copied as it is in the repository; the test
 # experiments/tests/test_e2_sizes_values.py compares it with what its script writes from the run data.
 (cd ../experiments && .venv/bin/python local/extra_values.py > /dev/null)
+# The keys are checked before the old bundle is removed: a failed check leaves final/ and the zip as they were.
+python3 check_keys.py || [ "${ALLOW_MISSING:-0}" = 1 ] \
+  || { echo "missing \\res keys: the bundle would show red markers (ALLOW_MISSING=1 for a draft)" >&2; exit 1; }
 rm -rf "$OUT" final-latex.zip
 mkdir -p "$OUT/generated/results" "$OUT/generated/figures"
 cp "$SRC"/results/*.tex "$OUT/generated/results/"
@@ -36,8 +39,6 @@ the logged model responses (`experiments/analysis/run_all.py`, `experiments/loca
 `experiments/local/e2_sizes_values.py`). Do not edit them by hand; regenerate them in the repository
 and re-run `paper-local/make_bundle.sh`.
 EOF
-python3 check_keys.py || [ "${ALLOW_MISSING:-0}" = 1 ] \
-  || { echo "missing \\res keys: the bundle would show red markers (ALLOW_MISSING=1 for a draft)" >&2; exit 1; }
 (cd "$OUT" && "${TECTONIC:-tectonic}" --keep-logs main.tex > build.log 2>&1) || { tail -30 "$OUT/build.log"; exit 1; }
 (cd "$OUT" && zip -qr ../final-latex.zip main.tex refs.bib README.md generated main.pdf $( [ -d sections ] && echo sections ))
 echo "bundle: $(pwd)/$OUT  (PDF: $(pwd)/$OUT/main.pdf, zip: $(pwd)/final-latex.zip)"

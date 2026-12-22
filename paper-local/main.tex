@@ -456,7 +456,7 @@ repetition, another image's description, the first three words); E3c, alt text w
 vision model for 120 seeded D\textsubscript{CR} images, where after recusal each pair keeps one
 judge, from the third family.
 
-\textbf{Statistics and hypotheses.} We report 95\,\% percentile bootstrap intervals ($B=2000$)
+\textbf{Statistics and hypotheses.} We report 95\,\% percentile \mbox{bootstrap} intervals ($B=2000$)
 over the natural cluster: task (E1-Gen), page (E1-Repair, E1-Audit), run $\times$ step (E2) and
 image (E3) \cite{efron1993bootstrap}. All models share the resamples, so differences are paired;
 we call two models different only when the interval of the difference excludes 0. Hypotheses
@@ -471,15 +471,15 @@ here because every model is open-weight.
 we ran its documented local profile. Every change is dated and motivated in
 \texttt{experiments/DEVIATIONS.md} before the affected calls (llama.cpp instead of Ollama, a third
 judge family, the output budgets, an image-token cap, a padding transcript written by \Q); the
-decision to report the later sessions (Section~\ref{sec:rq2}) here came after their calls. The
+decision to report the later sessions (Section~\ref{sec:rq2}) here came after their results were seen. The
 first complete run had \Q{} and \QV{} in E1 and one \Q{} session in E2. For this paper we added
 the two remaining pre-specified E2 orders, \MI, \GM, \GO, \LL, \QC{} and \GR{} in E1, and \MI, \GO{}
 and \GR{} in E2 (\LL{}, \QC{} and, after the reviews, \QV{} were tried in E2
 but could not use the tools).
 Added after seeing data, and exploratory, are the per-run E2 counts, the per-condition overclaim
-rates, the per-operator audit recall and, in response to the reviews, the repair yield with
-intervals, DCDI with failures counted, the steps completed, the both-orders majority, the
-claims on passing pages, the history control and the later sessions; the plan's composite and
+rates, the per-operator audit recall, the later sessions and, in response to the reviews, the
+repair yield with intervals, DCDI with failures counted, the steps completed, the both-orders
+majority, the claims on passing pages and the history control; the plan's composite and
 cost scores moved to the artifact. Two repair
 pages are duplicates (the corpus lists them; no conclusion changes without them). The study plan
 was not publicly pre-registered.
@@ -500,9 +500,8 @@ attempts (\res{total-calls-answered-without-hc} answered, token cost \res{total-
 
 \input{sections/results_e3}
 
-\input{sections/results_e4}
-%RESULTS-END
-
+% Tables III-V and Fig. 2 are declared here, before Section V-D, and not after the results: Fig. 2 then stands
+% beside Section V-B and up to two more lines of text before the conclusion leave Tables III-V on page 7.
 \begin{table*}[t]
 \caption{Capability profile, drift and cost. $S_1$--$S_6$: Table~\ref{tab:taxonomy}. DCDI: over the
 steps functional in both arms, and with failed session steps counted as lost (exploratory). Done:
@@ -566,6 +565,9 @@ session ended. The fresh controls of the same steps are not shown. Dashed line: 
 \label{fig:toolstrip}
 \end{figure}}{}
 
+\input{sections/results_e4}
+%RESULTS-END
+
 % ======================================================================================
 \section{Conclusion and Future Work}
 %CONCLUSION-BEGIN
@@ -585,7 +587,7 @@ tool use, completed steps and comparisons with fresh and length-matched controls
 
 Our study has limitations. Automated checks find only some WCAG failures, so pass rates,
 overclaim rates and audit precision are bounds, and the functional checks are lenient. The agentic
-results are thin: three sessions per model, the study's in a 32{,}768-token window, the largest
+results are thin: three sessions per set, those of the study in a 32{,}768-token window, the largest
 that fits the 8B models on this card; of the eight only \Q{} and \GR{} got through more than one
 second-half step; and the
 padded and history controls rest on \res{e2-pad-s-none-local-qwen3-8b} checkpoints of one model and
@@ -594,7 +596,7 @@ left out might take part under another server, and the provider sampling default
 and make \QV{} near-greedy. In E3c one non-recused judge remains per pair, and the agreement with
 BLV readers rests on 68 descriptions. Electricity was not metered, because NVIDIA's monitoring
 tools do not run on the open driver. The results describe these exact 4-bit model files on these
-two machines, and the extension runs and later sessions were decided after earlier results. Two
+two machines, and the extension runs, later sessions and their reporting here were decided after earlier results. Two
 serving incidents (a
 wrong server profile and an out-of-memory vision encoder) caused most of the
 \res{total-calls-failed} failed attempts among the \res{total-calls-without-hc} logged; the affected steps

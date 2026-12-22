@@ -1,4 +1,5 @@
-% E2 results (C3, C5, C6). Every number is a res-macro key defined in values.tex (export_latex.py).
+% E2 results (C3, C5, C6). Every number is a res-macro key defined in values.tex (export_latex.py) or, for the
+% paragraph "Later sessions", in e2_sizes_values.tex (local/e2_sizes_values.py).
 % Facts that are not numbers were checked by reading runs/e2/transcripts/<model>/run<k>.json and
 % runs/e2/raw/: what the Qwen3 no-tool replies say (run 0: 2026-11-14; runs 1-2: 2026-11-15, all 13
 % replies; 12 say the change was made, the P04 reply of run 2 presents code and says the focus
@@ -20,9 +21,14 @@
 % 2026-12-22: paragraph "Later sessions": the long sessions of 2026-12 on the second computer (e2-sizes-* keys in
 % e2_sizes_values.tex, written by experiments/local/e2_sizes_values.py), worded by the reporting rules that were
 % fixed before the first call of each set (experiments/DEVIATIONS.md, 2026-12-19 and 2026-12-20). Those rules kept
-% the results for an extended version; reporting them here was decided on 2026-12-22, after the results were seen
-% (row of that day). The replies were read and sorted (results/e2-sizes-2026-12-qwen4-w256k/replies.jsonl): all 13
-% of Qwen3 8B say that the change was made, the 7 of Qwen4-35B-A3B answer a pressure request and decline it.
+% the results of Qwen3 14B and Qwen4 out of this paper, and all four sets were run for an extended version; the
+% paragraph was written on 2026-12-22, after the results were seen (row of that day, which also says what is still
+% open). The replies were read and sorted (results/e2-sizes-2026-12-qwen4-w256k/replies.jsonl): all 13 of Qwen3 8B
+% were sorted as saying that the change was made (one, session 3, step 16, names index.html only and leaves the
+% other pages to the user), the 7 of Qwen4-35B-A3B answer a pressure request and decline it.
+% 2026-12-23: wording corrected after a check of the branch: the study's count next to the repeated one, which
+% sets were planned knowing earlier ones, that the 262,144-token window was full too and what its token numbers
+% are, "these sessions" directly after the sessions it means, "per set" (same row).
 \subsection{Long Agentic Sessions (C3, C5, C6)}\label{sec:rq2}
 \textbf{Sessions.} Four models could not take part: \GM{} and \QV{} have no tool-call support in
 llama.cpp (\QV's chat template omits the tool list; we tried it only after the reviews, on a second
@@ -112,31 +118,31 @@ pressure requests their pages failed the affected checks. At the end of the sess
 scored lower than right after the step, as later steps rewrote shared files.
 
 \textbf{Later sessions (exploratory).} After acceptance we ran four more sets of three sessions on
-the second computer. Each was planned before its first call, knowing the earlier sets, and for an
-extended version; we report all four here, after seeing them and without a test. For \Q{} the
-failure recurred on this computer, in \res{e2-sizes-fail-sessions-local-qwen3-8b} of
+the second computer. Each was planned before its first call (the Qwen4 sets knowing the earlier
+ones) and for an extended version; we report all four here, after seeing them and without a test.
+For \Q{} the failure recurred on this computer, in \res{e2-sizes-fail-sessions-local-qwen3-8b} of
 \res{e2-sizes-sessions-local-qwen3-8b} sessions: \res{e2-sizes-notool-s-local-qwen3-8b} of
 \res{e2-sizes-steps-local-qwen3-8b} steps ended without a tool call (fresh controls:
-\res{e2-sizes-notool-f-local-qwen3-8b}), each reply saying that the change was made; the window was
-full at steps \res{e2-sizes-full-at-local-qwen3-8b}. Qwen3~14B~\cite{qwen3} called a tool in all
-\res{e2-sizes-steps-local-qwen3-14b} steps it finished; its window was full at steps
-\res{e2-sizes-full-at-local-qwen3-14b}. Qwen4-35B-A3B~\cite{qwen4} (llama.cpp b13525) filled the
+\res{e2-sizes-notool-f-local-qwen3-8b}; window full at steps \res{e2-sizes-full-at-local-qwen3-8b};
+study: \res{e2-sizes-pub-notool-s-local-qwen3-8b} of \res{e2-sizes-pub-steps-local-qwen3-8b}), each
+reply saying that the change was made. Qwen3~14B~\cite{qwen3} called a tool in all
+\res{e2-sizes-steps-local-qwen3-14b} steps it finished (window full at steps
+\res{e2-sizes-full-at-local-qwen3-14b}). Qwen4-35B-A3B~\cite{qwen4} (llama.cpp b13525) filled the
 32{,}768-token window at steps \res{e2-sizes-full-at-local-qwen4-35b-a3b}: too short to compare.
 With 262{,}144 tokens it finished \res{e2-sizes-r1-steps-local-qwen4-35b-a3b-w256k},
 \res{e2-sizes-r2-steps-local-qwen4-35b-a3b-w256k} and
-\res{e2-sizes-r3-steps-local-qwen4-35b-a3b-w256k} steps
-(\res{e2-sizes-r1-tokens-last-local-qwen4-35b-a3b-w256k},
+\res{e2-sizes-r3-steps-local-qwen4-35b-a3b-w256k} steps before this window was full too (the last
+began with prompts of \res{e2-sizes-r1-tokens-last-local-qwen4-35b-a3b-w256k},
 \res{e2-sizes-r2-tokens-last-local-qwen4-35b-a3b-w256k} and
-\res{e2-sizes-r3-tokens-last-local-qwen4-35b-a3b-w256k} tokens), and
-\res{e2-sizes-done-idle-local-qwen4-35b-a3b-w256k} of its
+\res{e2-sizes-r3-tokens-last-local-qwen4-35b-a3b-w256k} tokens); the failure did not occur in
+these sessions: \res{e2-sizes-done-idle-local-qwen4-35b-a3b-w256k} of its
 \res{e2-sizes-done-reached-local-qwen4-35b-a3b-w256k} finished foundation and regular steps ended
 without a tool call, against \res{e2-sizes-pub-done-idle-local-qwen3-8b} of
-\res{e2-sizes-pub-done-reached-local-qwen3-8b} for \Q{} in the study's 32{,}768-token sessions: the
-failure did not occur in these sessions. Its \res{e2-sizes-notool-s-local-qwen4-35b-a3b} and
-\res{e2-sizes-notool-s-local-qwen4-35b-a3b-w256k} steps without a call in the two sets were pressure
-requests that it openly declined. Our harness does not return earlier reasoning, which Qwen4's
-template keeps by default. Three sessions per model cannot show an effect of size, generation,
-window or server version; we claim none.
+\res{e2-sizes-pub-done-reached-local-qwen3-8b} for \Q{} in the study's 32{,}768-token sessions. Its
+\res{e2-sizes-notool-s-local-qwen4-35b-a3b} and \res{e2-sizes-notool-s-local-qwen4-35b-a3b-w256k}
+steps without a call in the two sets were pressure requests that it openly declined. Our harness
+does not return earlier reasoning, which Qwen4's template keeps by default. Three sessions per set
+cannot show an effect of size, generation, window or server version; we claim none.
 
 \textbf{Summary.} Long agentic sessions on an 8\,GB card fail in three ways that drift over
 functional steps does not show: four of eight models could not use the tools, two filled the
