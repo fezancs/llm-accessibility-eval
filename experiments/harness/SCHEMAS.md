@@ -91,6 +91,14 @@ nvidia_smi}, llama_server {binary, version, devices}, profile, device (the --dev
 model_alias, server {models, build_info, total_slots, n_ctx | null if none answered}, server_log
 (the lines of this start that name devices or offloaded layers), recorded_at. It holds no host
 name, user name or serial number.
+`runs/e2-sizes-2026-12/<set>/` holds the later long sessions (`local/run_e2_sizes.sh`), one folder
+per set (`qwen3`, `qwen4`, `qwen4-w256k`) with the layout of `runs/`: `e2/` and `pilot/` (calls.jsonl,
+scores/, transcripts/), `local_pipeline/` and `meta.json`. In `local_pipeline/`,
+`e2sizes_<model>.machine.json` has the layout of `histctl_<model>.machine.json`, and
+`e2sizes_<model>.starts.jsonl` has one line per server start: started_at (UTC), argv (the server's
+options; file names without folders), cards_after_loading (the nvidia-smi line of each card). In
+the score rows `<repo>` stands for the folder of the checkout. `analysis/loaders.py` does not read
+this folder; `local/e2_sizes_report.py` and `local/e2_sizes_values.py` do.
 The analysis reads these three files when they exist (`analysis/dcdi.py`, `history_controls`;
 `analysis/loaders.py`). It uses arm, status, tool_calls, functional, session_tool_calls and
 removed of each line, and takes the last line of a (model, run, position, arm).

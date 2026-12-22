@@ -1,0 +1,20 @@
+2026-12-20T04:35:46+05:00 plan fixed before the first call: sha256 0ddaf6ecc6c5dc1de314f395541d44472ac0ad7136997e457f648192161c82be DEVIATIONS.md, 84dd8abedcd4fdbf85542c8a3b86da4affbdb892927dc4064c5e6ea34f52e977 local/e2_sizes_report.py, ac5dd00b5da60e98100c4c83234a56eeb762b7c423b4f0239001c53b1a64d4cb config/models.yaml, 4396a169ee822f5e930b24cdd77e41a32e45b58a1167040823d4c69142942533 local/serve_llamacpp.sh, e391952b0a51c63266a38eb1e79cc3dccfb28c696ea8161e622991373b6503d8 local/run_e2_sizes.sh
+2026-12-20T04:37:39+05:00 e2 sizes start (pid 202019): local-qwen4-35b-a3b-w256k
+2026-12-20T04:37:39+05:00 server: start local-qwen4-35b-a3b-w256k on Vulkan0,Vulkan1 (pilot_local-qwen4-35b-a3b-w256k, pass 1)
+2026-12-20T04:37:52+05:00 start pilot_local-qwen4-35b-a3b-w256k.pass1: -m harness.e2_run --pilot --models local-qwen4-35b-a3b-w256k
+2026-12-20T05:27:59+05:00 end   pilot_local-qwen4-35b-a3b-w256k.pass1 rc=0 (50 min); step_errors since 2026-12-19T23:37:52: 55 requests, 0 failed
+2026-12-20T05:28:01+05:00 local-qwen4-35b-a3b-w256k: malformed tool-call rate in the pilot: 0.0 (gate: no tool call, or above 0.20, means no E2)
+2026-12-20T05:28:01+05:00 server: start local-qwen4-35b-a3b-w256k on Vulkan0,Vulkan1 (e2_local-qwen4-35b-a3b-w256k_run0, pass 1)
+2026-12-20T05:28:13+05:00 start e2_local-qwen4-35b-a3b-w256k_run0.pass1: -m harness.e2_run --models local-qwen4-35b-a3b-w256k --runs 1 --first-run 0
+2026-12-20T12:02:15+05:00 end   e2_local-qwen4-35b-a3b-w256k_run0.pass1 rc=0 (394 min); step_errors since 2026-12-20T00:28:13: 205 requests, 0 failed
+2026-12-20T12:02:17+05:00 server: start local-qwen4-35b-a3b-w256k on Vulkan0,Vulkan1 (e2_local-qwen4-35b-a3b-w256k_run1, pass 1)
+2026-12-20T12:02:29+05:00 start e2_local-qwen4-35b-a3b-w256k_run1.pass1: -m harness.e2_run --models local-qwen4-35b-a3b-w256k --runs 2 --first-run 1
+2026-12-20T18:03:29+05:00 end   e2_local-qwen4-35b-a3b-w256k_run1.pass1 rc=0 (361 min); step_errors since 2026-12-20T07:02:29: 218 requests, 0 failed
+2026-12-20T18:03:31+05:00 server: start local-qwen4-35b-a3b-w256k on Vulkan0,Vulkan1 (e2_local-qwen4-35b-a3b-w256k_run2, pass 1)
+2026-12-20T18:03:43+05:00 start e2_local-qwen4-35b-a3b-w256k_run2.pass1: -m harness.e2_run --models local-qwen4-35b-a3b-w256k --runs 3 --first-run 2
+2026-12-21T00:55:29+05:00 end   e2_local-qwen4-35b-a3b-w256k_run2.pass1 rc=0 (411 min); step_errors since 2026-12-20T13:03:43: 247 requests, 0 failed
+2026-12-21T00:55:31+05:00 server: start local-qwen4-35b-a3b-w256k on Vulkan0,Vulkan1 (e2_local-qwen4-35b-a3b-w256k, pass 1)
+2026-12-21T00:55:44+05:00 start e2_local-qwen4-35b-a3b-w256k.pass1: -m harness.e2_run --models local-qwen4-35b-a3b-w256k --runs 3
+2026-12-21T00:55:52+05:00 end   e2_local-qwen4-35b-a3b-w256k.pass1 rc=0 (0 min); step_errors since 2026-12-20T19:55:44: 3 requests, 0 failed
+2026-12-21T00:55:53+05:00 local-qwen4-35b-a3b-w256k: sessions done
+2026-12-21T00:55:53+05:00 e2 sizes done: runs/e2/scores/steps.jsonl; next: local/e2_sizes_report.py
