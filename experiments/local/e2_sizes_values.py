@@ -58,28 +58,32 @@ Nothing is written if a check fails:
     the session has no row; every control has the status ok; run, position, tool_calls and Lambda are whole
     numbers of 0 or more (only the session row of a full window may be without Lambda: the harness writes
     none when the server turned down the first request of that step); functional is true or false on every
-    finished row; and, where the folder holds e2/scores/sessions.jsonl, its steps done and its full-window
-    step are those of the rows;
+    finished row; where the rows of a folder hold length_matched, it is true or false on every padded
+    control (the report counts a padded control without the field as length-matched); and, where the
+    folder holds e2/scores/sessions.jsonl, its steps done and its full-window step are those of the rows;
   - the repeated sessions of local-qwen3-8b must not be the published ones (their call ids are compared);
   - either every --runs folder holds call logs or none does; a folder with call logs holds exactly
     e2/calls.jsonl and pilot/calls.jsonl, every line of them can be read, every row has one of the three
     statuses the harness writes (ok, refusal, error), no call id is logged twice, and every call id of the
-    folder's score rows is in its logs and logged there for the model of the row. The score rows of every
-    model must hold call ids. (The logs are checked as far as the score rows name their calls: a log row
-    that no score row names, such as a pilot call or a failed attempt, could be lost without a stop.);
+    folder's score rows is in its logs and not logged there for another model. At least one score row of
+    every model must hold call ids. (The logs are checked as far as the score rows name their calls: a log
+    row that no score row names, such as a pilot call or a failed attempt, could be lost without a stop.);
   - every line of the published score rows (--published) can be read, and they hold call ids of
     local-qwen3-8b;
-  - --out must not be one of the files read (this script and the report script among them), nor
-    values.tex or extra_values.tex of the study, nor a folder; every file of --existing must be there;
+  - --out must not be one of the data files read, the plan (tasks/e2_steps.yaml, data/e2/permutations.json),
+    this script or the report script, nor values.tex or extra_values.tex of the study, nor a folder; every
+    file of --existing must be there;
   - no key may already be defined in values.tex or extra_values.tex (--existing);
   - the e2-sizes-pub-... counts must equal the e2-... keys of values.tex (--values-tex), and the steps done
     and the steps without a tool call of each session the sum of its two keys for the halves of a session;
     values.tex must define no key twice.
-A file that cannot be read or written ends in the same stop, not in a traceback.
+A score file, call log, values file or data/e2/permutations.json that cannot be read, and an output file
+that cannot be written, end in the same stop, not in a traceback.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import numbers
 import pathlib
@@ -213,7 +217,14 @@ def read(path: pathlib.Path, name: str) -> tuple[list | None, str]:
         n = unread(path, rows) + sum(not isinstance(r, dict) for r in rows)
     except UnicodeDecodeError:
         return [], f"{name} is not UTF-8"
+    except OSError as e:
+        return [], f"{name} cannot be read ({why(e)})"
     return rows, f"{n} lines of {name} cannot be read" if n else ""
+
+
+def why(e: Exception) -> str:
+    """Why a file could not be read, in a few words."""
+    return "not UTF-8" if isinstance(e, UnicodeDecodeError) else getattr(e, "strerror", None) or str(e)
 
 
 def unread(path: pathlib.Path, rows: list) -> int:
@@ -245,18 +256,20 @@ def incomplete(df: pd.DataFrame, summaries: list[dict] | None) -> list[str]:
                            "call_ids") if c not in df]
     if missing:
         return [f"no column {', '.join(missing)}"]
-    bad = [f"{col} is not a number in {n} rows" for col in ("run", "position", "tool_calls")
+    bad = [f"{col} is not a whole number of 0 or more in {n} rows" for col in ("run", "position", "tool_calls")
            if (n := int((~df[col].map(is_count)).sum()))]
     # the harness writes no Lambda when the server turned down the first request of the step that filled the window
     full = (df["arm"] == "session") & (df["status"] == "context_exhausted") & df["Lambda"].isna()
     if (n := int((~df.loc[~full, "Lambda"].map(is_count)).sum())):
-        bad.append(f"Lambda is not a number in {n} rows")
+        bad.append(f"Lambda is not a whole number of 0 or more in {n} rows")
     if (n := int((~df["model_key"].map(lambda x: isinstance(x, str))).sum())):
         bad.append(f"{n} rows without a model key")
     if (n := int(((df["arm"] != "session") & (df["status"] != "ok")).sum())):
         bad.append(f"{n} controls whose status is not ok")
     if (n := int(((df["status"] == "ok") & ~df["functional"].map(pd.api.types.is_bool)).sum())):
         bad.append(f"functional is neither true nor false in {n} finished rows")
+    if "length_matched" in df and (n := int(((df["arm"] == "padded") & ~df["length_matched"].map(pd.api.types.is_bool)).sum())):
+        bad.append(f"length_matched is neither true nor false in {n} padded controls")   # the report would count them as matched
     other = sorted({str(a) for a in df["arm"]} - set(ARMS))
     if other:
         bad.append(f"rows of an arm that is not known: {other}")
@@ -397,6 +410,10 @@ def main(argv=None) -> int:
     folders = [pathlib.Path(r) for r in (args.runs or default_runs())]
     if not folders:
         return stop("no --runs folder and none in runs/e2-sizes-2026-12")
+    try:
+        e2_steps.frozen_orders()                       # off_plan() reads the plan for every row: fail here, with a message
+    except (OSError, ValueError, RuntimeError) as e:
+        return stop(f"the plan (tasks/e2_steps.yaml, data/e2/permutations.json) cannot be read: {why(e)}")
     found, notes, logs, with_logs, files = [], [], [], 0, []
     for i, runs in enumerate(folders, 1):
         p = runs / "e2" / "scores" / "steps.jsonl"
@@ -434,7 +451,8 @@ def main(argv=None) -> int:
     pub_path = pathlib.Path(args.published)
     out = pathlib.Path(args.out)
     never = {(RESULTS / name).resolve() for name in ("values.tex", "extra_values.tex")}
-    scripts = (pathlib.Path(rep.__file__), pathlib.Path(__file__))     # the report is read for its fingerprint
+    scripts = (pathlib.Path(rep.__file__), pathlib.Path(__file__),     # the report is read for its fingerprint,
+               e2_steps.PERMUTATIONS, e2_steps.config.TASKS / "e2_steps.yaml")   # the plan by off_plan() and N_STEPS
     if out.resolve() in {f.resolve() for f in (*files, pub_path, pathlib.Path(args.values_tex), *existing, *scripts)} | never:
         return stop("--out is one of the files this script reads, or values.tex or extra_values.tex of the study")
     if out.is_dir():
@@ -470,13 +488,19 @@ def main(argv=None) -> int:
         return stop(f"the earliest published step without a tool call is {first}, the report's rule says {rep.FIRST_PUBLISHED}")
     v = {**new, **pub, **calls}
     for f in existing:
-        clash = sorted(set(v) & set(defined(f)))
+        try:
+            clash = sorted(set(v) & set(defined(f)))
+        except (OSError, UnicodeDecodeError) as e:
+            return stop(f"{f.name} cannot be read ({why(e)})")
         if clash:
             return stop(f"{len(clash)} keys are already defined in {f.name}, e.g. {clash[:3]}")
     paper_path = pathlib.Path(args.values_tex)
     if paper_path.exists():
-        paper = defined(paper_path)
-        names = re.findall(r"\\setres\{([^}]+)\}", paper_path.read_text(encoding="utf-8"))
+        try:
+            paper = defined(paper_path)
+            names = re.findall(r"\\setres\{([^}]+)\}", paper_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError) as e:
+            return stop(f"{paper_path.name} cannot be read ({why(e)})")
         if len(names) != len(set(names)):
             return stop(f"{len(names) - len(set(names))} keys are defined more than once in {paper_path.name}")
         differ = []
@@ -505,12 +529,17 @@ def main(argv=None) -> int:
              f"%   local/e2_sizes_report.py {fingerprint(pathlib.Path(rep.__file__))}"]
     lines += [f"\\setres{{{k}}}{{{v[k]}}}" for k in sorted(v)]
     part = out.with_name(out.name + ".part")           # written whole or not at all
+    opened = False                                     # a .part file that this run could not open is not this run's to remove
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
-        part.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        with open(part, "w", encoding="utf-8", newline="\n") as f:
+            opened = True
+            f.write("\n".join(lines) + "\n")
         part.replace(out)
     except OSError as e:
-        part.unlink(missing_ok=True)
+        if opened:
+            with contextlib.suppress(OSError):
+                part.unlink()
         return stop(f"{out.name} cannot be written ({e.strerror or e})")
     print("\n".join(lines))
     return 0

@@ -18,7 +18,10 @@ OUT=final
 # The keys are checked before the old bundle is removed: a failed check leaves final/ and the zip as they were.
 # check_keys.py exits 1 for a missing key, for a key defined twice and for stale values. ALLOW_MISSING=1 waives
 # that for a draft, but never a key defined twice: the PDF would show the later value without any marker.
+# Nor a check that did not run to its end (no summary line): it could not have named such a key.
 rc=0; out=$(python3 check_keys.py) || rc=$?; printf '%s\n' "$out"
+case "$out" in *" keys used, "*) ;; *)
+  echo "check_keys.py did not run to its end (exit $rc, see above): not waived by ALLOW_MISSING" >&2; exit 1;; esac
 case "$out" in *"  defined twice:"*)
   echo "a \\res key is defined twice (see above): the PDF would show the later value without a marker (not waived by ALLOW_MISSING)" >&2; exit 1;; esac
 [ "$rc" -eq 0 ] || [ "${ALLOW_MISSING:-0}" = 1 ] \
