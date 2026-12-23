@@ -16,6 +16,8 @@ judging, and per dollar and second.
 > GPU. The results, the run data and the paper are in this repository; see
 > [Paper and results](#paper-and-results). The hosted run with frontier models, which the
 > harness also supports, has not been made, because it needs an API budget.
+> In December 2026 long sessions with two further models were run on a second computer; the paper
+> reports them in one paragraph, and they are not part of the eight-model study.
 
 ## Paper and results
 
@@ -27,13 +29,15 @@ Ali Faheem (LUMS) and Faizad Ullah (Forman Christian College). It is our submiss
 | What | Where |
 |---|---|
 | Paper | `paper-local/main.pdf`; self-contained LaTeX in `paper-local/final-latex.zip` |
-| Tables, figures and every number in the paper | `experiments/results/local-run-2026-11/` (`summary.md`, `results/`, `figures/`) |
+| Tables, figures and every number in the paper | `experiments/results/local-run-2026-11/` (`summary.md`, `results/`, `figures/`); the numbers of the later long sessions are in `results/e2_sizes_values.tex` there |
 | Run data: call log, generated and repaired pages, E2 transcripts, E3 judgments, scores | `experiments/runs/` |
 | Raw responses of the study machine: 14,656 answered calls, of which 14,628 are study calls and 28 setup checks. The files also hold the request, except for the 1,500 E2 and 276 pilot calls | `raw_responses_local-run-2026-11.tar.gz` in the [`se4all-2027-submission` release](https://github.com/fezancs/llm-accessibility-eval/releases/tag/se4all-2027-submission); extract it inside `experiments/` |
 | Raw responses of the 59 E2 history-control calls (2026-12-18). Their requests are not stored: `experiments/harness/e2_history_controls.py` builds each one from the E2 transcripts | `raw_responses_e2-history-controls-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
 | Raw responses of the 12 calls of the E2 pilot of Qwen2.5-VL 7B (2026-12-19). The paper counts them as study calls: 14,640 answered in all. Their requests are not stored; the session is in `experiments/runs/pilot/transcripts/local-qwen25vl-7b/run0.json` | `raw_responses_e2-pilot-qwen25vl-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
+| Later long sessions (E2) on a second computer, December 2026: Qwen3 14B, Qwen3 8B again, and Qwen4-35B-A3B with a 32,768-token and with a 262,144-token window. They are not part of the eight-model study; the paper reports them in one paragraph of Section V-B | Run data (call logs, score rows, transcripts, records of the run script): `experiments/runs/e2-sizes-2026-12/`, one folder per checkout that ran them (`qwen3` holds Qwen3 14B and Qwen3 8B again; `qwen4` and `qwen4-w256k` hold one set each). Report of all four sets: `experiments/results/e2-sizes-2026-12-qwen4-w256k/report.md`; `replies.jsonl` in the same folder holds the last reply of every step without a tool call, read and sorted by hand (`says_done`). `experiments/results/e2-sizes-2026-12/` and `experiments/results/e2-sizes-2026-12-qwen4/` hold the two earlier states of the report. Scripts: `experiments/local/run_e2_sizes.sh` (run three times, each time in a checkout of its own), `experiments/local/e2_sizes_report.py` and `experiments/local/e2_sizes_values.py` (the numbers in the paper). Plan and reporting rules: `experiments/DEVIATIONS.md` (2026-12-19, 2026-12-20, 2026-12-22) |
+| Raw responses of the 1,471 answered calls of the later long sessions, their pilots included. Their requests are not stored; the sessions are in the transcripts under `experiments/runs/e2-sizes-2026-12/` | `raw_responses_e2-sizes-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
 | Models, sampling settings and GGUF hashes | `experiments/config/models.yaml`, `experiments/local/serve_llamacpp.sh` |
-| Scripts that ran the study | `experiments/local/run_local.sh` (all models; it skips every step marked done in `experiments/runs/local_pipeline/` and commits and pushes its results) and `experiments/local/run_history_controls.sh` (the E2 history control). The E2 pilot of Qwen2.5-VL 7B was started by hand; its command and server settings are in `experiments/DEVIATIONS.md` (2026-12-19) |
+| Scripts that ran the study | `experiments/local/run_local.sh` (all models; it skips every step marked done in `experiments/runs/local_pipeline/` and commits and pushes its results) and `experiments/local/run_history_controls.sh` (the E2 history control). The E2 pilot of Qwen2.5-VL 7B was started by hand; its command and server settings are in `experiments/DEVIATIONS.md` (2026-12-19). The later long sessions: `experiments/local/run_e2_sizes.sh` |
 | Every change from the plan | `experiments/DEVIATIONS.md` |
 | Setup of the local run | `docs/LOCAL_SETUP.md` (section 6b covers llama.cpp) |
 
@@ -43,8 +47,22 @@ To rebuild the tables, figures and paper from the run data (no model needed):
 cd experiments
 .venv/bin/python -m analysis.run_all --paper results/local-run-2026-11 --summary results/local-run-2026-11/summary.md
 .venv/bin/python local/extra_values.py
-cd ../paper-local && python3 check_keys.py && ./build.sh      # needs Tectonic
+.venv/bin/python local/e2_sizes_values.py                     # numbers of the later long sessions
+cd ../paper-local && python3 check_keys.py && bash build.sh   # needs Tectonic
 ```
+
+To print the report of the later long sessions again (no model needed):
+
+```bash
+cd experiments
+.venv/bin/python local/e2_sizes_report.py --runs runs/e2-sizes-2026-12/qwen3 \
+    --runs runs/e2-sizes-2026-12/qwen4 --runs runs/e2-sizes-2026-12/qwen4-w256k \
+    --published runs/e2/scores/steps.jsonl
+```
+
+Add `--out <new folder>` to write `report.md` and `replies.jsonl`. Use a new folder: the script
+writes `replies.jsonl` again with `"says_done": null`, and the folders in `experiments/results/`
+hold the replies as they were sorted by hand.
 
 ## What the framework measures
 
@@ -136,7 +154,8 @@ experiments/
                 tracking, cache, renderer, axe runner, probes, E1/E2/E3 runners
   analysis/     metrics, bootstrap, DCDI, Bradley-Terry jury model, CPDS/Pareto,
                 composite score, hypothesis tests, figures, table export
-  tests/        unit and end-to-end tests (synthetic data only)
+  tests/        unit and end-to-end tests on synthetic data; test_e2_sizes_values.py and
+                test_analysis_history_controls.py also read tracked run data (read only)
   tasks/        E1 generation tasks, mutation operators, E2 step script
   prompts/      every prompt, verbatim
   config/       models.yaml (models, ids, price cards, roles), budget.yaml (spend caps)
@@ -145,9 +164,13 @@ experiments/
   SPEC.md       full method: metrics, procedures, statistics
   RUNBOOK.md    step-by-step commands from API keys to results
   DEVIATIONS.md changes made after the plan was frozen
-  local/        llama.cpp server profiles, the unattended local pipeline, GPU monitor
-  runs/         run data of the 2026-11 local run (raw responses: see the release)
-  results/      analysis output: tables, figures and the values used in the paper
+  local/        llama.cpp server profiles, the unattended local pipeline, GPU monitor,
+                scripts of the later long sessions (run_e2_sizes.sh, e2_sizes_report.py,
+                e2_sizes_values.py)
+  runs/         run data of the 2026-11 local run (raw responses: see the release);
+                e2-sizes-2026-12/ holds the run data of the later long sessions
+  results/      analysis output: tables, figures and the values used in the paper;
+                e2-sizes-2026-12*/ holds the reports of the later long sessions
 paper-local/    the SE4All 2027 paper (LaTeX source and PDF)
 docs/           local setup guide
 ```

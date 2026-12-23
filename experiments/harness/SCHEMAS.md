@@ -95,6 +95,19 @@ The analysis reads these three files when they exist (`analysis/dcdi.py`, `histo
 `analysis/loaders.py`). It uses arm, status, tool_calls, functional, session_tool_calls and
 removed of each line, and takes the last line of a (model, run, position, arm).
 
+`runs/e2-sizes-2026-12/<folder>/` holds the later long sessions (`local/run_e2_sizes.sh`), one
+folder per checkout that ran them (`qwen3` with Qwen3 14B and Qwen3 8B again, `qwen4`,
+`qwen4-w256k`), each with the layout of `runs/`: `e2/` and `pilot/` (calls.jsonl, scores/,
+transcripts/), `local_pipeline/` and `meta.json`. In `local_pipeline/`,
+`e2sizes_<model>.machine.json` has the layout of `histctl_<model>.machine.json`, and
+`e2sizes_<model>.starts.jsonl` has one line per server start: started_at (UTC), argv (the server's
+options; file names without folders), cards_after_loading (the nvidia-smi line of each card). In
+the score rows `<repo>` stands for the folder of the checkout. `snapshot` and `prev_snapshot` name
+workspace folders of that checkout (`runs/e2/workspaces/...`, `runs/pilot/workspaces/...`; at step
+1 `prev_snapshot` is `data/e2/initial_project`). The workspaces are not in this repository, and
+for `local-qwen3-8b` their names are those of the study's own sessions. `analysis/loaders.py` does
+not read this folder; `local/e2_sizes_report.py` and `local/e2_sizes_values.py` do.
+
 ## E3 (data/e3/ and runs/e3/judgments/)
 
 `data/e3/items.jsonl` — one line per human-rated description:

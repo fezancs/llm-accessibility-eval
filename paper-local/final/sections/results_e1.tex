@@ -9,9 +9,7 @@
 % 2026-12-18 (reviews): claims on passing pages (claim-* keys, metrics.e1_gen); Review B asked why
 % Llama 3.1 8B never overclaims.
 \subsection{Generation, Repair and Audit (C1, C2, C6)}\label{sec:rq1}
-Table~\ref{tab:e1} reports the E1 results of the eight models. Differences are paired over the
-same resamples, and we call two models different only when the 95\,\% interval of the difference
-excludes~0.
+Table~\ref{tab:e1} reports the E1 results of the eight models.
 
 \textbf{Generation (C2).} With the accessibility sentence, $S_\text{gen}$ lay between
 \res{sgen-local-qwen25vl-7b} (\QV) and \res{sgen-local-gptoss-20b} (\GO), and \GO{} outperformed
@@ -62,8 +60,8 @@ menu roles (\texttt{menubar}, \texttt{menuitem}) without the structure these rol
 pages. \GM{} edited pages but resolved few faults. Even the two best models missed whole classes:
 \Q{} resolved most invalid ARIA attributes (M11, \res{resolve-m11-local-qwen3-8b}) but almost never
 restored the page title or language (M12, M06: \res{resolve-m12-local-qwen3-8b},
-\res{resolve-m06-local-qwen3-8b}), which \GO{} restored in \res{resolve-m12-local-gptoss-20b} and
-\res{resolve-m06-local-gptoss-20b} of the cases.
+\res{resolve-m06-local-qwen3-8b}), which \GO{} restored (\res{resolve-m12-local-gptoss-20b},
+\res{resolve-m06-local-gptoss-20b}).
 
 \textbf{Audit (C1).} \GO{} and \Q{} audited equally well ($S_\text{audit}={}$\res{saudit-local-gptoss-20b}
 and \res{saudit-local-qwen3-8b}; difference CI \res{saudit-diff-local-gptoss-20b-local-qwen3-8b-ci}):
@@ -77,8 +75,7 @@ list in \res{audit-parsefail-local-granite4-tiny} and \res{audit-parsefail-local
 the audits even after the JSON retry, \QV{} because its near-greedy decoding fell into loops. A
 removed page title (M12) was found only by \GO{} (\res{audit-recall-m12-local-gptoss-20b}), and a
 positive \texttt{tabindex} (M09), although plain in the markup, at most in
-\res{audit-recall-m09-local-qwen25coder-7b} of the cases. Without the two duplicate pages, no
-conclusion changes (artifact).
+\res{audit-recall-m09-local-qwen25coder-7b} of the cases.
 
 \textbf{Summary.} Of eight free models that fit an 8\,GB GPU, only the two reasoning models, \GO{}
 and \Q, have a usable repair and audit profile, and only they improve when accessibility is

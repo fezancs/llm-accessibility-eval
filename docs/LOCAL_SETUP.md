@@ -137,16 +137,20 @@ what the 2026-11 local run used (`experiments/DEVIATIONS.md`, 2026-11-12):
 # llama.cpp release b12004, Vulkan build (llama-b12004-bin-ubuntu-vulkan-x64.tar.gz)
 ~/opt/llama.cpp/llama-b12004/llama-server --list-devices     # should list the GPU (NVK)
 # GGUF files (Q4_K_M) in ~/models; repos, file names and sha256 are in config/models.yaml (`gguf`)
-experiments/local/serve_llamacpp.sh local-qwen3-8b            # serves on 127.0.0.1:11434
+bash experiments/local/serve_llamacpp.sh local-qwen3-8b       # serves on 127.0.0.1:11434
 ```
 
 The server listens on Ollama's port, so the harness default `LOCAL_BASE_URL` works unchanged.
 
 **More than one GPU.** llama.cpp spreads a model over every device it finds; the study ran on
 one card. `llama-server --list-devices` prints the device names, and
-`experiments/local/serve_llamacpp.sh <profile> --device <name>` limits the server to one of them
+`bash experiments/local/serve_llamacpp.sh <profile> --device <name>` limits the server to one of them
 (`DEVICE=<name>` for `experiments/local/run_history_controls.sh`). A run on a machine other than
 the study's is a deviation to record: see `experiments/RUNBOOK.md`, section 4.
+The later long sessions (run 2026-12-19 to 2026-12-21, local time) spread Qwen3 14B and Qwen4-35B-A3B over both
+cards of the second computer: `experiments/local/run_e2_sizes.sh` and the profiles
+`local-qwen3-14b`, `local-qwen4-35b-a3b` and `local-qwen4-35b-a3b-w256k` of
+`experiments/local/serve_llamacpp.sh`; see `experiments/RUNBOOK.md`, section 5.
 
 **Watching the GPU.** `nvidia-smi` and NVIDIA's monitoring tools ship with NVIDIA's proprietary
 driver. They do not work on the open NVK/nouveau driver, even though the GPU does all the work.
@@ -168,8 +172,10 @@ the results branch at each milestone (`runs/local_pipeline/pipeline.log`).
 ## 7. Analysis and paper
 
 ```bash
-.venv/bin/python -m analysis.run_all
-cd ../paper && python3 check_placeholders.py
+.venv/bin/python -m analysis.run_all --paper results/local-run-2026-11 --summary results/local-run-2026-11/summary.md
+.venv/bin/python local/extra_values.py
+.venv/bin/python local/e2_sizes_values.py
+cd ../paper-local && python3 check_keys.py
 ```
 
 ## Troubleshooting

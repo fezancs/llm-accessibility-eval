@@ -196,6 +196,7 @@ def _load_check_keys(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, "HERE", tmp_path)
     monkeypatch.setattr(mod, "VALUES", tmp_path / "values.tex")
     monkeypatch.setattr(mod, "HARDWARE", tmp_path / "extra_values.tex")
+    monkeypatch.setattr(mod, "SIZES", tmp_path / "e2_sizes_values.tex")
     return mod
 
 
@@ -208,6 +209,26 @@ def test_check_keys_flags_stale_extra_values(tmp_path, monkeypatch, capsys):
     os.utime(mod.HARDWARE, None)
     os.utime(mod.VALUES, (1_000_000, 1_000_000))
     assert mod.main() == 0 and "  stale:" not in capsys.readouterr().out
+    os.utime(mod.HARDWARE, (1_000_000 - 1.5, 1_000_000 - 1.5))       # a fresh checkout writes both in one moment,
+    assert mod.main() == 0 and "  stale:" not in capsys.readouterr().out   # in no fixed order: not stale
+    os.utime(mod.HARDWARE, (1_000_000 - 2.5, 1_000_000 - 2.5))       # more than the two seconds
+    assert mod.main() == 1 and "  stale:" in capsys.readouterr().out
+
+
+def test_check_keys_flags_a_key_that_is_defined_twice(tmp_path, monkeypatch, capsys):
+    mod = _load_check_keys(tmp_path, monkeypatch)
+    mod.VALUES.write_text("\\setres{a}{1}\n\\setres{b}{2}\n")
+    mod.HARDWARE.write_text("% \\setres{a}{9} in a comment line defines nothing\n\\setres{c}{3}\n"
+                            "\\relax % \\setres{b}{8} nor does one after a per cent sign later in a line\n")
+    mod.SIZES.write_text("\\setres{d}{4}\n")
+    assert mod.main() == 0 and "defined twice" not in capsys.readouterr().out
+    mod.SIZES.write_text("\\setres{d}{4}\n\\setres{a}{5}\n")                   # two files
+    assert mod.main() == 1 and "  defined twice: a (values.tex, e2_sizes_values.tex)" in capsys.readouterr().out
+    mod.SIZES.write_text("\\setres{d}{4}\n\\setres{d}{6}\n")                   # one file, and a key the paper does not use
+    assert mod.main() == 1 and "  defined twice: d (e2_sizes_values.tex, e2_sizes_values.tex)" in capsys.readouterr().out
+    mod.SIZES.write_text("\\setres{d}{4}\n")
+    mod.VALUES.write_text("\\setres{a}{1}\n\\relax % \\setres{b}{2}\n")       # LaTeX does not read this definition of b
+    assert mod.main() == 1 and "  missing: b" in capsys.readouterr().out
 
 
 def test_extra_values_prompt_rate_uses_uncached_tokens(tmp_path, monkeypatch, capsys):

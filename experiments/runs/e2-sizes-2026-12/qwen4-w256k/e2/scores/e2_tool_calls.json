@@ -1,0 +1,28 @@
+{
+ "local-qwen4-35b-a3b-w256k": {
+  "all": {
+   "tool_calls": 904,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "fresh": {
+   "tool_calls": 529,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "padded": {
+   "tool_calls": 78,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "session": {
+   "tool_calls": 297,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  }
+ }
+}

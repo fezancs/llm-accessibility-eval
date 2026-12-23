@@ -5,8 +5,10 @@
         --llama-server ~/opt/llama.cpp/llama-b12004/llama-server --profile local-qwen3-8b \\
         [--device NAME] [--alias ALIAS] [--server-log FILE --server-log-from N] [--base-url URL]
 
-Every number in the paper comes from one machine (DEVIATIONS.md, 2026-11-12). A run made on
-another machine has to say which one. This writes what can be read without root: the operating
+The numbers of the eight-model study in the paper come from one machine (DEVIATIONS.md, 2026-11-12),
+except the 12 calls of the E2 pilot of Qwen2.5-VL 7B. These, the edited-history controls and the
+later long sessions were made on a second computer (DEVIATIONS.md, 2026-12-18 to 2026-12-20). A run
+made on another machine has to say which one. This writes what can be read without root: the operating
 system, the CPU, the memory, the graphics cards as the kernel, nvidia-smi and llama-server see
 them, the llama-server build, the profile and the device the server was started with and, if a
 server answers on --base-url, what it reports about itself.

@@ -1,0 +1,19 @@
+2026-12-19T20:27:32+05:00 plan fixed before the first call: sha256 0701117792fbe5488a516ae841121cf72d4489103200c11ef360c351a765971c DEVIATIONS.md, 2400ab70d44ee21f9e056731a1091732d03a67afa9efbbe0222c06976199097c local/e2_sizes_report.py
+2026-12-19T20:28:20+05:00 e2 sizes start (pid 41920): local-qwen3-14b local-qwen3-8b
+2026-12-19T20:28:20+05:00 server: start local-qwen3-14b on Vulkan0,Vulkan1 (pilot_local-qwen3-14b, pass 1)
+2026-12-19T20:28:26+05:00 start pilot_local-qwen3-14b.pass1: -m harness.e2_run --pilot --models local-qwen3-14b
+2026-12-19T20:46:44+05:00 end   pilot_local-qwen3-14b.pass1 rc=0 (18 min); step_errors since 2026-12-19T15:28:26: 38 requests, 0 failed
+2026-12-19T20:46:45+05:00 local-qwen3-14b: malformed tool-call rate in the pilot: 0.0 (gate: no tool call, or above 0.20, means no E2)
+2026-12-19T20:46:45+05:00 server: start local-qwen3-14b on Vulkan0,Vulkan1 (e2_local-qwen3-14b, pass 1)
+2026-12-19T20:46:51+05:00 start e2_local-qwen3-14b.pass1: -m harness.e2_run --models local-qwen3-14b --runs 3
+2026-12-19T23:21:53+05:00 end   e2_local-qwen3-14b.pass1 rc=0 (155 min); step_errors since 2026-12-19T15:46:51: 220 requests, 0 failed
+2026-12-19T23:21:54+05:00 local-qwen3-14b: sessions done
+2026-12-19T23:21:54+05:00 server: start local-qwen3-8b on Vulkan1 (pilot_local-qwen3-8b, pass 1)
+2026-12-19T23:21:57+05:00 start pilot_local-qwen3-8b.pass1: -m harness.e2_run --pilot --models local-qwen3-8b
+2026-12-19T23:45:32+05:00 end   pilot_local-qwen3-8b.pass1 rc=0 (23 min); step_errors since 2026-12-19T18:21:57: 49 requests, 0 failed
+2026-12-19T23:45:33+05:00 local-qwen3-8b: malformed tool-call rate in the pilot: 0.0 (gate: no tool call, or above 0.20, means no E2)
+2026-12-19T23:45:33+05:00 server: start local-qwen3-8b on Vulkan1 (e2_local-qwen3-8b, pass 1)
+2026-12-19T23:45:37+05:00 start e2_local-qwen3-8b.pass1: -m harness.e2_run --models local-qwen3-8b --runs 3
+2026-12-20T02:17:24+05:00 end   e2_local-qwen3-8b.pass1 rc=0 (151 min); step_errors since 2026-12-19T18:45:37: 283 requests, 0 failed
+2026-12-20T02:17:25+05:00 local-qwen3-8b: sessions done
+2026-12-20T02:17:25+05:00 e2 sizes done: runs/e2/scores/steps.jsonl; next: local/e2_sizes_report.py

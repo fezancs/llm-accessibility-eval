@@ -115,9 +115,11 @@ one go, so that the reference comes from the same machine and server as the arms
 with. Scoring needs Playwright and `node_modules/axe-core` (or set `NO_EVAL=1`), and port 11434
 must be free.
 
-**On a computer other than the study machine.** Every number in the paper comes from one RTX
-2060 SUPER (8 GB). The controls can be run elsewhere, because the three arms are compared with
-each other. Keep what reaches the model the same and write down what differs:
+**On a computer other than the study machine.** The numbers of the eight-model study in the paper
+come from one RTX 2060 SUPER (8 GB); the counts of these controls, the pilot of Qwen2.5-VL 7B and
+the later long sessions (section 5) come from a second computer. The controls can be run
+elsewhere, because the three arms are compared with each other. Keep what reaches the model the
+same and write down what differs:
 
 1. Set the computer up as in `docs/LOCAL_SETUP.md`, sections 3 and 6b: the Python environment,
    Playwright with Chromium, `npm ci`, llama.cpp release b12004 (the Vulkan build, as in the
@@ -165,6 +167,65 @@ without them, and `e2-hc-calls` and `e2-hc-run-dates` describe the control calls
 serving speeds of `local/extra_values.py` leave the control calls out, because they may come
 from another card. Nothing else moves; `tests/test_analysis_history_controls.py` checks this on
 synthetic data.
+
+## 5. Long sessions with larger models on a second computer (planned 2026-12-19 and 2026-12-20, run 2026-12-19 to 2026-12-21 local time, section written 2026-12-22, exploratory)
+
+Four sets of three long sessions (E2) were run after the reviews on the second computer (two RTX
+2080 Ti with 11 GB each), in three runs of the script: Qwen3 14B together with Qwen3 8B again,
+Qwen4-35B-A3B with the study's 32,768-token window, and Qwen4-35B-A3B with a 262,144-token window.
+Plan, measures and reporting rules are in DEVIATIONS.md (2026-12-19 and the two rows of
+2026-12-20); the row of 2026-12-22 records that the paper reports them and which rules stay in
+force. They are not part of the eight-model study. Dates here and in DEVIATIONS.md are local time
+(+05:00), as in the `pipeline.log` files; the call logs are in UTC, where the calls run from
+2026-12-19 15:28 to 2026-12-20 19:55.
+
+```
+bash experiments/local/run_e2_sizes.sh --dry-run    # checks and plan; loads no model, writes nothing
+bash experiments/local/run_e2_sizes.sh --status     # how far the sessions are
+```
+
+Both commands look at `runs/` of the checkout they are started in; the script is meant for a
+checkout made for one run. In this repository `runs/` holds the study: `--dry-run` reports
+`PROBLEM  runs/ holds calls of the study: use a checkout of its own` and exits with code 1, and
+`--status` shows the study's own calls and sessions of `local-qwen3-8b`, not the later ones. To
+repeat a set, clone the repository again and move `experiments/runs/` out of that clone before the
+first call. `MODELS=local-qwen4-35b-a3b` and `MODELS=local-qwen4-35b-a3b-w256k` select the two
+Qwen4 sets (default: `local-qwen3-14b local-qwen3-8b`). What the finished sessions reached is in
+`results/e2-sizes-2026-12-qwen4-w256k/report.md`; the log of each run is
+`runs/e2-sizes-2026-12/<folder>/local_pipeline/pipeline.log`.
+
+Each of the three runs had a checkout of its own whose `runs/` held nothing of the study: the
+response cache does not know which computer gave an answer, and rows of `local-qwen3-8b` would
+replace the published ones. Never copy such a `runs/` folder over the one of the study. The run
+data of the three checkouts are kept apart in `runs/e2-sizes-2026-12/<folder>/` (`qwen3` with both
+Qwen3 sets, `qwen4`, `qwen4-w256k`), two levels below `runs/`, where the analysis of the study
+does not look. Qwen4-35B-A3B needs
+llama.cpp b13525 (`LLAMA_SERVER_QWEN4`).
+
+The report and the numbers in the paper make no model call:
+
+```
+cd experiments
+.venv/bin/python local/e2_sizes_report.py --runs runs/e2-sizes-2026-12/qwen3 \
+    --runs runs/e2-sizes-2026-12/qwen4 --runs runs/e2-sizes-2026-12/qwen4-w256k \
+    --published runs/e2/scores/steps.jsonl
+.venv/bin/python local/e2_sizes_values.py           # writes results/local-run-2026-11/results/e2_sizes_values.tex
+```
+
+`e2_sizes_report.py --out DIR` also writes `report.md` and `replies.jsonl`; give it a new folder,
+because the script writes `replies.jsonl` again with `"says_done": null` and the folders
+`results/e2-sizes-2026-12*/` hold the replies as they were read and sorted by hand.
+`e2_sizes_values.py` writes the keys `e2-sizes-...` that the paper's paragraph "Later sessions"
+uses, with the counting functions of the report script. It stops without writing if a model is
+missing, if the score rows of a session are not whole (a line that cannot be read, a run or a
+step missing, a row twice, a finished step without its fresh or its padded control, a session that ends
+neither with a full window nor after 24 steps, or rows that differ from `sessions.jsonl`), if the
+call logs are not whole, if the sessions share a call with the published ones, or if one of its
+counts for the published Qwen3 8B sessions differs from `values.tex`. The full list is at the top
+of the script.
+
+`analysis.run_all` does not read these sessions: `values.tex`, the tables and the call totals in
+the paper are those of the study.
 
 ## Decisions only you can make
 

@@ -1,0 +1,54 @@
+{
+ "local-qwen3-14b": {
+  "all": {
+   "tool_calls": 294,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "fresh": {
+   "tool_calls": 174,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "padded": {
+   "tool_calls": 8,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "session": {
+   "tool_calls": 112,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  }
+ },
+ "local-qwen3-8b": {
+  "all": {
+   "tool_calls": 260,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "fresh": {
+   "tool_calls": 162,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "padded": {
+   "tool_calls": 10,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  "session": {
+   "tool_calls": 88,
+   "malformed": 0,
+   "rejected": 0,
+   "rate": 0.0
+  }
+ }
+}
