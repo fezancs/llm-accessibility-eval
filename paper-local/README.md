@@ -26,7 +26,8 @@ python3 check_keys.py                                     # list undefined or re
 `run_all` does not write `extra_values.tex`; run `local/extra_values.py` after it (from
 `experiments/`). `check_keys.py` exits 1 if a key is missing, if a key is defined more than once,
 or if `extra_values.tex` is more than two seconds older than `values.tex`. `make_bundle.sh` runs
-`local/extra_values.py` itself and checks the keys before it removes the old bundle.
+`local/extra_values.py` itself and checks the keys before it removes the old bundle; `ALLOW_MISSING=1`
+lets a draft through with missing keys, never with a key that is defined twice.
 `local/e2_sizes_values.py` reads only the later sessions and the published E2 step scores, so it
 needs no new run after `run_all`; it stops without writing if the rows of a session are not whole
 or if one of its counts for the published Qwen3 8B sessions differs from `values.tex` (the full

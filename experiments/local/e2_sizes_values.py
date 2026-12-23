@@ -48,22 +48,34 @@ no percentage, no test: the plan allows counts only (DEVIATIONS.md, 2026-12-19 a
 Nothing is written if a check fails:
   - the --runs folders must hold exactly the models of the report (e2_sizes_report.NAMES), each in one folder;
   - the score rows of every folder must be whole (added 2026-12-23; the counting functions take the rows as
-    they are, so a lost row would only show as a smaller count): every line of steps.jsonl can be read;
-    runs 0, 1 and 2 of each model; no two rows of one model, run, position and arm; the session rows of a
-    run stand at positions 1 to n without a gap and end with the row of the full window or after all 24
-    steps; every finished step has its fresh control and every finished checkpoint step (8, 12, 16, 20, 24)
-    its padded control; tool_calls and Lambda are numbers; and, where the folder holds
-    e2/scores/sessions.jsonl, its steps done and its full-window step are those of the rows;
+    they are, so a lost or changed row would only show as another count): every line of steps.jsonl is a
+    JSON object; runs 0, 1 and 2 of each model; no two rows of one model, run, position and arm; every row
+    has the seed, the step id and the step type that the plan gives its run and position (the counting
+    functions pair a control with its session step on these); the session rows of a run stand at positions
+    1 to n without a gap, at least one step is finished, and they end with the row of the full window or
+    after all 24 steps; every finished step has its fresh control and every finished checkpoint step
+    (8, 12, 16, 20, 24) its padded control, no padded control stands elsewhere and no fresh control where
+    the session has no row; every control has the status ok; run, position, tool_calls and Lambda are whole
+    numbers of 0 or more (only the session row of a full window may be without Lambda: the harness writes
+    none when the server turned down the first request of that step); functional is true or false on every
+    finished row; and, where the folder holds e2/scores/sessions.jsonl, its steps done and its full-window
+    step are those of the rows;
   - the repeated sessions of local-qwen3-8b must not be the published ones (their call ids are compared);
   - either every --runs folder holds call logs or none does; a folder with call logs holds exactly
     e2/calls.jsonl and pilot/calls.jsonl, every line of them can be read, every row has one of the three
     statuses the harness writes (ok, refusal, error), no call id is logged twice, and every call id of the
-    folder's score rows is in its logs;
-  - every line of the published score rows (--published) can be read;
-  - --out must not be one of the files read, nor values.tex or extra_values.tex of the study;
+    folder's score rows is in its logs and logged there for the model of the row. The score rows of every
+    model must hold call ids. (The logs are checked as far as the score rows name their calls: a log row
+    that no score row names, such as a pilot call or a failed attempt, could be lost without a stop.);
+  - every line of the published score rows (--published) can be read, and they hold call ids of
+    local-qwen3-8b;
+  - --out must not be one of the files read (this script and the report script among them), nor
+    values.tex or extra_values.tex of the study, nor a folder; every file of --existing must be there;
   - no key may already be defined in values.tex or extra_values.tex (--existing);
   - the e2-sizes-pub-... counts must equal the e2-... keys of values.tex (--values-tex), and the steps done
-    and the steps without a tool call of each session the sum of its two keys for the halves of a session.
+    and the steps without a tool call of each session the sum of its two keys for the halves of a session;
+    values.tex must define no key twice.
+A file that cannot be read or written ends in the same stop, not in a traceback.
 """
 from __future__ import annotations
 
@@ -191,20 +203,60 @@ def call_values(logs: list[pathlib.Path]) -> dict[str, str]:
             f"{STEM}-calls-answered": integer(len(rows) - failed)}
 
 
+def read(path: pathlib.Path, name: str) -> tuple[list | None, str]:
+    """(rows of a JSONL file or None without the file, what is wrong with it or ""). A line that is no JSON
+    object cannot be read either."""
+    try:
+        rows = loaders.read_jsonl(path)
+        if rows is None:
+            return None, ""
+        n = unread(path, rows) + sum(not isinstance(r, dict) for r in rows)
+    except UnicodeDecodeError:
+        return [], f"{name} is not UTF-8"
+    return rows, f"{n} lines of {name} cannot be read" if n else ""
+
+
 def unread(path: pathlib.Path, rows: list) -> int:
     """Lines of a JSONL file that loaders.read_jsonl could not parse and skipped."""
     with open(path, encoding="utf-8") as f:
         return sum(1 for line in f if line.strip()) - len(rows)
 
 
+def is_count(x) -> bool:
+    """A whole number of 0 or more as JSON gives it; not true/false, not a number in quotes, no fraction."""
+    return isinstance(x, numbers.Real) and not isinstance(x, bool) and x == x and float(x).is_integer() and x >= 0
+
+
+def off_plan(r) -> bool:
+    """A row whose seed, step id or step type is not what the plan gives its run and position; the counting
+    functions pair a control with its session step on all of them (analysis/dcdi.py, ID_COLS)."""
+    seeds, orders = e2_steps.seeds(), e2_steps.frozen_orders()
+    run, pos = int(r["run"]), int(r["position"])
+    if run >= len(seeds) or not 1 <= pos <= N_STEPS:
+        return True
+    sid = orders[seeds[run]][pos - 1]
+    return (r["perm_seed"], r["step_id"], r["step_type"]) != (seeds[run], sid, e2_steps.step(sid)["type"])
+
+
 def incomplete(df: pd.DataFrame, summaries: list[dict] | None) -> list[str]:
     """What is wrong with the score rows of one --runs folder; [] if nothing. `summaries`: the lines of the
     folder's e2/scores/sessions.jsonl, or None without that file."""
-    missing = [c for c in (*ROW_KEY, "status", "tool_calls", "Lambda") if c not in df]
+    missing = [c for c in (*ROW_KEY, "perm_seed", "step_id", "step_type", "status", "tool_calls", "Lambda", "functional",
+                           "call_ids") if c not in df]
     if missing:
         return [f"no column {', '.join(missing)}"]
-    bad = [f"{col} is not a number in {n} rows" for col in ("run", "position", "tool_calls", "Lambda")
-           if (n := int(pd.to_numeric(df[col], errors="coerce").isna().sum()))]
+    bad = [f"{col} is not a number in {n} rows" for col in ("run", "position", "tool_calls")
+           if (n := int((~df[col].map(is_count)).sum()))]
+    # the harness writes no Lambda when the server turned down the first request of the step that filled the window
+    full = (df["arm"] == "session") & (df["status"] == "context_exhausted") & df["Lambda"].isna()
+    if (n := int((~df.loc[~full, "Lambda"].map(is_count)).sum())):
+        bad.append(f"Lambda is not a number in {n} rows")
+    if (n := int((~df["model_key"].map(lambda x: isinstance(x, str))).sum())):
+        bad.append(f"{n} rows without a model key")
+    if (n := int(((df["arm"] != "session") & (df["status"] != "ok")).sum())):
+        bad.append(f"{n} controls whose status is not ok")
+    if (n := int(((df["status"] == "ok") & ~df["functional"].map(pd.api.types.is_bool)).sum())):
+        bad.append(f"functional is neither true nor false in {n} finished rows")
     other = sorted({str(a) for a in df["arm"]} - set(ARMS))
     if other:
         bad.append(f"rows of an arm that is not known: {other}")
@@ -215,6 +267,13 @@ def incomplete(df: pd.DataFrame, summaries: list[dict] | None) -> list[str]:
                    f"run {r['run']}, position {r['position']}, {r['arm']}")
     if bad:
         return bad
+    if (n := int(df.apply(off_plan, axis=1).sum())):
+        r = df[df.apply(off_plan, axis=1)].iloc[0]
+        return [f"{n} rows whose seed, step id or step type is not the plan's for their run and position, e.g. {r['model_key']}, "
+                f"run {r['run']}, position {r['position']}, {r['arm']}"]
+    for m, dm in df.groupby("model_key", sort=True):
+        if not any(isinstance(x, list) and x for x in dm["call_ids"]):
+            bad.append(f"{m}: no call ids in the score rows; the call logs and the published sessions cannot be compared")
     last = {(s.get("model_key"), s.get("run")): s for s in summaries} if summaries is not None else None
     seen = set()
     for m, dm in df.groupby("model_key", sort=True):
@@ -235,16 +294,24 @@ def incomplete(df: pd.DataFrame, summaries: list[dict] | None) -> list[str]:
                 continue
             full_at = pos[-1] if status[-1] == "context_exhausted" else None
             done = len(pos) - (full_at is not None)
+            if not done:
+                bad.append(f"{name}: no step was finished; the counting functions do not list such a session")
+                continue
             if full_at is None and done != N_STEPS:
                 bad.append(f"{name}: the rows end after step {done} of {N_STEPS} and the window was not full")
             fresh = {int(x) for x in d.loc[d["arm"] == "fresh", "position"]}
             lack = [p for p in pos[:done] if p not in fresh]
             if lack:
                 bad.append(f"{name}: no fresh control for the finished steps {lack}")
+            if fresh - set(pos):
+                bad.append(f"{name}: fresh controls at {sorted(fresh - set(pos))}, where the session has no row")
             padded = {int(x) for x in d.loc[d["arm"] == "padded", "position"]}
             lack = [p for p in e2_steps.padded_checkpoints() if p <= done and p not in padded]
             if lack:
                 bad.append(f"{name}: no padded control for the finished checkpoint steps {lack}")
+            extra = sorted(padded - {p for p in e2_steps.padded_checkpoints() if p <= done})
+            if extra:
+                bad.append(f"{name}: padded controls at {extra}, which are no finished checkpoint steps")
             if last is not None:
                 told = last.get((m, run))
                 if told is None:
@@ -266,10 +333,14 @@ def log_problems(found: list[pathlib.Path], rows: list[list[dict]], steps: pd.Da
     status = sorted({str(r.get("status")) for r in flat} - CALL_STATUS)
     if status:
         bad.append(f"call rows with the status {status}; the harness writes {sorted(CALL_STATUS)} only")
-    ids = [r.get("call_id") for r in flat]
+    ids = [r.get("call_id") if isinstance(r.get("call_id"), str) else None for r in flat]
     if None in ids or len(ids) != len(set(ids)):
         bad.append(f"{ids.count(None)} call rows without a call id and {len(ids) - len(set(ids))} call ids logged more than once")
-    of_steps = {c for x in steps["call_ids"] if isinstance(x, list) for c in x} if "call_ids" in steps else set()
+    model = {r.get("call_id"): r.get("model_key") for r in flat if isinstance(r.get("call_id"), str)}
+    other = sum(model.get(c) not in (None, m) for m, x in zip(steps["model_key"], steps["call_ids"]) if isinstance(x, list) for c in x)
+    if other:
+        bad.append(f"{other} call ids of the score rows are logged for another model")
+    of_steps = {c for x in steps["call_ids"] if isinstance(x, list) for c in x}
     lost = of_steps - set(ids)
     if lost:
         bad.append(f"{len(lost)} call ids of the score rows are in no call log of the folder")
@@ -326,26 +397,27 @@ def main(argv=None) -> int:
     folders = [pathlib.Path(r) for r in (args.runs or default_runs())]
     if not folders:
         return stop("no --runs folder and none in runs/e2-sizes-2026-12")
-    found, notes, logs, with_logs, read = [], [], [], 0, []
+    found, notes, logs, with_logs, files = [], [], [], 0, []
     for i, runs in enumerate(folders, 1):
         p = runs / "e2" / "scores" / "steps.jsonl"
-        rows = loaders.read_jsonl(p)
+        rows, wrong = read(p, "e2/scores/steps.jsonl")
+        if wrong:
+            return stop(f"--runs folder {i}: {wrong}")
         if not rows:
             return stop(f"no scored sessions in --runs folder {i} (e2/scores/steps.jsonl)")
-        if unread(p, rows):
-            return stop(f"--runs folder {i}: {unread(p, rows)} lines of e2/scores/steps.jsonl cannot be read")
         df = pd.DataFrame(rows)
-        told = loaders.read_jsonl(p.with_name("sessions.jsonl"))
-        if told is not None and unread(p.with_name("sessions.jsonl"), told):
-            return stop(f"--runs folder {i}: {unread(p.with_name('sessions.jsonl'), told)} lines of e2/scores/sessions.jsonl cannot be read")
+        told, wrong = read(p.with_name("sessions.jsonl"), "e2/scores/sessions.jsonl")
+        if wrong:
+            return stop(f"--runs folder {i}: {wrong}")
         mine = sorted(runs.glob("*/calls.jsonl"))          # e2 and pilot, as analysis/loaders.py reads the study's
-        wrong = incomplete(df, told)
+        logged = [read(q, "it") for q in mine]
+        wrong = [f"{q.parent.name}/calls.jsonl: {w.replace(' of it', '')}" for q, (_, w) in zip(mine, logged) if w] or incomplete(df, told)
         if not wrong and mine:
-            wrong = log_problems(mine, [loaders.read_jsonl(q) or [] for q in mine], df)
+            wrong = log_problems(mine, [x for x, _ in logged], df)
         if wrong:
             return stop(f"--runs folder {i}: " + "; ".join(wrong[:4]) + (f"; and {len(wrong) - 4} more" if len(wrong) > 4 else ""))
         found.append(df)
-        read += [p, *mine] + ([p.with_name("sessions.jsonl")] if told is not None else [])
+        files += [p, *mine] + ([p.with_name("sessions.jsonl")] if told is not None else [])
         with_logs += bool(mine)
         logs += mine
         notes.append(f"%   rows of {', '.join(sorted(df['model_key'].unique()))}: e2/scores/steps.jsonl {fingerprint(p)}, "
@@ -362,14 +434,22 @@ def main(argv=None) -> int:
     pub_path = pathlib.Path(args.published)
     out = pathlib.Path(args.out)
     never = {(RESULTS / name).resolve() for name in ("values.tex", "extra_values.tex")}
-    if out.resolve() in {f.resolve() for f in (*read, pub_path, pathlib.Path(args.values_tex), *existing)} | never:
+    scripts = (pathlib.Path(rep.__file__), pathlib.Path(__file__))     # the report is read for its fingerprint
+    if out.resolve() in {f.resolve() for f in (*files, pub_path, pathlib.Path(args.values_tex), *existing, *scripts)} | never:
         return stop("--out is one of the files this script reads, or values.tex or extra_values.tex of the study")
-    old_rows = loaders.read_jsonl(pub_path) or []
-    if old_rows and unread(pub_path, old_rows):
-        return stop(f"{unread(pub_path, old_rows)} lines of --published cannot be read")
-    old = pd.DataFrame(old_rows)
-    if old.empty or not (old["model_key"] == rep.REPEAT).any():
+    if out.is_dir():
+        return stop("--out is a folder")
+    gone = [f.name for f in existing if not f.is_file()]
+    if gone:
+        return stop(f"--existing: no file {', '.join(gone)}")
+    old_rows, wrong = read(pub_path, "--published")
+    if wrong:
+        return stop(wrong)
+    old = pd.DataFrame(old_rows or [])
+    if old.empty or "model_key" not in old or not (old["model_key"] == rep.REPEAT).any():
         return stop(f"--published holds no session of {rep.REPEAT}")
+    if not call_ids(old, rep.REPEAT):
+        return stop(f"--published has no call ids of {rep.REPEAT}: the repeated sessions cannot be told from the published ones")
     new_steps = pd.concat(found, ignore_index=True)
     again = call_ids(new_steps, rep.REPEAT) & call_ids(old, rep.REPEAT)
     if again:
@@ -396,6 +476,9 @@ def main(argv=None) -> int:
     paper_path = pathlib.Path(args.values_tex)
     if paper_path.exists():
         paper = defined(paper_path)
+        names = re.findall(r"\\setres\{([^}]+)\}", paper_path.read_text(encoding="utf-8"))
+        if len(names) != len(set(names)):
+            return stop(f"{len(names) - len(set(names))} keys are defined more than once in {paper_path.name}")
         differ = []
         for what, key in SAME_AS_VALUES_TEX.items():
             a, b = pub.get(f"{STEM_PUB}-{what}-{rep.REPEAT}"), paper.get(f"{key}-{rep.REPEAT}")
@@ -421,10 +504,14 @@ def main(argv=None) -> int:
              *notes,
              f"%   local/e2_sizes_report.py {fingerprint(pathlib.Path(rep.__file__))}"]
     lines += [f"\\setres{{{k}}}{{{v[k]}}}" for k in sorted(v)]
-    out.parent.mkdir(parents=True, exist_ok=True)
     part = out.with_name(out.name + ".part")           # written whole or not at all
-    part.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    part.replace(out)
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        part.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        part.replace(out)
+    except OSError as e:
+        part.unlink(missing_ok=True)
+        return stop(f"{out.name} cannot be written ({e.strerror or e})")
     print("\n".join(lines))
     return 0
 

@@ -1,5 +1,6 @@
 # The run data keep their bytes on every system, and the scripts in experiments/local their line ends:
 # experiments/local/e2_sizes_values.py writes fingerprints of these files into the generated
-# e2_sizes_values.tex, and a test compares that file with what the script writes.
+# e2_sizes_values.tex, and a test compares that file with what the script writes (always with \n line ends).
 experiments/runs/** -text
 experiments/local/*.py text eol=lf
+experiments/results/local-run-2026-11/results/e2_sizes_values.tex text eol=lf

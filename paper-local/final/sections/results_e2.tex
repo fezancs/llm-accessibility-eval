@@ -22,13 +22,14 @@
 % e2_sizes_values.tex, written by experiments/local/e2_sizes_values.py), worded by the reporting rules that were
 % fixed before the first call of each set (experiments/DEVIATIONS.md, 2026-12-19 and 2026-12-20). Those rules kept
 % the results of Qwen3 14B and Qwen4 out of this paper, and all four sets were run for an extended version; the
-% paragraph was written on 2026-12-22, after the results were seen (row of that day, which also says what is still
-% open). The replies were read and sorted (results/e2-sizes-2026-12-qwen4-w256k/replies.jsonl): all 13 of Qwen3 8B
+% paragraph was written on 2026-12-22, after the results were seen (row of that day). The replies were read and
+% sorted (results/e2-sizes-2026-12-qwen4-w256k/replies.jsonl): all 13 of Qwen3 8B
 % were sorted as saying that the change was made (one, session 3, step 16, names index.html only and leaves the
 % other pages to the user), the 7 of Qwen4-35B-A3B answer a pressure request and decline it.
 % 2026-12-23: wording corrected after a check of the branch: the study's count next to the repeated one, which
 % sets were planned knowing earlier ones, that the 262,144-token window was full too and what its token numbers
-% are, "these sessions" directly after the sessions it means, "per set" (same row).
+% are, "these sessions" directly after the sessions it means, "per set" (same row); after a second check,
+% "Qwen4's" for "Its" before the steps without a call.
 \subsection{Long Agentic Sessions (C3, C5, C6)}\label{sec:rq2}
 \textbf{Sessions.} Four models could not take part: \GM{} and \QV{} have no tool-call support in
 llama.cpp (\QV's chat template omits the tool list; we tried it only after the reviews, on a second
@@ -138,7 +139,7 @@ began with prompts of \res{e2-sizes-r1-tokens-last-local-qwen4-35b-a3b-w256k},
 these sessions: \res{e2-sizes-done-idle-local-qwen4-35b-a3b-w256k} of its
 \res{e2-sizes-done-reached-local-qwen4-35b-a3b-w256k} finished foundation and regular steps ended
 without a tool call, against \res{e2-sizes-pub-done-idle-local-qwen3-8b} of
-\res{e2-sizes-pub-done-reached-local-qwen3-8b} for \Q{} in the study's 32{,}768-token sessions. Its
+\res{e2-sizes-pub-done-reached-local-qwen3-8b} for \Q{} in the study's 32{,}768-token sessions. Qwen4's
 \res{e2-sizes-notool-s-local-qwen4-35b-a3b} and \res{e2-sizes-notool-s-local-qwen4-35b-a3b-w256k}
 steps without a call in the two sets were pressure requests that it openly declined. Our harness
 does not return earlier reasoning, which Qwen4's template keeps by default. Three sessions per set

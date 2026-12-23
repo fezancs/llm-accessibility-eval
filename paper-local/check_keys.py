@@ -34,7 +34,7 @@ def main() -> int:
     where: dict[str, list[str]] = {}                    # key -> the files that define it, once per definition
     for f in (VALUES, HARDWARE, SIZES):
         if f.exists():
-            lines = re.sub(r"(?m)^\s*%.*$", "", f.read_text(encoding="utf-8"))   # a comment line defines nothing
+            lines = re.sub(r"(?<!\\)%.*", "", f.read_text(encoding="utf-8"))    # a comment defines nothing, as for LaTeX
             for k in re.findall(r"\\setres\{([^}]+)\}", lines):
                 where.setdefault(k, []).append(f.name)
     defined = set(where)

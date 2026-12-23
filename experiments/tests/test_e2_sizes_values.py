@@ -1,6 +1,8 @@
 """local/e2_sizes_values.py. Most tests use made-up rows: no model, no browser, no file of the study.
-The last three read files of the repository (and change nothing): the generated e2_sizes_values.tex
-against the run data of the later sessions, against values.tex, and the replies sorted by hand."""
+The last four read files of the repository (and change nothing): the generated e2_sizes_values.tex
+against the run data of the later sessions, against values.tex, the replies sorted by hand, and the
+words of the paper's paragraph. No other test can reach a file of the repository: where a test tries
+--out on a file that must never be written, that file is a stand-in in the test's own folder."""
 import json
 import pathlib
 import re
@@ -8,6 +10,7 @@ import re
 import pandas as pd
 import pytest
 
+from harness import e2_steps
 from local import e2_sizes_report as rep
 from local import e2_sizes_values as val
 from tests.test_e2_sizes_report import BIG, NEWER, SMALL, WIDE, regular, session, write_rows
@@ -70,6 +73,34 @@ def run(tmp_path, a, b, pub, *more, name="out.tex", logs=None, spoil=None):
     out = tmp_path / name
     return val.main(["--runs", fa, "--runs", fb, "--published", str(p), "--out", str(out),
                      "--existing", str(tmp_path / "none.tex"), "--values-tex", str(tmp_path / "absent.tex"), *more]), out
+
+
+def without(rows, **which):
+    """The rows except those that match every key of `which`."""
+    return [r for r in rows if any(r[k] != v for k, v in which.items())]
+
+
+def changed(rows, to, **which):
+    """The rows, with `to` put into those that match every key of `which`."""
+    return [{**r, **to} if all(r[k] == v for k, v in which.items()) else r for r in rows]
+
+
+def lacking(rows, *columns):
+    return [{k: v for k, v in r.items() if k not in columns} for r in rows]
+
+
+def refusing(tmp_path, capsys, pub):
+    """refused(a, b, *more, spoil=None, logs=None, pub=None): runs the script on made-up folders, expects a stop
+    that writes nothing and leaves no half-written file, and returns the message."""
+    n = iter(range(10_000))
+
+    def refused(a, b, *more, spoil=None, logs=None, pub_=None):
+        code, out = run(tmp_path / f"refused{next(n)}", a, b, pub if pub_ is None else pub_, *more, spoil=spoil, logs=logs)
+        err = capsys.readouterr().err
+        assert code == 1 and "nothing written" in err and "Traceback" not in err
+        assert not out.exists() and not list(out.parent.rglob("*.part"))
+        return err
+    return refused
 
 
 def test_repeated_and_published_sessions_have_keys_of_their_own(tmp_path):
@@ -203,6 +234,18 @@ def test_call_counts_come_from_the_call_logs_of_every_folder(tmp_path, capsys):
     other = {**good, "b": {**good["b"], "pilot": pilot(5, "b") + [{"call_id": "s", "status": "skipped"}]}}
     assert "call rows with the status ['skipped']" in refused("status", other)
     assert "1 call ids of the score rows are in no call log" in refused("lost", {**good, "b": {**good["b"], "e2": calls_of(b[1:], errors=1)}})
+    for name, row in (("noid", {"status": "ok"}), ("listed", {"call_id": ["x"], "status": "ok"})):
+        assert "1 call rows without a call id" in refused(name, {**good, "b": {**good["b"], "pilot": pilot(5, "b") + [row]}})
+
+    def named(swap):
+        """The e2 log of folder b with the model of every call, as the harness writes it; `swap`: the other Qwen4 set's."""
+        other = {NEWER: WIDE, WIDE: NEWER}
+        mine = [{"call_id": c, "status": "ok", "model_key": other[r["model_key"]] if swap else r["model_key"]}
+                for r in b for c in r["call_ids"]]
+        return {**good, "b": {**good["b"], "e2": mine + good["b"]["e2"][len(mine):]}}
+    code, out = run(tmp_path / "models", a, b, published(), logs=named(False))
+    assert code == 0 and keys(out.read_text())["e2-sizes-calls"] == "1{,}237"
+    assert f"{len(b)} call ids of the score rows are logged for another model" in refused("swapped", named(True))
 
 
 def test_file_is_sorted_and_does_not_depend_on_the_order_of_the_folders(tmp_path, capsys):
@@ -255,6 +298,10 @@ def test_nothing_is_written_when_a_check_fails(tmp_path, capsys):
     lacking = tmp_path / "lacking_values.tex"                                          # a compared key is not in values.tex
     lacking.write_text(f"\\setres{{e2-runs-{SMALL}}}{{3}}\n")
     assert f"e2-done-idle-{SMALL}=None" in refused(a, b, pub, "--values-tex", str(lacking))
+    doubled = tmp_path / "doubled_values.tex"                                          # LaTeX would take the later one
+    doubled.write_text(f"\\setres{{e2-runs-{SMALL}}}{{3}}\n" * 2)
+    assert "1 keys are defined more than once in doubled_values.tex" in refused(a, b, pub, "--values-tex", str(doubled))
+    assert "--existing: no file gone.tex" in refused(a, b, pub, "--existing", str(tmp_path / "gone.tex"))
     assert good.read_text() == "kept\n"
 
 
@@ -295,6 +342,73 @@ def test_rows_that_are_not_whole_are_refused(tmp_path, capsys):
     assert "--runs folder 1: 1 lines of e2/scores/steps.jsonl cannot be read" in refused(a, b, torn)
     torn = lambda t: (t / "pub" / "steps.jsonl").open("a").write('{"model_key": "local-qw\n')  # noqa: E731
     assert "1 lines of --published cannot be read" in refused(a, b, torn)
+    assert "no column status" in refused(lacking(a, "status"), b)
+    assert f"{BIG}, session 1: session rows at positions [], not at 1 to n" in refused(without(a, model_key=BIG, run=0, arm="session"), b)
+    failed = changed(a, {"status": "error"}, model_key=BIG, run=0, position=8, arm="session")          # the last row, not ok and not full
+    assert f"{BIG}, session 1: the session rows have the status" in refused(failed, b)
+    assert f"{BIG}, session 1: no fresh control for the finished steps [7]" in refused(                   # the last step done
+        without(a, model_key=BIG, run=0, position=7, arm="fresh"), b)
+    wide = [r for r in b if r["model_key"] != WIDE] + tagged(sessions(WIDE, full_at=[13, None, None]), "new")
+    assert f"{WIDE}, session 1: no padded control for the finished checkpoint steps [12]" in refused(      # the last step done
+        a, without(wide, model_key=WIDE, run=0, position=12, arm="padded"))
+
+
+def test_rows_must_be_the_plans_and_hold_whole_numbers(tmp_path, capsys):
+    """The counting functions pair a control with its session step on seed, step id and step type, and take
+    every value as it comes: a row off the plan, or a number that is none, would only show as another count."""
+    a, b = later()
+    refused = refusing(tmp_path, capsys, published())
+    one = dict(model_key=BIG, run=0, position=5)
+    off = "rows whose seed, step id or step type is not the plan's for their run and position"
+    assert f"1 {off}, e.g. {BIG}, run 0, position 5, fresh" in refused(changed(a, {"step_id": "R99"}, **one, arm="fresh"), b)
+    assert f"1 {off}" in refused(changed(a, {"step_type": None}, **one, arm="session"), b)
+    assert f"1 {off}" in refused(changed(a, {"perm_seed": 999}, **one, arm="fresh"), b)
+    moved = changed(a, {"perm_seed": e2_steps.seeds()[0]}, model_key=BIG, run=1)     # a whole session under the seed of another:
+    assert f"16 {off}" in refused(moved, b)                                         # its rows still agree with each other
+    assert "no column perm_seed, step_type" in refused(lacking(a, "perm_seed", "step_type"), b)
+    assert "no column functional" in refused(lacking(a, "functional"), b)
+    for col, value in (("position", 5.5), ("position", "5"), ("run", "two"), ("tool_calls", -1), ("tool_calls", "3"),
+                       ("tool_calls", True), ("tool_calls", None)):
+        assert f"{col} is not a number in 1 rows" in refused(changed(a, {col: value}, **one, arm="fresh"), b), (col, value)
+    assert "Lambda is not a number in 1 rows" in refused(changed(a, {"Lambda": None}, **one, arm="session"), b)
+    assert "Lambda is not a number in 1 rows" in refused(changed(a, {"Lambda": 5000.5}, **one, arm="fresh"), b)
+    full = dict(model_key=BIG, run=0, position=8)                                     # the step that filled the window
+    assert "Lambda is not a number in 1 rows" in refused(changed(a, {"Lambda": None}, **full, arm="fresh"), b)
+    code, out = run(tmp_path / "turned-down", changed(a, {"Lambda": None}, **full, arm="session"), b, published())
+    plain, same = run(tmp_path / "plain", a, b, published())                          # the harness writes no Lambda when the server
+    assert code == plain == 0 and keys(out.read_text()) == keys(same.read_text())      # turned down the first request of that step
+    capsys.readouterr()
+    assert "1 controls whose status is not ok" in refused(changed(a, {"status": "error", "tool_calls": 0}, **one, arm="fresh"), b)
+    assert "functional is neither true nor false in 1 finished rows" in refused(changed(a, {"functional": None}, **one, arm="session"), b)
+    assert "1 rows without a model key" in refused(a + [{**a[0], "model_key": None}], b)
+    extra = [{**r, "arm": "padded"} for r in a if (r["model_key"], r["run"], r["position"], r["arm"]) == (BIG, 0, 5, "fresh")]
+    assert f"{BIG}, session 1: padded controls at [5], which are no finished checkpoint steps" in refused(a + extra, b)
+    beyond = tagged([r for r in session(BIG, 0) if (r["position"], r["arm"]) == (9, "fresh")], "new")
+    assert f"{BIG}, session 1: fresh controls at [9], where the session has no row" in refused(a + beyond, b)
+    nothing = without(b, model_key=NEWER, run=2) + tagged(session(NEWER, 2, full_at=1), "new")   # the window full at step 1
+    assert f"{NEWER}, session 3: no step was finished" in refused(a, nothing)
+    assert "no column call_ids" in refused(lacking(a, "call_ids"), b)                  # without them the sessions cannot be
+    assert f"{BIG}: no call ids in the score rows" in refused(changed(a, {"call_ids": []}, model_key=BIG), b)   # told from the
+    pub = published()                                                                  # published ones, nor matched to the logs
+    assert f"--published has no call ids of {SMALL}" in refused(a, b, pub_=lacking(pub, "call_ids"))
+    assert f"--published holds no session of {SMALL}" in refused(a, b, pub_=lacking(pub, "model_key"))
+
+
+def test_files_that_cannot_be_read_end_in_a_stop(tmp_path, capsys):
+    """A line that is no JSON object, or bytes that are no text: the same stop as for a torn line, no traceback."""
+    a, b = later()
+    good = {"a": {"e2": calls_of(a), "pilot": pilot(3, "a")}, "b": {"e2": calls_of(b), "pilot": pilot(3, "b")}}
+    refused = refusing(tmp_path, capsys, published())
+    files = {"e2/scores/steps.jsonl": ("a/e2/scores/steps.jsonl", "--runs folder 1: 1 lines of e2/scores/steps.jsonl cannot be read",
+                                       "--runs folder 1: e2/scores/steps.jsonl is not UTF-8"),
+             "--published": ("pub/steps.jsonl", "1 lines of --published cannot be read", "--published is not UTF-8"),
+             "pilot/calls.jsonl": ("b/pilot/calls.jsonl", "--runs folder 2: pilot/calls.jsonl: 1 lines cannot be read",
+                                   "--runs folder 2: pilot/calls.jsonl: it is not UTF-8")}
+    for name, (path, a_number, no_text) in files.items():
+        assert a_number in refused(a, b, logs=good, spoil=lambda t, path=path: (t / path).open("a").write("5\n")), name
+        assert no_text in refused(a, b, logs=good, spoil=lambda t, path=path: (t / path).open("ab").write(b"\xff\n")), name
+    told = lambda t: (t / "a" / "e2" / "scores" / "sessions.jsonl").write_text("5\n")   # noqa: E731
+    assert "--runs folder 1: 1 lines of e2/scores/sessions.jsonl cannot be read" in refused(a, b, logs=good, spoil=told)
 
 
 def test_session_summaries_must_agree_with_the_rows(tmp_path, capsys):
@@ -322,16 +436,46 @@ def test_session_summaries_must_agree_with_the_rows(tmp_path, capsys):
     lost = lambda t: (summaries("a", [r for r in a if r["model_key"] != BIG])(t))      # noqa: E731
     code, out = run(tmp_path / "lost", a, b, published(), spoil=lost)
     assert code == 1 and f"{BIG}, session 1: no line in e2/scores/sessions.jsonl" in capsys.readouterr().err
+    told = lambda t: t / "a" / "e2" / "scores" / "sessions.jsonl"                       # noqa: E731
+
+    def one_more(t):
+        summaries("a", a)(t)
+        told(t).open("a").write(json.dumps({"model_key": BIG, "run": 3, "completed_steps": 7, "context_exhausted_at": 8}) + "\n")
+    code, out = run(tmp_path / "more", a, b, published(), spoil=one_more)
+    assert code == 1 and f"{BIG}, run 3: a line in e2/scores/sessions.jsonl and no score row" in capsys.readouterr().err
+    code, out = run(tmp_path / "torn", a, b, published(), spoil=lambda t: told(t).write_text('{"model_key": "local-qw\n'))
+    assert code == 1 and "--runs folder 1: 1 lines of e2/scores/sessions.jsonl cannot be read" in capsys.readouterr().err
 
 
-def test_out_is_never_a_file_that_is_read_and_a_refusal_leaves_an_old_file_alone(tmp_path, capsys):
+def test_out_is_never_a_file_that_is_read_and_a_refusal_leaves_an_old_file_alone(tmp_path, capsys, monkeypatch):
     a, b = later()
     pub = published()
     code, out = run(tmp_path / "ok", a, b, pub)
     assert code == 0
     capsys.readouterr()
-    assert val.main(["--out", str(val.RESULTS / "values.tex")]) == 1                  # the study's file, whatever else is given
-    assert "values.tex or extra_values.tex of the study" in capsys.readouterr().err
+    # Stand-ins for the study's results folder and for the two scripts: if a guard ever fails, this test
+    # overwrites a file of its own folder and not values.tex or a script of the repository.
+    study, scripts = tmp_path / "study", tmp_path / "scripts"
+    study.mkdir()
+    scripts.mkdir()
+    monkeypatch.setattr(val, "RESULTS", study)
+    monkeypatch.setattr(rep, "__file__", str(scripts / "report.py"))
+    monkeypatch.setattr(val, "__file__", str(scripts / "own.py"))
+    paper = tmp_path / "paper_values.tex"
+    for target, words, more in ((study / "values.tex", "values.tex or extra_values.tex of the study", ()),   # whatever else is given
+                                (study / "extra_values.tex", "values.tex or extra_values.tex of the study", ()),
+                                (scripts / "report.py", "--out is one of the files this script reads", ()),
+                                (scripts / "own.py", "--out is one of the files this script reads", ()),
+                                (paper, "--out is one of the files this script reads", ("--values-tex", str(paper)))):
+        for f in (study / "values.tex", study / "extra_values.tex", scripts / "report.py", scripts / "own.py", paper):
+            f.write_text("kept\n")
+        code, _ = run(tmp_path / f"never-{target.parent.name}-{target.name}", a, b, pub, *more, "--out", str(target))
+        assert code == 1 and words in capsys.readouterr().err
+        assert target.read_text() == "kept\n" and not list(target.parent.glob("*.part"))
+    folder = tmp_path / "folder"
+    folder.mkdir()
+    code, _ = run(tmp_path / "folder-case", a, b, pub, "--out", str(folder))
+    assert code == 1 and "--out is a folder" in capsys.readouterr().err and not list(tmp_path.glob("folder.part"))
     for i, target in enumerate(("pub/steps.jsonl", "a/e2/scores/steps.jsonl", "none.tex")):
         t = tmp_path / f"in{i}"
         t.mkdir()
@@ -347,6 +491,18 @@ def test_out_is_never_a_file_that_is_read_and_a_refusal_leaves_an_old_file_alone
     (old / "out.tex").write_text("an earlier file\n")
     code, kept = run(old, [r for r in a if r["model_key"] != BIG], b, pub)             # a model is missing
     assert code == 1 and kept.read_text() == "an earlier file\n"
+    capsys.readouterr()
+    full = tmp_path / "full"                                                          # the disk is full when the file is put in place
+    full.mkdir()
+    (full / "out.tex").write_text("an earlier file\n")
+
+    def no_room(self, target):
+        raise OSError(28, "No space left on device")
+    monkeypatch.setattr(pathlib.Path, "replace", no_room)
+    code, kept = run(full, a, b, pub)
+    monkeypatch.undo()
+    assert code == 1 and "out.tex cannot be written (No space left on device); nothing written" in capsys.readouterr().err
+    assert kept.read_text() == "an earlier file\n" and not list(full.glob("*.part"))  # written whole or not at all
 
 
 def test_published_counts_equal_the_keys_of_values_tex_when_they_are_the_same_rows(tmp_path):
