@@ -129,8 +129,9 @@ Pages are rendered in headless Chromium (Playwright). Two kinds of checks run on
   (`harness/probe_fixtures/`).
 
 Each page gets a rule-level pass rate `a(x)`: the share of applicable checks that pass. Task
-functional checks (for example "the form blocks an empty submit") confirm that the page does
-what was asked.
+functional checks guard against trivial outputs. They are lenient: all but one ("the form blocks
+an empty submit") verify only that an element, a text or a link is present on one page, not that
+the feature works.
 
 ## Principles
 

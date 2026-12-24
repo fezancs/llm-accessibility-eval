@@ -314,7 +314,7 @@ comboboxes, sliders, live regions, form errors and contrast after a theme toggle
 widgets by visible text and accepts any keyboard path that satisfies the success criterion. With
 $Q(x)$ the applicable checks of artefact $x$ (axe rules that evaluated a node in scope, plus
 applicable probes), the pass rate is $a(x)=|\{q\in Q(x): q\text{ passes}\}|/|Q(x)|$.
-Task-specific functional checks confirm that the page does what was asked.
+Task-specific functional checks guard against trivial outputs.
 
 \textbf{Capability taxonomy.} Table~\ref{tab:taxonomy} lists the six dimensions and their scores
 $S_k\in[0,1]$. We report the profile and no composite: the study plan's composite score needs all
@@ -349,11 +349,11 @@ $a^0_{r,t}$. Over the foundation and regular steps $T_\text{reg}$ that are funct
 0 without drift, 1 when all adherence is lost, negative when history helps. A \emph{padded
 control} at checkpoints replays the step after irrelevant history of matched length
 ($\pm$10\,\%), splitting drift into a length and a history component. The drift rate $\beta_m$
-is the slope of $a^0-a$ on $\log_2$ of the prompt length, with step fixed effects. DCDI keeps a
-step only when it works in both arms, so a session that fails a step which its fresh control
+is the slope of $a^0-a$ on $\log_2$ of the prompt length, with step fixed effects. DCDI keeps only
+steps functional in both arms, so a session that fails a step which its fresh control
 completes is not penalised. We therefore also report DCDI \emph{with failures counted}, in which
 such a step enters with $a_{r,t}=0$, and the share of the planned foundation and regular steps
-that a model's sessions \emph{completed}: reached, edited with at least one tool call and
+that a model's sessions \emph{completed}: finished, edited with at least one tool call and
 functional. Pressure steps are left out of this share, because declining them can be correct.
 
 \textbf{CMBPE.} Judges from different families compare two anonymised candidates for the same
@@ -579,14 +579,23 @@ per GPU hour, while the other six, including a code-specialised model, repair li
 They also show that a model's statements cannot be trusted without an oracle: asking for
 accessibility made seven of the eight models claim WCAG conformance for pages that failed checks,
 and in long agentic sessions \Q{} stopped editing files while reporting the work as done. A drift
-measure has to count such steps: over the steps that work in both arms \Q{} shows no drift, and
+measure has to count such steps: over steps functional in both arms \Q{} shows no drift, and
 with failed steps counted it loses \res{dcdif-local-qwen3-8b} of its adherence. For tool builders,
 this calls for agents that check the workspace for the changes they report and for context
 management that fits the small windows of consumer GPUs; for evaluators, it calls for reporting
 tool use, completed steps and comparisons with fresh and length-matched controls next to drift.
 
+% Functional checks, read on 2026-12-24 in experiments/tasks: 25 in e1_gen_tasks.yaml and 26 in e2_steps.yaml. 50 look on
+% one page for an element, a text or a link (exists, min_count, text_in, text_present, link_to); one, for step R04, submits
+% the empty form (blocks_empty_submit). A right solution can fail these checks, so the upper bounds were checked by reading
+% every foundation and regular step of the study's sessions that was finished but not completed: none of the 17 that were
+% edited but not functional, and none of the 13 without a tool call, had done all that was asked. One request that was met
+% is not counted, because the window was full before the step was finished: Ministral 3 8B, session 2, step 8 (R07). With
+% it, too, no model did more steps as asked than are counted as completed.
 Our study has limitations. Automated checks find only some WCAG failures, so pass rates,
-overclaim rates and audit precision are bounds, and the functional checks are lenient. The agentic
+overclaim rates and audit precision are bounds. The functional checks are lenient: all but one verify
+only that an element, text or link is present on one page, not that the feature works, so the shares of
+completed steps are upper bounds and do not rank the models. The agentic
 results are thin: three sessions per set, those of the study in a 32{,}768-token window, the largest
 that fits the 8B models on this card; of the eight only \Q{} and \GR{} got through more than one
 second-half step; and the
