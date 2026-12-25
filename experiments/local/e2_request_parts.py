@@ -3,6 +3,8 @@
 
     .venv/bin/python local/e2_request_parts.py              # writes results/e2-request-parts-2026-12/{steps.jsonl,report.md}
     .venv/bin/python local/e2_request_parts.py --out DIR    # another folder; the study's files are only read
+    .venv/bin/python local/e2_request_parts.py --site local-granite4-tiny 3 2 --out DIR    # no count: the site as it was
+                                                            # right after step 2 of session 3, in a new folder, to look at it
 
 Added 2026-12-24, after all results had been seen (DEVIATIONS.md, 2026-12-24). Exploratory; no model call.
 
@@ -31,7 +33,8 @@ messages of R04), so the count is a lower bound.
 
 The tries can still miss a feature that works in an unusual way, for example one that takes longer than
 the times below, or a control that can only be seen under the pointer. The steps that the stored result
-lists were therefore also checked by reading their pages (DEVIATIONS.md).
+lists were therefore also checked by reading their pages; the AI assistant Claude did that, not a person
+(DEVIATIONS.md).
 """
 from __future__ import annotations
 
@@ -40,6 +43,7 @@ import concurrent.futures as cf
 import contextlib
 import json
 import pathlib
+import shlex
 import sys
 import tempfile
 import urllib.parse
@@ -355,6 +359,22 @@ def run(runs: pathlib.Path, folder: pathlib.Path, workers: int) -> list[dict]:
     return out
 
 
+def site_of(runs: pathlib.Path, model: str, session: int, position: int, dest: pathlib.Path) -> str:
+    """Builds in dest the site as it was right after one step, for a reader, and says what the step asked for. Sessions count
+    from 1, as in the report."""
+    path = runs / "e2" / "transcripts" / model / f"run{session - 1}.json"
+    transcript = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    table = e2_history_controls.step_table(transcript) if transcript else []
+    step_id = {s["position"]: s["step_id"] for s in table}.get(position)
+    if step_id is None:
+        raise ValueError(f"there is no step {position} in session {session} of {model}")
+    if dest.exists():                                    # rebuild_prev would replace it
+        raise ValueError(f"{dest} exists already; name a new folder with --out")
+    e2_history_controls.rebuild_prev(transcript, position + 1, dest, table)
+    return (f"{model}, session {session}, step {position}, request {step_id}:\n\n{e2_steps.step(step_id)['message'].strip()}\n\n"
+            f"The site as it was right after this step is in {dest}")
+
+
 # --------------------------------------------------------------------------- report
 def counts(rows: list[dict]) -> dict:
     return {"completed": len(rows), "lacks": sum(x["lacks_a_part"] for x in rows),
@@ -363,7 +383,10 @@ def counts(rows: list[dict]) -> dict:
             "tried": sum(x["works"] is not None for x in rows), "dead": sum(x["works"] is False for x in rows)}
 
 
-def report(rows: list[dict], chromium: str) -> str:
+def report(rows: list[dict], chromium: str, runs: pathlib.Path = RUNS) -> str:
+    runs = runs.absolute()                               # as seen from experiments/, where the command below is run
+    folder = str(runs.relative_to(EXP) if runs.is_relative_to(EXP) else runs)
+    option = "" if folder == "runs" else f"--runs {shlex.quote(folder)} "
     lines = ["# Completed steps of the long sessions that lack a requested part", "",
              "Exploratory; the count was chosen after the results had been seen (DEVIATIONS.md, 2026-12-24). Written by `local/e2_request_parts.py`, "
              f"which says what is looked at. The sites are built again from the stored transcripts, as they were right after the step, "
@@ -376,7 +399,12 @@ def report(rows: list[dict], chromium: str) -> str:
         c = counts(sel)
         lines.append(f"| {name} | {c['completed']} | {c['lacks']} | {c['completed'] - c['lacks']} | {c['not_every']} of {c['every']} "
                      f"| {c['not_nav']} of {c['nav']} | {c['dead']} of {c['tried']} |")
-    lines += ["", "## The steps", "", "| Model | Session | Step | Request | What is missing |", "|---|---|---|---|---|"]
+    lines += ["", "## The steps", "",
+              "To look at one of them, run this in `experiments/`, with the first three columns of its row and a folder that does not exist yet. "
+              "It prints the request and builds the site as it was right after the step; then open the pages in a browser.", "",
+              "```", f".venv/bin/python local/e2_request_parts.py {option}--site MODEL SESSION STEP --out NEW_FOLDER", "```", "",
+              f"Sessions 1, 2 and 3 are the files `run0.json`, `run1.json` and `run2.json` in `{folder}/e2/transcripts/MODEL/`.", "",
+              "| Model | Session | Step | Request | What is missing |", "|---|---|---|---|---|"]
     for x in (x for x in rows if x["lacks_a_part"]):
         what = [f"{'no link to ' + NEW_PAGE[x['step_id']] if x['step_id'] in NEW_PAGE else 'the element is not'} on {', '.join(x['missing_on'])}"] if x["missing_on"] else []
         lines.append(f"| {x['model_key']} | {x['run'] + 1} | {x['position']} | {x['step_id']} | {'; '.join(what + ([x['note']] if x['works'] is False else []))} |")
@@ -388,7 +416,15 @@ def main(argv=None) -> int:
     ap.add_argument("--runs", type=pathlib.Path, default=RUNS, help="runs folder with e2/scores/steps.jsonl and e2/transcripts")
     ap.add_argument("--out", type=pathlib.Path, default=OUT)
     ap.add_argument("--workers", type=int, default=4, help="browsers at the same time")
+    ap.add_argument("--site", nargs=3, metavar=("MODEL", "SESSION", "STEP"),
+                    help="count nothing: build the site as it was right after this step in the new folder --out, to look at it")
     args = ap.parse_args(argv)
+    if args.site:
+        try:
+            print(site_of(args.runs, args.site[0], int(args.site[1]), int(args.site[2]), args.out))
+        except ValueError as e:
+            ap.error(str(e))
+        return 0
     with tempfile.TemporaryDirectory() as tmp:
         folder = pathlib.Path(tmp).resolve()
         rows = run(args.runs.resolve(), folder, args.workers)
@@ -399,7 +435,7 @@ def main(argv=None) -> int:
         return 1
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "steps.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
-    text = report(rows, chromium)
+    text = report(rows, chromium, args.runs)
     (args.out / "report.md").write_text(text, encoding="utf-8")
     print(text)
     return 0

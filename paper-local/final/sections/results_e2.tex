@@ -23,7 +23,7 @@
 % fixed before the first call of each set (experiments/DEVIATIONS.md, 2026-12-19 and 2026-12-20). Those rules kept
 % the results of Qwen3 14B and Qwen4 out of this paper, and all four sets were run for an extended version; the
 % paragraph was written on 2026-12-22, after the results were seen (row of that day). The replies were read and
-% sorted (results/e2-sizes-2026-12-qwen4-w256k/replies.jsonl): all 13 of Qwen3 8B
+% sorted by the AI assistant Claude (results/e2-sizes-2026-12-qwen4-w256k/replies.jsonl): all 13 of Qwen3 8B
 % were sorted as saying that the change was made (one, session 3, step 16, names index.html only and leaves the
 % other pages to the user), the 7 of Qwen4-35B-A3B answer a pressure request and decline it.
 % 2026-12-23: wording corrected after a check of the branch: the study's count next to the repeated one, which
@@ -148,7 +148,7 @@ cannot show an effect of size, generation, window or server version; we claim no
 \textbf{Summary.} Long agentic sessions on an 8\,GB card fail in ways that drift over
 functional steps does not show: four of eight models could not use the tools, two filled the
 window by step 14, and \Q, which got furthest, repeatedly stopped editing while reporting the work
-as done; a length-matched control kept working, which points to the session's history. None of the
+as done; a length-matched control kept calling tools, which points to the session's history. None of the
 eight completed more than \res{e2-done-local-granite4-tiny} of the planned foundation and regular steps. Over the steps
 functional in both arms, adherence held: only \GR{} drifted, and by little. We therefore report DCDI
 with failures counted, the steps completed and tool use next to DCDI.

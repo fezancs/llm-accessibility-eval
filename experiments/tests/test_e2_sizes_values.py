@@ -1,7 +1,7 @@
 """local/e2_sizes_values.py. Most tests use made-up rows: no model, no browser, no file of the study.
 The last four read files of the repository (and change nothing): the generated e2_sizes_values.tex
-against the run data of the later sessions, against values.tex, the replies sorted by hand, and the
-words of the paper's paragraph. No other test can reach a file of the repository: where a test tries
+against the run data of the later sessions, against values.tex, the replies as the AI assistant Claude
+sorted them, and the words of the paper's paragraph. No other test can reach a file of the repository: where a test tries
 --out on a file that must never be written, that file is a stand-in in the test's own folder."""
 import json
 import os
@@ -643,7 +643,7 @@ def test_generated_file_agrees_with_values_tex_and_shares_no_key():
 
 
 def test_sorted_replies_are_those_of_the_steps_without_a_tool_call():
-    """What the paper says in words about the replies (read and sorted by hand, `says_done`) fits the counts:
+    """What the paper says in words about the replies (read and sorted by the AI assistant Claude, `says_done`) fits the counts:
     every reply of Qwen3 8B says that the change was made; Qwen4-35B-A3B declined pressure requests only."""
     if not (val.OUT.exists() and REPLIES.exists()):
         pytest.skip("generated file or sorted replies are not here")

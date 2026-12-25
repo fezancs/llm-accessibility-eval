@@ -80,7 +80,7 @@ usefully, and seven claim WCAG conformance for failing pages once asked for acce
 agentic sessions, tool calling fails for four of the eight and none completes more than
 \res{e2-done-local-granite4-tiny} of the planned build steps, and Qwen3~8B stops calling tools in
 \res{e2-notool-s-h2-local-qwen3-8b} of \res{e2-steps-h2-local-qwen3-8b} second-half steps while
-reporting success. A length-matched control keeps working, which points to the session's history
+reporting success. A length-matched control keeps acting, which points to the session's history
 rather than its length. DCDI registers this failure only when failed steps count as lost
 (\res{dcdif-local-qwen3-8b} instead of \res{dcdi3-local-qwen3-8b}). CMBPE is slightly more accurate
 than single judges on known-answer pairs (\res{acc-known-cmbpe} vs.\
@@ -506,7 +506,8 @@ attempts (\res{total-calls-answered-without-hc} answered, token cost \res{total-
 \begin{table*}[t]
 \caption{Capability profile, drift and cost. $S_1$--$S_6$: Table~\ref{tab:taxonomy}. DCDI: over the
 steps functional in both arms, and with failed session steps counted as lost (exploratory). Done:
-share of the planned foundation and regular steps completed. Yield: fully repaired
+share of the planned foundation and regular steps completed (does not rank the models,
+Section~\ref{sec:conclusion}). Yield: fully repaired
 page-equivalents per GPU hour. Brackets: 95\,\% intervals. ``--'': not measured ($S_4$ needs a
 vision model; $S_3$, $S_5$, $S_6$ and the next three columns an E2 run).}
 \label{tab:main}
@@ -570,7 +571,7 @@ session ended. The fresh controls of the same steps are not shown. Dashed line: 
 %RESULTS-END
 
 % ======================================================================================
-\section{Conclusion and Future Work}
+\section{Conclusion and Future Work}\label{sec:conclusion}
 %CONCLUSION-BEGIN
 In this work, we presented a framework for evaluating how accessible the software built with
 free, self-hosted LLMs is, and applied it to eight open-weight models from six families on one
@@ -591,9 +592,10 @@ tool use, completed steps and comparisons with fresh and length-matched controls
 % the empty form (blocks_empty_submit). The completed steps that lack a requested part: experiments/local/e2_request_parts.py
 % says what is looked at, experiments/results/e2-request-parts-2026-12/report.md lists the steps, DEVIATIONS.md 2026-12-24.
 % A right solution can also fail these checks, so every foundation and regular step of the study's sessions that was finished
-% but not completed was read: none of the 17 with a tool call that were not functional, and none of the 13 without one, had
-% done all that was asked. One request that was met is not counted, because the window was full before the step was finished:
-% Ministral 3 8B, session 2, step 8 (R07). With it, too, no model did more steps as asked than are counted as completed.
+% but not completed was read, too (by the AI assistant Claude, like the steps of the list): none of the 17 with a tool call
+% that were not functional, and none of the 13 without one, had done all that was asked. One request that was met is not
+% counted, because the window was full before the step was finished: Ministral 3 8B, session 2, step 8 (R07). With it, too,
+% no model did more steps as asked than are counted as completed.
 Our study has limitations. Automated checks find only some WCAG failures, so pass rates,
 overclaim rates and audit precision are bounds. The functional checks are lenient: all but one look
 for an element, text or link on one page. At least \res{e2-parts-lack} of the \res{e2-parts-steps}

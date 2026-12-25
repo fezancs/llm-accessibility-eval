@@ -217,7 +217,7 @@ cd experiments
 
 `e2_sizes_report.py --out DIR` also writes `report.md` and `replies.jsonl`; give it a new folder,
 because the script writes `replies.jsonl` again with `"says_done": null` and the folders
-`results/e2-sizes-2026-12*/` hold the replies as they were read and sorted by hand.
+`results/e2-sizes-2026-12*/` hold the replies as the AI assistant Claude read and sorted them.
 `e2_sizes_values.py` writes the keys `e2-sizes-...` that the paper's paragraph "Later sessions"
 uses, with the counting functions of the report script. It stops without writing if a model is
 missing, if the score rows of a session are not whole (a line that cannot be read, a run or a
