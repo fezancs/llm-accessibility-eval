@@ -1,8 +1,9 @@
 """Functional checks from the task files (E1-Gen `functional`, E2 `functional`).
 
 A sample or step that fails any functional check scores 0 (E1) or is dropped from the
-DCDI comparison (E2). Checks are lenient about visibility on purpose: they test that the
-requested thing was built, not that it is accessible.
+DCDI comparison (E2). Checks are lenient about visibility on purpose. All but blocks_empty_submit
+only look for an element, a text or a link on one page: they do not test that the requested thing
+is complete, that it works or that it is accessible.
 """
 from __future__ import annotations
 

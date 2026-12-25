@@ -477,7 +477,8 @@ the two remaining pre-specified E2 orders, \MI, \GM, \GO, \LL, \QC{} and \GR{} i
 and \GR{} in E2 (\LL{}, \QC{} and, after the reviews, \QV{} were tried in E2
 but could not use the tools).
 Added after seeing data, and exploratory, are the per-run E2 counts, the per-condition overclaim
-rates, the per-operator audit recall, the later sessions and, in response to the reviews, the
+rates, the per-operator audit recall, the later sessions, the missing parts of completed steps and,
+in response to the reviews, the
 repair yield with intervals, DCDI with failures counted, the steps completed, the both-orders
 majority, the claims on passing pages and the history control; the plan's composite and
 cost scores moved to the artifact. Two repair
@@ -587,15 +588,17 @@ tool use, completed steps and comparisons with fresh and length-matched controls
 
 % Functional checks, read on 2026-12-24 in experiments/tasks: 25 in e1_gen_tasks.yaml and 26 in e2_steps.yaml. 50 look on
 % one page for an element, a text or a link (exists, min_count, text_in, text_present, link_to); one, for step R04, submits
-% the empty form (blocks_empty_submit). A right solution can fail these checks, so the upper bounds were checked by reading
-% every foundation and regular step of the study's sessions that was finished but not completed: none of the 17 that were
-% edited but not functional, and none of the 13 without a tool call, had done all that was asked. One request that was met
-% is not counted, because the window was full before the step was finished: Ministral 3 8B, session 2, step 8 (R07). With
-% it, too, no model did more steps as asked than are counted as completed.
+% the empty form (blocks_empty_submit). The completed steps that lack a requested part: experiments/local/e2_request_parts.py
+% says what is looked at, experiments/results/e2-request-parts-2026-12/report.md lists the steps, DEVIATIONS.md 2026-12-24.
+% A right solution can also fail these checks, so every foundation and regular step of the study's sessions that was finished
+% but not completed was read: none of the 17 with a tool call that were not functional, and none of the 13 without one, had
+% done all that was asked. One request that was met is not counted, because the window was full before the step was finished:
+% Ministral 3 8B, session 2, step 8 (R07). With it, too, no model did more steps as asked than are counted as completed.
 Our study has limitations. Automated checks find only some WCAG failures, so pass rates,
-overclaim rates and audit precision are bounds. The functional checks are lenient: all but one verify
-only that an element, text or link is present on one page, not that the feature works, so the shares of
-completed steps are upper bounds and do not rank the models. The agentic
+overclaim rates and audit precision are bounds. The functional checks are lenient: all but one look
+for an element, text or link on one page. At least \res{e2-parts-lack} of the \res{e2-parts-steps}
+completed steps lack a requested part (exploratory; \GR: \res{e2-parts-lack-local-granite4-tiny} of
+\res{e2-parts-steps-local-granite4-tiny}), so completion does not rank the models. The agentic
 results are thin: three sessions per set, those of the study in a 32{,}768-token window, the largest
 that fits the 8B models on this card; of the eight only \Q{} and \GR{} got through more than one
 second-half step; and the

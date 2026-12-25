@@ -46,6 +46,7 @@ To rebuild the tables, figures and paper from the run data (no model needed):
 ```bash
 cd experiments
 .venv/bin/python -m analysis.run_all --paper results/local-run-2026-11 --summary results/local-run-2026-11/summary.md
+.venv/bin/python local/e2_request_parts.py                    # completed steps that lack a requested part (6 minutes, Chromium)
 .venv/bin/python local/extra_values.py
 .venv/bin/python local/e2_sizes_values.py                     # numbers of the later long sessions
 cd ../paper-local && python3 check_keys.py && bash build.sh   # needs Tectonic
@@ -130,8 +131,10 @@ Pages are rendered in headless Chromium (Playwright). Two kinds of checks run on
 
 Each page gets a rule-level pass rate `a(x)`: the share of applicable checks that pass. Task
 functional checks guard against trivial outputs. They are lenient: all but one ("the form blocks
-an empty submit") verify only that an element, a text or a link is present on one page, not that
-the feature works.
+an empty submit") only look for an element, a text or a link on one page and do not test whether
+the feature works. At least 48 of the 101 steps of the study's long sessions that the paper counts
+as completed lack a part of what was asked for (`experiments/local/e2_request_parts.py`; the steps
+are listed in `experiments/results/e2-request-parts-2026-12/report.md`).
 
 ## Principles
 
@@ -155,8 +158,9 @@ experiments/
                 tracking, cache, renderer, axe runner, probes, E1/E2/E3 runners
   analysis/     metrics, bootstrap, DCDI, Bradley-Terry jury model, CPDS/Pareto,
                 composite score, hypothesis tests, figures, table export
-  tests/        unit and end-to-end tests on synthetic data; test_e2_sizes_values.py and
-                test_analysis_history_controls.py also read tracked run data (read only)
+  tests/        unit and end-to-end tests on synthetic data; test_e2_sizes_values.py,
+                test_analysis_history_controls.py and test_e2_request_parts.py also read
+                tracked run data (read only)
   tasks/        E1 generation tasks, mutation operators, E2 step script
   prompts/      every prompt, verbatim
   config/       models.yaml (models, ids, price cards, roles), budget.yaml (spend caps)
@@ -167,11 +171,12 @@ experiments/
   DEVIATIONS.md changes made after the plan was frozen
   local/        llama.cpp server profiles, the unattended local pipeline, GPU monitor,
                 scripts of the later long sessions (run_e2_sizes.sh, e2_sizes_report.py,
-                e2_sizes_values.py)
+                e2_sizes_values.py), count of missing parts (e2_request_parts.py)
   runs/         run data of the 2026-11 local run (raw responses: see the release);
                 e2-sizes-2026-12/ holds the run data of the later long sessions
   results/      analysis output: tables, figures and the values used in the paper;
-                e2-sizes-2026-12*/ holds the reports of the later long sessions
+                e2-sizes-2026-12*/ holds the reports of the later long sessions,
+                e2-request-parts-2026-12/ the completed steps that lack a requested part
 paper-local/    the SE4All 2027 paper (LaTeX source and PDF)
 docs/           local setup guide
 ```
@@ -187,7 +192,7 @@ python3 -m venv .venv
 .venv/bin/python -m playwright install chromium
 npm ci                                  # pinned axe-core
 
-.venv/bin/python -m pytest              # offline tests (~10 min, browser tests included): no API key, no cost
+.venv/bin/python -m pytest              # offline tests (~14 min, browser tests included): no API key, no cost
 ```
 
 To run real models, copy `.env.example` to `.env` and add the API keys for the providers you

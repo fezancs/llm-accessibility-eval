@@ -10,8 +10,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 SRC=../experiments/results/local-run-2026-11
 OUT=final
-# extra_values.tex (serving speed, GPU memory, E1 diagnostics) is not written by run_all: refresh it
-# from the logs before copying, so check_keys does not find it stale. e2_sizes_values.tex (the later
+# extra_values.tex is not written by run_all: refresh it before copying, so check_keys does not find it stale. Its
+# values come from the logs (serving speed, GPU memory, E1 diagnostics) and from the stored list of completed E2
+# steps that lack a requested part (results/e2-request-parts-2026-12/steps.jsonl). e2_sizes_values.tex (the later
 # long sessions of 2026-12, local/e2_sizes_values.py) is copied as it is in the repository; the test
 # experiments/tests/test_e2_sizes_values.py compares it with what its script writes from the run data.
 (cd ../experiments && .venv/bin/python local/extra_values.py > /dev/null)
