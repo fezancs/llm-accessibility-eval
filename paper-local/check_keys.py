@@ -6,10 +6,10 @@
 values.tex is written by experiments/analysis/export_latex.py (never by hand); a missing key
 means the experiment behind it has not run or produced no data. Draft builds show such keys
 as a red question mark. extra_values.tex (experiments/local/extra_values.py: serving speed, GPU
-memory, E1 diagnostics) is not written by run_all; if it is more than two seconds older than
-values.tex it is reported as stale, because its values may predate the data behind values.tex.
-(Two seconds: a fresh checkout writes both files in the same moment, in no fixed order, and
-run_all takes minutes.)
+memory, E1 diagnostics, completed E2 steps that lack a requested part) is not written by run_all;
+if it is more than two seconds older than values.tex it is reported as stale, because its values
+may predate the data behind values.tex. (Two seconds: a fresh checkout writes both files in the
+same moment, in no fixed order, and run_all takes minutes.)
 e2_sizes_values.tex (experiments/local/e2_sizes_values.py: the later long sessions of 2026-12)
 is not written by run_all either. It has no stale rule: experiments/tests/test_e2_sizes_values.py
 compares it with what the script writes from the run data and with values.tex.

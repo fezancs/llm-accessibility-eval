@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Extra values for the local-run paper: serving speed and GPU memory, plus E1 diagnostics.
+"""Extra values for the local-run paper: serving speed and GPU memory, E1 diagnostics, and the
+completed E2 steps that lack a requested part.
 
     .venv/bin/python local/extra_values.py [--out results/local-run-2026-11/results/extra_values.tex]
 
@@ -38,6 +39,10 @@ E1 diagnostics (first attempt of each request; JSON retries excluded):
   runs/e1/scores/repair.jsonl, summed over pages) and the pages with at least one;
   regr-aria-share-<m>: share of those failures from ARIA rules (axe rule ids starting "aria-")
   or list structure (axe "list", "listitem") (added 2026-11-15, descriptive).
+E2 (added 2026-12-24, exploratory; from results/e2-request-parts-2026-12/steps.jsonl as stored, which
+local/e2_request_parts.py writes; that script opens the sites in a browser and is not run here):
+- e2-parts-steps, e2-parts-steps-<m>: completed foundation and regular steps of all models, of one;
+- e2-parts-lack, e2-parts-lack-<m>: those that lack a part of what the request asked for (at least).
 Values are \\setres{key}{value} lines, as in analysis/export_latex.py.
 """
 from __future__ import annotations
@@ -194,6 +199,13 @@ def main() -> int:
                       *([f"\\setres{{rep-yield-gpuh-{m}}}{{{statistics.fmean(rep_score[m]) * 3600 / mean_s:.1f}}}"]
                         if rep_score.get(m) and mean_s > 0 else []),
                       f"\\setres{{rep-out-tokens-{m}}}{{{f'{statistics.median(rep_out[m]):,.0f}'.replace(",", "{,}")}}}"]
+    parts = EXP / "results" / "e2-request-parts-2026-12" / "steps.jsonl"
+    if parts.exists():
+        steps = [json.loads(line) for line in parts.read_text(encoding="utf-8").splitlines()]
+        for m in [None, *sorted({s["model_key"] for s in steps})]:
+            mine, end = [s for s in steps if m in (None, s["model_key"])], f"-{m}" if m else ""
+            lines += [f"\\setres{{e2-parts-steps{end}}}{{{len(mine)}}}",
+                      f"\\setres{{e2-parts-lack{end}}}{{{sum(s['lacks_a_part'] for s in mine)}}}"]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[1:]))

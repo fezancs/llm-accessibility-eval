@@ -54,7 +54,7 @@ npm ci                                                         # pinned axe-core
 Confirm the harness works with **no model and no API key**:
 
 ```bash
-.venv/bin/python -m pytest -q        # ~10 min; browser tests included; must pass
+.venv/bin/python -m pytest -q        # ~14 min; browser tests included; must pass
 ```
 
 ## 4. Install Ollama and pull the models
@@ -173,6 +173,7 @@ the results branch at each milestone (`runs/local_pipeline/pipeline.log`).
 
 ```bash
 .venv/bin/python -m analysis.run_all --paper results/local-run-2026-11 --summary results/local-run-2026-11/summary.md
+.venv/bin/python local/e2_request_parts.py
 .venv/bin/python local/extra_values.py
 .venv/bin/python local/e2_sizes_values.py
 cd ../paper-local && python3 check_keys.py

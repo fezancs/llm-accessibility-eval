@@ -10,14 +10,15 @@ figures come from the same analysis. Nothing in the results is typed in by hand.
 have not been computed yet show up as a red question mark.
 
 Two more files next to `values.tex` hold keys that `run_all` does not write: `extra_values.tex`
-(serving speed, GPU memory, E1 diagnostics) and `e2_sizes_values.tex` (keys `e2-sizes-...`: the
-later long sessions of December 2026 in the paragraph "Later sessions", counted from
-`experiments/runs/e2-sizes-2026-12/`).
+(serving speed, GPU memory, E1 diagnostics and, as keys `e2-parts-...`, how many completed E2 steps
+lack a requested part) and `e2_sizes_values.tex` (keys `e2-sizes-...`: the later long sessions of
+December 2026 in the paragraph "Later sessions", counted from `experiments/runs/e2-sizes-2026-12/`).
 
 ```bash
 cd experiments && .venv/bin/python -m analysis.run_all --paper results/local-run-2026-11 \
     --summary results/local-run-2026-11/summary.md      # regenerate values, tables, figures
-.venv/bin/python local/extra_values.py                    # serving speed, GPU memory, E1 diagnostics
+.venv/bin/python local/e2_request_parts.py                # completed steps that lack a requested part (6 minutes)
+.venv/bin/python local/extra_values.py                    # serving speed, GPU memory, E1 diagnostics, that count
 .venv/bin/python local/e2_sizes_values.py                 # the later long sessions (keys e2-sizes-...)
 cd ../paper-local && bash build.sh                        # build main.pdf with Tectonic
 python3 check_keys.py                                     # list undefined or repeated keys; flag stale extra values

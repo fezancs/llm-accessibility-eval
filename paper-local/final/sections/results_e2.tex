@@ -55,7 +55,7 @@ trend over context length ($\beta={}$\res{beta-local-granite4-tiny}, CI
 steps (\res{e2-steps-h2-local-gptoss-20b} and \res{e2-steps-h2-local-ministral3-8b}
 second-half steps), so their $S_3$ and $S_5$ (Table~\ref{tab:main}) say little about long sessions.
 
-\textbf{Failures counted (exploratory).} DCDI as defined cannot see a step that works only in the
+\textbf{Failures counted (exploratory).} DCDI as defined cannot see a step functional only in the
 fresh control. With such foundation and regular steps counted as lost, \Q's DCDI is
 \res{dcdif3-local-qwen3-8b} (CI \res{dcdif3-local-qwen3-8b-ci}; \res{dcdif-lost-local-qwen3-8b} such
 steps) and \GO's \res{dcdif3-local-gptoss-20b} (CI \res{dcdif3-local-gptoss-20b-ci}; one step); \GR{}
@@ -64,9 +64,9 @@ completed a share of \res{e2-done-local-granite4-tiny} (\GR, CI \res{e2-done-loc
 \res{e2-done-local-qwen3-8b} (\Q, CI \res{e2-done-local-qwen3-8b-ci}), \res{e2-done-local-gptoss-20b}
 (\GO, CI \res{e2-done-local-gptoss-20b-ci}) and \res{e2-done-local-ministral3-8b} (\MI, CI
 \res{e2-done-local-ministral3-8b-ci}). \GO{} and \MI{}
-never reached \res{e2-done-unreached-local-gptoss-20b} and \res{e2-done-unreached-local-ministral3-8b}
+did not finish \res{e2-done-unreached-local-gptoss-20b} and \res{e2-done-unreached-local-ministral3-8b}
 of their \res{e2-done-planned-local-gptoss-20b} steps, because the window was full. \GR{} did not
-reach \res{e2-done-unreached-local-granite4-tiny} and left \res{e2-done-broken-local-granite4-tiny} that
+finish \res{e2-done-unreached-local-granite4-tiny} and left \res{e2-done-broken-local-granite4-tiny} that
 it edited not functional. \Q{} answered \res{e2-done-idle-local-qwen3-8b} without a tool call.
 
 \textbf{Tool-use loss (exploratory).} The counts below were defined after the first session and
@@ -145,10 +145,10 @@ steps without a call in the two sets were pressure requests that it openly decli
 does not return earlier reasoning, which Qwen4's template keeps by default. Three sessions per set
 cannot show an effect of size, generation, window or server version; we claim none.
 
-\textbf{Summary.} Long agentic sessions on an 8\,GB card fail in three ways that drift over
+\textbf{Summary.} Long agentic sessions on an 8\,GB card fail in ways that drift over
 functional steps does not show: four of eight models could not use the tools, two filled the
 window by step 14, and \Q, which got furthest, repeatedly stopped editing while reporting the work
 as done; a length-matched control kept working, which points to the session's history. None of the
-eight completed more than \res{e2-done-local-granite4-tiny} of the planned foundation and regular steps. Where models did edit
-and the page worked, adherence held: only \GR{} drifted, and by little. We therefore report DCDI
+eight completed more than \res{e2-done-local-granite4-tiny} of the planned foundation and regular steps. Over the steps
+functional in both arms, adherence held: only \GR{} drifted, and by little. We therefore report DCDI
 with failures counted, the steps completed and tool use next to DCDI.

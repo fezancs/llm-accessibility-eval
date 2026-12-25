@@ -145,6 +145,9 @@ controls and every other output stays as it is.
 1. Commit the new rows, their `.meta.json`, the new lines of `runs/e2/calls.jsonl` and
    `runs/local_pipeline/histctl_<model>.machine.json`.
 2. Regenerate the results as in the README (`analysis.run_all`, then `local/extra_values.py`).
+   `local/extra_values.py` takes the count of completed steps that lack a requested part from
+   `results/e2-request-parts-2026-12/steps.jsonl` as it is stored. `local/e2_request_parts.py` writes
+   that file from the transcripts; no control changes it.
 3. Read the section "E2 edited-history controls" of `results/local-run-2026-11/summary.md`
    first. It says which machine made the calls, whether all three arms were run on the same
    day, how many controls were run, skipped or failed, and, per checkpoint, what every arm did.
