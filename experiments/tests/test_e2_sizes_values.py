@@ -689,7 +689,7 @@ def test_words_of_the_paper_paragraph_fit_the_keys():
         pytest.skip("the paper has no paragraph on the later sessions")
     k = val.defined(val.OUT)
     replies = REPLIES.read_text(encoding="utf-8").splitlines() if REPLIES.exists() else None      # without them the other words are still checked
-    says_done = [r["says_done"] for r in map(json.loads, replies or []) if r["model_key"] == SMALL]
+    says_done = [r["says_done"] for r in (json.loads(x) for x in replies or [] if x.strip()) if r["model_key"] == SMALL]
     true_only_if = {
         "failure recurred on this computer": int(k[f"e2-sizes-fail-sessions-{SMALL}"]) >= rep.RECUR_SESSIONS,
         # no padded control of these sessions is left out of the two numbers
