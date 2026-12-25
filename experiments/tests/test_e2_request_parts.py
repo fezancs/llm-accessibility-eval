@@ -258,6 +258,30 @@ def test_a_site_is_built_as_its_own_session_left_it_after_the_step(tmp_path):
     assert "| all | 3 | 2 | 1 |" in (tmp_path / "out" / "report.md").read_text(encoding="utf-8")
 
 
+def test_a_reader_gets_the_site_of_a_listed_step(tmp_path, capsys, monkeypatch):
+    """The command that the report names, on one of its rows; a folder that exists is never replaced."""
+    row = "| local-granite4-tiny | 3 | 2 | F02 | no link to appointments.html on index.html, services.html |"
+    assert row in (parts.OUT / "report.md").read_text(encoding="utf-8")
+    dest, other, default = tmp_path / "new" / "site", tmp_path / "other", tmp_path / "stored"
+    default.mkdir()
+    (default / "report.md").write_text("a stored report")
+    monkeypatch.setattr(parts, "OUT", default)                                    # the folder that --out names if it is not given
+    listed = ["--site", "local-granite4-tiny", "3", "2"]
+    assert parts.main([*listed, "--out", str(dest)]) == 0
+    said = capsys.readouterr().out
+    assert "request F02:" in said and "Create an Appointments page" in said and str(dest) in said
+    pages = {p.name: p.read_text(encoding="utf-8") for p in dest.glob("*.html")}
+    assert sorted(pages) == ["appointments.html", "index.html", "services.html"]
+    assert not any("appointments.html" in pages[name] for name in ("index.html", "services.html"))
+    before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    for wrong in ([*listed, "--out", str(dest)], listed, ["--site", "local-granite4-tiny", "3", "25", "--out", str(other)],
+                  ["--site", "local-granite4-tiny", "0", "2", "--out", str(other)], ["--site", "no-such-model", "1", "2", "--out", str(other)]):
+        with pytest.raises(SystemExit) as stop:
+            parts.main(wrong)
+        assert stop.value.code == 2
+    assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+
+
 def test_the_stored_rows_are_the_completed_steps_of_the_paper():
     rows = stored()
     assert [(x["model_key"], x["run"], x["position"], x["step_id"]) for x in rows] == \

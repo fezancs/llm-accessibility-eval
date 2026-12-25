@@ -12,6 +12,14 @@ Exploratory; the count was chosen after the results had been seen (DEVIATIONS.md
 
 ## The steps
 
+To look at one of them, run this in `experiments/`, with the first three columns of its row and a folder that does not exist yet. It prints the request and builds the site as it was right after the step; then open the pages in a browser.
+
+```
+.venv/bin/python local/e2_request_parts.py --site MODEL SESSION STEP --out NEW_FOLDER
+```
+
+Sessions 1, 2 and 3 are the files `run0.json`, `run1.json` and `run2.json` in `runs/e2/transcripts/MODEL/`.
+
 | Model | Session | Step | Request | What is missing |
 |---|---|---|---|---|
 | local-gptoss-20b | 1 | 3 | F03 | no link to contact.html on services.html |

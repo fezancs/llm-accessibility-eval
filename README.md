@@ -34,7 +34,7 @@ Ali Faheem (LUMS) and Faizad Ullah (Forman Christian College). It is our submiss
 | Raw responses of the study machine: 14,656 answered calls, of which 14,628 are study calls and 28 setup checks. The files also hold the request, except for the 1,500 E2 and 276 pilot calls | `raw_responses_local-run-2026-11.tar.gz` in the [`se4all-2027-submission` release](https://github.com/fezancs/llm-accessibility-eval/releases/tag/se4all-2027-submission); extract it inside `experiments/` |
 | Raw responses of the 59 E2 history-control calls (2026-12-18). Their requests are not stored: `experiments/harness/e2_history_controls.py` builds each one from the E2 transcripts | `raw_responses_e2-history-controls-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
 | Raw responses of the 12 calls of the E2 pilot of Qwen2.5-VL 7B (2026-12-19). The paper counts them as study calls: 14,640 answered in all. Their requests are not stored; the session is in `experiments/runs/pilot/transcripts/local-qwen25vl-7b/run0.json` | `raw_responses_e2-pilot-qwen25vl-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
-| Later long sessions (E2) on a second computer, December 2026: Qwen3 14B, Qwen3 8B again, and Qwen4-35B-A3B with a 32,768-token and with a 262,144-token window. They are not part of the eight-model study; the paper reports them in one paragraph of Section V-B | Run data (call logs, score rows, transcripts, records of the run script): `experiments/runs/e2-sizes-2026-12/`, one folder per checkout that ran them (`qwen3` holds Qwen3 14B and Qwen3 8B again; `qwen4` and `qwen4-w256k` hold one set each). Report of all four sets: `experiments/results/e2-sizes-2026-12-qwen4-w256k/report.md`; `replies.jsonl` in the same folder holds the last reply of every step without a tool call, read and sorted by hand (`says_done`). `experiments/results/e2-sizes-2026-12/` and `experiments/results/e2-sizes-2026-12-qwen4/` hold the two earlier states of the report. Scripts: `experiments/local/run_e2_sizes.sh` (run three times, each time in a checkout of its own), `experiments/local/e2_sizes_report.py` and `experiments/local/e2_sizes_values.py` (the numbers in the paper). Plan and reporting rules: `experiments/DEVIATIONS.md` (2026-12-19, 2026-12-20, 2026-12-22) |
+| Later long sessions (E2) on a second computer, December 2026: Qwen3 14B, Qwen3 8B again, and Qwen4-35B-A3B with a 32,768-token and with a 262,144-token window. They are not part of the eight-model study; the paper reports them in one paragraph of Section V-B | Run data (call logs, score rows, transcripts, records of the run script): `experiments/runs/e2-sizes-2026-12/`, one folder per checkout that ran them (`qwen3` holds Qwen3 14B and Qwen3 8B again; `qwen4` and `qwen4-w256k` hold one set each). Report of all four sets: `experiments/results/e2-sizes-2026-12-qwen4-w256k/report.md`; `replies.jsonl` in the same folder holds the last reply of every step without a tool call, read and sorted by the AI assistant Claude, not by a person (`says_done`). `experiments/results/e2-sizes-2026-12/` and `experiments/results/e2-sizes-2026-12-qwen4/` hold the two earlier states of the report. Scripts: `experiments/local/run_e2_sizes.sh` (run three times, each time in a checkout of its own), `experiments/local/e2_sizes_report.py` and `experiments/local/e2_sizes_values.py` (the numbers in the paper). Plan and reporting rules: `experiments/DEVIATIONS.md` (2026-12-19, 2026-12-20, 2026-12-22) |
 | Raw responses of the 1,471 answered calls of the later long sessions, their pilots included. Their requests are not stored; the sessions are in the transcripts under `experiments/runs/e2-sizes-2026-12/` | `raw_responses_e2-sizes-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
 | Models, sampling settings and GGUF hashes | `experiments/config/models.yaml`, `experiments/local/serve_llamacpp.sh` |
 | Scripts that ran the study | `experiments/local/run_local.sh` (all models; it skips every step marked done in `experiments/runs/local_pipeline/` and commits and pushes its results) and `experiments/local/run_history_controls.sh` (the E2 history control). The E2 pilot of Qwen2.5-VL 7B was started by hand; its command and server settings are in `experiments/DEVIATIONS.md` (2026-12-19). The later long sessions: `experiments/local/run_e2_sizes.sh` |
@@ -63,7 +63,7 @@ cd experiments
 
 Add `--out <new folder>` to write `report.md` and `replies.jsonl`. Use a new folder: the script
 writes `replies.jsonl` again with `"says_done": null`, and the folders in `experiments/results/`
-hold the replies as they were sorted by hand.
+hold the replies as Claude sorted them.
 
 ## What the framework measures
 
@@ -134,7 +134,8 @@ functional checks guard against trivial outputs. They are lenient: all but one (
 an empty submit") only look for an element, a text or a link on one page and do not test whether
 the feature works. At least 48 of the 101 steps of the study's long sessions that the paper counts
 as completed lack a part of what was asked for (`experiments/local/e2_request_parts.py`; the steps
-are listed in `experiments/results/e2-request-parts-2026-12/report.md`).
+are listed in `experiments/results/e2-request-parts-2026-12/report.md`, which also says how to open
+their pages).
 
 ## Principles
 
