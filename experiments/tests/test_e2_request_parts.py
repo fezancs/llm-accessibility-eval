@@ -4,6 +4,7 @@ import importlib.util
 import json
 import pathlib
 import re
+import shlex
 import subprocess
 import sys
 
@@ -255,7 +256,8 @@ def test_a_site_is_built_as_its_own_session_left_it_after_the_step(tmp_path):
     subprocess.run([sys.executable, "-B", parts.__file__, "--runs", tmp_path, "--out", tmp_path / "out", "--workers", "2"],
                    check=True, capture_output=True, timeout=300)
     assert [json.loads(x) for x in (tmp_path / "out" / "steps.jsonl").read_text(encoding="utf-8").splitlines()] == want
-    assert "| all | 3 | 2 | 1 |" in (tmp_path / "out" / "report.md").read_text(encoding="utf-8")
+    text = (tmp_path / "out" / "report.md").read_text(encoding="utf-8")
+    assert "| all | 3 | 2 | 1 |" in text and f" --runs {shlex.quote(str(tmp_path))} --site MODEL SESSION STEP " in text
 
 
 def test_a_reader_gets_the_site_of_a_listed_step(tmp_path, capsys, monkeypatch):
@@ -300,6 +302,8 @@ def test_the_report_of_other_sessions_names_their_folder(monkeypatch):
         text = parts.report(stored(), "1.2.3", pathlib.Path(given))
         assert f"\n.venv/bin/python local/e2_request_parts.py {option}--site MODEL SESSION STEP --out NEW_FOLDER\n" in text
         assert f"in `{folder or given}/e2/transcripts/MODEL/`." in text
+    monkeypatch.chdir(parts.EXP.parent)                                           # called from another folder, the command stays right
+    assert parts.report(stored(), "1.2.3", pathlib.Path(parts.EXP.name) / "runs") == parts.report(stored(), "1.2.3")
 
 
 def test_the_stored_report_and_the_numbers_of_the_paper_follow_from_the_stored_rows():
