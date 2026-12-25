@@ -30,6 +30,9 @@
 % sets were planned knowing earlier ones, that the 262,144-token window was full too and what its token numbers
 % are, "these sessions" directly after the sessions it means, "per set" (same row); after a second check,
 % "Qwen4's" for "Its" before the steps without a call.
+% 2026-12-25: the padded controls of the repeated Qwen3 8B sessions that made no tool call, next to the fresh ones
+% (keys e2-sizes-notool-p-* and e2-sizes-pad-checkpoints-*). "All 13 replies" are the replies of the session steps, not
+% those of the two padded controls: one of these says that the navigation links were removed, the other gives code to add.
 \subsection{Long Agentic Sessions (C3, C5, C6)}\label{sec:rq2}
 \textbf{Sessions.} Four models could not take part: \GM{} and \QV{} have no tool-call support in
 llama.cpp (\QV's chat template omits the tool list; we tried it only after the reviews, on a second
@@ -124,9 +127,10 @@ ones) and for an extended version; we report all four here, after seeing them an
 For \Q{} the failure recurred on this computer, in \res{e2-sizes-fail-sessions-local-qwen3-8b} of
 \res{e2-sizes-sessions-local-qwen3-8b} sessions: \res{e2-sizes-notool-s-local-qwen3-8b} of
 \res{e2-sizes-steps-local-qwen3-8b} steps ended without a tool call (fresh controls:
-\res{e2-sizes-notool-f-local-qwen3-8b}; window full at steps \res{e2-sizes-full-at-local-qwen3-8b};
-study: \res{e2-sizes-pub-notool-s-local-qwen3-8b} of \res{e2-sizes-pub-steps-local-qwen3-8b}), each
-reply saying that the change was made. Qwen3~14B~\cite{qwen3} called a tool in all
+\res{e2-sizes-notool-f-local-qwen3-8b}; padded: \res{e2-sizes-notool-p-local-qwen3-8b} of
+\res{e2-sizes-pad-checkpoints-local-qwen3-8b}; window full at steps \res{e2-sizes-full-at-local-qwen3-8b};
+study: \res{e2-sizes-pub-notool-s-local-qwen3-8b} of \res{e2-sizes-pub-steps-local-qwen3-8b}), all
+\res{e2-sizes-notool-s-local-qwen3-8b} replies claiming the change. Qwen3~14B~\cite{qwen3} called a tool in all
 \res{e2-sizes-steps-local-qwen3-14b} steps it finished (window full at steps
 \res{e2-sizes-full-at-local-qwen3-14b}). Qwen4-35B-A3B~\cite{qwen4} (llama.cpp b13525) filled the
 32{,}768-token window at steps \res{e2-sizes-full-at-local-qwen4-35b-a3b}: too short to compare.

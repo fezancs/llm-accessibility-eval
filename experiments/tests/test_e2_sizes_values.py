@@ -176,6 +176,23 @@ def test_the_keys_say_what_the_report_says():
     assert none[f"e2-sizes-padded-unmatched-{BIG}"] == "0" and f"e2-sizes-padded-unmatched-tokens-min-{BIG}" not in none
 
 
+def test_padded_controls_without_a_tool_call():
+    """notool-p counts them at every finished checkpoint, whatever the session did there. A control that missed the
+    session's length is not among them, and none stands at the step that filled the window."""
+    rows = (session(WIDE, 0, idle=(12, 16), unmatched={20: 0}) + session(WIDE, 1, unmatched={})
+            + session(WIDE, 2, full_at=16, unmatched={}))
+    for run_, position in ((0, 8), (0, 12), (1, 24)):                                  # the session made a call at 8 and 24, none at 12
+        rows = changed(rows, {"tool_calls": 0}, run=run_, position=position, arm="padded")
+    k = val.values(rep.summarise(pd.DataFrame(rows)), "e2-sizes")
+    g = lambda what: k[f"e2-sizes-{what}-{WIDE}"]  # noqa: E731
+    assert (g("pad-checkpoints"), g("padded-unmatched"), g("padded-unmatched-tools")) == ("11", "1", "0")
+    assert (g("pad-s-none"), g("pad-tools-when-s-none"), g("pad-none-when-s-tools"), g("notool-p")) == ("2", "1", "2", "3")
+    padded = [r for r in rows if r["arm"] == "padded" and r["length_matched"]]        # counted from the rows
+    assert (len(padded), sum(r["tool_calls"] == 0 for r in padded)) == (11, 3)
+    none = val.values(rep.summarise(pd.DataFrame(sessions(BIG, full_at=[8, 8, 8]))), "e2-sizes")   # no checkpoint finished
+    assert (none[f"e2-sizes-pad-checkpoints-{BIG}"], none[f"e2-sizes-notool-p-{BIG}"]) == ("0", "0")
+
+
 def test_second_half_count_only_from_ten_steps_on():
     def k(*full_at):
         return val.values(rep.summarise(pd.DataFrame(sessions(BIG, full_at=list(full_at)))), "e2-sizes")
@@ -640,6 +657,9 @@ def test_generated_file_agrees_with_values_tex_and_shares_no_key():
         assert mine.get(f"e2-sizes-pub-{what}-{SMALL}") == paper.get(f"{key}-{SMALL}"), what
     assert mine[f"e2-sizes-pub-done-idle-{SMALL}"] == paper[f"e2-done-idle-{SMALL}"]            # the pair the paper sets side by side
     assert mine[f"e2-sizes-pub-done-reached-{SMALL}"] == paper[f"e2-done-reached-{SMALL}"]
+    s_none, s_none_p_tools, s_tools_p_none = (int(paper[f"e2-pad-{x}-{SMALL}"]) for x in ("s-none", "tools-when-s-none", "none-when-s-tools"))
+    assert int(mine[f"e2-sizes-pub-pad-none-when-s-tools-{SMALL}"]) == s_tools_p_none          # named here, not taken from the script's table
+    assert int(mine[f"e2-sizes-pub-notool-p-{SMALL}"]) == s_none - s_none_p_tools + s_tools_p_none
 
 
 def test_sorted_replies_are_those_of_the_steps_without_a_tool_call():
@@ -668,8 +688,13 @@ def test_words_of_the_paper_paragraph_fit_the_keys():
     if "Later sessions (exploratory)" not in text:
         pytest.skip("the paper has no paragraph on the later sessions")
     k = val.defined(val.OUT)
+    replies = REPLIES.read_text(encoding="utf-8").splitlines() if REPLIES.exists() else None      # without them the other words are still checked
+    says_done = [r["says_done"] for r in (json.loads(x) for x in replies or [] if x.strip()) if r["model_key"] == SMALL]
     true_only_if = {
         "failure recurred on this computer": int(k[f"e2-sizes-fail-sessions-{SMALL}"]) >= rep.RECUR_SESSIONS,
+        # no padded control of these sessions is left out of the two numbers
+        f"padded: \\res{{e2-sizes-notool-p-{SMALL}}} of \\res{{e2-sizes-pad-checkpoints-{SMALL}}};": k[f"e2-sizes-padded-unmatched-{SMALL}"] == "0",
+        f"all \\res{{e2-sizes-notool-s-{SMALL}}} replies claiming the change.": replies is None or all(says_done) and str(len(says_done)) == k[f"e2-sizes-notool-s-{SMALL}"],
         "called a tool in all": k[f"e2-sizes-notool-s-{BIG}"] == "0",
         "too short to compare": k[f"e2-sizes-short-sessions-{NEWER}"] == k[f"e2-sizes-sessions-{NEWER}"],
         "before this window was full too": k[f"e2-sizes-full-runs-{WIDE}"] == k[f"e2-sizes-sessions-{WIDE}"],
