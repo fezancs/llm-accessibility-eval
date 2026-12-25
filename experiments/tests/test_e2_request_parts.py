@@ -292,6 +292,16 @@ def test_the_stored_rows_are_the_completed_steps_of_the_paper():
     assert sum(int(v) for k, v in values.items() if k.startswith("e2-done-count-")) == len(rows)
 
 
+def test_the_report_of_other_sessions_names_their_folder(monkeypatch):
+    """Else its command would build a site of the study's sessions, for a row about another session."""
+    monkeypatch.chdir(parts.EXP)
+    for given, option, folder in (("runs", "", "runs"), (str(parts.RUNS), "", "runs"), ("runs/e2-sizes-2026-12/qwen3", "--runs runs/e2-sizes-2026-12/qwen3 ", None),
+                                  ("/other place/runs", "--runs '/other place/runs' ", None)):
+        text = parts.report(stored(), "1.2.3", pathlib.Path(given))
+        assert f"\n.venv/bin/python local/e2_request_parts.py {option}--site MODEL SESSION STEP --out NEW_FOLDER\n" in text
+        assert f"in `{folder or given}/e2/transcripts/MODEL/`." in text
+
+
 def test_the_stored_report_and_the_numbers_of_the_paper_follow_from_the_stored_rows():
     rows, text = stored(), (parts.OUT / "report.md").read_text(encoding="utf-8")
     assert all(x["lacks_a_part"] == (bool(x["missing_on"]) or x["works"] is False) for x in rows)

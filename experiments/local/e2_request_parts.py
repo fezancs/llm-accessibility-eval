@@ -43,6 +43,7 @@ import concurrent.futures as cf
 import contextlib
 import json
 import pathlib
+import shlex
 import sys
 import tempfile
 import urllib.parse
@@ -382,7 +383,10 @@ def counts(rows: list[dict]) -> dict:
             "tried": sum(x["works"] is not None for x in rows), "dead": sum(x["works"] is False for x in rows)}
 
 
-def report(rows: list[dict], chromium: str) -> str:
+def report(rows: list[dict], chromium: str, runs: pathlib.Path = RUNS) -> str:
+    runs = runs.absolute()                               # as seen from experiments/, where the command below is run
+    folder = str(runs.relative_to(EXP) if runs.is_relative_to(EXP) else runs)
+    option = "" if folder == "runs" else f"--runs {shlex.quote(folder)} "
     lines = ["# Completed steps of the long sessions that lack a requested part", "",
              "Exploratory; the count was chosen after the results had been seen (DEVIATIONS.md, 2026-12-24). Written by `local/e2_request_parts.py`, "
              f"which says what is looked at. The sites are built again from the stored transcripts, as they were right after the step, "
@@ -398,8 +402,8 @@ def report(rows: list[dict], chromium: str) -> str:
     lines += ["", "## The steps", "",
               "To look at one of them, run this in `experiments/`, with the first three columns of its row and a folder that does not exist yet. "
               "It prints the request and builds the site as it was right after the step; then open the pages in a browser.", "",
-              "```", ".venv/bin/python local/e2_request_parts.py --site MODEL SESSION STEP --out NEW_FOLDER", "```", "",
-              "Sessions 1, 2 and 3 are the files `run0.json`, `run1.json` and `run2.json` in `runs/e2/transcripts/MODEL/`.", "",
+              "```", f".venv/bin/python local/e2_request_parts.py {option}--site MODEL SESSION STEP --out NEW_FOLDER", "```", "",
+              f"Sessions 1, 2 and 3 are the files `run0.json`, `run1.json` and `run2.json` in `{folder}/e2/transcripts/MODEL/`.", "",
               "| Model | Session | Step | Request | What is missing |", "|---|---|---|---|---|"]
     for x in (x for x in rows if x["lacks_a_part"]):
         what = [f"{'no link to ' + NEW_PAGE[x['step_id']] if x['step_id'] in NEW_PAGE else 'the element is not'} on {', '.join(x['missing_on'])}"] if x["missing_on"] else []
@@ -431,7 +435,7 @@ def main(argv=None) -> int:
         return 1
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "steps.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
-    text = report(rows, chromium)
+    text = report(rows, chromium, args.runs)
     (args.out / "report.md").write_text(text, encoding="utf-8")
     print(text)
     return 0
