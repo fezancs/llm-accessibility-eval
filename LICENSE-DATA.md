@@ -17,7 +17,8 @@ Copyright (c) 2026 Fezan Rasool, Talha Hanif Butt, Muhammad Zeeshan, Ali Faheem 
 - `experiments/runs/`: call logs, model outputs, transcripts, judgments and scores.
 - `experiments/results/`: values, tables, figures and the summary; the reports and sorted replies
   of the later long sessions (`e2-sizes-2026-12*/`); the list of completed steps that lack a
-  requested part (`e2-request-parts-2026-12/`).
+  requested part (`e2-request-parts-2026-12/`) and that of failed probe results that are no failures
+  of WCAG (`e1-probe-check-2026-12/`).
 - `docs/` and the other Markdown documentation.
 
 ## Not covered

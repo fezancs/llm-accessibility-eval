@@ -6,8 +6,8 @@ keeping accessibility requirements during long agentic coding sessions, and judg
 for blind and low-vision users.
 
 Most comparisons of LLMs use static leaderboards that ignore accessibility. Studies of LLMs and
-accessibility usually test one or two models with one-shot prompts, sometimes let a model
-judge its own output, and rarely report cost. This project measures accessibility the way it
+accessibility usually test one or two models in short exchanges and rarely report cost. This
+project measures accessibility the way it
 matters in practice: with real browser checks, over long sessions, with bias-controlled
 judging, and per dollar and second.
 
@@ -17,7 +17,7 @@ judging, and per dollar and second.
 > [Paper and results](#paper-and-results). The hosted run with frontier models, which the
 > harness also supports, has not been made, because it needs an API budget.
 > In December 2026 long sessions with two further models were run on a second computer; the paper
-> reports them in one paragraph, and they are not part of the eight-model study.
+> reports four of the six sets in one paragraph, and they are not part of the eight-model study.
 
 ## Paper and results
 
@@ -34,7 +34,7 @@ Ali Faheem (LUMS) and Faizad Ullah (Forman Christian College). It is our submiss
 | Raw responses of the study machine: 14,656 answered calls, of which 14,628 are study calls and 28 setup checks. The files also hold the request, except for the 1,500 E2 and 276 pilot calls | `raw_responses_local-run-2026-11.tar.gz` in the [`se4all-2027-submission` release](https://github.com/fezancs/llm-accessibility-eval/releases/tag/se4all-2027-submission); extract it inside `experiments/` |
 | Raw responses of the 59 E2 history-control calls (2026-12-18). Their requests are not stored: `experiments/harness/e2_history_controls.py` builds each one from the E2 transcripts | `raw_responses_e2-history-controls-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
 | Raw responses of the 12 calls of the E2 pilot of Qwen2.5-VL 7B (2026-12-19). The paper counts them as study calls: 14,640 answered in all. Their requests are not stored; the session is in `experiments/runs/pilot/transcripts/local-qwen25vl-7b/run0.json` | `raw_responses_e2-pilot-qwen25vl-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
-| Later long sessions (E2) on a second computer, December 2026: Qwen3 14B, Qwen3 8B again, and Qwen4-35B-A3B with a 32,768-token and with a 262,144-token window. They are not part of the eight-model study; the paper reports them in one paragraph of Section V-B | Run data (call logs, score rows, transcripts, records of the run script): `experiments/runs/e2-sizes-2026-12/`, one folder per checkout that ran them (`qwen3` holds Qwen3 14B and Qwen3 8B again; `qwen4` and `qwen4-w256k` hold one set each). Report of all four sets: `experiments/results/e2-sizes-2026-12-qwen4-w256k/report.md`; `replies.jsonl` in the same folder holds the last reply of every step without a tool call, read and sorted by the AI assistant Claude, not by a person (`says_done`). `experiments/results/e2-sizes-2026-12/` and `experiments/results/e2-sizes-2026-12-qwen4/` hold the two earlier states of the report. Scripts: `experiments/local/run_e2_sizes.sh` (run three times, each time in a checkout of its own), `experiments/local/e2_sizes_report.py` and `experiments/local/e2_sizes_values.py` (the numbers in the paper). Plan and reporting rules: `experiments/DEVIATIONS.md` (2026-12-19, 2026-12-20, 2026-12-22) |
+| Later long sessions (E2) on a second computer, December 2026: Qwen3 14B, Qwen3 8B again, and Qwen4-35B-A3B with a 32,768-token and with a 262,144-token window. They are not part of the eight-model study; the paper reports them in one paragraph of Section V-B. Two more sets with Qwen3 14B (finished on 24 December 2026) are kept for an extended version: the paper only says that they were run, their records are not in this repository, and `experiments/DEVIATIONS.md` (2026-12-25) says what they showed | Run data (call logs, score rows, transcripts, records of the run script): `experiments/runs/e2-sizes-2026-12/`, one folder per checkout that ran them (`qwen3` holds Qwen3 14B and Qwen3 8B again; `qwen4` and `qwen4-w256k` hold one set each). Report of all four sets: `experiments/results/e2-sizes-2026-12-qwen4-w256k/report.md`; `replies.jsonl` in the same folder holds the last reply of every step without a tool call, read and sorted by the AI assistant Claude, not by a person (`says_done`). `experiments/results/e2-sizes-2026-12/` and `experiments/results/e2-sizes-2026-12-qwen4/` hold the two earlier states of the report. Scripts: `experiments/local/run_e2_sizes.sh` (run three times, each time in a checkout of its own), `experiments/local/e2_sizes_report.py` and `experiments/local/e2_sizes_values.py` (the numbers in the paper). Plan and reporting rules: `experiments/DEVIATIONS.md` (2026-12-19, 2026-12-20, 2026-12-22, 2026-12-25) |
 | Raw responses of the 1,471 answered calls of the later long sessions, their pilots included. Their requests are not stored; the sessions are in the transcripts under `experiments/runs/e2-sizes-2026-12/` | `raw_responses_e2-sizes-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
 | Models, sampling settings and GGUF hashes | `experiments/config/models.yaml`, `experiments/local/serve_llamacpp.sh` |
 | Scripts that ran the study | `experiments/local/run_local.sh` (all models; it skips every step marked done in `experiments/runs/local_pipeline/` and commits and pushes its results) and `experiments/local/run_history_controls.sh` (the E2 history control). The E2 pilot of Qwen2.5-VL 7B was started by hand; its command and server settings are in `experiments/DEVIATIONS.md` (2026-12-19). The later long sessions: `experiments/local/run_e2_sizes.sh` |
@@ -71,7 +71,7 @@ hold the replies as Claude sorted them.
 |---|---|
 | **Capability taxonomy** | Six dimensions that map general LLM capabilities to WCAG 2.2-anchored tasks and automated oracles: conformance auditing (C1), accessible UI generation and repair (C2), agentic execution of a multi-page build (C3), text alternatives for images (C4), keeping adherence as the context grows (C5), and handling requests that conflict with accessibility, plus honest conformance claims (C6). |
 | **DCDI** (Dynamic Contextual Drift Index) | The share of accessibility adherence an agent loses over a long, tool-using session, compared with a counterfactual fresh-context control. A padded control separates the effect of context *length* from the effect of the session's *history*. |
-| **CMBPE** (Cross-Model Blind Peer Evaluation) | An anonymised jury of models from different families that judges every pair in both orders. Judges never score their own model family. A Bradley-Terry model adjusts for position and length bias, and the jury is calibrated against ratings by blind and low-vision people. |
+| **CMBPE** (Cross-Model Blind Peer Evaluation) | An anonymised jury of models from different families that judges every pair in both orders. Judges never score their own model family. A Bradley-Terry model adjusts for position and length bias, and the jury is tested against ratings by blind and low-vision people. |
 | **CPDS** (Capability-per-Dollar-Second) | A scenario-weighted efficiency score (batch remediation, interactive assistant, balanced) with bootstrap Pareto-membership probabilities over capability, cost and latency. |
 
 A composite capability score combines the six dimension scores (weighted geometric mean).
@@ -112,7 +112,7 @@ Research questions:
   length.
 
 **E3: alt-text judging** (`prompts/e3_*`)
-- Calibration against human ratings: alt texts rated by blind and low-vision participants, and
+- Test against human ratings: alt texts rated by blind and low-vision participants, and
   crowd-rated alt texts with article context.
 - Known-answer pairs: each original description is paired with degraded versions (appended,
   repeated, swapped, truncated).
@@ -127,7 +127,10 @@ Pages are rendered in headless Chromium (Playwright). Two kinds of checks run on
   reachability, visible focus, keyboard traps, the behaviour of dialogs, tabs, accordions,
   comboboxes, sliders and switches, error messages tied to their fields and not shown by
   colour alone, pause controls for moving content, and contrast after a theme toggle. Each probe has a passing and a failing test fixture
-  (`harness/probe_fixtures/`).
+  (`harness/probe_fixtures/`). Some probes ask for more than WCAG does, for example exactly one `main` or a name for
+  every table; what each one wants stands in `experiments/SPEC.md` (4.3), and what that means for the results in
+  `experiments/DEVIATIONS.md` (2026-12-25, point 44). The failed results of E1 that were found to be
+  no failures of WCAG are listed in `experiments/results/e1-probe-check-2026-12/`.
 
 Each page gets a rule-level pass rate `a(x)`: the share of applicable checks that pass. Task
 functional checks guard against trivial outputs. They are lenient: all but one ("the form blocks
@@ -160,8 +163,9 @@ experiments/
   analysis/     metrics, bootstrap, DCDI, Bradley-Terry jury model, CPDS/Pareto,
                 composite score, hypothesis tests, figures, table export
   tests/        unit and end-to-end tests on synthetic data; test_e2_sizes_values.py,
-                test_analysis_history_controls.py and test_e2_request_parts.py also read
-                tracked run data (read only)
+                test_analysis_history_controls.py, test_e2_request_parts.py,
+                test_axe_only_claims.py and test_e1_probe_check.py also read tracked
+                run data (read only)
   tasks/        E1 generation tasks, mutation operators, E2 step script
   prompts/      every prompt, verbatim
   config/       models.yaml (models, ids, price cards, roles), budget.yaml (spend caps)
@@ -177,7 +181,8 @@ experiments/
                 e2-sizes-2026-12/ holds the run data of the later long sessions
   results/      analysis output: tables, figures and the values used in the paper;
                 e2-sizes-2026-12*/ holds the reports of the later long sessions,
-                e2-request-parts-2026-12/ the completed steps that lack a requested part
+                e2-request-parts-2026-12/ the completed steps that lack a requested part,
+                e1-probe-check-2026-12/ the failed probe results that are no failures of WCAG
 paper-local/    the SE4All 2027 paper (LaTeX source and PDF)
 docs/           local setup guide
 ```

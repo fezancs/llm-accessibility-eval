@@ -2,13 +2,14 @@
 % Condensed 2026-11-15 for the 8-page SE4All version; facts as in the 2026-11-14 version (git history).
 % 2026-12-18 (reviews): both-orders majority (acc3-known-* keys, cmbpe_bt.accuracy_methods); E3c is
 % called a recused single-judge comparison, not a jury (Review C).
+% 2026-12-25: corrections after a full read of the paper (experiments/DEVIATIONS.md).
 \subsection{Judging Alt Text (C4)}\label{sec:rq3}
 \textbf{Agreement with readers.} Against the mean BLV rating (Table~\ref{tab:cmbpe}), single
 judges' pointwise scores correlated at $r={}$\res{r-blv-local-qwen25vl-7b} (\QV),
 \res{r-blv-local-gemma3-4b} (\GM) and \res{r-blv-local-ministral3-8b} (\MI, on
 \res{r-blv-local-ministral3-8b-n} items: it often returned per-criterion ratings instead of one
-score). The CMBPE panel reached \res{r-blv-cmbpe} (CI \res{r-blv-cmbpe-ci}), the naive panel
-\res{r-blv-naive}, and description length alone \res{r-blv-length}. On crowd ratings, length was
+score). CMBPE (here a mean $z$-score) reached \res{r-blv-cmbpe} (CI \res{r-blv-cmbpe-ci}), the naive
+panel \res{r-blv-naive}, and description length alone \res{r-blv-length}. On crowd ratings, length was
 ahead of CMBPE (difference \res{r-crowd-length-minus-cmbpe}, CI
 \res{r-crowd-length-minus-cmbpe-ci}); on BLV ratings no difference was detectable
 (\res{r-blv-length-minus-cmbpe}, CI \res{r-blv-length-minus-cmbpe-ci}).
@@ -18,11 +19,11 @@ description, CMBPE chose the original with accuracy \res{acc-known-cmbpe} (CI
 \res{acc-known-cmbpe-ci}), the single judges \res{acc-known-local-gemma3-4b} to
 \res{acc-known-local-ministral3-8b}. CMBPE beat the median single judge by \res{h4b-stat} (CI
 \res{h4b-stat-ci}, Holm-adjusted $p={}$\res{h4b-padj}; H4b \res{h4b-result}) and the naive
-majority by \res{acc-known-cmbpe-minus-naive} (CI \res{acc-known-cmbpe-minus-naive-ci}). The gain
+panel by \res{acc-known-cmbpe-minus-naive} (CI \res{acc-known-cmbpe-minus-naive-ci}). The gain
 comes from seeing both orders of a pair, not from the bias model. A plain majority of all verdicts
 in both orders reached \res{acc3-known-both}, against \res{acc3-known-naive} for the naive panel and
 \res{acc3-known-cmbpe} for CMBPE (CMBPE minus this majority: \res{acc3-known-cmbpe-minus-both}, CI
-\res{acc3-known-cmbpe-minus-both-ci}; exploratory). The model cost accuracy on descriptions
+\res{acc3-known-cmbpe-minus-both-ci}; exploratory). The bias model cost accuracy on descriptions
 truncated to three words, the hardest degradation for every method, where the longer text is the
 correct one and the length adjustment works against it (CMBPE \res{acc-known-truncate-cmbpe},
 majority \res{acc-known-truncate-both}). The \res{e3a-pairs} pairs with a BLV-preferred side (E3a)
@@ -42,16 +43,16 @@ gaps, these are preferences of single judges, not established differences in qua
 \GM{} and \QV{} favoured the second-shown text ($\delta={}$\res{delta-local-gemma3-4b}, CI
 \res{delta-local-gemma3-4b-ci}; \res{delta-local-qwen25vl-7b}, CI \res{delta-local-qwen25vl-7b-ci}),
 \GM{} also longer text ($\gamma={}$\res{gamma-local-gemma3-4b}, CI \res{gamma-local-gemma3-4b-ci}),
-and both preferred their own family's alt text ($\eta={}$\res{eta-local-qwen25vl-7b} and
-\res{eta-local-gemma3-4b}; H4a \res{h4a-result}, Holm-adjusted $p={}$\res{h4a-padj}). A character
+and both preferred their own family's alt text ($\eta={}$\res{eta-local-gemma3-4b} and
+\res{eta-local-qwen25vl-7b}; H4a \res{h4a-result}, Holm-adjusted $p={}$\res{h4a-padj}). A character
 $n$-gram classifier recovered the generator family from the anonymised texts with accuracy
 \res{leak-acc} (majority baseline \res{leak-majority}), so recusal, not anonymisation, keeps
-self-preference out of $S_4$. Agreement between judges was low (Krippendorff's
+self-preference out of $S_4$. The judges' agreement beyond chance was low (Krippendorff's
 $\alpha={}$\res{kalpha-e3b} on E3b, \res{kalpha-e3c} on E3c).
 
 \textbf{Summary.} CMBPE was modestly more reliable than the median single judge and the
-naive panel on clear-cut errors (H4b), but a plain majority over both orders did as well without
+naive panel on clear-cut errors (H4b), but a plain majority over both orders did slightly better without
 the bias model. Recusal was needed, because two of three judges preferred their own family (H4a).
-Where it matters most, CMBPE was not more reliable: its scores tracked blind and low-vision
-readers no better than description length. A panel of small local models can screen alt text for
-gross errors; it cannot replace BLV readers.
+Where it matters most, CMBPE's scores tracked blind and low-vision
+readers no better than description length. A panel of small local models can tell alt text from a
+grossly degraded version; it cannot replace BLV readers.

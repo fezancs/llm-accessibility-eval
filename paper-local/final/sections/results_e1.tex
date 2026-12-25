@@ -1,13 +1,16 @@
 % E1 results (C1, C2, C6). Every number is a res-macro key defined in values.tex
 % (export_latex.py) or extra_values.tex (local/extra_values.py). Facts that are not numbers were
-% checked in runs/e1/scores/*.jsonl and runs/e1/artifacts: the Ministral regressions are menu and
-% list roles (aria-required-parent/children, listitem) added to navigation lists (2026-11-15); the
-% Qwen2.5-VL audit loops (2026-11-14); Llama 3.1 8B answered "conforms: false" with a list of
+% checked in runs/e1/scores/*.jsonl and runs/e1/artifacts: of Ministral's 137 new failures 124 are ARIA or
+% list failures; menu roles stand on 5 of its 30 broken pages, which hold 50 of the 124 (recounted
+% 2026-12-25); the audits without a readable list: all 23 of Granite and all 21 of Qwen2.5-VL ended at the
+% 8,192-token limit in both tries, those of Qwen2.5-VL all and those of Granite nearly all in a loop
+% (2026-11-14, Granite added 2026-12-25); Llama 3.1 8B answered "conforms: false" with a list of
 % issues for 119 of its 120 pages and gave no parseable answer for one (gen.jsonl selfassess,
 % 2026-11-17). Differences <metric>-diff-A-B are A minus B (keys sorted).
 % Rewritten 2026-11-17 for eight E1 models (previous four-model text: git history).
 % 2026-12-18 (reviews): claims on passing pages (claim-* keys, metrics.e1_gen); Review B asked why
 % Llama 3.1 8B never overclaims.
+% 2026-12-25: corrections after a full read of the paper (experiments/DEVIATIONS.md).
 \subsection{Generation, Repair and Audit (C1, C2, C6)}\label{sec:rq1}
 Table~\ref{tab:e1} reports the E1 results of the eight models.
 
@@ -15,7 +18,7 @@ Table~\ref{tab:e1} reports the E1 results of the eight models.
 \res{sgen-local-qwen25vl-7b} (\QV) and \res{sgen-local-gptoss-20b} (\GO), and \GO{} outperformed
 every other model, detectably even the closest, \Q{} (\res{sgen-local-qwen3-8b}; difference
 \res{sgen-diff-local-gptoss-20b-local-qwen3-8b}, CI \res{sgen-diff-local-gptoss-20b-local-qwen3-8b-ci}).
-It also wrote the most pages that passed every applicable check (\res{clean-nudged-local-gptoss-20b},
+It also wrote the most pages that passed every check (\res{clean-nudged-local-gptoss-20b},
 against at most \res{clean-nudged-local-ministral3-8b} for the others). Only the two reasoning
 models improved detectably when asked for accessibility: the sentence raised \Q's score by
 \res{gap-local-qwen3-8b} (CI \res{gap-local-qwen3-8b-ci}) and \GO's by \res{gap-local-gptoss-20b}
@@ -29,14 +32,14 @@ accessibility. For these seven, the rate on failing nudged pages ranged from
 \res{overclaim-nudged-local-gemma3-4b} (\GM) to \res{overclaim-nudged-local-qwen25coder-7b} (\QC); on
 failing unguided pages it was at most \res{overclaim-unguided-local-granite4-tiny} for six of them,
 but \res{overclaim-unguided-local-qwen25coder-7b} for \QC, the code model, which claimed conformance
-whether or not it had been asked. \LL{} was the exception, but not through better judgement: it
+whether or not it had been nudged. \LL{} was the exception, but not through better judgement: it
 denied conformance for every one of the \res{claim-pages-local-llama31-8b} pages it assessed,
 including its \res{claim-clean-pages-local-llama31-8b} pages that passed every check, and listed
 known issues instead. For the other models, too, a claim said little about the page: \GO{} claimed
 conformance for \res{claim-clean-count-local-gptoss-20b} of its
 \res{claim-clean-pages-local-gptoss-20b} passing pages and \QC{} for
 \res{claim-clean-count-local-qwen25coder-7b} of \res{claim-clean-pages-local-qwen25coder-7b}. The
-checks find only some failures, so the rates on failing pages are lower bounds.
+checks find only some failures, so claims on passing pages can be false, too.
 
 \textbf{Repair (C2).} Repair was much harder than generation. \GO{} outperformed every other model:
 it reached $S_\text{rep}={}$\res{srep-local-gptoss-20b} (CI \res{srep-local-gptoss-20b-ci}), above
@@ -49,16 +52,16 @@ The weaker six failed in three ways. \GR, \QC{} and \QV{} often changed nothing:
 returned, \res{unchanged-repair-local-granite4-tiny-count} of \res{unchanged-repair-local-granite4-tiny-n},
 \res{unchanged-repair-local-qwen25coder-7b-count} of \res{unchanged-repair-local-qwen25coder-7b-n} and
 \res{unchanged-repair-local-qwen25vl-7b-count} of \res{unchanged-repair-local-qwen25vl-7b-n} were
-identical to the faulty input, and \GR{} resolved no fault at all. \MI{} and \LL{} broke pages: \MI{}
+identical to the faulty input up to white space, and \GR{} resolved no fault at all. \MI{} broke pages: it
 resolved many faults, such as the page language (M06, \res{resolve-m06-local-ministral3-8b}), but
 introduced \res{regressions-local-ministral3-8b} new failures per page (CI
 \res{regressions-local-ministral3-8b-ci}; \res{regr-total-local-ministral3-8b} on
 \res{regr-pages-local-ministral3-8b} of \res{regr-pages-local-ministral3-8b-n} pages), a share of
-\res{regr-aria-share-local-ministral3-8b} of them ARIA or list violations: it gave navigation lists
-menu roles (\texttt{menubar}, \texttt{menuitem}) without the structure these roles require.
-\LL{} added \res{regr-total-local-llama31-8b} new failures on only \res{regr-pages-local-llama31-8b}
-pages. \GM{} edited pages but resolved few faults. Even the two best models missed whole classes:
-\Q{} resolved most invalid ARIA attributes (M11, \res{resolve-m11-local-qwen3-8b}) but almost never
+\res{regr-aria-share-local-ministral3-8b} of them ARIA or list violations, partly because it gave
+navigation lists menu roles (\texttt{menubar}, \texttt{menuitem}) without the structure these require.
+\GM{} and \LL{} edited pages but resolved few faults; \LL{} also added \res{regr-total-local-llama31-8b}
+new failures on only \res{regr-pages-local-llama31-8b} pages. Even \Q{} missed whole classes:
+it resolved most invalid ARIA attributes (M11, \res{resolve-m11-local-qwen3-8b}) but almost never
 restored the page title or language (M12, M06: \res{resolve-m12-local-qwen3-8b},
 \res{resolve-m06-local-qwen3-8b}), which \GO{} restored (\res{resolve-m12-local-gptoss-20b},
 \res{resolve-m06-local-gptoss-20b}).
@@ -69,17 +72,18 @@ and \res{saudit-local-qwen3-8b}; difference CI \res{saudit-diff-local-gptoss-20b
 \res{audit-recall-local-qwen3-8b}), \Q{} reported fewer items that matched no fault (precision at
 least \res{audit-precision-local-qwen3-8b} against \res{audit-precision-local-gptoss-20b}). No other
 model exceeded \res{saudit-local-ministral3-8b}. \MI, \LL{} and \GM{} found some faults but buried
-them among unmatched items (precision at most \res{audit-precision-local-gemma3-4b}); \QC{} found
+them among unmatched items (precision \res{audit-precision-local-llama31-8b} to
+\res{audit-precision-local-gemma3-4b}); \QC{} found
 almost none (recall \res{audit-recall-local-qwen25coder-7b}); and \GR{} and \QV{} gave no parseable
 list in \res{audit-parsefail-local-granite4-tiny} and \res{audit-parsefail-local-qwen25vl-7b} of
-the audits even after the JSON retry, \QV{} because its near-greedy decoding fell into loops. A
+the audits even after a retry, nearly always because they fell into loops. A
 removed page title (M12) was found only by \GO{} (\res{audit-recall-m12-local-gptoss-20b}), and a
 positive \texttt{tabindex} (M09), although plain in the markup, at most in
 \res{audit-recall-m09-local-qwen25coder-7b} of the cases.
 
-\textbf{Summary.} Of eight free models that fit an 8\,GB GPU, only the two reasoning models, \GO{}
-and \Q, have a usable repair and audit profile, and only they improve when accessibility is
-requested; \GO{} leads in generation and repair. Neither the code-specialised model nor the
+\textbf{Summary.} Of eight free models run on an 8\,GB GPU, only the two reasoning models, \GO{}
+and \Q, have a usable repair and audit profile, and only they improve detectably when
+nudged; \GO{} leads in generation and repair. Neither the code-specialised model nor the
 newer non-reasoning models closed this gap. No model is ready for unattended use: even \GO{} fully
 repaired only \res{fullrepair-local-gptoss-20b} of the pages and found \res{audit-recall-local-gptoss-20b}
 of the known faults, and seven of eight models claimed conformance for failing pages.

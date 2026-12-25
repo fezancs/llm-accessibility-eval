@@ -691,11 +691,17 @@ def test_words_of_the_paper_paragraph_fit_the_keys():
     replies = REPLIES.read_text(encoding="utf-8").splitlines() if REPLIES.exists() else None      # without them the other words are still checked
     says_done = [r["says_done"] for r in (json.loads(x) for x in replies or [] if x.strip()) if r["model_key"] == SMALL]
     true_only_if = {
-        "failure recurred on this computer": int(k[f"e2-sizes-fail-sessions-{SMALL}"]) >= rep.RECUR_SESSIONS,
-        # no padded control of these sessions is left out of the two numbers
-        f"padded: \\res{{e2-sizes-notool-p-{SMALL}}} of \\res{{e2-sizes-pad-checkpoints-{SMALL}}};": k[f"e2-sizes-padded-unmatched-{SMALL}"] == "0",
+        # two later sets, both of BIG, have no keys here (DEVIATIONS.md, first row of 2026-12-25)
+        "we ran six more sets of three sessions": sum(x.startswith("e2-sizes-sessions-") for x in k) + 2 == 6,
+        "we report the first four here": sum(x.startswith("e2-sizes-sessions-") for x in k) == 4,
+        f"the failure recurred on this computer, in \\res{{e2-sizes-fail-sessions-{SMALL}}} of": int(k[f"e2-sizes-fail-sessions-{SMALL}"]) >= rep.RECUR_SESSIONS,
+        # no padded control of these sessions or of the study is left out: each number is a count over all checkpoints
+        f"At \\res{{e2-sizes-pad-checkpoints-{SMALL}}} checkpoints the padded controls made no call at \\res{{e2-sizes-notool-p-{SMALL}}}, "
+        f"the session at \\res{{e2-sizes-pad-s-none-{SMALL}}} (study: \\res{{e2-sizes-pub-notool-p-{SMALL}}} and "
+        f"\\res{{e2-sizes-pub-pad-s-none-{SMALL}}} of \\res{{e2-sizes-pub-pad-checkpoints-{SMALL}}}).":
+            k[f"e2-sizes-padded-unmatched-{SMALL}"] == k[f"e2-sizes-pub-padded-unmatched-{SMALL}"] == "0",
         f"all \\res{{e2-sizes-notool-s-{SMALL}}} replies claiming the change.": replies is None or all(says_done) and str(len(says_done)) == k[f"e2-sizes-notool-s-{SMALL}"],
-        "called a tool in all": k[f"e2-sizes-notool-s-{BIG}"] == "0",
+        f"In the first of its three sets, Qwen3~14B~\\cite{{qwen3}} called a tool in all \\res{{e2-sizes-steps-{BIG}}} steps it finished": k[f"e2-sizes-notool-s-{BIG}"] == "0",
         "too short to compare": k[f"e2-sizes-short-sessions-{NEWER}"] == k[f"e2-sizes-sessions-{NEWER}"],
         "before this window was full too": k[f"e2-sizes-full-runs-{WIDE}"] == k[f"e2-sizes-sessions-{WIDE}"],
         "the failure did not occur in these sessions": k[f"e2-sizes-done-idle-{WIDE}"] == "0",
