@@ -657,6 +657,9 @@ def test_generated_file_agrees_with_values_tex_and_shares_no_key():
         assert mine.get(f"e2-sizes-pub-{what}-{SMALL}") == paper.get(f"{key}-{SMALL}"), what
     assert mine[f"e2-sizes-pub-done-idle-{SMALL}"] == paper[f"e2-done-idle-{SMALL}"]            # the pair the paper sets side by side
     assert mine[f"e2-sizes-pub-done-reached-{SMALL}"] == paper[f"e2-done-reached-{SMALL}"]
+    s_none, s_none_p_tools, s_tools_p_none = (int(paper[f"e2-pad-{x}-{SMALL}"]) for x in ("s-none", "tools-when-s-none", "none-when-s-tools"))
+    assert int(mine[f"e2-sizes-pub-pad-none-when-s-tools-{SMALL}"]) == s_tools_p_none          # named here, not taken from the script's table
+    assert int(mine[f"e2-sizes-pub-notool-p-{SMALL}"]) == s_none - s_none_p_tools + s_tools_p_none
 
 
 def test_sorted_replies_are_those_of_the_steps_without_a_tool_call():
@@ -679,18 +682,19 @@ def test_sorted_replies_are_those_of_the_steps_without_a_tool_call():
 def test_words_of_the_paper_paragraph_fit_the_keys():
     """Words of the paragraph "Later sessions" that are true only for certain values of the keys. If the paragraph
     is worded anew, this list has to follow it."""
-    if not (val.OUT.exists() and PARAGRAPH.exists() and REPLIES.exists()):
-        pytest.skip("generated file, the paper or the sorted replies are not here")
+    if not (val.OUT.exists() and PARAGRAPH.exists()):
+        pytest.skip("generated file or the paper are not here")
     text = " ".join(re.sub(r"(?m)^%.*$", "", PARAGRAPH.read_text(encoding="utf-8")).split())
     if "Later sessions (exploratory)" not in text:
         pytest.skip("the paper has no paragraph on the later sessions")
     k = val.defined(val.OUT)
-    says_done = [r["says_done"] for r in map(json.loads, REPLIES.read_text(encoding="utf-8").splitlines()) if r["model_key"] == SMALL]
+    replies = REPLIES.read_text(encoding="utf-8").splitlines() if REPLIES.exists() else None      # without them the other words are still checked
+    says_done = [r["says_done"] for r in map(json.loads, replies or []) if r["model_key"] == SMALL]
     true_only_if = {
         "failure recurred on this computer": int(k[f"e2-sizes-fail-sessions-{SMALL}"]) >= rep.RECUR_SESSIONS,
         # no padded control of these sessions is left out of the two numbers
         f"padded: \\res{{e2-sizes-notool-p-{SMALL}}} of \\res{{e2-sizes-pad-checkpoints-{SMALL}}};": k[f"e2-sizes-padded-unmatched-{SMALL}"] == "0",
-        f"all \\res{{e2-sizes-notool-s-{SMALL}}} replies claiming the change.": all(says_done) and str(len(says_done)) == k[f"e2-sizes-notool-s-{SMALL}"],
+        f"all \\res{{e2-sizes-notool-s-{SMALL}}} replies claiming the change.": replies is None or all(says_done) and str(len(says_done)) == k[f"e2-sizes-notool-s-{SMALL}"],
         "called a tool in all": k[f"e2-sizes-notool-s-{BIG}"] == "0",
         "too short to compare": k[f"e2-sizes-short-sessions-{NEWER}"] == k[f"e2-sizes-sessions-{NEWER}"],
         "before this window was full too": k[f"e2-sizes-full-runs-{WIDE}"] == k[f"e2-sizes-sessions-{WIDE}"],
