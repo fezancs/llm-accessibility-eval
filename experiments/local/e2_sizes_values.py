@@ -35,9 +35,12 @@ so the repeated and the published sessions of local-qwen3-8b never share a key.
   done-count, done-reached, done-idle, done-broken, done-unreached, done-planned (as the e2-done-...
   keys: completed, finished = completed + idle + broken, without a tool call, edited but not
   functional, never reached, 18 per session); steps-h2, and notool-s-h2 only from 10 second-half
-  steps on (the plan's rule); pad-checkpoints, pad-s-none, pad-tools-when-s-none (length-matched
-  padded controls only); padded-unmatched (padded controls that missed the session's length, not
-  counted above) and, if there are any, padded-unmatched-tools, padded-unmatched-tokens-min/-max and
+  steps on (the plan's rule); pad-checkpoints, pad-s-none, pad-tools-when-s-none,
+  pad-none-when-s-tools (length-matched padded controls only); notool-p (how many of the padded
+  controls of pad-checkpoints made no tool call, whatever the session did there: pad-s-none -
+  pad-tools-when-s-none + pad-none-when-s-tools; this key and pad-none-when-s-tools were added on
+  2026-12-25); padded-unmatched (padded controls that missed the session's length, not counted
+  above) and, if there are any, padded-unmatched-tools, padded-unmatched-tokens-min/-max and
   padded-unmatched-session-tokens-min/-max; short-sessions (sessions that ended before step 13 was
   finished; only for the models the plan gives this rule).
 Without a model, for all later sessions together (pilot calls included), if the folders hold call logs:
@@ -119,8 +122,8 @@ SAME_AS_VALUES_TEX = {
     "done-broken": "e2-done-broken", "done-unreached": "e2-done-unreached", "done-planned": "e2-done-planned",
     "notool-s": "e2-notool-s", "notool-f": "e2-notool-f", "sessions": "e2-runs", "steps-h2": "e2-steps-h2",
     "notool-s-h2": "e2-notool-s-h2", "pad-checkpoints": "e2-pad-checkpoints", "pad-s-none": "e2-pad-s-none",
-    "pad-tools-when-s-none": "e2-pad-tools-when-s-none", "padded-unmatched": "e2-padded-unmatched",
-    "full-runs": "e2-exhausted-runs", "full-at": "e2-exhausted-at",
+    "pad-tools-when-s-none": "e2-pad-tools-when-s-none", "pad-none-when-s-tools": "e2-pad-none-when-s-tools",
+    "padded-unmatched": "e2-padded-unmatched", "full-runs": "e2-exhausted-runs", "full-at": "e2-exhausted-at",
     **{f"r{k}-{a}": f"e2r{k}-{b}" for k in (1, 2, 3) for a, b in (
         ("steps", "steps"), ("full-at", "context-exhausted-at"), ("notool-f", "notool-f"),
         ("fail-first", "first-notool-reg"), ("fail-first-tokens", "lambda-first-notool-reg"))}}
@@ -183,8 +186,9 @@ def values(summary: dict, stem: str) -> dict[str, str]:
         add("steps-h2", m, t["steps_h2"])
         if t["steps_h2"] >= rep.MIN_SECOND_HALF:          # the plan: no second-half count below 10 such steps
             add("notool-s-h2", m, t["notool_s_h2"])
-        for key in ("pad_checkpoints", "pad_s_none", "pad_tools_when_s_none"):
+        for key in ("pad_checkpoints", "pad_s_none", "pad_tools_when_s_none", "pad_none_when_s_tools"):
             add(key.replace("_", "-"), m, t[key])
+        add("notool-p", m, t["pad_s_none"] - t["pad_tools_when_s_none"] + t["pad_none_when_s_tools"])
         off = v["padded_off"]
         add("padded-unmatched", m, len(off))
         if off:
