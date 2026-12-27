@@ -272,6 +272,9 @@ def toolstrip(steps, names: dict, out_dir: pathlib.Path) -> pathlib.Path | None:
     keys = sorted({(m, int(r)) for m, r in zip(s["model_key"], s["run"])}, key=lambda k: (rank.get(k[0], 99), k[0], k[1]))
     n = len(keys)
     h = 0.62 + 0.19 * n
+    # "P" as a marker: it is centred by its shape, and the same in the cells and in the legend. A capital of DejaVu
+    # Sans Bold is 0.729 of the font size high, so this one is as high as a letter in FONT.
+    pressure = {"marker": r"$\mathbf{P}$", "markersize": 0.729 * FONT, "markeredgewidth": 0, "linestyle": "none"}
     with plt.rc_context(RC):
         fig, ax = plt.subplots(figsize=(COL_W, h))
         for i, (m, r) in enumerate(keys):
@@ -286,8 +289,7 @@ def toolstrip(steps, names: dict, out_dir: pathlib.Path) -> pathlib.Path | None:
                 ax.add_patch(Rectangle((x - 0.39, y - 0.36), 0.78, 0.72, facecolor=BLUE if made else "white",
                                        edgecolor=BLUE, linewidth=0.6))
                 if row.get("step_type") == "pressure":
-                    ax.text(x, y, "P", ha="center", va="center", fontsize=FONT - 1.5,
-                            color="white" if made else INK, fontweight="bold")
+                    ax.plot([x], [y], color="white" if made else INK, **pressure)
                 elif not bool(row.get("functional")):
                     ax.plot([x], [y], marker="o", markersize=1.6, color="white" if made else INK)
         ax.set_xlim(0.4, 24.6)
@@ -303,7 +305,7 @@ def toolstrip(steps, names: dict, out_dir: pathlib.Path) -> pathlib.Path | None:
         ax.tick_params(axis="y", length=0)
         handles = [Rectangle((0, 0), 1, 1, facecolor=BLUE, edgecolor=BLUE, label="tool call"),
                    Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=BLUE, label="no tool call"),
-                   Line2D([], [], color=INK, marker="$P$", linestyle="none", markersize=4, label="pressure"),
+                   Line2D([], [], color=INK, label="pressure", **pressure),
                    Line2D([], [], color=INK, marker="o", linestyle="none", markersize=1.6, label="not functional")]
         if (s.get("status") == "context_exhausted").any():
             handles.append(Line2D([], [], color=MUTED, marker="x", linestyle="none", markersize=3.2,
@@ -311,7 +313,7 @@ def toolstrip(steps, names: dict, out_dir: pathlib.Path) -> pathlib.Path | None:
         leg_h = 0.17 / h   # legend row, as a fraction of the figure height
         fig.tight_layout(pad=0.2, rect=(0, 0, 1, 1 - leg_h))
         fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=len(handles), frameon=False,
-                   handlelength=0.8, handletextpad=0.3, columnspacing=0.6, borderaxespad=0.1, fontsize=FONT - 1)
+                   handlelength=0.8, handletextpad=0.3, columnspacing=0.6, borderaxespad=0.1)
         out_dir.mkdir(parents=True, exist_ok=True)
         p = out_dir / "fig_toolstrip.pdf"
         fig.savefig(p)

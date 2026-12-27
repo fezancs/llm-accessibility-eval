@@ -6,8 +6,10 @@
 Every number in the paper is a `\res{key}` macro. The keys are defined in
 `experiments/results/local-run-2026-11/results/values.tex`, which
 `experiments/analysis/export_latex.py` writes from the logged model responses. The tables and
-figures come from the same analysis. Nothing in the results is typed in by hand. Values that
-have not been computed yet show up as a red question mark.
+figures come from the same analysis. Nothing in the results is typed in by hand, except a few counts
+that stand in the text as words, for example how many models also claim conformance for pages that
+fail axe-core's rules (Section VI); `experiments/tests/test_axe_only_claims.py` checks that one
+against the run data. Values that have not been computed yet show up as a red question mark.
 
 Two more files next to `values.tex` hold keys that `run_all` does not write: `extra_values.tex`
 (serving speed, GPU memory, E1 diagnostics and, as keys `e2-parts-...`, how many completed E2 steps

@@ -29,7 +29,7 @@ Ali Faheem (LUMS) and Faizad Ullah (Forman Christian College). It is our submiss
 | What | Where |
 |---|---|
 | Paper | `paper-local/main.pdf`; self-contained LaTeX in `paper-local/final-latex.zip` |
-| Tables, figures and every number in the paper | `experiments/results/local-run-2026-11/` (`summary.md`, `results/`, `figures/`); the numbers of the later long sessions are in `results/e2_sizes_values.tex` there |
+| Tables, figures and every number in the paper | `experiments/results/local-run-2026-11/` (`summary.md`, `results/`, `figures/`); the numbers of the later long sessions are in `results/e2_sizes_values.tex` there. The count of models that claim conformance for pages that fail axe-core's rules (Section VI) is not in this folder: `experiments/tests/test_axe_only_claims.py` makes it from the run data |
 | Run data: call log, generated and repaired pages, E2 transcripts, E3 judgments, scores | `experiments/runs/` |
 | Raw responses of the study machine: 14,656 answered calls, of which 14,628 are study calls and 28 setup checks. The files also hold the request, except for the 1,500 E2 and 276 pilot calls | `raw_responses_local-run-2026-11.tar.gz` in the [`se4all-2027-submission` release](https://github.com/fezancs/llm-accessibility-eval/releases/tag/se4all-2027-submission); extract it inside `experiments/` |
 | Raw responses of the 59 E2 history-control calls (2026-12-18). Their requests are not stored: `experiments/harness/e2_history_controls.py` builds each one from the E2 transcripts | `raw_responses_e2-history-controls-2026-12.tar.gz` in the same release; extract it inside `experiments/` |
@@ -49,6 +49,7 @@ cd experiments
 .venv/bin/python local/e2_request_parts.py                    # completed steps that lack a requested part (6 minutes, Chromium)
 .venv/bin/python local/extra_values.py
 .venv/bin/python local/e2_sizes_values.py                     # numbers of the later long sessions
+.venv/bin/python -m pytest tests/test_axe_only_claims.py      # checks the count with axe-core's rules alone; the numbers are in the test
 cd ../paper-local && python3 check_keys.py && bash build.sh   # needs Tectonic
 ```
 

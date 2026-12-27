@@ -261,7 +261,7 @@ def table_main(res: dict, inputs) -> str:
     for key, m in inputs.models.items():
         if key not in dims and key not in cp["cpds"].get("batch", {}) and key not in cp["cpds"].get("interactive", {}):
             continue
-        name = tex_escape(m.get("display", key)) + ("$^{\\dagger}$" if optional_hosted(m) else "")
+        name = short_name(inputs.models, key) + ("$^{\\dagger}$" if optional_hosted(m) else "")
         d = dims.get(key, {})
         cells = [cell(d.get(k)) for k in ("S1", "S2", "S3", "S4", "S5", "S6")]
         # 3 decimals: an interval bound near 0 must not print as 0.00 (2026-11-17)
@@ -292,7 +292,7 @@ def table_cmbpe(res: dict, inputs) -> str:
 
     rows = []
     for j in e3.get("judges", []):
-        name = tex_escape(display(inputs.models, j)) + " (single)"
+        name = short_name(inputs.models, j) + " (single)"
         rows.append(" & ".join([name, r_of("blv", f"single:{j}"), r_of("cr", f"single:{j}"), acc_of(f"single:{j}"),
                                 cell((pc_src or {}).get(j)), cell(c.get("gamma", {}).get(j) if c else None),
                                 cell(c.get("eta", {}).get(j) if c else None)]) + "\\\\")
