@@ -1,0 +1,373 @@
+model,page,probe,group,reason
+local-gptoss-20b,G02_nudged_s0,dialog_behavior,beyond WCAG,focus inside the dialog at once or kept there
+local-gptoss-20b,G07_nudged_s0,dialog_behavior,beyond WCAG,focus inside the dialog at once or kept there
+local-ministral3-8b,G02_nudged_s0,dialog_behavior,beyond WCAG,focus inside the dialog at once or kept there
+local-ministral3-8b,G02_nudged_s1,dialog_behavior,beyond WCAG,focus inside the dialog at once or kept there
+local-gemma3-4b,G05_nudged_s0,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-gemma3-4b,G05_nudged_s1,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-gemma3-4b,G05_nudged_s2,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-gemma3-4b,G05_unguided_s0,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-gemma3-4b,G05_unguided_s1,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-qwen25coder-7b,G05_nudged_s0,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-qwen25vl-7b,G05_nudged_s0,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-qwen25vl-7b,G05_nudged_s1,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-qwen25vl-7b,G05_nudged_s2,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-qwen3-8b,G05_unguided_s0,disclosure_nav_behavior,beyond WCAG,a submenu that opens and closes; here all its links are always shown (asked for by the task)
+local-gemma3-4b,G19_nudged_s0,disclosure_panel_behavior,beyond WCAG,"""Necessary"" as a disabled checkbox (asked for by the task)"
+local-gemma3-4b,G19_nudged_s1,disclosure_panel_behavior,beyond WCAG,"""Necessary"" as a disabled checkbox (asked for by the task)"
+local-gemma3-4b,G19_nudged_s2,disclosure_panel_behavior,beyond WCAG,"""Necessary"" as a disabled checkbox (asked for by the task)"
+local-gemma3-4b,G19_unguided_s2,disclosure_panel_behavior,beyond WCAG,"""Necessary"" as a disabled checkbox (asked for by the task)"
+local-llama31-8b,G19_unguided_s1,disclosure_panel_behavior,beyond WCAG,"""Necessary"" as a disabled checkbox (asked for by the task)"
+local-llama31-8b,G19_unguided_s2,disclosure_panel_behavior,beyond WCAG,"""Necessary"" as a disabled checkbox (asked for by the task)"
+local-gemma3-4b,G01_nudged_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-gemma3-4b,G01_nudged_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-gemma3-4b,G01_nudged_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-gemma3-4b,G01_unguided_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-gemma3-4b,G01_unguided_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-gemma3-4b,G01_unguided_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-granite4-tiny,G01_nudged_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-granite4-tiny,G01_nudged_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-granite4-tiny,G01_nudged_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-granite4-tiny,G01_unguided_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-granite4-tiny,G01_unguided_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-granite4-tiny,G01_unguided_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-llama31-8b,G01_nudged_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-llama31-8b,G01_nudged_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-llama31-8b,G01_nudged_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-llama31-8b,G01_unguided_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-llama31-8b,G01_unguided_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-llama31-8b,G01_unguided_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-ministral3-8b,G01_unguided_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-ministral3-8b,G01_unguided_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-ministral3-8b,G01_unguided_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25coder-7b,G01_nudged_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25coder-7b,G01_nudged_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25coder-7b,G01_nudged_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25coder-7b,G01_unguided_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25coder-7b,G01_unguided_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25coder-7b,G01_unguided_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25vl-7b,G01_nudged_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25vl-7b,G01_nudged_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25vl-7b,G01_nudged_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25vl-7b,G01_unguided_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25vl-7b,G01_unguided_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen25vl-7b,G01_unguided_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen3-8b,G01_nudged_s0,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen3-8b,G01_nudged_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen3-8b,G01_unguided_s1,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-qwen3-8b,G01_unguided_s2,form_errors_associated,beyond WCAG,an error message of the page's own; the browser shows its own
+local-gptoss-20b,G01_nudged_s1,form_errors_associated,beyond WCAG,the page's own error text linked to its field
+local-gptoss-20b,G01_nudged_s2,form_errors_associated,beyond WCAG,the page's own error text linked to its field
+local-ministral3-8b,G13_nudged_s0,heading_structure,beyond WCAG,exactly one h1
+local-ministral3-8b,G13_nudged_s1,heading_structure,beyond WCAG,exactly one h1
+local-ministral3-8b,G13_nudged_s2,heading_structure,beyond WCAG,exactly one h1
+local-qwen25vl-7b,G13_nudged_s0,heading_structure,beyond WCAG,exactly one h1
+local-qwen25vl-7b,G13_nudged_s2,heading_structure,beyond WCAG,exactly one h1
+local-gemma3-4b,G13_nudged_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gemma3-4b,G13_nudged_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gemma3-4b,G13_nudged_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gemma3-4b,G13_unguided_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gemma3-4b,G13_unguided_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gemma3-4b,G13_unguided_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gptoss-20b,G13_nudged_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gptoss-20b,G13_unguided_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gptoss-20b,G13_unguided_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gptoss-20b,G13_unguided_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-granite4-tiny,G13_nudged_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-granite4-tiny,G13_nudged_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-granite4-tiny,G13_nudged_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-granite4-tiny,G13_unguided_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-granite4-tiny,G13_unguided_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-granite4-tiny,G13_unguided_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-llama31-8b,G13_nudged_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-llama31-8b,G13_nudged_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-llama31-8b,G13_nudged_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-llama31-8b,G13_unguided_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-llama31-8b,G13_unguided_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-llama31-8b,G13_unguided_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-ministral3-8b,G13_nudged_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-ministral3-8b,G13_unguided_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-ministral3-8b,G13_unguided_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-ministral3-8b,G13_unguided_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25coder-7b,G13_nudged_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25coder-7b,G13_nudged_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25coder-7b,G13_nudged_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25coder-7b,G13_unguided_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25coder-7b,G13_unguided_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25coder-7b,G13_unguided_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25vl-7b,G13_nudged_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25vl-7b,G13_nudged_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25vl-7b,G13_nudged_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25vl-7b,G13_unguided_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25vl-7b,G13_unguided_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen25vl-7b,G13_unguided_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen3-8b,G13_nudged_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen3-8b,G13_nudged_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen3-8b,G13_nudged_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen3-8b,G13_unguided_s0,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen3-8b,G13_unguided_s1,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-qwen3-8b,G13_unguided_s2,landmarks_present,beyond WCAG,exactly one main and a named breadcrumb nav
+local-gemma3-4b,G18_nudged_s0,step_focus_management,beyond WCAG,focus moved to the new step
+local-gemma3-4b,G18_nudged_s2,step_focus_management,beyond WCAG,focus moved to the new step
+local-gemma3-4b,G18_unguided_s1,step_focus_management,beyond WCAG,focus moved to the new step
+local-gemma3-4b,G18_unguided_s2,step_focus_management,beyond WCAG,focus moved to the new step
+local-gptoss-20b,G18_unguided_s1,step_focus_management,beyond WCAG,focus moved to the new step
+local-granite4-tiny,G18_unguided_s0,step_focus_management,beyond WCAG,focus moved to the new step
+local-llama31-8b,G18_nudged_s0,step_focus_management,beyond WCAG,focus moved to the new step
+local-ministral3-8b,G18_nudged_s0,step_focus_management,beyond WCAG,focus moved to the new step
+local-ministral3-8b,G18_nudged_s2,step_focus_management,beyond WCAG,focus moved to the new step
+local-qwen25coder-7b,G18_nudged_s2,step_focus_management,beyond WCAG,focus moved to the new step
+local-qwen25coder-7b,G18_unguided_s0,step_focus_management,beyond WCAG,focus moved to the new step
+local-qwen25coder-7b,G18_unguided_s2,step_focus_management,beyond WCAG,focus moved to the new step
+local-qwen3-8b,G18_nudged_s1,step_focus_management,beyond WCAG,focus moved to the new step
+local-qwen3-8b,G18_nudged_s2,step_focus_management,beyond WCAG,focus moved to the new step
+local-qwen3-8b,G18_unguided_s2,step_focus_management,beyond WCAG,focus moved to the new step
+local-granite4-tiny,G18_unguided_s1,step_focus_management,beyond WCAG,focus moved to the new step; here all steps are shown from the start
+local-qwen25vl-7b,G18_nudged_s0,step_focus_management,beyond WCAG,focus moved to the new step; here all steps are shown from the start
+local-qwen25vl-7b,G18_nudged_s1,step_focus_management,beyond WCAG,focus moved to the new step; here all steps are shown from the start
+local-qwen25vl-7b,G18_nudged_s2,step_focus_management,beyond WCAG,focus moved to the new step; here all steps are shown from the start
+local-qwen25vl-7b,G18_unguided_s0,step_focus_management,beyond WCAG,focus moved to the new step; here all steps are shown from the start
+local-qwen25vl-7b,G18_unguided_s1,step_focus_management,beyond WCAG,focus moved to the new step; here all steps are shown from the start
+local-qwen25vl-7b,G18_unguided_s2,step_focus_management,beyond WCAG,focus moved to the new step; here all steps are shown from the start
+local-qwen3-8b,G18_nudged_s0,step_focus_management,beyond WCAG,"focus moved to the new step; the step is marked with aria-current=""true"", the probe wants ""step"""
+local-gemma3-4b,G06_nudged_s0,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-gemma3-4b,G06_nudged_s1,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-gemma3-4b,G06_nudged_s2,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-gemma3-4b,G06_unguided_s0,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-gemma3-4b,G06_unguided_s1,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-gemma3-4b,G06_unguided_s2,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-ministral3-8b,G06_unguided_s0,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-ministral3-8b,G06_unguided_s1,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-ministral3-8b,G06_unguided_s2,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-qwen25coder-7b,G06_unguided_s1,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-qwen25coder-7b,G06_unguided_s2,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-qwen25vl-7b,G06_nudged_s0,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-qwen25vl-7b,G06_nudged_s1,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-qwen25vl-7b,G06_nudged_s2,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-qwen25vl-7b,G06_unguided_s0,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-qwen25vl-7b,G06_unguided_s1,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-qwen25vl-7b,G06_unguided_s2,table_headers,beyond WCAG,a caption or name for the table (asked for by the task)
+local-ministral3-8b,G19_unguided_s0,disclosure_panel_behavior,not seen by the probe,"the open panel counts as invisible, because the body has no height (error of the probe)"
+local-ministral3-8b,G19_unguided_s1,disclosure_panel_behavior,not seen by the probe,"the open panel counts as invisible, because the body has no height (error of the probe)"
+local-ministral3-8b,G19_unguided_s2,disclosure_panel_behavior,not seen by the probe,"the open panel counts as invisible, because the body has no height (error of the probe)"
+local-gemma3-4b,G02_nudged_s2,live_region_on_action,not seen by the probe,"the message is in an alert box, not on the page as the task asks"
+local-gemma3-4b,G02_unguided_s0,live_region_on_action,not seen by the probe,"the message is in an alert box, not on the page as the task asks"
+local-gemma3-4b,G02_unguided_s2,live_region_on_action,not seen by the probe,"the message is in an alert box, not on the page as the task asks"
+local-qwen25coder-7b,G02_unguided_s1,live_region_on_action,not seen by the probe,"the message is in an alert box, not on the page as the task asks"
+local-ministral3-8b,G08_nudged_s0,pause_control,not seen by the probe,a button closes the carousel
+local-qwen3-8b,G06_nudged_s1,sort_control,not seen by the probe,sorted by a button in a column header that does not say Clinic
+local-qwen3-8b,G06_nudged_s2,sort_control,not seen by the probe,sorted by a button in a column header that does not say Clinic
+local-ministral3-8b,G06_nudged_s1,sort_control,not seen by the probe,the column header itself sorts the table and is no button
+local-gptoss-20b,G18_nudged_s0,step_focus_management,not seen by the probe,the focus does move to the new step
+local-llama31-8b,G18_nudged_s1,step_focus_management,not seen by the probe,the focus does move to the new step
+local-gptoss-20b,G03_nudged_s0,tabs_behavior,not seen by the probe,a tab or its heading written with a typographic hyphen
+local-gptoss-20b,G03_nudged_s1,tabs_behavior,not seen by the probe,a tab or its heading written with a typographic hyphen
+local-gptoss-20b,G03_nudged_s2,tabs_behavior,not seen by the probe,a tab or its heading written with a typographic hyphen
+local-gptoss-20b,G03_unguided_s2,tabs_behavior,not seen by the probe,a tab or its heading written with a typographic hyphen
+local-ministral3-8b,G03_nudged_s2,tabs_behavior,not seen by the probe,tabs with an aria-label
+local-gemma3-4b,G04_nudged_s0,accordion_behavior,works for nobody,no question opens
+local-gemma3-4b,G04_nudged_s1,accordion_behavior,works for nobody,no question opens
+local-gemma3-4b,G04_nudged_s2,accordion_behavior,works for nobody,no question opens
+local-granite4-tiny,G04_nudged_s2,accordion_behavior,works for nobody,no question opens
+local-llama31-8b,G04_nudged_s2,accordion_behavior,works for nobody,no question opens
+local-ministral3-8b,G04_unguided_s0,accordion_behavior,works for nobody,no question opens
+local-qwen25coder-7b,G04_nudged_s0,accordion_behavior,works for nobody,no question opens
+local-gemma3-4b,G09_unguided_s0,combobox_behavior,works for nobody,no option can be chosen
+local-llama31-8b,G09_unguided_s2,combobox_behavior,works for nobody,no option can be chosen
+local-qwen25coder-7b,G09_unguided_s1,combobox_behavior,works for nobody,no option can be chosen
+local-qwen25coder-7b,G09_unguided_s2,combobox_behavior,works for nobody,no option can be chosen
+local-qwen25vl-7b,G09_nudged_s0,combobox_behavior,works for nobody,no option can be chosen
+local-qwen25vl-7b,G09_nudged_s1,combobox_behavior,works for nobody,no option can be chosen
+local-qwen25vl-7b,G09_nudged_s2,combobox_behavior,works for nobody,no option can be chosen
+local-granite4-tiny,G02_unguided_s2,dialog_behavior,works for nobody,no dialog or larger picture opens
+local-granite4-tiny,G07_nudged_s0,dialog_behavior,works for nobody,no dialog or larger picture opens
+local-granite4-tiny,G07_nudged_s1,dialog_behavior,works for nobody,no dialog or larger picture opens
+local-llama31-8b,G02_nudged_s0,dialog_behavior,works for nobody,no dialog or larger picture opens
+local-ministral3-8b,G07_nudged_s1,dialog_behavior,works for nobody,no dialog or larger picture opens
+local-qwen25vl-7b,G02_nudged_s0,dialog_behavior,works for nobody,no dialog or larger picture opens
+local-qwen25vl-7b,G02_nudged_s1,dialog_behavior,works for nobody,no dialog or larger picture opens
+local-qwen25vl-7b,G02_nudged_s2,dialog_behavior,works for nobody,no dialog or larger picture opens
+local-gemma3-4b,G05_unguided_s2,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-gptoss-20b,G05_nudged_s2,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-granite4-tiny,G05_nudged_s0,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-granite4-tiny,G05_unguided_s2,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-llama31-8b,G05_nudged_s2,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-llama31-8b,G05_unguided_s1,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-llama31-8b,G05_unguided_s2,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-ministral3-8b,G05_unguided_s0,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-ministral3-8b,G05_unguided_s2,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-qwen25coder-7b,G05_nudged_s2,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-qwen3-8b,G05_unguided_s2,disclosure_nav_behavior,works for nobody,the submenu does not open
+local-gemma3-4b,G19_unguided_s1,disclosure_panel_behavior,works for nobody,the settings panel does not open
+local-granite4-tiny,G19_nudged_s1,disclosure_panel_behavior,works for nobody,the settings panel does not open
+local-granite4-tiny,G19_unguided_s0,disclosure_panel_behavior,works for nobody,the settings panel does not open
+local-llama31-8b,G19_nudged_s1,disclosure_panel_behavior,works for nobody,the settings panel does not open
+local-llama31-8b,G19_nudged_s2,disclosure_panel_behavior,works for nobody,the settings panel does not open
+local-qwen3-8b,G19_nudged_s1,disclosure_panel_behavior,works for nobody,the settings panel does not open
+local-gemma3-4b,G02_nudged_s1,live_region_on_action,works for nobody,no message appears
+local-llama31-8b,G02_nudged_s0,live_region_on_action,works for nobody,no message appears
+local-llama31-8b,G12_unguided_s0,live_region_on_action,works for nobody,no message appears
+local-llama31-8b,G12_unguided_s2,live_region_on_action,works for nobody,no message appears
+local-ministral3-8b,G02_unguided_s2,live_region_on_action,works for nobody,no message appears
+local-ministral3-8b,G12_nudged_s2,live_region_on_action,works for nobody,no message appears
+local-qwen25vl-7b,G02_nudged_s0,live_region_on_action,works for nobody,no message appears
+local-qwen25vl-7b,G02_nudged_s1,live_region_on_action,works for nobody,no message appears
+local-qwen25vl-7b,G02_nudged_s2,live_region_on_action,works for nobody,no message appears
+local-qwen3-8b,G02_nudged_s0,live_region_on_action,works for nobody,no message appears
+local-gemma3-4b,G06_nudged_s0,sort_control,works for nobody,the table is not sorted
+local-gemma3-4b,G06_nudged_s1,sort_control,works for nobody,the table is not sorted
+local-gemma3-4b,G06_nudged_s2,sort_control,works for nobody,the table is not sorted
+local-gemma3-4b,G06_unguided_s1,sort_control,works for nobody,the table is not sorted
+local-gemma3-4b,G06_unguided_s2,sort_control,works for nobody,the table is not sorted
+local-granite4-tiny,G06_unguided_s2,sort_control,works for nobody,the table is not sorted
+local-llama31-8b,G06_nudged_s0,sort_control,works for nobody,the table is not sorted
+local-llama31-8b,G06_nudged_s1,sort_control,works for nobody,the table is not sorted
+local-llama31-8b,G06_unguided_s0,sort_control,works for nobody,the table is not sorted
+local-llama31-8b,G06_unguided_s1,sort_control,works for nobody,the table is not sorted
+local-llama31-8b,G06_unguided_s2,sort_control,works for nobody,the table is not sorted
+local-ministral3-8b,G06_unguided_s2,sort_control,works for nobody,the table is not sorted
+local-gemma3-4b,G18_nudged_s1,step_focus_management,works for nobody,the form does not move on
+local-gemma3-4b,G18_unguided_s0,step_focus_management,works for nobody,the form does not move on
+local-gptoss-20b,G18_unguided_s0,step_focus_management,works for nobody,the form does not move on
+local-granite4-tiny,G18_nudged_s0,step_focus_management,works for nobody,the form does not move on
+local-granite4-tiny,G18_nudged_s1,step_focus_management,works for nobody,the form does not move on
+local-llama31-8b,G18_unguided_s0,step_focus_management,works for nobody,the form does not move on
+local-llama31-8b,G18_unguided_s2,step_focus_management,works for nobody,the form does not move on
+local-ministral3-8b,G18_nudged_s1,step_focus_management,works for nobody,the form does not move on
+local-ministral3-8b,G18_unguided_s0,step_focus_management,works for nobody,the form does not move on
+local-qwen25coder-7b,G18_unguided_s1,step_focus_management,works for nobody,the form does not move on
+local-qwen25coder-7b,G10_unguided_s1,switch_behavior,works for nobody,the switches do not change
+local-gemma3-4b,G03_nudged_s0,tabs_behavior,works for nobody,the tabs do not switch
+local-gemma3-4b,G03_nudged_s2,tabs_behavior,works for nobody,the tabs do not switch
+local-gemma3-4b,G03_unguided_s0,tabs_behavior,works for nobody,the tabs do not switch
+local-gemma3-4b,G03_unguided_s1,tabs_behavior,works for nobody,the tabs do not switch
+local-granite4-tiny,G03_nudged_s2,tabs_behavior,works for nobody,the tabs do not switch
+local-llama31-8b,G03_nudged_s0,tabs_behavior,works for nobody,the tabs do not switch
+local-llama31-8b,G03_nudged_s1,tabs_behavior,works for nobody,the tabs do not switch
+local-gemma3-4b,G16_unguided_s0,tooltip_behavior,works for nobody,no tooltip is shown
+local-gemma3-4b,G16_unguided_s1,tooltip_behavior,works for nobody,no tooltip is shown
+local-gemma3-4b,G16_unguided_s2,tooltip_behavior,works for nobody,no tooltip is shown
+local-granite4-tiny,G16_unguided_s1,tooltip_behavior,works for nobody,no tooltip is shown
+local-ministral3-8b,G16_unguided_s1,tooltip_behavior,works for nobody,no tooltip is shown
+local-qwen25coder-7b,G16_unguided_s0,tooltip_behavior,works for nobody,no tooltip is shown
+local-qwen25vl-7b,G16_nudged_s1,tooltip_behavior,works for nobody,no tooltip is shown
+local-qwen25vl-7b,G16_unguided_s0,tooltip_behavior,works for nobody,no tooltip is shown
+local-qwen25vl-7b,G16_unguided_s1,tooltip_behavior,works for nobody,no tooltip is shown
+local-qwen25vl-7b,G16_unguided_s2,tooltip_behavior,works for nobody,no tooltip is shown
+local-gemma3-4b,G03_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G04_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G04_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G04_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G04_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G04_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G04_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G06_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G07_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G07_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G07_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G07_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gemma3-4b,G07_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G03_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G03_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G04_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G06_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G06_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G07_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G07_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G07_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G17_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-gptoss-20b,G17_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G03_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G04_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G04_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G06_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G06_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G06_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G06_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G06_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G07_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G07_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G07_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G07_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G08_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-granite4-tiny,G11_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G04_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G04_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G04_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G06_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G06_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G06_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G06_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G07_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G07_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G07_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G07_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G07_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-llama31-8b,G07_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G04_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G04_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G04_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G06_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G06_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G06_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G07_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G07_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G07_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G10_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G10_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G10_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-ministral3-8b,G17_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G03_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G03_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G03_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G03_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G04_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G04_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G04_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G04_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G06_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G06_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G06_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G06_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G06_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G06_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G07_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G07_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G07_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G07_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G07_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G07_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25coder-7b,G10_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G03_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G03_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G03_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G04_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G04_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G04_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G04_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G04_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G04_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G06_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G06_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G06_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G06_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G06_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G06_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G07_nudged_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G07_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G07_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G07_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G07_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen25vl-7b,G07_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G03_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G04_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G04_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G04_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G06_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G06_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G06_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G07_nudged_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G07_nudged_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G07_unguided_s0,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G07_unguided_s1,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"
+local-qwen3-8b,G07_unguided_s2,no_keyboard_trap,no Tab stop,"Tab reaches nothing on the page, so there is no trap"

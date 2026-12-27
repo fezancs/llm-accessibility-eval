@@ -180,7 +180,8 @@ Plan, measures and reporting rules are in DEVIATIONS.md (2026-12-19 and the two 
 2026-12-20); the row of 2026-12-22 records that the paper reports them and which rules stay in
 force. They are not part of the eight-model study. Dates here and in DEVIATIONS.md are local time
 (+05:00), as in the `pipeline.log` files; the call logs are in UTC, where the calls run from
-2026-12-19 15:28 to 2026-12-20 19:55.
+2026-12-19 15:28 to 2026-12-20 19:55. Two more sets with Qwen3 14B, finished on 2026-12-24,
+are kept for an extended version and are not in this repository (row of 2026-12-25 in DEVIATIONS.md).
 
 ```
 bash experiments/local/run_e2_sizes.sh --dry-run    # checks and plan; loads no model, writes nothing
