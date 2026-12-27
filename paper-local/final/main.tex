@@ -18,6 +18,13 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc}
 % No hyperref: IEEE's PDF checklist allows no links or bookmarks. \url comes from the url package.
+% Title in the PDF's properties, the same words as \title below; XeTeX (Tectonic) and pdfLaTeX set it in different ways.
+\newcommand{\doctitle}{Accessible Software Engineering with Self-Hosted LLMs: Measuring Drift, Bias and Cost}
+\ifdefined\XeTeXversion
+  \AtBeginDvi{\special{pdf:docinfo << /Title (\doctitle) >>}}
+\else\ifdefined\pdfinfo
+  \pdfinfo{/Title (\doctitle)}
+\fi\fi
 
 % ---------------------------------------------------------------- generated results
 \newcommand{\resdir}{generated}
