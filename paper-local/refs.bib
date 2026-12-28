@@ -8,7 +8,7 @@
   author       = {{World Wide Web Consortium}},
   title        = {{Web Content Accessibility Guidelines} ({WCAG}) 2.2},
   howpublished = {W3C Recommendation, \url{https://www.w3.org/TR/WCAG22/}},
-  year         = {2023}
+  year         = {2024}
 }
 
 @misc{axecore,
@@ -45,6 +45,7 @@
   author    = {Kreiss, Elisa and Bennett, Cynthia and Hooshmand, Shayan and Zelikman, Eric and Ringel Morris, Meredith and Potts, Christopher},
   title     = {Context Matters for Image Descriptions for Accessibility: Challenges for Referenceless Evaluation Metrics},
   booktitle = {Proc.\ 2022 Conf.\ on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {4685--4697},
   year      = {2022}
 }
 
@@ -52,6 +53,7 @@
   author    = {Kreiss, Elisa and Zelikman, Eric and Potts, Christopher and Haber, Nick},
   title     = {{ContextRef}: Evaluating Referenceless Metrics for Image Description Generation},
   booktitle = {Proc.\ Int.\ Conf.\ on Learning Representations (ICLR)},
+  pages     = {22698--22718},
   year      = {2024}
 }
 
@@ -69,14 +71,18 @@
   author    = {Mowar, Peya and Peng, Yi-Hao and Wu, Jason and Steinfeld, Aaron and Bigham, Jeffrey P.},
   title     = {{CodeA11y}: Making {AI} Coding Assistants Useful for Accessible Web Development},
   booktitle = {Proc.\ CHI Conf.\ on Human Factors in Computing Systems},
-  note      = {arXiv:2502.10884},
+  type      = {Art.\ no.},
+  paper     = {45},
+  publisher = {ACM},
   year      = {2025}
 }
 
 @inproceedings{zheng2023judging,
   author    = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric P. and Zhang, Hao and Gonzalez, Joseph E. and Stoica, Ion},
   title     = {Judging {LLM}-as-a-Judge with {MT-Bench} and {Chatbot Arena}},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {36},
+  pages     = {46595--46623},
   year      = {2023}
 }
 
@@ -84,6 +90,8 @@
   author    = {Wang, Peiyi and Li, Lei and Chen, Liang and Cai, Zefan and Zhu, Dawei and Lin, Binghuai and Cao, Yunbo and Kong, Lingpeng and Liu, Qi and Liu, Tianyu and Sui, Zhifang},
   title     = {Large Language Models are not Fair Evaluators},
   booktitle = {Proc.\ 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
+  volume    = {1},
+  pages     = {9440--9450},
   year      = {2024}
 }
 
@@ -91,13 +99,15 @@
   author    = {Panickssery, Arjun and Bowman, Samuel R. and Feng, Shi},
   title     = {{LLM} Evaluators Recognize and Favor Their Own Generations},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {37},
+  pages     = {68772--68802},
   year      = {2024}
 }
 
 @article{liu2024lost,
   author  = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
   title   = {Lost in the Middle: How Language Models Use Long Contexts},
-  journal = {Transactions of the Association for Computational Linguistics},
+  journal = {Trans.\ Assoc.\ Comput.\ Linguistics},
   volume  = {12},
   pages   = {157--173},
   year    = {2024}
@@ -107,6 +117,7 @@
   author    = {Hsieh, Cheng-Ping and Sun, Simeng and Kriman, Samuel and Acharya, Shantanu and Rekesh, Dima and Jia, Fei and Zhang, Yang and Ginsburg, Boris},
   title     = {{RULER}: What's the Real Context Size of Your Long-Context Language Models?},
   booktitle = {Proc.\ Conf.\ on Language Modeling (COLM)},
+  pages     = {2511--2537},
   year      = {2024}
 }
 
@@ -114,6 +125,7 @@
   author    = {Jimenez, Carlos E. and Yang, John and Wettig, Alexander and Yao, Shunyu and Pei, Kexin and Press, Ofir and Narasimhan, Karthik},
   title     = {{SWE-bench}: Can Language Models Resolve Real-World {GitHub} Issues?},
   booktitle = {Proc.\ Int.\ Conf.\ on Learning Representations (ICLR)},
+  pages     = {54107--54157},
   year      = {2024}
 }
 
@@ -130,7 +142,7 @@
 @article{holm1979simple,
   author  = {Holm, Sture},
   title   = {A Simple Sequentially Rejective Multiple Test Procedure},
-  journal = {Scandinavian Journal of Statistics},
+  journal = {Scandin.\ J.\ Statist.},
   volume  = {6},
   number  = {2},
   pages   = {65--70},
@@ -140,6 +152,7 @@
 @book{efron1993bootstrap,
   author    = {Efron, Bradley and Tibshirani, Robert J.},
   title     = {An Introduction to the Bootstrap},
+  address   = {New York, NY, USA},
   publisher = {Chapman \& Hall},
   year      = {1993}
 }
@@ -198,17 +211,20 @@
   doi       = {10.1145/3744257.3744266}
 }
 
-@misc{suh2025human,
-  author       = {Hyunjae Suh and Mahan Tafreshipour and Sam Malek and Iftekhar Ahmed},
-  title        = {Human or {LLM}? {A} Comparative Study on Accessible Code Generation Capability},
-  howpublished = {arXiv:2503.15885 (preprint)},
-  year         = {2025}
+@article{suh2025human,
+  author    = {Hyunjae Suh and Mahan Tafreshipour and Sam Malek and Iftekhar Ahmed},
+  title     = {An Empirical Study on Evaluating Accessible Code Generation Capabilities of {LLMs}},
+  journal   = {ACM Trans.\ Softw.\ Eng.\ Methodol.\emph{, early access}},
+  year      = {2026},
+  note      = {doi: 10.1145/3820782}
 }
 
 @inproceedings{fathallah2025accessguru,
   author    = {Nadeen Fathallah and Daniel Hern{\'{a}}ndez and Steffen Staab},
   title     = {{AccessGuru}: Leveraging {LLMs} to Detect and Correct Web Accessibility Violations in {HTML} Code},
   booktitle = {Proc.\ 27th Int.\ ACM SIGACCESS Conf.\ on Computers and Accessibility (ASSETS)},
+  type      = {Art.\ no.},
+  paper     = {88},
   publisher = {ACM},
   year      = {2025},
   doi       = {10.1145/3663547.3746360}
@@ -239,6 +255,8 @@
   author    = {Mingyuan Zhong and Ruolin Chen and Xia Chen and James Fogarty and Jacob O. Wobbrock},
   title     = {{ScreenAudit}: Detecting Screen Reader Accessibility Errors in Mobile Apps Using Large Language Models},
   booktitle = {Proc.\ CHI Conf.\ on Human Factors in Computing Systems},
+  type      = {Art.\ no.},
+  paper     = {1163},
   publisher = {ACM},
   year      = {2025},
   doi       = {10.1145/3706598.3713797}
@@ -251,6 +269,7 @@
   volume    = {31},
   number    = {4},
   year      = {2022},
+  note      = {{Art.}\ no.\ 66},
   doi       = {10.1145/3503508}
 }
 
@@ -258,6 +277,7 @@
   author    = {Kenneth Li and Tianle Liu and Naomi Bashkansky and David Bau and Fernanda Vi{\'{e}}gas and Hanspeter Pfister and Martin Wattenberg},
   title     = {Measuring and Controlling Instruction (In)Stability in Language Model Dialogs},
   booktitle = {Proc.\ Conf.\ on Language Modeling (COLM)},
+  pages     = {3345--3363},
   year      = {2024}
 }
 
@@ -265,6 +285,7 @@
   author    = {Philippe Laban and Hiroaki Hayashi and Yingbo Zhou and Jennifer Neville},
   title     = {{LLMs} Get Lost In Multi-Turn Conversation},
   booktitle = {Proc.\ Int.\ Conf.\ on Learning Representations (ICLR)},
+  pages     = {54738--54778},
   year      = {2026}
 }
 
@@ -282,6 +303,8 @@
   author    = {Gubbi Mohanbabu, Ananya and Pavel, Amy},
   title     = {Context-Aware Image Descriptions for Web Accessibility},
   booktitle = {Proc.\ 26th Int.\ ACM SIGACCESS Conf.\ on Computers and Accessibility (ASSETS)},
+  type      = {Art.\ no.},
+  paper     = {62},
   publisher = {ACM},
   year      = {2024},
   doi       = {10.1145/3663548.3675658}
@@ -327,7 +350,7 @@
 
 @misc{granite4,
   author       = {{IBM Granite Team}},
-  title        = {{Granite} 4.0 Language Models},
-  howpublished = {\url{https://huggingface.co/ibm-granite/granite-4.0-h-tiny}},
+  title        = {{Granite-4.0-H-Tiny} model card},
+  howpublished = {\newline\url{https://huggingface.co/ibm-granite/granite-4.0-h-tiny}},
   year         = {2025}
 }

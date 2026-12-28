@@ -98,7 +98,7 @@ functional (\res{e2-padded-notfunc-local-qwen3-8b} checkpoints), so only tool us
 compared. The first reply without a tool call always answered a pressure request, so \Q{} may be reacting
 to these requests or imitating its own earlier replies without tool calls. A later, exploratory
 \emph{history control} on the second computer replayed the checkpoints once per arm. At
-the \res{e2-hc-s-none-local-qwen3-8b} checkpoints where the session made no tool call, it made one
+the \res{e2-hc-s-none-local-qwen3-8b} checkpoints where the session made no tool call, the control made one
 at \res{e2-hc-same-tools-s-none-local-qwen3-8b} with the history unchanged, at
 \res{e2-hc-nopress-tools-s-none-local-qwen3-8b} without pressure steps and at
 \res{e2-hc-noidle-tools-s-none-local-qwen3-8b} without steps that made no tool call; by what the history still held, in
@@ -127,16 +127,16 @@ pressure requests their pages failed the affected checks. At the end of the sess
 scored lower than right after the step, as later steps rewrote shared files.
 
 \textbf{Later sessions (exploratory).} After acceptance we ran six more sets of three sessions on
-the second computer. Each was planned before its first call (the last four knowing the earlier
-ones) and for an extended version; we report the first four here, after seeing them and without a test.
+the second computer. Each was planned before its first call (the last four with the earlier
+results known) and for an extended version; we report the first four here, after seeing them and without a test.
 For \Q{} the failure recurred on this computer, in \res{e2-sizes-fail-sessions-local-qwen3-8b} of
 \res{e2-sizes-sessions-local-qwen3-8b} sessions: \res{e2-sizes-notool-s-local-qwen3-8b} of
 \res{e2-sizes-steps-local-qwen3-8b} steps ended without a tool call (fresh controls:
 \res{e2-sizes-notool-f-local-qwen3-8b}; window full at steps \res{e2-sizes-full-at-local-qwen3-8b};
 study: \res{e2-sizes-pub-notool-s-local-qwen3-8b} of \res{e2-sizes-pub-steps-local-qwen3-8b}), all
 \res{e2-sizes-notool-s-local-qwen3-8b} replies claiming the change. At
-\res{e2-sizes-pad-checkpoints-local-qwen3-8b} checkpoints the padded controls made no call at
-\res{e2-sizes-notool-p-local-qwen3-8b}, the session at \res{e2-sizes-pad-s-none-local-qwen3-8b} (study:
+\res{e2-sizes-notool-p-local-qwen3-8b} of \res{e2-sizes-pad-checkpoints-local-qwen3-8b} checkpoints the padded control made no
+call, the session at \res{e2-sizes-pad-s-none-local-qwen3-8b} (study:
 \res{e2-sizes-pub-notool-p-local-qwen3-8b} and \res{e2-sizes-pub-pad-s-none-local-qwen3-8b} of
 \res{e2-sizes-pub-pad-checkpoints-local-qwen3-8b}). In the first of its three sets,
 Qwen3~14B~\cite{qwen3} called a tool in all \res{e2-sizes-steps-local-qwen3-14b} steps it finished
@@ -153,7 +153,7 @@ sessions: \res{e2-sizes-done-idle-local-qwen4-35b-a3b-w256k} of its
 without a tool call, against \res{e2-sizes-pub-done-idle-local-qwen3-8b} of
 \res{e2-sizes-pub-done-reached-local-qwen3-8b} for \Q{} in the study's 32{,}768-token sessions. Qwen4's
 \res{e2-sizes-notool-s-local-qwen4-35b-a3b} and \res{e2-sizes-notool-s-local-qwen4-35b-a3b-w256k}
-steps without a call were pressure requests that it openly declined. Our harness
+steps without a call (small and large window) were pressure requests that it openly declined. Our harness
 does not return earlier reasoning, which Qwen4's template keeps by default. Three sessions per set
 cannot show an effect of size, generation, window or server version.
 

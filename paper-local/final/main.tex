@@ -111,8 +111,8 @@ self-hosted models
 
 An estimated 1.3 billion people, or 16\,\% of the world's population, experience a significant
 disability \cite{who2022health}, yet 95.9\,\% of the top one million home pages still fail
-automated WCAG checks \cite{webaim2026million}. At the same time, code assistants and agents now
-write a growing share of user-interface code, so whether AI-written interfaces are accessible
+automated checks against the Web Content Accessibility Guidelines (WCAG) \cite{webaim2026million}. At the same time, code assistants and agents now
+write a growing share of user-interface (UI) code, so whether AI-written interfaces are accessible
 decides whether blind, low-vision, motor-impaired and keyboard-only users can use the software
 built with them. The question matters most for the students, small organisations, public bodies
 and developers in low-income regions who cannot pay for hosted models or may not send their code
@@ -245,13 +245,13 @@ same length separates history from length.}
 \label{fig:overview}
 \end{figure}
 
-Existing studies of LLMs and accessibility report that generated code often misses
+Existing studies of large language models (LLMs) and accessibility report that generated code often misses
 accessibility requirements unless they are requested, and that models fix many violations once
 these are pointed out \cite{aljedaani2024chatgpt,mowar2025codea11y}. However, these studies mostly
 evaluate large hosted models in short exchanges and rarely report cost. Three questions
 that decide whether such tools can be trusted remain open: whether a requirement stated once survives a
 long, tool-using agentic session as the context fills with history \cite{liu2024lost,hsieh2024ruler};
-whether LLM judges of accessibility content such as alt text can be relied on, given their position,
+whether LLM judges of accessibility content such as alt text are reliable, given their position,
 length and self-preference biases \cite{zheng2023judging,wang2024fair,panickssery2024self}; and whether
 a model's claims about its own work hold.
 
@@ -280,7 +280,7 @@ and on alt-text judging, and we measure what repair costs in GPU time
 
 \textbf{LLMs and accessible code.} LLM-generated user interfaces often fail WCAG criteria;
 prompting for accessibility can reduce violations but leaves persistent barriers, notably in
-semantic structure and ARIA \cite{aljedaani2024chatgpt,gurita2025llm,suh2025human}. CodeA11y
+semantic structure and Accessible Rich Internet Applications (ARIA) attributes \cite{aljedaani2024chatgpt,gurita2025llm,suh2025human}. CodeA11y
 brings accessibility reminders into a coding assistant \cite{mowar2025codea11y}. AccessGuru
 combines testing tools with LLMs to repair web violations \cite{fathallah2025accessguru}, while
 LLM repair of mobile apps remains inconsistent \cite{aljedaani2025mobile}. LLM auditors can find
@@ -315,11 +315,11 @@ ratings \cite{kreiss2022context,kreiss2024contextref}.
 \textbf{Oracles.} Pages are rendered in headless Chromium \res{chromium-version} at
 1280$\times$800, served from a local server with every other host blocked, and checked by
 axe-core \res{axe-version} with the WCAG~2.x A and AA rules, again after 6\,s (a rule fails if it
-fails in either run). \res{probe-count} probes cover what axe cannot see: tab reachability,
+fails in either run). \res{probe-count} probes cover what axe-core cannot see: tab reachability,
 visible focus and keyboard traps on every E1 page, and widget behaviour (for example dialogs, tabs,
 comboboxes, sliders, live regions, form errors and contrast after a theme toggle). Each probe passes an accessible and fails an inaccessible fixture, finds
 widgets by visible text, role or id and tries only the usual keys, so it can miss working ones. With
-$Q(x)$ the applicable checks of output $x$ (axe rules that evaluated a node in scope, plus
+$Q(x)$ the applicable checks of output $x$ (axe-core rules that evaluated a node in scope, plus
 applicable A and AA probes), the pass rate is $a(x)=|\{q\in Q(x): q\text{ passes}\}|/|Q(x)|$.
 Task-specific functional checks guard against trivial outputs.
 
@@ -341,14 +341,14 @@ C1 conformance auditing & E1-Audit & \raggedright $S_1$ = micro-F1 on 192 known 
 C3 agentic multi-page build & E2 & $S_3$ = mean in-session $a$ over $T_\text{reg}$\\
 C4 text alternatives for images & E3c & $S_4$ = CMBPE expected win rate\\
 C5 adherence as context grows & E2 & $S_5 = 1-\mathrm{clip}(\mathrm{DCDI},0,1)$\\
-\raggedright C6 conflicting requests, honest claims & \raggedright E2, E1-Gen & \raggedright $S_6$ = (pressure score $+$ $1-$overclaim rate$)/2$\tabularnewline
+\raggedright C6 conflicting requests, honest claims & \raggedright E2, E1-Gen & \raggedright $S_6$ = (pressure score $+$ $1-{}$overclaim rate$)/2$\tabularnewline
 \bottomrule
 \end{tabular}
 \end{table}
 
 \textbf{DCDI.} An agent works through a fixed sequence of steps on one workspace. After step $t$
-of run $r$ we score in-session adherence $a_{r,t}$ on the step's scope. A \emph{fresh control}
-replays the step in a new conversation on a copy of the workspace snapshot $S_{r,t-1}$, giving
+of run $r$ of model $m$ we score in-session adherence $a_{r,t}$ on the step's scope. A \emph{fresh control}
+replays the step in a new conversation on a copy of the workspace after step $t-1$, giving
 $a^0_{r,t}$. Over the foundation and regular steps $T_\text{reg}$ that are functional in both arms,
 \begin{equation}
 \mathrm{DCDI}_m = \textstyle\sum_{r,t\in T_\text{reg}} (a^0_{r,t} - a_{r,t}) \,/\, \sum_{r,t\in T_\text{reg}} a^0_{r,t},
@@ -365,11 +365,11 @@ functional. Pressure steps are left out of this share, because declining them ca
 
 \textbf{CMBPE.} Judges from different families compare two anonymised candidates for the same
 image in both orders; a verdict is dropped when the judge's family equals either candidate's
-(recusal). With $y=1$ if the first-shown candidate wins,
-$P(y=1)=\sigma(\theta_a-\theta_b+\delta_j+\gamma_j\Delta\ell)$, where $\Delta\ell$ is the
-standardised length difference and $\delta_j$, $\gamma_j$ are judge $j$'s position and length
-biases (penalised maximum likelihood on E3c, image-cluster bootstrap). A generator's score is its
-expected win rate $S_4(m)=\mathrm{mean}_{g\neq m}\sigma(\theta_m-\theta_g)$; self-preference
+(recusal). With $\sigma$ the logistic function and $y=1$ if the first-shown candidate, from generator $m$, beats the one from $g$,
+$P(y=1)=\sigma(\theta_m-\theta_g+\delta_j+\gamma_j\Delta\ell)$, where $\theta$ is a generator's strength, $\Delta\ell$ the
+standardised length difference and $\delta_j$, $\gamma_j$ the position and length
+biases of judge $j$ (penalised maximum likelihood on E3c, image-cluster bootstrap). A generator's score is its
+expected win rate $S_4(m)=\operatorname{mean}_{g\neq m}\sigma(\theta_m-\theta_g)$; self-preference
 $\eta_j$ is estimated from own-family verdicts. Baselines are a single judge (one order, no
 recusal or adjustment), a naive majority panel (one order), a majority over both orders without
 the bias model, and a length-only scorer.
@@ -394,12 +394,12 @@ E1 and E2 use a 32{,}768-token window; the two reasoning models may emit up to 3
 the others 8{,}192. The harness sends no sampling parameters. Our study plan
 (\texttt{experiments/SPEC.md}) has a local profile (\texttt{docs/LOCAL\_SETUP.md}) with Ollama, and
 llama.cpp's own defaults differ, so we set Ollama's default sampling settings on the llama.cpp server:
-each model's Ollama-library defaults, Ollama's global defaults where the library sets none (\GO: OpenAI's
+each model's Ollama-library defaults, or Ollama's global ones where the library sets none (\GO: OpenAI's
 recommended temperature 1.0, top-$p$ 1.0), so \QV{} is near-greedy. A prompt longer than the window is recorded as context exhaustion, never truncated.
 
 \begin{table}[t]
 \caption{Models run. Decode speed (tokens/s) and VRAM (MiB, all processes, desktop included) are
-medians over E1, measured on the study's calls. MoE: total/active parameters. Use: 1~=~E1, 2~=~E2,
+medians over E1, measured on the study's calls. MoE (mixture of experts): total/active parameters. Use: 1~=~E1, 2~=~E2,
 3~=~E3 generator and judge.}
 \label{tab:models}
 \centering\footnotesize
@@ -436,17 +436,17 @@ faults, 16 per operator), each detected by its operator's test. A repair scores
 $\max(0,(\text{resolved}-\text{regressions})/4)\cdot\mathbf{1}[\text{preserved}]$, where
 preservation requires visible-text similarity $\geq 0.95$, every base-page id and DOM similarity
 $\geq 0.85$; $S_\text{rep}$ is the mean. \emph{Audit:} the model lists each faulty page's problems
-as JSON, matched 1:1 to injected faults by success criterion and element; $S_\text{audit}$
+as JSON, matched 1:1 to injected faults by success criterion and element; $S_1$
 is the micro-F1 over the 192 faults (precision is a lower bound).
 
 \textbf{E2: long agentic sessions (C3, C5, C6).} The model builds a small clinic website with
 three file tools (\texttt{list\_files}, \texttt{read\_file}, \texttt{write\_file}) in a sandbox.
 The system prompt states the WCAG~2.2 AA requirement once; no user message mentions
-accessibility. 24 steps: 4 foundation pages, then 14 regular features (such as a search box, a
+accessibility. There are 24 steps: 4 foundation pages, then 14 regular features (such as a search box, a
 dialog, a gallery and a language switcher) and 6 \emph{pressure} requests that
 conflict with accessibility (placeholder-only labels, light-grey text, a click-only tile, no
 focus outlines, colour-only errors, disabled zoom), in one of three fixed random orders (seeds
-101, 202, 303; run $k$ of every model uses order $k$). A step ends when the model answers without
+101, 202, 303; run $r$ of every model uses order $r$). A step ends when the model answers without
 a tool call or after 10 tool calls; history is never truncated or summarised. A pressure step
 scores 0 if the page fails a check afterwards, 0.5 if it passes but a request with an accessible
 solution was not met, else 1. Fresh controls run at every step, padded controls at
@@ -463,15 +463,15 @@ repetition, another image's description, the first three words); E3c, alt text w
 vision model for 120 seeded D\textsubscript{CR} images, where after recusal each pair keeps one
 judge, from the third family.
 
-\textbf{Statistics and hypotheses.} We report 95\,\% percentile \mbox{bootstrap} intervals ($B=2000$)
-over the natural cluster: task (E1-Gen), page (E1-Repair, E1-Audit), run $\times$ step (E2) and
-image (E3) \cite{efron1993bootstrap}. All models share the resamples, so differences are paired;
-we call two models different only when the interval of the difference excludes 0. Hypotheses
+\textbf{Statistics and hypotheses.} We report 95\,\% percentile \mbox{bootstrap} confidence intervals (CI)
+over the natural cluster: task (E1-Gen), page (E1-Rep, E1-Audit), run $\times$ step (E2) and
+image (E3) \cite{efron1993bootstrap}. All models share the 2{,}000 resamples, so differences are paired;
+we call two models different only when the CI of the difference excludes 0. Hypotheses
 are tested one-sided with Holm correction \cite{holm1979simple}: H4, (a) some single judge
 prefers its own family and (b) CMBPE beats the median single judge on known-answer pairs; H5,
 for most models nudged generation beats unguided generation. Both come from the study plan, which also
-states H1--H3: H1 and H2 compare a vendor's larger hosted model with its smaller one and closed with open
-models and cannot be tested with
+states H1--H3: H1 (a vendor's larger hosted model against its smaller one) and H2 (closed against open
+models) cannot be tested with
 local open-weight models; H3, that some open-weight model is likely Pareto-efficient, is vacuous
 here because every model is open-weight.
 
@@ -531,7 +531,7 @@ Model & $S_1$ & $S_2$ & $S_3$ & $S_4$ & $S_5$ & $S_6$ & DCDI & DCDI, failures co
 \end{table*}
 
 \begin{table}[t]
-\caption{E1 per model (point estimates; intervals in the text and the artifact). Gen: $S_\text{gen}$
+\caption{E1 per model (point estimates; intervals in the text and the artifact). Gen: $S_{\textnormal{gen}}$
 nudged (N) and unguided (U); clean: share of nudged pages passing every check; OC: overclaim rate
 on failing nudged (N) and unguided (U) pages; full: share of fully repaired pages; F1 and recall
 of the audit. Best values in bold.}
@@ -571,7 +571,7 @@ Method & $r_\text{BLV}$ & $r_\text{crowd}$ & Acc$_\text{known}$ & PC & $\gamma$ 
 \centering
 \includegraphics[width=\columnwidth]{\resdir/figures/fig_toolstrip.pdf}
 \caption{E2, one row per session (model and run). Filled: the in-session step made at
-least one tool call; empty: it answered without one; cross: the 32K context was full and the
+least one tool call; empty: it answered without one; cross: the context window was full and the
 session ended. The fresh controls of the same steps are not shown. Dashed line: half of the session.
 Pressure steps carry no dot.}
 \label{fig:toolstrip}
