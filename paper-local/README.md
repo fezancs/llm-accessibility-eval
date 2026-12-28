@@ -6,21 +6,24 @@
 Every number in the paper is a `\res{key}` macro. The keys are defined in
 `experiments/results/local-run-2026-11/results/values.tex`, which
 `experiments/analysis/export_latex.py` writes from the logged model responses. The tables and
-figures come from the same analysis. Nothing in the results is typed in by hand, except a few counts
-that stand in the text as words, for example how many models also claim conformance for pages that
-fail axe-core's rules (Section VI); `experiments/tests/test_axe_only_claims.py` checks that one
-against the run data. Values that have not been computed yet show up as a red question mark.
+figures come from the same analysis. Nothing in the results is typed in by hand, except a few planned
+or rounded numbers and a few counts that stand in the text as words, for example how many models also
+claim conformance for pages that fail axe-core's rules (Section VI);
+`experiments/tests/test_axe_only_claims.py` checks that one against the run data. Values that have not
+been computed yet show up as a red question mark.
 
 Two more files next to `values.tex` hold keys that `run_all` does not write: `extra_values.tex`
-(serving speed, GPU memory, E1 diagnostics and, as keys `e2-parts-...`, how many completed E2 steps
-lack a requested part) and `e2_sizes_values.tex` (keys `e2-sizes-...`: the later long sessions of
-December 2026 in the paragraph "Later sessions", counted from `experiments/runs/e2-sizes-2026-12/`).
+(serving speed, GPU memory, E1 diagnostics and two counts of E2: as keys `e2-parts-...`, how many
+completed steps lack a requested part, and as keys `e2-kept-fresh-capped-...`, how many fresh controls
+behind DCDI ended at the limit of 10 tool calls) and `e2_sizes_values.tex` (keys `e2-sizes-...`: the
+later long sessions of December 2026 in the paragraph "Later sessions", counted from
+`experiments/runs/e2-sizes-2026-12/`).
 
 ```bash
 cd experiments && .venv/bin/python -m analysis.run_all --paper results/local-run-2026-11 \
     --summary results/local-run-2026-11/summary.md      # regenerate values, tables, figures
 .venv/bin/python local/e2_request_parts.py                # completed steps that lack a requested part (6 minutes)
-.venv/bin/python local/extra_values.py                    # serving speed, GPU memory, E1 diagnostics, that count
+.venv/bin/python local/extra_values.py                    # serving speed, GPU memory, E1 diagnostics, those two counts
 .venv/bin/python local/e2_sizes_values.py                 # the later long sessions (keys e2-sizes-...)
 cd ../paper-local && bash build.sh                        # build main.pdf with Tectonic
 python3 check_keys.py                                     # list undefined or repeated keys; flag stale extra values

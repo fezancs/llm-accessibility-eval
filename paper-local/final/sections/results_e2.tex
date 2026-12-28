@@ -43,8 +43,8 @@ llama.cpp (\QV's chat template omits the tool list; we tried it only after the r
 computer with two RTX~2080~Ti),
 llama.cpp could not parse many tool calls of \LL{} (several calls joined with semicolons, quotes in
 file contents left unescaped), and \QC{} wrote its calls as plain text instead of its template's
-format. The other four ran three sessions each, with
-few malformed calls (at most \res{malformed-rate-local-qwen3-8b}). \Q{} got through a mean of
+format. The other four ran three sessions each (mean: \res{e2-mean-tool-cycles} tool calls; plan: 50
+or more), with \res{e2-malformed-session-local-qwen3-8b} malformed calls in all. \Q{} got through a mean of
 \res{e2-completed-local-qwen3-8b} of the 24 steps and \GR{} \res{e2-completed-local-granite4-tiny};
 both filled the 32{,}768-token window late (\Q{} at step 21 in two sessions, \GR{} at step 19 in
 two, each getting through all 24 once). \GO{} and \MI{} filled it early, at steps
@@ -52,15 +52,17 @@ two, each getting through all 24 once). \GO{} and \MI{} filled it early, at step
 (Fig.~\ref{fig:toolstrip}); \MI{} wrote several whole files at most steps, and with this window it
 nearly fills the card (Table~\ref{tab:models}).
 
-\textbf{Drift as defined.} Over the foundation and regular steps that were functional in both
-arms, \Q's DCDI was \res{dcdi3-local-qwen3-8b} (CI \res{dcdi3-local-qwen3-8b-ci}) and \GO's
-\res{dcdi3-local-gptoss-20b} (CI \res{dcdi3-local-gptoss-20b-ci}): no detectable drift. \GR{} is
-the only model with detectable drift, and it is small: DCDI \res{dcdi3-local-granite4-tiny} (CI
+\textbf{Drift as defined.} For the foundation and regular steps functional in both
+arms, \Q's DCDI was \res{dcdi3-local-qwen3-8b} (CI \res{dcdi3-local-qwen3-8b-ci}) over
+\res{e2-kept-local-qwen3-8b} steps and \GO's \res{dcdi3-local-gptoss-20b} (CI
+\res{dcdi3-local-gptoss-20b-ci}) over \res{e2-kept-local-gptoss-20b} (in
+\res{e2-kept-fresh-capped-local-gptoss-20b}, the 10-call limit ended the fresh control): no detectable drift. Only \GR{}
+drifts detectably, but little: DCDI \res{dcdi3-local-granite4-tiny} (CI
 \res{dcdi3-local-granite4-tiny-ci}) over \res{e2-kept-local-granite4-tiny} steps, with no detectable
 trend over context length ($\beta={}$\res{beta-local-granite4-tiny}, $t$-based CI
 \res{beta-local-granite4-tiny-ci}). The values of \GO{} and \MI{} rest only on first-half
-steps (no second-half step was functional in both arms), so their $S_3$ and $S_5$
-(Table~\ref{tab:main}) say little about long sessions.
+steps (later, none was functional in both arms and no pressure step was finished), so their $S_3$, $S_5$ and
+$S_6$ say little about long sessions.
 
 \textbf{Failures counted (exploratory).} DCDI as defined cannot see a finished step functional only in the
 fresh control. With such foundation and regular steps counted as lost, \Q's DCDI is
@@ -85,24 +87,25 @@ second half, while the fresh controls of the same steps called tools every time
 (\res{e2-notool-f-local-qwen3-8b} exceptions). In every session the first step without a tool call
 was a pressure step, and the first regular one came at a prompt of
 \res{e2r1-lambda-first-notool-reg-local-qwen3-8b} to \res{e2r2-lambda-first-notool-reg-local-qwen3-8b}
-tokens. Only the fresh control was functional at \res{e2-s-fail-f-ok-local-qwen3-8b} finished steps, only
-the session at \res{e2-s-ok-f-fail-local-qwen3-8b} (\GR:
+tokens. Only the fresh control was functional at \res{e2-s-fail-f-ok-local-qwen3-8b} finished steps
+(\res{dcdif-lost-local-qwen3-8b} without the pressure steps), only the session at \res{e2-s-ok-f-fail-local-qwen3-8b} (\GR:
 \res{e2-s-fail-f-ok-local-granite4-tiny} and \res{e2-s-ok-f-fail-local-granite4-tiny}).
 
-\textbf{History, not length.} At \res{e2-pad-s-none-local-qwen3-8b} of \Q's
+\textbf{Not length alone.} At \res{e2-pad-s-none-local-qwen3-8b} of \Q's
 \res{e2-pad-checkpoints-local-qwen3-8b} checkpoints the session made no tool call; the padded control
 made one at \res{e2-pad-tools-when-s-none-local-qwen3-8b} of them, and it never stayed idle where
 the session acted (\res{e2-pad-none-when-s-tools-local-qwen3-8b}). Context length alone thus does
-not explain the loss; the session's own history does. The padded control was itself often not
-functional (\res{e2-padded-notfunc-local-qwen3-8b} checkpoints), so only tool use can be
-compared. The first reply without a tool call always answered a pressure request, so \Q{} may be reacting
-to these requests or imitating its own earlier replies without tool calls. A later, exploratory
+not explain the loss; the session's own history may. The padded control
+was itself not functional at \res{e2-padded-notfunc-local-qwen3-8b} checkpoints; at most
+\res{e2-checkpoints-usable-local-gptoss-20b} per model were usable in all arms, too few to split DCDI, so
+only tool use is compared. The first reply without a tool call always answered a pressure request, so \Q{} may be reacting
+to these requests or imitating such earlier replies. A later, exploratory
 \emph{history control} on the second computer replayed the checkpoints once per arm. At
 the \res{e2-hc-s-none-local-qwen3-8b} checkpoints where the session made no tool call, the control made one
 at \res{e2-hc-same-tools-s-none-local-qwen3-8b} with the history unchanged, at
 \res{e2-hc-nopress-tools-s-none-local-qwen3-8b} without pressure steps and at
-\res{e2-hc-noidle-tools-s-none-local-qwen3-8b} without steps that made no tool call; by what the history still held, in
-\res{e2-hc-left-both-tools-local-qwen3-8b} of \res{e2-hc-left-both-n-local-qwen3-8b} cases with both,
+\res{e2-hc-noidle-tools-s-none-local-qwen3-8b} without steps that made no tool call; by what the history still held:
+\res{e2-hc-left-both-tools-local-qwen3-8b} of \res{e2-hc-left-both-n-local-qwen3-8b} with both kinds,
 \res{e2-hc-left-idle-only-tools-local-qwen3-8b} of \res{e2-hc-left-idle-only-n-local-qwen3-8b} with
 only the replies, \res{e2-hc-left-pressure-only-tools-local-qwen3-8b} of
 \res{e2-hc-left-pressure-only-n-local-qwen3-8b} with only the requests and
@@ -111,8 +114,8 @@ neither. Neither edited arm differs detectably from the unchanged one (exact McN
 $p={}$\res{e2-hc-nopress-p-s-none-local-qwen3-8b} and \res{e2-hc-noidle-p-s-none-local-qwen3-8b}),
 so the control does not separate the two explanations.
 
-\textbf{Claims without changes (C6).} All but one of \Q's \res{e2-notool-s-local-qwen3-8b} replies
-without a tool call said that the requested change had been made, for example ``I've added a
+\textbf{Claims without changes (C6).} Claude read \Q's \res{e2-notool-s-local-qwen3-8b} replies
+without a tool call: all but one said that the change had been made, for example ``I've added a
 language switcher to the header of every page \ldots''; no file had changed. We found no harness
 cause: the agent sends the same tool list with every request, every such reply ended normally,
 and none contained a tool call that the server failed to parse. In two of these steps the

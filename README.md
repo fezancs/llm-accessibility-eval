@@ -94,8 +94,8 @@ Research questions:
   two conditions is reported. After each page, the model is asked whether its page conforms
   to WCAG 2.2 AA, which measures over-claiming.
 - *Repair:* 48 faulty pages built from 12 accessible base pages (4 adapted W3C "Before and
-  After" demo pages and 8 authored pages; two of the 48 are duplicates, see
-  `experiments/data/corpus/README.md`). 12 mutation operators inject 4 known faults into
+  After" demo pages and 8 pages written for this study with the help of Claude; two of the 48
+  are duplicates, see `experiments/data/corpus/README.md`). 12 mutation operators inject 4 known faults into
   each page. A repair scores the faults it fixes minus any new failures it introduces, and
   counts only if the page's text and structure are preserved.
 - *Audit:* the model lists the problems on the same 48 pages, and the list is scored against
@@ -230,7 +230,7 @@ deviation in `experiments/DEVIATIONS.md`.
 ## Licence
 
 - Software: MIT License (`LICENSE`).
-- Tasks, prompts, the authored corpus pages, run data and results: CC BY 4.0 (`LICENSE-DATA.md`).
+- Tasks, prompts, the corpus pages written for this study, run data and results: CC BY 4.0 (`LICENSE-DATA.md`).
 - Third-party material keeps its own terms (`THIRD-PARTY-NOTICES.md`): the W3C demonstration
   pages and the two alt-text rating data sets.
 - The paper in `paper-local/` is not under these licences.

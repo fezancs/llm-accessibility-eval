@@ -253,6 +253,22 @@ def test_extra_values_prompt_rate_uses_uncached_tokens(tmp_path, monkeypatch, ca
     assert "\\setres{prompt-tps-m}{550}" in text and "\\setres{prompt-tps-m-n}{2}" in text
 
 
+def test_fresh_controls_ended_by_the_call_limit_are_counted_over_the_steps_behind_dcdi():
+    """e2-kept-fresh-capped-<m> (local/extra_values.py) counts the steps of e2-kept-<m> (analysis.dcdi), no others."""
+    from analysis import dcdi
+    res = EXPERIMENTS / "results" / "local-run-2026-11" / "results"
+    keys = dict(kv for f in ("values.tex", "extra_values.tex")
+                for kv in re.findall(r"^\\setres\{([^}]*)\}\{(.*)\}$", (res / f).read_text(encoding="utf-8"), re.M))
+    steps = EXPERIMENTS / "runs" / "e2" / "scores" / "steps.jsonl"
+    df = pd.DataFrame([json.loads(line) for line in steps.read_text(encoding="utf-8").splitlines()])
+    capped = {(r.model_key, r.run, r.position) for r in df[df["arm"] == "fresh"].itertuples() if r.cap_reached}
+    pairs = dcdi.paired(df)
+    for m, d in pairs[pairs["treg"]].groupby("model_key"):
+        assert keys[f"e2-kept-{m}"] == str(len(d))
+        assert keys[f"e2-kept-fresh-capped-{m}"] == str(sum((m, r, p) in capped for r, p in zip(d["run"], d["position"])))
+    assert keys["e2-kept-fresh-capped-local-gptoss-20b"] == "11"
+
+
 def _rows(p: pathlib.Path):
     return [l for l in p.read_text().splitlines() if l and not l.startswith("%") and "\\midrule" not in l
             and "\\multicolumn" not in l]

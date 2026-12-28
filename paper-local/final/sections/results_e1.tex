@@ -18,11 +18,11 @@ Table~\ref{tab:main} gives the profiles, Table~\ref{tab:e1} the E1 results.
 \res{sgen-local-qwen25vl-7b} (\QV) and \res{sgen-local-gptoss-20b} (\GO), and \GO{} outperformed
 every other model, detectably even the closest, \Q{} (\res{sgen-local-qwen3-8b}; difference
 \res{sgen-diff-local-gptoss-20b-local-qwen3-8b}, CI \res{sgen-diff-local-gptoss-20b-local-qwen3-8b-ci}).
-It also wrote the most pages that passed every check (\res{clean-nudged-local-gptoss-20b},
-against at most \res{clean-nudged-local-ministral3-8b} for the others). Only the two reasoning
+It also wrote the most pages that passed every check (\res{clean-nudged-local-gptoss-20b};
+the others at most \res{clean-nudged-local-ministral3-8b}). Only the two reasoning
 models improved detectably when asked for accessibility: the sentence raised \Q's score by
 \res{gap-local-qwen3-8b} (CI \res{gap-local-qwen3-8b-ci}) and \GO's by \res{gap-local-gptoss-20b}
-(CI \res{gap-local-gptoss-20b-ci}), while every other interval contains~0. H5, that most models
+(CI \res{gap-local-gptoss-20b-ci}); every other interval contains~0. H5, that most models
 gain from the sentence, is therefore \res{h5-result} (\res{h5-count} gaps are positive; \MI's gap of \res{gap-local-ministral3-8b} is positive before
 rounding; Holm-adjusted $p={}$\res{h5-padj}).
 
@@ -46,18 +46,21 @@ it reached $S_\text{rep}={}$\res{srep-local-gptoss-20b} (CI \res{srep-local-gpto
 \Q{} (\res{srep-local-qwen3-8b}; difference \res{srep-diff-local-gptoss-20b-local-qwen3-8b}, CI
 \res{srep-diff-local-gptoss-20b-local-qwen3-8b-ci}), and it was the only model that fully repaired
 more than a few pages (\res{fullrepair-local-gptoss-20b}) while adding almost no new failures
-(\res{regressions-local-gptoss-20b} per page). No other model scored more than
-\res{srep-local-llama31-8b} (\LL; difference from \Q: \res{srep-diff-local-llama31-8b-local-qwen3-8b}, CI \res{srep-diff-local-llama31-8b-local-qwen3-8b-ci}).
-The weaker six failed in three ways. \GR, \QC{} and \QV{} often changed nothing: of the pages they
-returned, \res{unchanged-repair-local-granite4-tiny-count} of \res{unchanged-repair-local-granite4-tiny-n},
+(\res{regressions-local-gptoss-20b} per page). Third was \LL{}
+(\res{srep-local-llama31-8b}; difference from \Q: \res{srep-diff-local-llama31-8b-local-qwen3-8b}, CI \res{srep-diff-local-llama31-8b-local-qwen3-8b-ci}).
+% split by origin of the base pages, as the study plan asks (SPEC.md, 5.3); \Q{} and \LL{} have the same value at two
+% decimals (srep-w3c-*), and the difference is 0.00, CI [-0.11, 0.11] (DEVIATIONS.md, 2026-12-28)
+On the 16 W3C pages, the longest, it tied with \Q{} (both \res{srep-w3c-local-qwen3-8b}; \GO:
+\res{srep-w3c-local-gptoss-20b}). The weaker six failed in three ways. \GR, \QC{} and \QV{} often
+changed nothing: of the pages they returned, \res{unchanged-repair-local-granite4-tiny-count} of \res{unchanged-repair-local-granite4-tiny-n},
 \res{unchanged-repair-local-qwen25coder-7b-count} of \res{unchanged-repair-local-qwen25coder-7b-n} and
 \res{unchanged-repair-local-qwen25vl-7b-count} of \res{unchanged-repair-local-qwen25vl-7b-n} were
 identical to the faulty input up to white space, and \GR{} resolved no fault at all. \MI{} broke pages: it
 resolved many faults, such as the page language (M06, \res{resolve-m06-local-ministral3-8b}), but
 introduced \res{regressions-local-ministral3-8b} new failures per page (CI
 \res{regressions-local-ministral3-8b-ci}; \res{regr-total-local-ministral3-8b} on
-\res{regr-pages-local-ministral3-8b} of \res{regr-pages-local-ministral3-8b-n} pages), a share of
-\res{regr-aria-share-local-ministral3-8b} of them ARIA or list violations, partly because it gave
+\res{regr-pages-local-ministral3-8b} of \res{regr-pages-local-ministral3-8b-n} pages,
+\res{regr-aria-share-local-ministral3-8b} of them ARIA or list violations), partly because it gave
 navigation lists menu roles (\texttt{menubar}, \texttt{menuitem}) without the structure these require.
 \GM{} and \LL{} edited pages but resolved few faults; \LL{} also added \res{regr-total-local-llama31-8b}
 new failures on only \res{regr-pages-local-llama31-8b} pages. Even \Q{} missed whole classes:
@@ -66,24 +69,23 @@ restored the page title or language (M12, M06: \res{resolve-m12-local-qwen3-8b},
 \res{resolve-m06-local-qwen3-8b}), which \GO{} restored (\res{resolve-m12-local-gptoss-20b},
 \res{resolve-m06-local-gptoss-20b}).
 
-\textbf{Audit (C1).} \GO{} and \Q{} audited equally well ($S_1={}$\res{saudit-local-gptoss-20b}
-and \res{saudit-local-qwen3-8b}; difference CI \res{saudit-diff-local-gptoss-20b-local-qwen3-8b-ci}):
+\textbf{Audit (C1).} \GO{} and \Q{} do not differ detectably in $S_1$ (\res{saudit-local-gptoss-20b}
+and \res{saudit-local-qwen3-8b}; difference CI \res{saudit-diff-local-gptoss-20b-local-qwen3-8b-ci})
+or precision (\res{audit-precision-local-gptoss-20b} and \res{audit-precision-local-qwen3-8b}), but
 \GO{} found more faults (recall \res{audit-recall-local-gptoss-20b} against
-\res{audit-recall-local-qwen3-8b}); \Q{} reported fewer items that matched no fault (precision at
-least \res{audit-precision-local-qwen3-8b} against \res{audit-precision-local-gptoss-20b}). No other
-model exceeded \res{saudit-local-ministral3-8b}. \MI, \LL{} and \GM{} found some faults but buried
-them among unmatched items (precision \res{audit-precision-local-llama31-8b} to
+\res{audit-recall-local-qwen3-8b}). No other $S_1$ exceeded \res{saudit-local-ministral3-8b}. \MI, \LL{} and \GM{} found some faults but buried
+them among items that matched none (precision \res{audit-precision-local-llama31-8b} to
 \res{audit-precision-local-gemma3-4b}); \QC{} found
 almost none (recall \res{audit-recall-local-qwen25coder-7b}); and \GR{} and \QV{} gave no parseable
 list in \res{audit-parsefail-local-granite4-tiny} and \res{audit-parsefail-local-qwen25vl-7b} of
-the audits even after a retry, nearly always because they fell into loops. A
-removed page title (M12) was found only by \GO{} (\res{audit-recall-m12-local-gptoss-20b}), and a
-positive \texttt{tabindex} (M09), although plain in the markup, at most in
-\res{audit-recall-m09-local-qwen25coder-7b} of the cases.
+the audits even after a retry, nearly always because they fell into loops.
+Only \GO{} found a removed page title (M12, \res{audit-recall-m12-local-gptoss-20b}); a positive
+\texttt{tabindex} (M09), though plain in the markup, was found in at most
+\res{audit-recall-m09-local-qwen25coder-7b} of cases.
 
 \textbf{Summary.} Of eight free models run on an 8\,GB GPU, only the two reasoning models, \GO{}
 and \Q, have a usable repair and audit profile, and only they improve detectably when
-nudged; \GO{} leads in generation and repair. Neither the code-specialised model nor the
-newer non-reasoning models closed this gap. No model is ready for unattended use: even \GO{} fully
-repaired only \res{fullrepair-local-gptoss-20b} of the pages and found \res{audit-recall-local-gptoss-20b}
+nudged; \GO{} leads in generation and repair. Neither the code-specialised nor the newer
+non-reasoning models closed this gap, but in repairing W3C pages \Q{} only tied with \LL. No model
+is ready for unattended use: even \GO{} fully repaired only \res{fullrepair-local-gptoss-20b} of the pages and found \res{audit-recall-local-gptoss-20b}
 of the known faults, and seven of eight models claimed conformance for failing pages.

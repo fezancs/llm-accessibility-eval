@@ -32,7 +32,8 @@ that speed: without a price it ranks \GR{} first for generation, and its Pareto 
 on the repair frontier (membership probability \res{pi-batch-local-granite4-tiny}), although it repaired
 nothing. We keep the score in the artifact and do not interpret it.
 
-\textbf{Summary.} On this hardware, AI-assisted remediation costs no money but much GPU time:
-about \res{rep-hours1000-local-gptoss-20b} GPU hours per 1{,}000 pages with \GO{} for an expected
-repair score of \res{srep-local-gptoss-20b} per page, or \res{rep-hours1000-local-qwen3-8b} hours
-with \Q{} for \res{srep-local-qwen3-8b}. Per GPU hour, \Q{} delivers more repair work than \GO.
+% about 5,400 tokens: mean prompt of a repair, pagetokens-local-gptoss-20b (5,381) and -qwen3-8b (5,493)
+\textbf{Summary.} On this hardware, remediation costs GPU time, not fees: for
+1{,}000 pages averaging 5{,}400 tokens, about \res{rep-hours1000-local-gptoss-20b} GPU hours with
+\GO{} (repair score \res{srep-local-gptoss-20b}) or \res{rep-hours1000-local-qwen3-8b} with \Q{}
+(\res{srep-local-qwen3-8b}). Per GPU hour, \Q{} delivers more repair work than \GO.
