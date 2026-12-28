@@ -696,7 +696,7 @@ def test_words_of_the_paper_paragraph_fit_the_keys():
         "we report the first four here": sum(x.startswith("e2-sizes-sessions-") for x in k) == 4,
         f"the failure recurred on this computer, in \\res{{e2-sizes-fail-sessions-{SMALL}}} of": int(k[f"e2-sizes-fail-sessions-{SMALL}"]) >= rep.RECUR_SESSIONS,
         # no padded control of these sessions or of the study is left out: each number is a count over all checkpoints
-        f"At \\res{{e2-sizes-pad-checkpoints-{SMALL}}} checkpoints the padded controls made no call at \\res{{e2-sizes-notool-p-{SMALL}}}, "
+        f"At \\res{{e2-sizes-notool-p-{SMALL}}} of \\res{{e2-sizes-pad-checkpoints-{SMALL}}} checkpoints the padded control made no call, "
         f"the session at \\res{{e2-sizes-pad-s-none-{SMALL}}} (study: \\res{{e2-sizes-pub-notool-p-{SMALL}}} and "
         f"\\res{{e2-sizes-pub-pad-s-none-{SMALL}}} of \\res{{e2-sizes-pub-pad-checkpoints-{SMALL}}}).":
             k[f"e2-sizes-padded-unmatched-{SMALL}"] == k[f"e2-sizes-pub-padded-unmatched-{SMALL}"] == "0",

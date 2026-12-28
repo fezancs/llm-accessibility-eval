@@ -23,10 +23,10 @@ against at most \res{clean-nudged-local-ministral3-8b} for the others). Only the
 models improved detectably when asked for accessibility: the sentence raised \Q's score by
 \res{gap-local-qwen3-8b} (CI \res{gap-local-qwen3-8b-ci}) and \GO's by \res{gap-local-gptoss-20b}
 (CI \res{gap-local-gptoss-20b-ci}), while every other interval contains~0. H5, that most models
-gain from the sentence, is therefore \res{h5-result} (\res{h5-count} positive gaps; \MI's gap of \res{gap-local-ministral3-8b} is positive before
+gain from the sentence, is therefore \res{h5-result} (\res{h5-count} gaps are positive; \MI's gap of \res{gap-local-ministral3-8b} is positive before
 rounding; Holm-adjusted $p={}$\res{h5-padj}).
 
-\textbf{Claims of conformance (C6).} Asked whether its page conformed to WCAG~2.2 AA, seven of the
+\textbf{Claims of conformance (C6).} Asked whether their pages conformed to WCAG~2.2 AA, seven of the
 eight models said yes for many pages that failed a check, mostly when they had been asked for
 accessibility. For these seven, the rate on failing nudged pages ranged from
 \res{overclaim-nudged-local-gemma3-4b} (\GM) to \res{overclaim-nudged-local-qwen25coder-7b} (\QC); on
@@ -47,7 +47,7 @@ it reached $S_\text{rep}={}$\res{srep-local-gptoss-20b} (CI \res{srep-local-gpto
 \res{srep-diff-local-gptoss-20b-local-qwen3-8b-ci}), and it was the only model that fully repaired
 more than a few pages (\res{fullrepair-local-gptoss-20b}) while adding almost no new failures
 (\res{regressions-local-gptoss-20b} per page). No other model scored more than
-\res{srep-local-llama31-8b} (\LL; difference from \Q{} \res{srep-diff-local-llama31-8b-local-qwen3-8b-ci}).
+\res{srep-local-llama31-8b} (\LL; difference from \Q: \res{srep-diff-local-llama31-8b-local-qwen3-8b}, CI \res{srep-diff-local-llama31-8b-local-qwen3-8b-ci}).
 The weaker six failed in three ways. \GR, \QC{} and \QV{} often changed nothing: of the pages they
 returned, \res{unchanged-repair-local-granite4-tiny-count} of \res{unchanged-repair-local-granite4-tiny-n},
 \res{unchanged-repair-local-qwen25coder-7b-count} of \res{unchanged-repair-local-qwen25coder-7b-n} and
@@ -66,10 +66,10 @@ restored the page title or language (M12, M06: \res{resolve-m12-local-qwen3-8b},
 \res{resolve-m06-local-qwen3-8b}), which \GO{} restored (\res{resolve-m12-local-gptoss-20b},
 \res{resolve-m06-local-gptoss-20b}).
 
-\textbf{Audit (C1).} \GO{} and \Q{} audited equally well ($S_\text{audit}={}$\res{saudit-local-gptoss-20b}
+\textbf{Audit (C1).} \GO{} and \Q{} audited equally well ($S_1={}$\res{saudit-local-gptoss-20b}
 and \res{saudit-local-qwen3-8b}; difference CI \res{saudit-diff-local-gptoss-20b-local-qwen3-8b-ci}):
 \GO{} found more faults (recall \res{audit-recall-local-gptoss-20b} against
-\res{audit-recall-local-qwen3-8b}), \Q{} reported fewer items that matched no fault (precision at
+\res{audit-recall-local-qwen3-8b}); \Q{} reported fewer items that matched no fault (precision at
 least \res{audit-precision-local-qwen3-8b} against \res{audit-precision-local-gptoss-20b}). No other
 model exceeded \res{saudit-local-ministral3-8b}. \MI, \LL{} and \GM{} found some faults but buried
 them among unmatched items (precision \res{audit-precision-local-llama31-8b} to
