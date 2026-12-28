@@ -4,7 +4,7 @@
 
 - `base/`: 12 accessible base pages. B01 to B04 are adapted from the W3C Before and After
   Demonstration (`w3c_src/`, changes in `w3c_adaptation.md`); B05 to B12 were written for this
-  study (`harness/e1_authored.py`).
+  study with the help of the AI assistant Claude (`harness/e1_authored.py`).
 - `variants/`: four faulty variants of every base page (`B01-V1` to `B12-V4`), each with four
   injected faults from the 12 mutation operators of `tasks/e1_repair_corpus.yaml`.
 - `ground_truth.json`: the injected faults of every variant (operator, target element, success

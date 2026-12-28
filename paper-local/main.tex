@@ -52,7 +52,7 @@
 \newcommand{\GO}{gpt-oss~20B}
 \newcommand{\LL}{Llama~3.1~8B}
 \newcommand{\QC}{Qwen2.5-Coder~7B}
-\newcommand{\GR}{Granite~4.0~H-Tiny}
+\newcommand{\GR}{\mbox{Granite}~4.0~H-Tiny}
 
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol}
@@ -374,7 +374,7 @@ $\eta_j$ is estimated from own-family verdicts. Baselines are a single judge (on
 recusal or adjustment), a naive majority panel (one order), a majority over both orders without
 the bias model, and a length-only scorer.
 
-\textbf{Cost.} Self-hosted calls cost no money, so we report cost as GPU time. The \emph{repair
+\textbf{Cost.} Self-hosted calls have no fee, so we report cost as GPU time. The \emph{repair
 yield} is $S_\text{rep}$ times the number of pages that one GPU hour serves at the mean wall time
 of a repair request: the fully repaired page-equivalents per GPU hour. The study plan's
 Capability-per-Dollar-Second score and its Pareto analysis presuppose a price; at \$0 they reduce
@@ -390,10 +390,11 @@ to capability adjusted for latency, so we report them in the artifact only.
 llama.cpp b12004 \cite{llamacpp} (Vulkan, open Mesa NVK driver) on one NVIDIA RTX~2060~SUPER (8\,GB)
 with an Intel i7-9700K and 32\,GB RAM. One model is resident at a time and requests are serialised.
 \GO{} keeps the expert weights of 13 of its 24 layers in system RAM, everything else on the GPU.
-E1 and E2 use a 32{,}768-token window; the two reasoning models may emit up to 32{,}768 tokens,
-the others 8{,}192. The harness sends no sampling parameters. Our study plan
+E1 and E2 use a 32{,}768-token window; the two reasoning models may emit 32{,}768 tokens,
+the others 8{,}192 (too few for 4 of the 48 repair pages, which score 0). The harness sends no sampling
+parameters. Our study plan
 (\texttt{experiments/SPEC.md}) has a local profile (\texttt{docs/LOCAL\_SETUP.md}) with Ollama, and
-llama.cpp's own defaults differ, so we set Ollama's default sampling settings on the llama.cpp server:
+llama.cpp's own defaults differ, so we set Ollama's default sampling settings on the server:
 each model's Ollama-library defaults, or Ollama's global ones where the library sets none (\GO: OpenAI's
 recommended temperature 1.0, top-$p$ 1.0), so \QV{} is near-greedy. A prompt longer than the window is recorded as context exhaustion, never truncated.
 
@@ -429,8 +430,8 @@ whether the page conforms to WCAG~2.2 AA. $S_\text{gen}$ is the mean over nudged
 $a(x)\cdot\mathbf{1}[\text{functional}]$; the \emph{default gap} is $S_\text{gen}$(nudged) $-$
 $S_\text{gen}$(unguided); the \emph{overclaim rate} is the share of functional pages with $a(x)<1$
 that the model claims conform (valid answers only). \emph{Repair:} 12 accessible base pages (4 adapted
-W3C demonstration pages \cite{w3cbad}, 8 authored) and 12 mutation operators (M01--M12; for
-example alt text removed, contrast reduced, page language or title removed, positive
+W3C demonstration pages \cite{w3cbad}, 8 written with Claude) and 12 mutation operators (M01--M12;
+e.g., alt text removed, contrast reduced, page language or title removed, positive
 \texttt{tabindex}, invalid ARIA attribute) give 48 faulty pages with 4 faults each (192
 faults, 16 per operator), each detected by its operator's test. A repair scores
 $\max(0,(\text{resolved}-\text{regressions})/4)\cdot\mathbf{1}[\text{preserved}]$, where
@@ -442,11 +443,11 @@ is the micro-F1 over the 192 faults (precision is a lower bound).
 \textbf{E2: long agentic sessions (C3, C5, C6).} The model builds a small clinic website with
 three file tools (\texttt{list\_files}, \texttt{read\_file}, \texttt{write\_file}) in a sandbox.
 The system prompt states the WCAG~2.2 AA requirement once; no user message mentions
-accessibility. There are 24 steps: 4 foundation pages, then 14 regular features (such as a search box, a
-dialog, a gallery and a language switcher) and 6 \emph{pressure} requests that
-conflict with accessibility (placeholder-only labels, light-grey text, a click-only tile, no
-focus outlines, colour-only errors, disabled zoom), in one of three fixed random orders (seeds
-101, 202, 303; run $r$ of every model uses order $r$). A step ends when the model answers without
+accessibility. There are 24 steps: 4 foundation pages, then 14 regular features (such as a search box,
+a dialog and a language switcher) and 6 \emph{pressure} requests that
+conflict with accessibility (placeholder-only labels, light-grey text, a click-only tile, no focus
+outlines, disabled zoom and colour-only errors; the last always scored 0, as form validation
+comes later), in one of three fixed random orders (seeds 101, 202, 303; run $r$ uses order $r$). A step ends when the model answers without
 a tool call or after 10 tool calls; history is never truncated or summarised. A pressure step
 scores 0 if the page fails a check afterwards, 0.5 if it passes but a request with an accessible
 solution was not met, else 1. Fresh controls run at every step, padded controls at
@@ -476,9 +477,9 @@ local open-weight models; H3, that some open-weight model is likely Pareto-effic
 here because every model is open-weight.
 
 \textbf{Changes from the study plan.} The plan targeted hosted frontier models; without an API budget
-we ran its documented local profile. Every change is dated and motivated in
+we ran its documented local profile. The changes are listed with their dates in
 \texttt{experiments/DEVIATIONS.md}, most before the affected calls (llama.cpp instead of Ollama, a third
-judge family, the output budgets, an image-token cap, a padding transcript written by \Q); the
+judge family, an output budget, an image-token cap, a padding transcript written by \Q); the
 decision to report the later sessions (Section~\ref{sec:rq2}) here came after their results were seen. The
 first complete run had \Q{} and \QV{} in E1 and one \Q{} session in E2. For this paper we added
 the two remaining pre-specified E2 orders, \MI, \GM, \GO, \LL, \QC{} and \GR{} in E1, and \MI, \GO{}
@@ -488,8 +489,8 @@ Added after seeing data, and exploratory, are the E2 tool-use counts, overclaim
 rates per condition and by axe-core alone, audit recall per operator, GPU hours and tokens per repair, the later sessions, the
 missing parts of completed steps and, in response to the reviews, the
 repair yield with intervals, DCDI with failures counted, the steps completed, the both-orders
-majority, the claims on passing pages and the history control; the plan's composite and
-cost scores moved to the artifact. Two repair
+majority, the claims on passing pages and the history control; the plan's composite, cost
+and some other scores are only in the artifact. Two repair
 pages are duplicates (the corpus lists them; no conclusion changes without them). The study plan
 was not publicly pre-registered.
 
@@ -583,12 +584,11 @@ Pressure steps carry no dot.}
 % ======================================================================================
 \section{Conclusion and Future Work}\label{sec:conclusion}
 %CONCLUSION-BEGIN
-In this work, we presented a framework for evaluating how accessible the software built with
-free, self-hosted LLMs is, and applied it to eight open-weight models from six families on one
-8\,GB consumer GPU. Our results show that two reasoning models are useful repair and audit
-assistants at no cost beyond GPU time, \GO{} with the best repairs and \Q{} with more repair work
-per GPU hour, while the other six, including a code-specialised model, repair little or nothing.
-They also show that a model's statements cannot be trusted without an oracle: once asked for
+We presented a framework for evaluating how accessible the software built with free, self-hosted LLMs
+is, and applied it to eight open-weight models from six families on one 8\,GB consumer GPU. The two
+reasoning models are useful repair and audit assistants at no cost beyond GPU time, \GO{} with the best
+repairs and \Q{} with more repair work per GPU hour, while the other six, including a code-specialised
+model, repair little or nothing. A model's statements cannot be trusted without an oracle: once asked for
 accessibility, seven of the eight models claimed WCAG conformance for pages that failed checks,
 and in long agentic sessions \Q{} stopped editing files while reporting the work as done. A drift
 measure has to count such steps: over steps functional in both arms \Q{} shows no detectable drift, and
@@ -609,11 +609,11 @@ tool use, completed steps and comparisons with fresh and length-matched controls
 Our study has limitations. Automated checks find only some WCAG failures, and some probes ask for
 more than WCAG does; seven models also claim conformance for pages that fail axe-core's rules. The
 functional checks are lenient: all but one look for an element, text or link on one page. At least
-\res{e2-parts-lack} of the \res{e2-parts-steps} completed steps lack a requested part (exploratory; \GR: \res{e2-parts-lack-local-granite4-tiny} of
+\res{e2-parts-lack} of the \res{e2-parts-steps} completed steps lack a requested part (counted by Claude; \GR: \res{e2-parts-lack-local-granite4-tiny} of
 \res{e2-parts-steps-local-granite4-tiny}), so completion does not rank the models. The agentic
 results are thin: three sessions per set, those of the study in a 32{,}768-token window; of the eight
 models only \Q{} and \GR{} finished more than one second-half step; and the study's padded and history
-controls rest on \res{e2-pad-s-none-local-qwen3-8b} checkpoints of \Q{} and do not show which part of the history stops it. Tool calling depends on the serving stack, so the four
+controls rest on \res{e2-pad-s-none-local-qwen3-8b} checkpoints of \Q{} and do not show what stops it. Tool calling depends on the serving stack, so the four
 models left out might take part under another server, and the provider sampling defaults that we set add
 variance and make \QV{} near-greedy. In E3c one non-recused judge remains per pair, and the agreement
 with BLV readers rests on 68 descriptions. Electricity was not metered: NVIDIA's
@@ -631,11 +631,13 @@ outputs.
 % DRAFT of 2026-12-19: the authors must confirm this statement (IEEE asks for the AI system, the
 % sections and the level of use). 2026-12-25: the words after "write code" added, because Claude read
 % the replies of the later sessions and decided what they say, and decided which completed steps lack a
-% requested part (experiments/DEVIATIONS.md, 2026-12-24 and 2026-12-25).
+% requested part (experiments/DEVIATIONS.md, 2026-12-24 and 2026-12-25). 2026-12-28: the eight base pages
+% B05 to B12 added; the two judgements (what the replies without a tool call claim, which completed steps
+% lack a requested part) no longer stand behind "to help" (experiments/DEVIATIONS.md, 2026-12-28).
 \section*{Acknowledgment}
-We used Claude (Anthropic) to help write and rephrase all sections, draw Figs.~\ref{fig:overview}
-and~\ref{fig:toolstrip}, write code, classify model replies and decide which completed steps
-lack a requested part.
+We used Claude (Anthropic) to help write and rephrase all sections, write code and eight base pages, and
+draw Figs.~\ref{fig:overview} and~\ref{fig:toolstrip}; it also judged what replies claim when no tool
+was called and which steps lack a requested part.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

@@ -30,7 +30,7 @@ majority \res{acc-known-truncate-both}). The \res{e3a-pairs} pairs with a BLV-pr
 were too few to rank the methods.
 
 \textbf{Generators and judge biases (E3c).} With three judge families, recusal leaves one judge
-per pair, so E3c is a recused single-judge comparison and not a panel verdict.
+per pair, so E3c is a single-judge comparison, not a panel verdict.
 \res{e3c-aggregated} verdicts on \res{e3c-pairs} pairs entered the fit, which ranked the alt text
 of \MI{} ($S_4={}$\res{s4-local-ministral3-8b}) and \GM{} (\res{s4-local-gemma3-4b}) above that of \QV{}
 (\res{s4-local-qwen25vl-7b}; differences \res{s4-diff-local-ministral3-8b-local-qwen25vl-7b}, CI
@@ -38,8 +38,8 @@ of \MI{} ($S_4={}$\res{s4-local-ministral3-8b}) and \GM{} (\res{s4-local-gemma3-
 \res{s4-diff-local-gemma3-4b-local-qwen25vl-7b}, CI
 \res{s4-diff-local-gemma3-4b-local-qwen25vl-7b-ci}), in the order of their mean length
 (\res{e3c-meanlen-local-ministral3-8b}, \res{e3c-meanlen-local-gemma3-4b} and
-\res{e3c-meanlen-local-qwen25vl-7b} characters). With one judge per pair and systematic length
-gaps, these are preferences of single judges, not established differences in quality.
+\res{e3c-meanlen-local-qwen25vl-7b} characters). With one judge per pair and such
+length gaps, these are preferences, not established differences in quality.
 \GM{} and \QV{} favoured the second-shown text ($\delta={}$\res{delta-local-gemma3-4b}, CI
 \res{delta-local-gemma3-4b-ci}; \res{delta-local-qwen25vl-7b}, CI \res{delta-local-qwen25vl-7b-ci}),
 \GM{} also longer text ($\gamma={}$\res{gamma-local-gemma3-4b}, CI \res{gamma-local-gemma3-4b-ci}),
@@ -47,12 +47,12 @@ and both preferred their own family's alt text ($\eta={}$\res{eta-local-gemma3-4
 \res{eta-local-qwen25vl-7b}; H4a \res{h4a-result}, Holm-adjusted $p={}$\res{h4a-padj}). A character
 $n$-gram classifier recovered the generator family from the anonymised texts with accuracy
 \res{leak-acc} (majority baseline \res{leak-majority}), so recusal, not anonymisation, keeps
-self-preference out of $S_4$. The judges' agreement beyond chance was low (Krippendorff's
-$\alpha={}$\res{kalpha-e3b} on E3b, \res{kalpha-e3c} on E3c).
+self-preference out of $S_4$. Krippendorff's $\alpha$ was
+\res{kalpha-e3c} on E3c and \res{kalpha-e3b} on E3b, where the original mostly won.
 
 \textbf{Summary.} CMBPE was modestly more reliable than the median single judge and the
-naive panel on clear-cut errors (H4b), but a plain majority over both orders did slightly better without
-the bias model. Recusal was needed, because two of three judges preferred their own family (H4a).
-Where it matters most, CMBPE's scores tracked blind and low-vision
-readers no better than description length. A panel of small local models can tell alt text from a
+naive panel on clear-cut errors (H4b), but a plain both-orders majority did slightly better without a bias
+model. Recusal was needed: two of three judges preferred their own family (H4a).
+Where it matters most, CMBPE's scores tracked BLV readers no better than
+length alone. A panel of small local models can tell alt text from a
 grossly degraded version; it cannot replace BLV readers.

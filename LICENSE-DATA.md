@@ -9,7 +9,7 @@ Copyright (c) 2026 Fezan Rasool, Talha Hanif Butt, Muhammad Zeeshan, Ali Faheem 
 ## Covered
 
 - `experiments/tasks/` and `experiments/prompts/`: task definitions and prompts.
-- `experiments/data/corpus/`: the eight authored base pages (B05 to B12), their images
+- `experiments/data/corpus/`: the eight base pages written for this study (B05 to B12), their images
   (`base/images/cc-*.png`), the faulty variants of those pages, `ground_truth.json` and
   `targets.json`.
 - `experiments/data/e2/` and `experiments/data/e2_padding_transcript.json`: the starter project,
