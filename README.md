@@ -23,7 +23,8 @@ judging, and per dollar and second.
 
 The paper is *Accessible Software Engineering with Self-Hosted LLMs: Measuring Drift, Bias and
 Cost*, by Fezan Rasool (LUMS), Talha Hanif Butt (University of Udine), Muhammad Zeeshan (LUMS),
-Ali Faheem (LUMS) and Faizad Ullah (Forman Christian College). It is our submission to SE4All
+Ali Faheem (LUMS), Faizad Ullah (Forman Christian College) and Murtaza Taj (LUMS).
+It is our submission to SE4All
 2027, a workshop of ICSE 2027. The tag `se4all-2027-submission` marks the submitted version.
 
 | What | Where |
