@@ -4,7 +4,8 @@ The software is under the MIT License (`LICENSE`). The material listed here is u
 Creative Commons Attribution 4.0 International License (CC BY 4.0),
 <https://creativecommons.org/licenses/by/4.0/>, unless `THIRD-PARTY-NOTICES.md` says otherwise.
 
-Copyright (c) 2026 Fezan Rasool, Talha Hanif Butt, Muhammad Zeeshan, Ali Faheem and Faizad Ullah.
+Copyright (c) 2026 Fezan Rasool, Talha Hanif Butt, Muhammad Zeeshan, Ali Faheem, Faizad Ullah and
+Murtaza Taj.
 
 ## Covered
 
@@ -31,6 +32,6 @@ Copyright (c) 2026 Fezan Rasool, Talha Hanif Butt, Muhammad Zeeshan, Ali Faheem 
 
 ## Attribution
 
-Please cite the paper: F. Rasool, T. H. Butt, M. Zeeshan, A. Faheem and F. Ullah, "Accessible
+Please cite the paper: F. Rasool, T. H. Butt, M. Zeeshan, A. Faheem, F. Ullah and M. Taj, "Accessible
 Software Engineering with Self-Hosted LLMs: Measuring Drift, Bias and Cost", International
 Workshop on Software Engineering and AI for All (SE4ALL), 2027.
